@@ -23,6 +23,9 @@ use Spryker\Zed\CompanyDataImport\CompanyDataImportConfig;
 use Spryker\Zed\CompanyUnitAddressDataImport\CompanyUnitAddressDataImportConfig;
 use Spryker\Zed\CompanyUnitAddressLabelDataImport\CompanyUnitAddressLabelDataImportConfig;
 use Spryker\Zed\Configuration\Communication\Console\ConfigurationSyncConsole;
+use Spryker\Zed\Configuration\Communication\Console\ExportConfigurationConsole;
+use Spryker\Zed\Configuration\Communication\Console\ImportEnvironmentConfigurationConsole;
+use Spryker\Zed\Configuration\Communication\Console\RestoreConfigurationConsole;
 use Spryker\Zed\Configuration\Communication\Plugin\Application\ConfigurationApplicationPlugin;
 use Spryker\Zed\Console\Communication\Plugin\Console\MultiProcessRunConsole;
 use Spryker\Zed\Console\ConsoleDependencyProvider as SprykerConsoleDependencyProvider;
@@ -204,6 +207,7 @@ use Spryker\Zed\Workflow\WorkflowConfig;
 use Spryker\Zed\ZedNavigation\Communication\Console\BuildNavigationConsole;
 use Spryker\Zed\ZedNavigation\Communication\Console\RemoveNavigationCacheConsole;
 use SprykerEco\Zed\Algolia\Communication\Console\AlgoliaEntityExportConsole;
+use SprykerEco\Zed\CaptchaAltcha\Communication\Console\CaptchaAltchaHmacSecretGenerateConsole;
 use SprykerEco\Zed\NewRelic\Communication\Console\RecordDeploymentConsole;
 use SprykerFeature\Zed\CustomerExperienceManagement\CustomerExperienceManagementConfig;
 use SprykerFeature\Zed\OrderExperienceManagement\Communication\Console\RecurringOrderForecastRefreshConsole;
@@ -468,6 +472,7 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
             new SitemapGenerateConsole(),
             new DataImportMerchantImportConsole(),
             new ImportJobRunConsole(),
+            new CaptchaAltchaHmacSecretGenerateConsole(),
 
             // Container commands
             new ContainerBuilderConsole(),
@@ -477,6 +482,9 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
             new SymfonyMessengerConsumeMessagesConsole(),
             new SchedulerListConsole(),
             new ConfigurationSyncConsole(),
+            new ExportConfigurationConsole(),
+            new ImportEnvironmentConfigurationConsole(),
+            new RestoreConfigurationConsole(),
 
             new RecurringOrderTriggerConsole(),
             new RecurringOrderForecastRefreshConsole(),
