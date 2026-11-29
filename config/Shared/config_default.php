@@ -1113,8 +1113,11 @@ if ($isTestifyConstantsClassExists) {
 }
 
 // Configuration system
-$config[ConfigurationConstants::ENCRYPTION_KEY] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_KEY') ?: '') ?: null;
-$config[ConfigurationConstants::ENCRYPTION_INIT_VECTOR] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_INIT_VECTOR') ?: '') ?: null;
+// ptest: the cloud env has no SPRYKER_CONFIGURATION_* secrets. Without them the install aborts in
+// captcha-altcha:hmac-secret:generate, so both values are derived from the OAuth key that every container gets.
+$configurationKeySeed = (string)getenv('SPRYKER_OAUTH_ENCRYPTION_KEY');
+$config[ConfigurationConstants::ENCRYPTION_KEY] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_KEY') ?: hash('sha256', 'configuration-key|' . $configurationKeySeed)) ?: null;
+$config[ConfigurationConstants::ENCRYPTION_INIT_VECTOR] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_INIT_VECTOR') ?: md5('configuration-iv|' . $configurationKeySeed)) ?: null;
 
 // Self-Service Portal
 $config[SelfServicePortalConstants::DEFAULT_TOTAL_FILE_MAX_SIZE] = getenv('SPRYKER_SSP_DEFAULT_TOTAL_FILE_MAX_SIZE') ?: '100M';
