@@ -92,14 +92,13 @@ sections:
                 integrations:google_analytics:checkout_events:purchase_event_enabled
                 -vvv --no-ansi
 
-        # The AI provider keys come from the environment (PaaS: SSM /<project>/custom-secrets/OPENAI_API_KEY and
-        # BEDROCK_API_KEY). A variable that is not set is skipped. The Bedrock region keeps its schema default (eu-central-1).
+        # The OpenAI key comes from the environment variable OPEN_AI_API_TOKEN (Spryker Cloud environment variables).
+        # A variable that is not set is skipped. The Bedrock key is set manually in the Back Office.
         configuration-import-environment:
             command: >-
                 vendor/bin/console configuration:import-environment
                 integrations:google_analytics:connection:service_account_credentials_json=GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON
-                ai_vendor:openai:general:api_token=OPENAI_API_KEY
-                ai_vendor:aws:general:api_token=BEDROCK_API_KEY
+                ai_vendor:openai:general:api_token=OPEN_AI_API_TOKEN
                 -vvv --no-ansi
 
         captcha-altcha-hmac-secret-generate:
