@@ -53419,20 +53419,21 @@
         },
         {
             "name": "spryker/order-matrix-gui",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/order-matrix-gui.git",
-                "reference": "f2d49f56a19a6056c029bac08a361f75356c4f2e"
+                "reference": "5e2a0a98d87f47bf1f20118dc870af118a768136"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/order-matrix-gui/zipball/f2d49f56a19a6056c029bac08a361f75356c4f2e",
-                "reference": "f2d49f56a19a6056c029bac08a361f75356c4f2e",
+                "url": "https://api.github.com/repos/spryker/order-matrix-gui/zipball/5e2a0a98d87f47bf1f20118dc870af118a768136",
+                "reference": "5e2a0a98d87f47bf1f20118dc870af118a768136",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1",
+                "php": ">=8.3",
+                "spryker/gui": "^4.6.0 || ^5.0.0",
                 "spryker/kernel": "^3.30.0",
                 "spryker/order-matrix": "^1.0.0",
                 "spryker/sales": "^11.0.0",
@@ -53459,9 +53460,10 @@
             ],
             "description": "OrderMatrixGui module",
             "support": {
-                "source": "https://github.com/spryker/order-matrix-gui/tree/1.0.0"
+                "source": "https://github.com/spryker/order-matrix-gui/tree/1.1.0"
             },
-            "time": "2024-08-29T09:44:14+00:00"
+            "time": "2026-12-01T11:33:51+00:00",
+            "published-time": "2026-12-01T11:38:36+00:00"
         },
         {
             "name": "spryker/order-payments-rest-api",
@@ -93506,5 +93508,5 @@
     "platform-overrides": {
         "php": "8.3.13"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
