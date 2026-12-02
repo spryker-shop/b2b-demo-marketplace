@@ -25,7 +25,7 @@ runs:
     using: composite
     steps:
         -   id: restore
-            uses: actions/cache/restore@v4
+            uses: actions/cache/restore@v6
             with:
                 path: |
                     public/Yves/assets
