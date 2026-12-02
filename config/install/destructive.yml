@@ -9,6 +9,8 @@ sections:
         configuration-export:
             # Off by default. An environment opts in with "-e configuration-restore" in its destructive
             # install hook; only there do Back Office values survive the deployment.
+            # An environment adds settings of its own to both lists in SPRYKER_CONFIGURATION_RESTORE_ADDITIONAL_SETTING_KEYS,
+            # space separated; unset, it adds none.
             excluded: true
             groups:
                 - configuration-restore
@@ -28,6 +30,7 @@ sections:
                 integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
                 integrations:google_analytics:checkout_events:add_payment_info_event_enabled
                 integrations:google_analytics:checkout_events:purchase_event_enabled
+                ${SPRYKER_CONFIGURATION_RESTORE_ADDITIONAL_SETTING_KEYS}
                 -vvv --no-ansi
 
     scheduler-clean:
@@ -90,6 +93,7 @@ sections:
                 integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
                 integrations:google_analytics:checkout_events:add_payment_info_event_enabled
                 integrations:google_analytics:checkout_events:purchase_event_enabled
+                ${SPRYKER_CONFIGURATION_RESTORE_ADDITIONAL_SETTING_KEYS}
                 -vvv --no-ansi
 
         configuration-import-environment:
