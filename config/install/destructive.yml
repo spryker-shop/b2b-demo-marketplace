@@ -30,7 +30,7 @@ sections:
                 integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
                 integrations:google_analytics:checkout_events:add_payment_info_event_enabled
                 integrations:google_analytics:checkout_events:purchase_event_enabled
-                ${SPRYKER_CONFIGURATION_RESTORE_ADDITIONAL_SETTING_KEYS}
+                theme:storefront:custom_scripts:yves_head_scripts
                 -vvv --no-ansi
 
     scheduler-clean:
@@ -93,7 +93,7 @@ sections:
                 integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
                 integrations:google_analytics:checkout_events:add_payment_info_event_enabled
                 integrations:google_analytics:checkout_events:purchase_event_enabled
-                ${SPRYKER_CONFIGURATION_RESTORE_ADDITIONAL_SETTING_KEYS}
+                theme:storefront:custom_scripts:yves_head_scripts
                 -vvv --no-ansi
 
         configuration-import-environment:
