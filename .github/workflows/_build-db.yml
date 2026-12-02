@@ -46,7 +46,7 @@ jobs:
             # cleanly without attempting Valkey/ES connections that would fail.
             SPRYKER_SYNCHRONIZATION_ENABLED: false
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     # Nothing downstream needs the checkout token; every repo cloned or
                     # composer-installed in these jobs is public.
@@ -56,14 +56,14 @@ jobs:
                 run: docker compose -f .github/ci-build-db-job-services.docker-compose.yml up -d --wait
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
                 with:
                     php-version: '8.5'
                     tools: composer:v2
                     extensions: amqp
                     coverage: none
 
-            -   uses: ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f # v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
 
@@ -103,7 +103,7 @@ jobs:
                     echo "eu-docker.sql size: $(wc -c < eu-docker.sql) bytes"
 
             -   name: Save project artifacts
-                uses: actions/upload-artifact@v6
+                uses: actions/upload-artifact@v7
                 with:
                     name: spryker-app-db
                     retention-days: 1

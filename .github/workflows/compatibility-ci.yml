@@ -73,7 +73,7 @@ jobs:
             SPRYKER_CURRENT_REGION: EU
             DYNAMIC_STORE_MODE: true
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     # Nothing downstream needs the checkout token; every repo cloned here is public.
                     persist-credentials: false
