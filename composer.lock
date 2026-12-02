@@ -2485,6 +2485,7 @@
                     "type": "tidelift"
                 }
             ],
+            "abandoned": true,
             "time": "2025-01-01T22:12:03+00:00"
         },
         {
@@ -13325,8 +13326,7 @@
             "support": {
                 "source": "https://github.com/spryker-feature/order-experience-management/tree/202610.0"
             },
-            "time": "2026-10-15T11:09:02+00:00",
-            "published-time": "2026-10-27T16:51:39+00:00"
+            "time": "2026-10-15T11:09:02+00:00"
         },
         {
             "name": "spryker-feature/order-management",
@@ -14943,8 +14943,7 @@
             "support": {
                 "source": "https://github.com/spryker-feature/self-service-portal/tree/master"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:47:54+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker-feature/service-points",
@@ -31142,16 +31141,16 @@
         },
         {
             "name": "spryker/cms-block",
-            "version": "3.11.1",
+            "version": "3.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cms-block.git",
-                "reference": "30e9931a50c145e7ceab9fe98ac72aab2cbb10ec"
+                "reference": "662b560a2578c80181b8fb67de9ddeec0c33ef52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/cms-block/zipball/30e9931a50c145e7ceab9fe98ac72aab2cbb10ec",
-                "reference": "30e9931a50c145e7ceab9fe98ac72aab2cbb10ec",
+                "url": "https://api.github.com/repos/spryker/cms-block/zipball/662b560a2578c80181b8fb67de9ddeec0c33ef52",
+                "reference": "662b560a2578c80181b8fb67de9ddeec0c33ef52",
                 "shasum": ""
             },
             "require": {
@@ -31166,13 +31165,17 @@
                 "spryker/store": "^1.0.0",
                 "spryker/symfony": "^3.0.0",
                 "spryker/touch": "^3.0.0 || ^4.0.0",
-                "spryker/transfer": "^3.25.0",
-                "spryker/twig": "^3.13.0",
+                "spryker/transfer": "^3.27.0",
+                "spryker/twig": "^3.36.0",
                 "spryker/twig-extension": "^1.0.0"
+            },
+            "conflict": {
+                "spryker/configuration": "<1.11.0"
             },
             "require-dev": {
                 "spryker/cms-block-product-connector": "*",
                 "spryker/code-sniffer": "*",
+                "spryker/configuration": "*",
                 "spryker/propel": "*",
                 "spryker/testify": "*"
             },
@@ -31198,9 +31201,9 @@
             ],
             "description": "CmsBlock module",
             "support": {
-                "source": "https://github.com/spryker/cms-block/tree/3.11.1"
+                "source": "https://github.com/spryker/cms-block/tree/3.12.0"
             },
-            "time": "2026-07-22T12:11:09+00:00"
+            "time": "2026-12-01T08:52:39+00:00"
         },
         {
             "name": "spryker/cms-block-category-connector",
@@ -31696,16 +31699,16 @@
         },
         {
             "name": "spryker/cms-content-widget",
-            "version": "1.14.0",
+            "version": "1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cms-content-widget.git",
-                "reference": "7db01fa756668c5552a252c13db81093d4bd6ce1"
+                "reference": "4fdf7b12955039507b38663c56cee4bae126f683"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/cms-content-widget/zipball/7db01fa756668c5552a252c13db81093d4bd6ce1",
-                "reference": "7db01fa756668c5552a252c13db81093d4bd6ce1",
+                "url": "https://api.github.com/repos/spryker/cms-content-widget/zipball/4fdf7b12955039507b38663c56cee4bae126f683",
+                "reference": "4fdf7b12955039507b38663c56cee4bae126f683",
                 "shasum": ""
             },
             "require": {
@@ -31717,7 +31720,7 @@
                 "spryker/kernel": "^3.52.0",
                 "spryker/log": "^3.0.0",
                 "spryker/symfony": "^3.0.0",
-                "spryker/twig": "^3.0.0",
+                "spryker/twig": "^3.36.0",
                 "spryker/twig-extension": "^1.0.0",
                 "spryker/util-encoding": "^2.0.0"
             },
@@ -31758,9 +31761,9 @@
             ],
             "description": "CmsContentWidget module",
             "support": {
-                "source": "https://github.com/spryker/cms-content-widget/tree/1.14.0"
+                "source": "https://github.com/spryker/cms-content-widget/tree/1.15.0"
             },
-            "time": "2026-11-05T12:27:12+00:00"
+            "time": "2026-12-01T08:52:39+00:00"
         },
         {
             "name": "spryker/cms-content-widget-cms-block-connector",
@@ -35167,8 +35170,7 @@
             "support": {
                 "source": "https://github.com/spryker/company-role-gui/tree/1.13.3"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:00+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/company-role-gui-extension",
@@ -37144,16 +37146,16 @@
         },
         {
             "name": "spryker/configuration",
-            "version": "1.10.0",
+            "version": "1.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/configuration.git",
-                "reference": "ab5975af87ca5b7e9e7117ee48d177662a3d006f"
+                "reference": "ee1b6efbd8752f12cd788466c6b3870c736c02ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/configuration/zipball/ab5975af87ca5b7e9e7117ee48d177662a3d006f",
-                "reference": "ab5975af87ca5b7e9e7117ee48d177662a3d006f",
+                "url": "https://api.github.com/repos/spryker/configuration/zipball/ee1b6efbd8752f12cd788466c6b3870c736c02ad",
+                "reference": "ee1b6efbd8752f12cd788466c6b3870c736c02ad",
                 "shasum": ""
             },
             "require": {
@@ -37205,9 +37207,9 @@
             ],
             "description": "Configuration module",
             "support": {
-                "source": "https://github.com/spryker/configuration/tree/1.10.0"
+                "source": "https://github.com/spryker/configuration/tree/1.11.0"
             },
-            "time": "2026-11-19T13:36:32+00:00"
+            "time": "2026-12-01T08:52:39+00:00"
         },
         {
             "name": "spryker/configuration-extension",
@@ -42176,8 +42178,7 @@
             "support": {
                 "source": "https://github.com/spryker/file-manager-gui/tree/3.2.3"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:06+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/file-manager-gui-extension",
@@ -43646,8 +43647,7 @@
             "support": {
                 "source": "https://github.com/spryker/gui/tree/5.15.3"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:11+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/gui-extension",
@@ -55977,8 +55977,7 @@
             "support": {
                 "source": "https://github.com/spryker/price-product-schedule-gui/tree/3.5.4"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:10+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/price-product-storage",
@@ -57176,8 +57175,7 @@
             "support": {
                 "source": "https://github.com/spryker/product-attribute-gui/tree/2.5.3"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:13+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/product-attribute-gui-extension",
@@ -60972,8 +60970,7 @@
             "support": {
                 "source": "https://github.com/spryker/product-management/tree/0.20.26"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:18+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/product-management-extension",
@@ -61184,8 +61181,7 @@
             "support": {
                 "source": "https://github.com/spryker/product-measurement-unit-gui/tree/1.2.2"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:16+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/product-measurement-unit-storage",
@@ -76820,8 +76816,7 @@
             "support": {
                 "source": "https://github.com/spryker/store-gui/tree/2.1.5"
             },
-            "time": "2026-11-30T15:41:01+00:00",
-            "published-time": "2026-11-30T15:49:25+00:00"
+            "time": "2026-11-30T15:41:01+00:00"
         },
         {
             "name": "spryker/store-gui-extension",
@@ -78188,16 +78183,16 @@
         },
         {
             "name": "spryker/twig",
-            "version": "3.35.0",
+            "version": "3.36.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/twig.git",
-                "reference": "4fe269738ada63f6cdf53998135d7db3dc267034"
+                "reference": "7ee4016eda7c5147a43fe3b2257286c67d9e572c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/twig/zipball/4fe269738ada63f6cdf53998135d7db3dc267034",
-                "reference": "4fe269738ada63f6cdf53998135d7db3dc267034",
+                "url": "https://api.github.com/repos/spryker/twig/zipball/7ee4016eda7c5147a43fe3b2257286c67d9e572c",
+                "reference": "7ee4016eda7c5147a43fe3b2257286c67d9e572c",
                 "shasum": ""
             },
             "require": {
@@ -78207,11 +78202,12 @@
                 "spryker/event-dispatcher-extension": "^1.0.0",
                 "spryker/kernel": "^3.83.0",
                 "spryker/laminas": "^1.0.0",
+                "spryker/log": "^3.0.0",
                 "spryker/symfony": "^3.0.0",
                 "spryker/transfer": "^3.27.0",
                 "spryker/twig-extension": "^1.0.0",
                 "spryker/util-text": "^1.0.0",
-                "twig/twig": "^2.16.1 || ^3.14.0"
+                "twig/twig": "^2.16.1 || ^3.29.0"
             },
             "require-dev": {
                 "spryker/application": "*",
@@ -78244,9 +78240,9 @@
             ],
             "description": "Twig module",
             "support": {
-                "source": "https://github.com/spryker/twig/tree/3.35.0"
+                "source": "https://github.com/spryker/twig/tree/3.36.0"
             },
-            "time": "2026-11-13T09:07:20+00:00"
+            "time": "2026-12-01T08:52:39+00:00"
         },
         {
             "name": "spryker/twig-extension",
@@ -93482,10 +93478,10 @@
     "stability-flags": {
         "spryker-feature/ai-commerce": 20,
         "spryker-feature/customer-experience-management": 20,
-        "spryker-feature/development-tools": 20,
         "spryker-feature/purchasing-control": 20,
         "spryker-feature/self-service-portal": 20,
         "spryker-feature/spryker-core": 20,
+        "spryker-feature/development-tools": 20,
         "spryker/architecture-sniffer": 20,
         "spryker/cypress-tests": 20
     },
@@ -93504,7 +93500,7 @@
         "ext-readline": "*",
         "ext-redis": "*"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "platform-overrides": {
         "php": "8.3.13"
     },
