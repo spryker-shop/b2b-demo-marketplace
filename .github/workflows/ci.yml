@@ -223,7 +223,7 @@ jobs:
             variants: '["b2b"]'
 
     codeception:
-        needs: [js-validation, validation, build-db, build-frontend]
+        needs: [build-db, build-frontend]
         uses: ./.github/workflows/_codeception.yml
         secrets: inherit
 
@@ -259,7 +259,7 @@ jobs:
 
     # [project applicable] Cypress Project tests run
     cypress-e2e:
-        needs: [js-validation, validation, cypress-quality-gate, build-db, build-frontend]
+        needs: [cypress-quality-gate, build-db, build-frontend]
         name: "Cypress-boilerplate / E2E"
         runs-on: ubuntu-latest
         env:
@@ -353,7 +353,7 @@ jobs:
 
     # [remove for project]
     cypress:
-        needs: [js-validation, validation, build-db, build-frontend, build-frontend-b2b]
+        needs: [build-db, build-frontend, build-frontend-b2b]
         # Draft PRs skip the E2E tier; it runs on ready_for_review.
         if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
         uses: ./.github/workflows/_cypress.yml
