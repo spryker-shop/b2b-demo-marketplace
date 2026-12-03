@@ -104,15 +104,15 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
         'root' => APPLICATION_ROOT_DIR . '/data/import',
         'path' => '/',
     ],
-    'product-experience-management-imports' => [
+    'data-exchange-imports' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
-        'path' => '/data/pim-imports',
+        'path' => '/data/data-exchange-imports',
     ],
-    'product-experience-management-exports' => [
+    'data-exchange-exports' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
-        'path' => '/data/pim-exports',
+        'path' => '/data/data-exchange-exports',
     ],
     'backoffice-media' => $localMediaFileSystemConfig,
     'storefront-media' => $localMediaFileSystemConfig,
