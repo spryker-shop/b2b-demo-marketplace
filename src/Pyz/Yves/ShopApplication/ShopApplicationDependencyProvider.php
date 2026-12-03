@@ -84,7 +84,6 @@ use SprykerShop\Yves\AgentWidget\Widget\AgentControlBarWidget;
 use SprykerShop\Yves\AssetWidget\Widget\AssetWidget;
 use SprykerShop\Yves\AvailabilityNotificationWidget\Widget\AvailabilityNotificationSubscriptionWidget;
 use SprykerShop\Yves\AvailabilityWidget\Widget\ProductAvailabilityWidget;
-use SprykerShop\Yves\BarcodeWidget\Widget\BarcodeWidget;
 use SprykerShop\Yves\BusinessOnBehalfWidget\Widget\BusinessOnBehalfStatusWidget;
 use SprykerShop\Yves\CartCodeWidget\Widget\CartCodeFormWidget;
 use SprykerShop\Yves\CartNoteWidget\Plugin\ShopApplication\CartItemNoteFormWidgetCacheKeyGeneratorStrategyPlugin;
@@ -356,7 +355,6 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             QuoteRequestActionsWidget::class,
             OrderCustomReferenceWidget::class,
             OrderItemsConfiguredBundleWidget::class,
-            BarcodeWidget::class,
             BuyBoxWidget::class,
             AddToCartFormWidget::class,
             AddItemsFormWidget::class,

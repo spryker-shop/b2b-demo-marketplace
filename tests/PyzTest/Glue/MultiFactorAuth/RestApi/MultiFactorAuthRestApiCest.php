@@ -46,6 +46,11 @@ class MultiFactorAuthRestApiCest
 
     protected ?MultiFactorAuthRestApiFixtures $fixtures = null;
 
+    public function _before(MultiFactorAuthRestApiTester $I): void
+    {
+        $I->cleanUpCodeSendLimitCounters();
+    }
+
     public function loadFixtures(MultiFactorAuthRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\MultiFactorAuth\RestApi\Fixtures\MultiFactorAuthRestApiFixtures $fixtures */
