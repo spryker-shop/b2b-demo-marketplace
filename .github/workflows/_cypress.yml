@@ -48,7 +48,7 @@ jobs:
         outputs:
             cells: ${{ steps.compute.outputs.cells }}
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     # Nothing downstream needs the checkout token; every repo cloned or
                     # composer-installed in these jobs is public.
@@ -68,7 +68,7 @@ jobs:
 
             # Warm the npm and Cypress binary caches once here, so the cell jobs (which start in
             # parallel and cannot see each other's post-job cache save) only restore them.
-            -   uses: actions/setup-node@v5
+            -   uses: actions/setup-node@v7
                 with:
                     node-version: 24
                     cache: npm
@@ -76,7 +76,7 @@ jobs:
 
             -   name: Cache Cypress dependencies
                 id: cypress_deps
-                uses: actions/cache@v4
+                uses: actions/cache@v6
                 with:
                     path: |
                         ~/.cache/Cypress
@@ -127,7 +127,7 @@ jobs:
             ARTIFACT_PLATFORM: ${{ inputs.artifact-platform }}
             RESTORE_DB: ${{ inputs.restore-db && matrix.cell.repository_id == 'b2b-mp' }}
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     persist-credentials: false
 
@@ -138,7 +138,7 @@ jobs:
                 if: ${{ matrix.cell.repository_id == 'b2b' }}
                 uses: ./.github/actions/apply-b2b-changes
 
-            -   uses: ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f # v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
 
@@ -170,7 +170,7 @@ jobs:
                     ulimit -n 65536
 
             # Must land before the boot so the dump is part of the baked image.
-            -   uses: actions/download-artifact@v6
+            -   uses: actions/download-artifact@v8
                 if: ${{ inputs.restore-db && matrix.cell.repository_id == 'b2b-mp' }}
                 with:
                     name: spryker-app-db
@@ -195,13 +195,13 @@ jobs:
                 if: ${{ inputs.restore-db && matrix.cell.repository_id == 'b2b-mp' }}
                 uses: ./.github/actions/validate-sync-completeness
 
-            -   uses: actions/setup-node@v5
+            -   uses: actions/setup-node@v7
                 with:
                     node-version: 24
 
             -   name: Restore Cypress dependencies
                 id: cypress_deps
-                uses: actions/cache/restore@v4
+                uses: actions/cache/restore@v6
                 with:
                     path: |
                         ~/.cache/Cypress
@@ -270,7 +270,7 @@ jobs:
 
             -   name: Upload PHP logs
                 if: always() && steps.run_tests.outcome == 'failure'
-                uses: actions/upload-artifact@v6
+                uses: actions/upload-artifact@v7
                 with:
                     name: cypress-ui-${{ matrix.cell.repository_id }}-${{ matrix.cell.shard }}-failed-artifacts
                     retention-days: 5 # save for 5 days
