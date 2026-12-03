@@ -7,7 +7,7 @@
 
 declare(strict_types = 1);
 
-namespace PyzTest\Zed\ProductCategoryStorage;
+namespace PyzTest\Zed\DataImport;
 
 use Codeception\Actor;
 
@@ -25,7 +25,7 @@ use Codeception\Actor;
  *
  * @SuppressWarnings(PHPMD)
  */
-class ProductCategoryStorageBusinessTester extends Actor
+class DataImportBusinessTester extends Actor
 {
-    use _generated\ProductCategoryStorageBusinessTesterActions;
+    use _generated\DataImportBusinessTesterActions;
 }

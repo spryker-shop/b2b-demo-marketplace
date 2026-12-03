@@ -28,7 +28,7 @@ use Spryker\DecimalObject\Decimal;
 use Spryker\Zed\Availability\Dependency\AvailabilityEvents;
 use Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface;
 use Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface;
-use Pyz\Zed\DataImport\Business\Model\Publisher\DataImporterPublisher;
+use Spryker\Zed\DataImport\Business\Model\Publisher\DataImporterPublisher;
 use Spryker\Zed\ProductBundle\Business\ProductBundleFacadeInterface;
 use Spryker\Zed\PropelOrm\Business\Runtime\ActiveQuery\Criteria;
 use Spryker\Zed\Stock\Business\StockFacadeInterface;
@@ -135,6 +135,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $this->productRepository->flush();
         static::$productConcreteSkus = [];
         static::$availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore = [];
+        static::$storeToWarehouseMapping = null;
     }
 
     protected function createOrUpdateStock(DataSetInterface $dataSet): SpyStock
@@ -285,8 +286,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
      */
     protected function getStoreWarehouses(string $storeName): array
     {
-        // The mapping is read once per process. Without the cache it was loaded for every row and store,
-        // and its size grows with the number of warehouses, so the import got slower as the catalog grew.
+        // Read once per flush, not for every row and store: the mapping grows with the number of warehouses.
         if (static::$storeToWarehouseMapping === null) {
             static::$storeToWarehouseMapping = $this->stockFacade->getStoreToWarehouseMapping();
         }

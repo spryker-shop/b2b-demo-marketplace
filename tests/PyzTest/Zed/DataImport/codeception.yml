@@ -1,4 +1,4 @@
-namespace: PyzTest\Zed\ProductCategoryStorage
+namespace: PyzTest\Zed\DataImport
 
 paths:
     tests: .
@@ -14,7 +14,7 @@ coverage:
 suites:
     Business:
         path: Business
-        actor: ProductCategoryStorageBusinessTester
+        actor: DataImportBusinessTester
         modules:
             enabled:
                 - Asserts
