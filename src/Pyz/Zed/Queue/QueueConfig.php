@@ -96,7 +96,8 @@ class QueueConfig extends SprykerQueueConfig
         }
 
         static::$ptestLimits = [];
-        if (PHP_SAPI !== 'cli' || !Config::hasValue(StorageRedisConstants::STORAGE_REDIS_HOST)) {
+        // Config::hasValue() does not load the config, so it is false in a fresh process; get() loads it.
+        if (PHP_SAPI !== 'cli' || !Config::get(StorageRedisConstants::STORAGE_REDIS_HOST, null)) {
             return static::$ptestLimits;
         }
 
