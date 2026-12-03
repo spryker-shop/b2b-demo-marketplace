@@ -52,7 +52,7 @@ class StatsRecordingCommandHandler extends CommandHandler
         JobStatusWriterInterface $jobStatusWriter,
         JobStateReaderInterface $jobStateReader,
         protected SchedulerStatsClientInterface $schedulerStatsClient,
-        protected int $maxOutputBytes
+        protected int $maxOutputBytes = 32768
     ) {
         parent::__construct($jobStatusWriter, $jobStateReader);
     }
