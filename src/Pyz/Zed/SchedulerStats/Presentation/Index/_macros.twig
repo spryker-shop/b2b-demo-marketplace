@@ -1,0 +1,10 @@
+{% macro duration(ms) %}{% apply spaceless %}
+    {% if ms is null %}-{% elseif ms < 1000 %}{{ ms }} ms{% elseif ms < 60000 %}{{ (ms / 1000) | number_format(1) }} s{% elseif ms < 3600000 %}{{ (ms // 60000) }}m {{ '%02d' | format((ms % 60000) // 1000) }}s{% else %}{{ (ms // 3600000) }}h {{ '%02d' | format((ms % 3600000) // 60000) }}m{% endif %}
+{% endapply %}{% endmacro %}
+
+{% macro time(timestamp) %}{% if timestamp %}{{ '%d' | format(timestamp) | date('Y-m-d H:i:s', 'UTC') }}{% else %}-{% endif %}{% endmacro %}
+
+{% macro status(status) %}{% apply spaceless %}
+    {% set classes = {'success': 'label-primary', 'error': 'label-danger', 'running': 'label-info'} %}
+    <span class="label {{ classes[status] | default('label-default') }}">{{ status }}</span>
+{% endapply %}{% endmacro %}

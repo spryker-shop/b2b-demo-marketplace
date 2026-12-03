@@ -1,0 +1,49 @@
+{% extends '@Gui/Layout/layout.twig' %}
+
+{% set widget_title = 'Scheduler Execution ' ~ id %}
+
+{% block head_title widget_title %}
+{% block section_title widget_title %}
+
+{% block action %}
+    {{ backActionButton('/scheduler-stats/index/index' ~ (execution ? '?job=' ~ (execution.job | url_encode) : ''), 'Back to Scheduler Stats') }}
+{% endblock %}
+
+{% block content %}
+{% import '@SchedulerStats/Index/_macros.twig' as m %}
+{% if execution is null %}
+    <div class="alert alert-warning">Execution <code>{{ id }}</code> not found. Executions are kept for 7 days.</div>
+{% else %}
+    {% embed '@Gui/Partials/widget.twig' with { widget_title: execution.job } %}
+        {% block widget_content %}
+            {% import '@SchedulerStats/Index/_macros.twig' as m %}
+            <table class="table table-bordered" style="font-size:13px">
+                <tbody>
+                <tr><th style="width:200px">Execution id</th><td><code>{{ execution.id }}</code> <span class="text-muted">(search this in CloudWatch: field <code>executionId</code>, child env <code>SCHEDULER_EXECUTION_ID</code>)</span></td></tr>
+                <tr><th>Status</th><td>{{ m.status(execution.status) }} {% if execution.exitCode is defined and execution.exitCode != '' %}exit code {{ execution.exitCode }}{% endif %}</td></tr>
+                <tr><th>Command</th><td><code>{{ execution.command }}</code></td></tr>
+                <tr><th>Origin</th><td>{{ execution.origin | default('-') }}</td></tr>
+                <tr><th>Triggered at</th><td>{{ execution.triggeredAt | default('-') }}</td></tr>
+                <tr><th>Started (UTC)</th><td>{{ m.time(execution.startedAt) }}</td></tr>
+                <tr><th>Finished (UTC)</th><td>{{ m.time(execution.finishedAt | default(null)) }}</td></tr>
+                <tr><th>Duration</th><td>{{ m.duration(execution.durationMs is defined ? execution.durationMs + 0 : null) }}</td></tr>
+                <tr><th>Queue wait</th><td>{{ m.duration(execution.waitMs is defined and execution.waitMs != '' ? execution.waitMs + 0 : null) }}</td></tr>
+                <tr><th>Peak RSS</th><td>{{ execution.peakMemoryBytes is defined ? ((execution.peakMemoryBytes / 1048576) | number_format(1)) ~ ' MB' : '-' }}</td></tr>
+                <tr><th>Worker</th><td>{{ execution.worker }} <span class="text-muted">container {{ execution.container | default('-') }}</span></td></tr>
+                <tr><th>Output size</th><td>{{ execution.outputBytes is defined ? (execution.outputBytes | number_format) ~ ' bytes' : '-' }}</td></tr>
+                </tbody>
+            </table>
+        {% endblock %}
+    {% endembed %}
+
+    {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Output' } %}
+        {% block widget_content %}
+            {% if execution.output is defined and execution.output != '' %}
+                <pre style="max-height:600px; overflow:auto; background:#f8fafc; color:#111827; border:1px solid #e5e7eb; font-size:12px; white-space:pre-wrap;">{{ execution.output }}</pre>
+            {% else %}
+                <p class="text-muted">{{ execution.status == 'running' ? 'The execution is still running.' : 'No output.' }}</p>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+{% endif %}
+{% endblock %}

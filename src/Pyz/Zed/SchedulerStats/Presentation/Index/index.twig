@@ -1,0 +1,236 @@
+{% extends '@Gui/Layout/layout.twig' %}
+
+{% set widget_title = 'Scheduler Stats' %}
+
+{% block head_title widget_title %}
+{% block section_title widget_title %}
+
+{% block content %}
+{% import '@SchedulerStats/Index/_macros.twig' as m %}
+<style>
+    .ss-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .ss-filters .btn-group .btn.active { background: #1f2937; color: #fff; border-color: #1f2937; }
+    .ss-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .ss-tile { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px 14px; }
+    .ss-tile .ss-value { font-size: 24px; font-weight: 600; color: #111827; line-height: 1.2; }
+    .ss-tile .ss-label { font-size: 12px; color: #6b7280; }
+    .ss-tile.ss-bad .ss-value { color: #b91c1c; }
+    .ss-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ss-muted { color: #6b7280; font-size: 12px; }
+    .ss-chart { width: 100%; height: auto; display: block; }
+    .ss-chart text { font-size: 10px; fill: #6b7280; }
+    .ss-legend { font-size: 12px; color: #374151; margin: 4px 0 8px; }
+    .ss-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 12px; vertical-align: -1px; }
+    .ss-legend i:first-child { margin-left: 0; }
+    .ss-table td, .ss-table th { padding: 4px 8px !important; font-size: 12px; }
+    .ss-table th { background: #f3f4f6; font-weight: 600; }
+    .ss-bar { background: #e5e7eb; height: 6px; border-radius: 3px; min-width: 60px; }
+    .ss-bar span { display: block; height: 6px; border-radius: 3px; background: #2563eb; }
+</style>
+
+{% set base = '/scheduler-stats/index/index' %}
+{% set jobQuery = selectedJob ? '&job=' ~ (selectedJob | url_encode) : '' %}
+
+<div class="ss-filters">
+    <div class="btn-group">
+        {% for w in windows %}
+            <a class="btn btn-default btn-sm {{ w == window ? 'active' }}" href="{{ base }}?window={{ w }}{{ jobQuery }}">{{ w }}</a>
+        {% endfor %}
+    </div>
+    <form method="get" action="{{ base }}" style="display:flex; gap:8px; align-items:center;">
+        <input type="hidden" name="window" value="{{ window }}">
+        <select name="job" class="form-control input-sm" onchange="this.form.submit()">
+            <option value="">All jobs</option>
+            {% for name in overview.jobs %}
+                <option value="{{ name }}" {{ name == selectedJob ? 'selected' }}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    <span class="ss-muted">Times in UTC. Generated {{ m.time(overview.generatedAt) }}. Summary covers the last {{ window }}; charts and daily totals {{ selectedJob ? 'show ' ~ selectedJob : 'show all jobs' }}.</span>
+</div>
+
+<div class="ss-tiles">
+    <div class="ss-tile"><div class="ss-value">{{ totals.runs | number_format }}</div><div class="ss-label">Executions ({{ window }})</div></div>
+    <div class="ss-tile {{ totals.errors > 0 ? 'ss-bad' }}"><div class="ss-value">{{ totals.errors | number_format }}</div><div class="ss-label">Failed</div></div>
+    <div class="ss-tile"><div class="ss-value">{{ totals.skips | number_format }}</div><div class="ss-label">Skipped, previous run still busy</div></div>
+    <div class="ss-tile"><div class="ss-value">{{ m.duration(totals.busyMs) }}</div><div class="ss-label">Busy time (sum of durations)</div></div>
+    <div class="ss-tile"><div class="ss-value">{{ totals.concurrency }}</div><div class="ss-label">Avg. executions running at once</div></div>
+    <div class="ss-tile"><div class="ss-value">{{ totals.running }}</div><div class="ss-label">Running now</div></div>
+</div>
+
+{% if overview.running is not empty %}
+    {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Running now' } %}
+        {% block widget_content %}
+            {% import '@SchedulerStats/Index/_macros.twig' as m %}
+            <table class="table table-bordered ss-table">
+                <thead><tr><th>Execution</th><th>Job</th><th>Worker</th><th>Started</th><th class="ss-num">Running for</th></tr></thead>
+                <tbody>
+                {% for e in overview.running %}
+                    <tr>
+                        <td><a href="/scheduler-stats/index/execution?id={{ e.id | url_encode }}"><code>{{ e.id }}</code></a></td>
+                        <td>{{ e.job }}</td>
+                        <td class="ss-muted">{{ e.worker }}</td>
+                        <td class="ss-num">{{ m.time(e.startedAt) }}</td>
+                        <td class="ss-num">{{ m.duration(e.elapsedMs) }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endblock %}
+    {% endembed %}
+{% endif %}
+
+{% embed '@Gui/Partials/widget.twig' with { widget_title: 'Per job, last ' ~ window } %}
+    {% block widget_content %}
+        {% import '@SchedulerStats/Index/_macros.twig' as m %}
+        <table class="table table-bordered table-hover ss-table">
+            <thead>
+            <tr>
+                <th>Job</th>
+                <th class="ss-num">Runs</th>
+                <th class="ss-num">Runs/h</th>
+                <th class="ss-num">Failed</th>
+                <th class="ss-num">Skipped</th>
+                <th class="ss-num">Avg</th>
+                <th class="ss-num">p50</th>
+                <th class="ss-num">p95</th>
+                <th class="ss-num">Max</th>
+                <th class="ss-num">Avg wait</th>
+                <th class="ss-num">Peak RSS</th>
+                <th>Share of busy time</th>
+                <th>Last run</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for row in overview.summary %}
+                <tr>
+                    <td><a href="/scheduler-stats/index/index?window={{ window }}&job={{ row.job | url_encode }}">{{ row.job }}</a></td>
+                    <td class="ss-num">{{ row.runs | number_format }}</td>
+                    <td class="ss-num">{{ row.runsPerHour }}</td>
+                    <td class="ss-num">{% if row.errors > 0 %}<span class="text-danger"><b>{{ row.errors }}</b></span>{% else %}0{% endif %}</td>
+                    <td class="ss-num">{{ row.skips }}</td>
+                    <td class="ss-num">{{ m.duration(row.avgMs) }}</td>
+                    <td class="ss-num">{{ m.duration(row.p50Ms) }}</td>
+                    <td class="ss-num">{{ m.duration(row.p95Ms) }}</td>
+                    <td class="ss-num">{{ m.duration(row.maxMs) }}</td>
+                    <td class="ss-num">{{ m.duration(row.avgWaitMs) }}</td>
+                    <td class="ss-num">{{ row.maxMemoryMb is null ? '-' : row.maxMemoryMb ~ ' MB' }}</td>
+                    <td><div class="ss-bar" title="{{ row.busyShare }}% ({{ m.duration(row.totalMs) }})"><span style="width: {{ row.busyShare }}%"></span></div><span class="ss-muted">{{ row.busyShare }}%</span></td>
+                    <td>
+                        {% if row.last %}
+                            {{ m.status(row.last.status) }}
+                            <a href="/scheduler-stats/index/execution?id={{ row.last.id | url_encode }}" class="ss-muted">{{ m.time(row.last.startedAt) }}</a>
+                        {% else %}<span class="ss-muted">no runs in window</span>{% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="13" class="ss-muted">No executions recorded yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="ss-muted">Avg wait: time from the cron trigger to the start of the run (queue time). Peak RSS: the child process, sampled every 100 ms. Skipped: the job lock was still held, counted per whole hour.</div>
+    {% endblock %}
+{% endembed %}
+
+{% set barW = 20 %}
+{% set plotH = 140 %}
+{% set chartW = chart.bars * barW %}
+
+{% embed '@Gui/Partials/widget.twig' with { widget_title: 'Executions per hour, last 48 h' ~ (selectedJob ? ' (' ~ selectedJob ~ ')' : '') } %}
+    {% block widget_content %}
+        <div class="ss-legend"><i style="background:#2563eb"></i>Succeeded<i style="background:#dc2626"></i>Failed<i style="background:#f59e0b"></i>Skipped</div>
+        <svg class="ss-chart" viewBox="-40 -8 {{ chartW + 48 }} {{ plotH + 30 }}" role="img" aria-label="Executions per hour">
+            <line x1="0" y1="{{ plotH }}" x2="{{ chartW }}" y2="{{ plotH }}" stroke="#d1d5db"/>
+            <line x1="0" y1="0" x2="{{ chartW }}" y2="0" stroke="#f3f4f6"/>
+            <text x="-6" y="4" text-anchor="end">{{ chart.maxRuns }}</text>
+            <text x="-6" y="{{ plotH }}" text-anchor="end">0</text>
+            {% for h in overview.hourly %}
+                {% set x = loop.index0 * barW + 2 %}
+                {% set total = h.n + h.skip %}
+                {% set okH = (h.n - h.err) / chart.maxRuns * plotH %}
+                {% set errH = h.err / chart.maxRuns * plotH %}
+                {% set skipH = h.skip / chart.maxRuns * plotH %}
+                <g>
+                    <title>{{ h.label }} UTC: {{ h.n }} runs, {{ h.err }} failed, {{ h.skip }} skipped</title>
+                    <rect x="{{ x - 2 }}" y="0" width="{{ barW }}" height="{{ plotH }}" fill="transparent"/>
+                    <rect x="{{ x }}" y="{{ plotH - okH }}" width="{{ barW - 4 }}" height="{{ okH }}" fill="#2563eb" rx="2"/>
+                    {% if errH > 0 %}<rect x="{{ x }}" y="{{ plotH - okH - errH }}" width="{{ barW - 4 }}" height="{{ errH }}" fill="#dc2626"/>{% endif %}
+                    {% if skipH > 0 %}<rect x="{{ x }}" y="{{ plotH - okH - errH - skipH }}" width="{{ barW - 4 }}" height="{{ skipH }}" fill="#f59e0b"/>{% endif %}
+                </g>
+                {% if loop.index0 % 6 == 0 %}<text x="{{ x }}" y="{{ plotH + 14 }}">{{ h.label }}</text>{% endif %}
+            {% endfor %}
+        </svg>
+    {% endblock %}
+{% endembed %}
+
+{% embed '@Gui/Partials/widget.twig' with { widget_title: 'Busy minutes per hour (sum of run durations), last 48 h' ~ (selectedJob ? ' (' ~ selectedJob ~ ')' : '') } %}
+    {% block widget_content %}
+        <div class="ss-muted">60 busy minutes in one hour equals one execution running all the time.</div>
+        <svg class="ss-chart" viewBox="-40 -8 {{ chartW + 48 }} {{ plotH + 30 }}" role="img" aria-label="Busy minutes per hour">
+            <line x1="0" y1="{{ plotH }}" x2="{{ chartW }}" y2="{{ plotH }}" stroke="#d1d5db"/>
+            <line x1="0" y1="0" x2="{{ chartW }}" y2="0" stroke="#f3f4f6"/>
+            <text x="-6" y="4" text-anchor="end">{{ chart.maxBusyMinutes }}m</text>
+            <text x="-6" y="{{ plotH }}" text-anchor="end">0</text>
+            {% for h in overview.hourly %}
+                {% set x = loop.index0 * barW + 2 %}
+                {% set busyMin = h.ms / 60000 %}
+                {% set busyH = busyMin / chart.maxBusyMinutes * plotH %}
+                <g>
+                    <title>{{ h.label }} UTC: {{ busyMin | number_format(1) }} busy minutes, avg {{ h.n > 0 ? (h.ms / h.n / 1000) | number_format(1) : 0 }} s per run</title>
+                    <rect x="{{ x - 2 }}" y="0" width="{{ barW }}" height="{{ plotH }}" fill="transparent"/>
+                    <rect x="{{ x }}" y="{{ plotH - busyH }}" width="{{ barW - 4 }}" height="{{ busyH }}" fill="#0f766e" rx="2"/>
+                </g>
+                {% if loop.index0 % 6 == 0 %}<text x="{{ x }}" y="{{ plotH + 14 }}">{{ h.label }}</text>{% endif %}
+            {% endfor %}
+        </svg>
+    {% endblock %}
+{% endembed %}
+
+<div class="row">
+    <div class="col-md-5">
+        {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Per day (UTC)' ~ (selectedJob ? ', ' ~ selectedJob : '') } %}
+            {% block widget_content %}
+                {% import '@SchedulerStats/Index/_macros.twig' as m %}
+                <table class="table table-bordered ss-table">
+                    <thead><tr><th>Day</th><th class="ss-num">Runs</th><th class="ss-num">Failed</th><th class="ss-num">Skipped</th><th class="ss-num">Avg</th><th class="ss-num">Busy</th></tr></thead>
+                    <tbody>
+                    {% for d in overview.daily %}
+                        <tr>
+                            <td>{{ d.day }}</td>
+                            <td class="ss-num">{{ d.n | number_format }}</td>
+                            <td class="ss-num">{{ d.err }}</td>
+                            <td class="ss-num">{{ d.skip }}</td>
+                            <td class="ss-num">{{ m.duration(d.avgMs) }}</td>
+                            <td class="ss-num">{{ m.duration(d.ms) }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endblock %}
+        {% endembed %}
+    </div>
+    <div class="col-md-7">
+        {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Latest executions' ~ (selectedJob ? ', ' ~ selectedJob : '') } %}
+            {% block widget_content %}
+                {% import '@SchedulerStats/Index/_macros.twig' as m %}
+                <table class="table table-bordered table-hover ss-table">
+                    <thead><tr><th>Execution</th><th>Job</th><th>Started</th><th class="ss-num">Duration</th><th>Status</th></tr></thead>
+                    <tbody>
+                    {% for e in overview.recent %}
+                        <tr>
+                            <td><a href="/scheduler-stats/index/execution?id={{ e.id | url_encode }}"><code>{{ e.id }}</code></a></td>
+                            <td>{{ e.job }}</td>
+                            <td class="ss-num">{{ m.time(e.startedAt) }}</td>
+                            <td class="ss-num">{{ m.duration(e.durationMs) }}</td>
+                            <td>{{ m.status(e.status) }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5" class="ss-muted">No executions recorded yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endblock %}
+        {% endembed %}
+    </div>
+</div>
+{% endblock %}
