@@ -120,7 +120,9 @@ class SymfonyMessengerConfig extends SprykerSymfonyMessengerConfig
             PriceProductStorageConfig::PUBLISH_PRICE_PRODUCT_CONCRETE,
             ProductImageStorageConfig::PUBLISH_PRODUCT_ABSTRACT_IMAGE,
             ProductImageStorageConfig::PUBLISH_PRODUCT_CONCRETE_IMAGE,
-            ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE,
+            ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE => [
+                PublisherConfig::PUBLISH_ROUTING_KEY_RETRY => ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE_RETRY,
+            ],
             ProductPageSearchConfig::PUBLISH_PRODUCT_CONCRETE_PAGE,
             ProductStorageConfig::PUBLISH_PRODUCT_ABSTRACT,
             ProductStorageConfig::PUBLISH_PRODUCT_CONCRETE,
