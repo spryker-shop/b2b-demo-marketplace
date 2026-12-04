@@ -57,9 +57,10 @@ class SchedulerStatsConfig extends AbstractBundleConfig
 
     /**
      * A running entry older than this is from a killed worker and is dropped.
+     * The vendor command handler stops any job after 300 s, so 420 s leaves a margin.
      */
     public function getStaleRunningSeconds(): int
     {
-        return 3600;
+        return 420;
     }
 }
