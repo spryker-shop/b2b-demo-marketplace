@@ -30,6 +30,7 @@ class PropelConfig extends SprykerPropelConfig
     public function getWhitelistForAllowedAttributeValueChanges(): array
     {
         return [
+            'spy_product_configuration_storage.schema.xml' => ['type'],
             'spy_product_page_search.schema.xml' => ['type'],
             'spy_product_review_search.schema.xml' => ['type'],
         ];
