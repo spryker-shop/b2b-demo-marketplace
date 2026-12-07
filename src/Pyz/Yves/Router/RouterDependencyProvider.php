@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 namespace Pyz\Yves\Router;
 
+use Pyz\Yves\ApplicationAdvisor\Plugin\Router\ApplicationAdvisorRouteProviderPlugin;
 use Pyz\Yves\ExampleProductSalePage\Plugin\Router\ExampleProductSaleRouteProviderPlugin;
 use Pyz\Yves\GripperSizing\Plugin\Router\GripperSizingRouteProviderPlugin;
 use Pyz\Yves\MultiCartPage\Plugin\Router\MultiCartPageRouteProviderPlugin;
@@ -125,6 +126,7 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
     protected function getRouteProvider(): array
     {
         return [
+            new ApplicationAdvisorRouteProviderPlugin(),
             new GripperSizingRouteProviderPlugin(),
             new ProductCrossReferencePageRouteProviderPlugin(),
             new SspAssetWearPartRouteProviderPlugin(),

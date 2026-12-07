@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <transfer name="ApplicationAdvisorMessage" strict="true">
+        <property name="role" type="string" description="One of: user, assistant."/>
+        <property name="content" type="string"/>
+    </transfer>
+
+    <transfer name="ApplicationAdvisorRequest" strict="true">
+        <property name="messages" type="ApplicationAdvisorMessage[]" singular="message" description="The conversation so far, oldest first; the last message is the newest buyer message."/>
+        <property name="localeName" type="string"/>
+    </transfer>
+
+    <transfer name="ApplicationAdvisorStructured" strict="true">
+        <property name="workpieceMassKg" type="float" description="Mass of one workpiece in kg. Always fill it when the buyer gave a mass anywhere in the conversation; 0 only when no mass was given."/>
+        <property name="loadCase" type="string" description="One of: horizontal-vertical-move (workpiece lies flat and is lifted or lowered), horizontal-horizontal-move (workpiece lies flat and is moved sideways, for example pick and place or conveyor transfer), vertical (workpiece is gripped on a vertical surface from the side). Use an empty string when the orientation is unknown."/>
+        <property name="surface" type="string" description="One of: dry (dry and smooth), wet, oily, rough (rough, porous or structured: cardboard boxes, cartons, Kartons, paper bags, wood are ALWAYS rough). Use an empty string when unknown."/>
+        <property name="accelerationMs2" type="float" description="Maximum acceleration in m/s2. Manual or slow handling 2-3, robots and cobots 5, fast pick and place 10. Use 0 when no estimate is possible."/>
+        <property name="numberOfCups" type="int" description="Number of suction cups: 2, 4, 6 or 8. Use 0 when the buyer did not say; small parts usually 2, sheets and boxes 4, large or long parts 6 or 8."/>
+        <property name="isFoodContact" type="bool" description="True when the workpiece is food or packaging with direct food contact."/>
+        <property name="followUpQuestion" type="string" description="In the same language as the buyer's last message: ONE short question about the workpiece mass, ONLY when no mass was given. Empty string whenever a mass is known."/>
+        <property name="summary" type="string" description="One or two sentences addressed to the buyer (second person) that restate the application as understood. Write it in the SAME language as the buyer's last message (German message means German summary)."/>
+        <property name="assumptions" type="string[]" singular="assumption" description="In the same language as the buyer's last message: short phrases ONLY for values that were assumed or inferred, never for values the buyer stated, for example 'acceleration 5 m/s2 for a cobot'."/>
+    </transfer>
+
+    <transfer name="ApplicationAdvisorResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="advice" type="ApplicationAdvisorStructured"/>
+    </transfer>
+
+    <transfer name="PromptRequest">
+        <property name="promptMessage" type="PromptMessage"/>
+        <property name="structuredMessage" type="object"/>
+        <property name="aiConfigurationName" type="string"/>
+        <property name="maxRetries" type="int"/>
+        <property name="systemPrompt" type="string"/>
+    </transfer>
+
+    <transfer name="PromptMessage">
+        <property name="content" type="string"/>
+    </transfer>
+
+    <transfer name="PromptResponse">
+        <property name="isSuccessful" type="bool"/>
+        <property name="structuredMessage" type="object"/>
+    </transfer>
+</transfers>

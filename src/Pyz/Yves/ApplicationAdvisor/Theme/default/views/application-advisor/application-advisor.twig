@@ -1,0 +1,186 @@
+{% extends template('page-layout-main') %}
+
+{% define data = {
+    messages: _view.messages,
+    conversationJson: _view.conversationJson,
+    adviceResponse: _view.adviceResponse,
+    sizingRequest: _view.sizingRequest,
+    result: _view.sizingResult,
+    exampleMessageKeys: _view.exampleMessageKeys,
+    askTokenId: _view.askTokenId,
+    addToCartTokenId: _view.addToCartTokenId,
+    roleUser: _view.roleUser,
+    areaGripperUrl: _view.areaGripperUrl,
+    title: 'application_advisor.title' | trans,
+} %}
+
+{% block content %}
+    {% set adviceResponse = data.adviceResponse %}
+    {% set advice = adviceResponse ? adviceResponse.advice : null %}
+    {% set result = data.result %}
+    {% set sizingRequest = data.sizingRequest %}
+    {% set bubbleBaseStyle = 'max-width: 85%; padding: 0.75rem 1rem; border-radius: 0.75rem; margin-bottom: 0.75rem; white-space: pre-line;' %}
+
+    <div class="grid grid--gap">
+        <div class="col col--sm-12 col--lg-5">
+            {% block chat %}
+                <div class="box">
+                    <p>{{ 'application_advisor.intro' | trans }}</p>
+
+                    <div aria-live="polite">
+                        {% for message in data.messages %}
+                            {% if message.role == data.roleUser %}
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <div style="{{ bubbleBaseStyle }} background: var(--background-brand-primary, #0057a3); color: #fff;">
+                                        <strong>{{ 'application_advisor.chat.you' | trans }}:</strong>
+                                        {{ message.content }}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div style="display: flex; justify-content: flex-start;">
+                                    <div style="{{ bubbleBaseStyle }} background: var(--background-brand-subtle, #eef5fb); border: 1px solid var(--border-brand, #0057a3);">
+                                        <strong>{{ 'application_advisor.chat.advisor' | trans }}:</strong>
+                                        {{ message.content }}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    {% if adviceResponse is not null and not adviceResponse.isSuccessful %}
+                        <p class="spacing-bottom" role="alert"><strong>{{ 'application_advisor.message.unavailable' | trans }}</strong></p>
+                    {% endif %}
+
+                    <form method="post" action="{{ path('application-advisor') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token(data.askTokenId) }}">
+                        <input type="hidden" name="conversation" value="{{ data.conversationJson }}">
+                        <label class="label" for="application-advisor-message">{{ 'application_advisor.form.message' | trans }}</label>
+                        <textarea class="textarea textarea--expand" style="min-height: 7rem;" id="application-advisor-message" name="message" maxlength="1000" required placeholder="{{ 'application_advisor.form.placeholder' | trans }}"></textarea>
+                        <div class="form__actions spacing-top">
+                            <button type="submit" class="button button--success">{{ 'application_advisor.form.submit' | trans }}</button>
+                            {% if data.messages is not empty %}
+                                <a class="button button--hollow" href="{{ path('application-advisor') }}">{{ 'application_advisor.form.restart' | trans }}</a>
+                            {% endif %}
+                        </div>
+                    </form>
+
+                    {% if data.messages is empty %}
+                        <h2 class="title title--h6 spacing-top">{{ 'application_advisor.examples.title' | trans }}</h2>
+                        {% for exampleMessageKey in data.exampleMessageKeys %}
+                            <form method="post" action="{{ path('application-advisor') }}" class="spacing-bottom">
+                                <input type="hidden" name="_token" value="{{ csrf_token(data.askTokenId) }}">
+                                <input type="hidden" name="conversation" value="[]">
+                                <input type="hidden" name="message" value="{{ exampleMessageKey | trans }}">
+                                <button type="submit" class="button button--hollow button--expand" style="white-space: normal; text-align: left;">{{ exampleMessageKey | trans }}</button>
+                            </form>
+                        {% endfor %}
+                    {% endif %}
+
+                    <p class="spacing-top"><small>{{ 'application_advisor.privacy' | trans }} <a href="{{ path('gripper-sizing') }}">{{ 'application_advisor.manual_link' | trans }}</a></small></p>
+                </div>
+            {% endblock %}
+        </div>
+
+        <div class="col col--sm-12 col--lg-7">
+            {% block result %}
+                {% if result is null %}
+                    <div class="box">
+                        <h2 class="title title--h4">{{ 'application_advisor.how.title' | trans }}</h2>
+                        <p>{{ 'application_advisor.how.text' | trans }}</p>
+                    </div>
+                {% else %}
+                    {% set calculation = result.calculation %}
+                    <div class="box">
+                        <h2 class="title title--h4">{{ 'application_advisor.result.understood' | trans }}</h2>
+                        <p>{{ advice.summary }}</p>
+                        {% if advice.assumptions is not empty %}
+                            <p>
+                                <small>{{ 'application_advisor.result.assumptions' | trans }}</small><br>
+                                {% for assumption in advice.assumptions %}
+                                    <span style="display: inline-block; padding: 0.125rem 0.625rem; margin: 0.125rem; border-radius: 1rem; background: var(--background-brand-subtle, #eef5fb); border: 1px solid var(--border-brand, #0057a3); font-size: 0.8125rem;">{{ assumption }}</span>
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                        <table class="table table--expand">
+                            <tbody>
+                                <tr><td>{{ 'gripper_sizing.result.mass' | trans }}</td><td>{{ sizingRequest.massKg }} kg</td></tr>
+                                <tr><td>{{ 'gripper_sizing.form.load_case' | trans }}</td><td>{{ ('gripper_sizing.load_case.' ~ sizingRequest.loadCase) | trans }}</td></tr>
+                                <tr><td>{{ 'gripper_sizing.form.surface' | trans }}</td><td>{{ ('gripper_sizing.surface.' ~ sizingRequest.surface) | trans }}</td></tr>
+                                <tr><td>{{ 'gripper_sizing.result.acceleration' | trans }}</td><td>{{ sizingRequest.acceleration }} m/s²</td></tr>
+                                <tr><td>{{ 'gripper_sizing.form.number_of_cups' | trans }}</td><td>{{ sizingRequest.numberOfCups }}</td></tr>
+                                {% if sizingRequest.isFoodContact %}
+                                    <tr><td>{{ 'gripper_sizing.form.food_contact' | trans }}</td><td>✓</td></tr>
+                                {% endif %}
+                                <tr><td><code>{{ calculation.formula }}</code></td><td>S = {{ sizingRequest.safetyFactor }}, μ = {{ calculation.frictionCoefficient }}</td></tr>
+                                <tr><td><strong>{{ 'gripper_sizing.result.total_force' | trans }}</strong></td><td><strong>{{ calculation.totalHoldingForce }} N</strong></td></tr>
+                                <tr><td><strong>{{ 'gripper_sizing.result.force_per_cup' | trans({ '%count%': sizingRequest.numberOfCups }) }}</strong></td><td><strong>{{ calculation.holdingForcePerCup }} N</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="box spacing-top">
+                        <h2 class="title title--h4">{{ 'gripper_sizing.result.recommendation' | trans }}</h2>
+
+                        {% if result.suctionCup is null %}
+                            <p>{{ 'gripper_sizing.result.no_cup' | trans }}</p>
+                            <a class="button button--hollow" href="{{ data.areaGripperUrl }}">{{ 'gripper_sizing.result.area_gripper_link' | trans }}</a>
+                        {% else %}
+                            <p>
+                                {{ 'gripper_sizing.result.cup_summary' | trans({
+                                    '%name%': result.suctionCup.name,
+                                    '%force%': result.suctionCup.holdingForce,
+                                }) }}
+                                {% if result.isFallbackCupFamily %}
+                                    <br><small>{{ ('gripper_sizing.result.fallback_family.' ~ result.preferredCupFamily) | trans }}</small>
+                                {% endif %}
+                            </p>
+
+                            <form method="post" action="{{ path('gripper-sizing/add-to-cart') }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token(data.addToCartTokenId) }}">
+                                <div style="overflow-x: auto;">
+                                    <table class="table table--expand">
+                                        <thead>
+                                            <tr>
+                                                <th>{{ 'gripper_sizing.result.column.role' | trans }}</th>
+                                                <th>{{ 'gripper_sizing.result.column.sku' | trans }}</th>
+                                                <th>{{ 'gripper_sizing.result.column.product' | trans }}</th>
+                                                <th>{{ 'gripper_sizing.result.column.quantity' | trans }}</th>
+                                                <th>{{ 'gripper_sizing.result.column.line_total' | trans }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for setItem in result.setItems %}
+                                                <tr>
+                                                    <td>{{ ('gripper_sizing.role.' ~ setItem.role) | trans }}</td>
+                                                    <td><a href="{{ setItem.url }}">{{ setItem.sku }}</a></td>
+                                                    <td>{{ setItem.name }}</td>
+                                                    <td>
+                                                        {{ setItem.quantity }}
+                                                        <input type="hidden" name="items[{{ loop.index0 }}][sku]" value="{{ setItem.sku }}">
+                                                        <input type="hidden" name="items[{{ loop.index0 }}][quantity]" value="{{ setItem.quantity }}">
+                                                    </td>
+                                                    <td>{{ setItem.lineTotal | money(true, result.currencyIsoCode) }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="4"><strong>{{ 'gripper_sizing.result.set_total' | trans }}</strong></td>
+                                                <td><strong>{{ result.setTotal | money(true, result.currencyIsoCode) }}</strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <div class="form__actions spacing-top text-right">
+                                    <button type="submit" class="button button--success">{{ 'gripper_sizing.result.add_to_cart' | trans }}</button>
+                                </div>
+                            </form>
+                        {% endif %}
+
+                        <p class="spacing-top"><small>{{ 'application_advisor.result.disclaimer' | trans }}</small></p>
+                    </div>
+                {% endif %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

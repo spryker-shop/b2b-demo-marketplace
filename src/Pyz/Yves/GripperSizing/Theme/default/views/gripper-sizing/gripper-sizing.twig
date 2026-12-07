@@ -20,6 +20,7 @@
         <div class="col col--sm-12 col--lg-5">
             <div class="box">
                 <p>{{ 'gripper_sizing.intro' | trans }}</p>
+                <p><a href="{{ path('application-advisor') }}">{{ 'gripper_sizing.ai_advisor_link' | trans }}</a></p>
 
                 <form method="post" action="{{ path('gripper-sizing') }}">
                     <input type="hidden" name="_token" value="{{ csrf_token(data.calculateTokenId) }}">
