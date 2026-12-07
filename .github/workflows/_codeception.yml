@@ -42,13 +42,13 @@ jobs:
             RESTORE_DB: ${{ inputs.restore-db }}
 
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     # Nothing downstream needs the checkout token; every repo cloned or
                     # composer-installed in these jobs is public.
                     persist-credentials: false
 
-            -   uses: ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f # v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
 
@@ -133,7 +133,7 @@ jobs:
 
             -   name: Upload logs, failed screenshots and HTML
                 if: always() && (steps.backend-api-tests.outcome == 'failure' || steps.storefront-api-tests.outcome == 'failure')
-                uses: actions/upload-artifact@v5
+                uses: actions/upload-artifact@v7
                 with:
                     name: codeception-failed-artifacts
                     retention-days: 5 # save for 5 days
@@ -161,11 +161,11 @@ jobs:
             RESTORE_DB: ${{ inputs.restore-db }}
 
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     persist-credentials: false
 
-            -   uses: ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f # v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
 

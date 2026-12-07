@@ -28,6 +28,7 @@ sections:
                 integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
                 integrations:google_analytics:checkout_events:add_payment_info_event_enabled
                 integrations:google_analytics:checkout_events:purchase_event_enabled
+                theme:storefront:custom_scripts:yves_head_scripts
                 -vvv --no-ansi
 
     scheduler-clean:
@@ -90,6 +91,7 @@ sections:
                 integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
                 integrations:google_analytics:checkout_events:add_payment_info_event_enabled
                 integrations:google_analytics:checkout_events:purchase_event_enabled
+                theme:storefront:custom_scripts:yves_head_scripts
                 -vvv --no-ansi
 
         # The OpenAI key comes from the environment variable OPEN_AI_API_TOKEN (Spryker Cloud environment variables).
