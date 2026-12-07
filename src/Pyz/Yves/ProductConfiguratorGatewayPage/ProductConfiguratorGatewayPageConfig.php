@@ -21,6 +21,11 @@ class ProductConfiguratorGatewayPageConfig extends SprykerProductConfiguratorGat
     protected const WATER_TREATMENT_CONFIGURATOR_KEY = 'WATER_TREATMENT_CONFIGURATOR';
 
     /**
+     * @uses \SprykerShop\Shared\DateTimeConfiguratorPageExample\DateTimeConfiguratorPageExampleConfig::CONFIGURABLE_PRODUCT_CONFIGURATOR_KEY
+     */
+    protected const string CONFIGURATOR_KEY_CONFIGURABLE_PRODUCT = 'CONFIGURABLE_PRODUCT';
+
+    /**
      * @api
      *
      * @return array<string>
@@ -29,6 +34,7 @@ class ProductConfiguratorGatewayPageConfig extends SprykerProductConfiguratorGat
     {
         return [
             static::WATER_TREATMENT_CONFIGURATOR_KEY,
+            static::CONFIGURATOR_KEY_CONFIGURABLE_PRODUCT,
         ];
     }
 }

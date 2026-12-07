@@ -48,6 +48,10 @@ use Spryker\Zed\ProductAttachment\Communication\Plugin\ProductManagement\Product
 use Spryker\Zed\ProductAttachment\Communication\Plugin\ProductManagement\ProductAttachmentProductAbstractFormExpanderPlugin;
 use Spryker\Zed\ProductAttachment\Communication\Plugin\ProductManagement\ProductAttachmentProductAbstractTransferMapperPlugin;
 use Spryker\Zed\ProductCategory\Communication\Plugin\ProductManagement\ProductCategoryAbstractFormExpanderPlugin;
+use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\ProductManagement\ProductConfigurationProductConcreteEditFormExpanderPlugin;
+use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\ProductManagement\ProductConfigurationProductConcreteFormEditDataProviderExpanderPlugin;
+use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\ProductManagement\ProductConfigurationProductConcreteFormEditTabsExpanderPlugin;
+use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\ProductManagement\ProductConfigurationProductFormTransferMapperExpanderPlugin;
 use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\ProductManagement\ProductConfigurationProductTableDataBulkExpanderPlugin;
 use Spryker\Zed\ProductDiscontinuedGui\Communication\Plugin\DiscontinuedNotesProductFormTransferMapperExpanderPlugin;
 use Spryker\Zed\ProductDiscontinuedGui\Communication\Plugin\DiscontinuedProductConcreteEditFormExpanderPlugin;
@@ -100,6 +104,7 @@ class ProductManagementDependencyProvider extends SprykerProductManagementDepend
             new DiscontinueProductConcreteFormEditTabsExpanderPlugin(), #ProductDiscontinuedFeature
             new ProductConcreteFormEditTabsExpanderPlugin(), #ProductAlternativeFeature
             new ScheduledPriceProductConcreteFormEditTabsExpanderPlugin(),
+            new ProductConfigurationProductConcreteFormEditTabsExpanderPlugin(),
         ];
     }
 
@@ -112,6 +117,7 @@ class ProductManagementDependencyProvider extends SprykerProductManagementDepend
             new DiscontinuedProductConcreteEditFormExpanderPlugin(), #ProductDiscontinuedFeature
             new ProductConcreteEditFormExpanderPlugin(), #ProductAlternativeFeature
             new ShipmentTypeProductConcreteEditFormExpanderPlugin(),
+            new ProductConfigurationProductConcreteEditFormExpanderPlugin(),
         ];
     }
 
@@ -125,6 +131,7 @@ class ProductManagementDependencyProvider extends SprykerProductManagementDepend
             new ProductConcreteFormEditDataProviderExpanderPlugin(), #ProductAlternativeFeature
             new ShipmentTypeProductConcreteFormEditDataProviderExpanderPlugin(),
             new ProductClassProductConcreteFormEditDataProviderExpanderPlugin(),
+            new ProductConfigurationProductConcreteFormEditDataProviderExpanderPlugin(),
         ];
     }
 
@@ -138,6 +145,7 @@ class ProductManagementDependencyProvider extends SprykerProductManagementDepend
             new DiscontinuedNotesProductFormTransferMapperExpanderPlugin(), #ProductDiscontinuedFeature
             new ShipmentTypeProductFormTransferMapperExpanderPlugin(),
             new ProductClassProductConcreteTransferMapperPlugin(),
+            new ProductConfigurationProductFormTransferMapperExpanderPlugin(),
         ];
     }
 

@@ -31,12 +31,12 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   fetch-depth: 0
 
             - name: Run TruffleHog OSS
-              uses: trufflesecurity/trufflehog@v3.90.8
+              uses: trufflesecurity/trufflehog@ea68ca03c865c5f324e86e849ced20ed3cf9dbbb # v3.99.8
               with:
                   extra_args: --log-level=2 --results=verified
     # [project applicable] Static analysis (sniffers, phpmd, phpstan, evaluator, speccy).
@@ -62,7 +62,7 @@ jobs:
             COMPOSER_IGNORE_CHROMEDRIVER: 1
 
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
 
             -   name: Setup PHP
                 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
@@ -71,7 +71,7 @@ jobs:
                     tools: composer:v2
                     coverage: none
 
-            -   uses: ramsey/composer-install@v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --no-interaction --prefer-install=auto"
 
@@ -134,7 +134,7 @@ jobs:
                     vendor/bin/evaluator evaluate --format=compact
                     --exclude-checkers=DISCOURAGED_PACKAGES_CHECKER,MINIMUM_ALLOWED_SHOP_VERSION,NPM_CHECKER,OPEN_SOURCE_VULNERABILITIES_CHECKER,PHP_VERSION_CHECKER,SPRYKER_DEV_PACKAGES_CHECKER,SPRYKER_SECURITY_CHECKER
 
-            -   uses: actions/setup-node@v4
+            -   uses: actions/setup-node@v7
                 with:
                     node-version: '24'
 
@@ -196,14 +196,14 @@ jobs:
         name: "NPM validation"
         runs-on: ubuntu-latest
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
 
-            -   uses: ramsey/composer-install@v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --no-interaction --prefer-install=auto"
 
             -   name: Setup Node.js
-                uses: actions/setup-node@v5
+                uses: actions/setup-node@v7
                 with:
                     node-version: '24'
                     cache: 'npm'
@@ -273,10 +273,10 @@ jobs:
         name: "Cypress-boilerplate / Lint & Format"
         runs-on: ubuntu-latest
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
 
             -   name: Setup Node.js
-                uses: actions/setup-node@v5
+                uses: actions/setup-node@v7
                 with:
                     node-version: '24'
                     cache: 'npm'
@@ -311,14 +311,14 @@ jobs:
             DYNAMIC_STORE_MODE: true
 
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
 
-            -   uses: ramsey/composer-install@v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Setup Node.js
-                uses: actions/setup-node@v5
+                uses: actions/setup-node@v7
                 with:
                     node-version: '24'
                     cache: 'npm'
@@ -349,7 +349,7 @@ jobs:
                     cache-key: ${{ steps.fe_cache.outputs.key }}
 
             # Must land before the boot so the dump is part of the baked image.
-            -   uses: actions/download-artifact@v6
+            -   uses: actions/download-artifact@v8
                 with:
                     name: spryker-app-db
 
@@ -373,7 +373,7 @@ jobs:
 
             -   name: Upload Cypress artifacts
                 if: always() && steps.cypress-tests.outcome == 'failure'
-                uses: actions/upload-artifact@v5
+                uses: actions/upload-artifact@v7
                 with:
                     name: cypress-e2e-failed-artifacts
                     retention-days: 5

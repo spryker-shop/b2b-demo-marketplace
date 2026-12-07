@@ -9,10 +9,10 @@ declare(strict_types = 1);
 
 namespace Demo\Zed\CmsBlock;
 
+use Pyz\Zed\CmsBlock\CmsBlockConfig as PyzCmsBlockConfig;
 use Spryker\Shared\Kernel\KernelConstants;
-use Spryker\Zed\CmsBlock\CmsBlockConfig as SprykerCmsBlockConfig;
 
-class CmsBlockConfig extends SprykerCmsBlockConfig
+class CmsBlockConfig extends PyzCmsBlockConfig
 {
     public function getCmsBlockTemplatePaths(): array
     {
