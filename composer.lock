@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e1b1618df14ce97d80c786cf93104ba3",
+    "content-hash": "742bbbe39f798936e42661ae071c32c0",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10476,7 +10476,7 @@
         },
         {
             "name": "spryker-feature/ai-commerce",
-            "version": "0.17.1",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/ai-commerce.git",
@@ -10579,6 +10579,7 @@
                 "spryker/product-category": "When using category suggestions in product management.",
                 "spryker/router": "When using StorefrontAssistantRouteProviderPlugin or SearchByImageRouteProviderPlugin"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -10598,10 +10599,10 @@
             ],
             "description": "AiCommerce module",
             "support": {
-                "source": "https://github.com/spryker-feature/ai-commerce/tree/0.17.1"
+                "source": "https://github.com/spryker-feature/ai-commerce/tree/master"
             },
             "time": "2026-12-07T12:57:58+00:00",
-            "published-time": "2026-12-07T13:02:48+00:00"
+            "published-time": "2026-12-07T13:02:12+00:00"
         },
         {
             "name": "spryker-feature/alternative-products",
@@ -93915,6 +93916,12 @@
     ],
     "aliases": [
         {
+            "package": "spryker-feature/ai-commerce",
+            "version": "9999999-dev",
+            "alias": "202610.0",
+            "alias_normalized": "202610.0"
+        },
+        {
             "package": "spryker-feature/customer-experience-management",
             "version": "9999999-dev",
             "alias": "202610.0",
@@ -93941,6 +93948,7 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
+        "spryker-feature/ai-commerce": 20,
         "spryker-feature/customer-experience-management": 20,
         "spryker-feature/development-tools": 20,
         "spryker-feature/purchasing-control": 20,
