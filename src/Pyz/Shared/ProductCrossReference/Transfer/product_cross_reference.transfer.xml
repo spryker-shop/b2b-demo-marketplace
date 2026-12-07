@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <transfer name="ProductCrossReference" strict="true">
+        <property name="idProductCrossReference" type="int"/>
+        <property name="competitorBrand" type="string" description="Brand of the other vendor, e.g. VacuPro."/>
+        <property name="competitorSku" type="string" description="Part number of the other vendor as written in the source data."/>
+        <property name="competitorSkuNormalized" type="string" description="Part number in upper case without spaces, dashes, dots, slashes and underscores."/>
+        <property name="sku" type="string" description="Own concrete product SKU that replaces the part of the other vendor."/>
+        <property name="matchLevel" type="string" description="One of: exact, equivalent, alternative."/>
+        <property name="note" type="string"/>
+    </transfer>
+
+    <transfer name="ProductCrossReferenceCriteria" strict="true">
+        <property name="competitorSkus" type="string[]" singular="competitorSku" description="Part numbers of other vendors; the reader normalizes them."/>
+    </transfer>
+
+    <transfer name="ProductCrossReferenceCollection" strict="true">
+        <property name="productCrossReferences" type="ProductCrossReference[]" singular="productCrossReference"/>
+    </transfer>
+
+    <transfer name="CrossReferencePartLine" strict="true">
+        <property name="input" type="string" description="The part number as the customer entered it."/>
+        <property name="quantity" type="int"/>
+    </transfer>
+
+    <transfer name="CrossReferenceResultItem" strict="true">
+        <property name="input" type="string"/>
+        <property name="quantity" type="int"/>
+        <property name="competitorBrand" type="string"/>
+        <property name="sku" type="string"/>
+        <property name="productName" type="string"/>
+        <property name="productUrl" type="string"/>
+        <property name="price" type="int"/>
+        <property name="currencyIsoCode" type="string"/>
+        <property name="matchLevel" type="string"/>
+        <property name="note" type="string"/>
+        <property name="isAvailableInShop" type="bool" description="False when the SKU has no product in the storage of the current store."/>
+    </transfer>
+
+    <transfer name="CrossReferenceResult" strict="true">
+        <property name="items" type="CrossReferenceResultItem[]" singular="item"/>
+        <property name="unmatchedInputs" type="string[]" singular="unmatchedInput"/>
+    </transfer>
+
+</transfers>

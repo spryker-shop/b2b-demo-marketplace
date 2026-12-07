@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <transfer name="GripperSizingRequest" strict="true">
+        <property name="massKg" type="float" description="Workpiece mass in kg."/>
+        <property name="loadCase" type="string" description="One of: horizontal-vertical-move (I), horizontal-horizontal-move (II), vertical (III)."/>
+        <property name="surface" type="string" description="One of: dry, wet, oily, rough."/>
+        <property name="acceleration" type="float" description="Maximum acceleration of the handling system in m/s2."/>
+        <property name="safetyFactor" type="float"/>
+        <property name="numberOfCups" type="int"/>
+        <property name="isFoodContact" type="bool" description="True when only food-grade silicone cups are allowed."/>
+    </transfer>
+
+    <transfer name="GripperSizingCalculation" strict="true">
+        <property name="request" type="GripperSizingRequest"/>
+        <property name="frictionCoefficient" type="float"/>
+        <property name="totalHoldingForce" type="float" description="Required theoretical holding force of all cups in N."/>
+        <property name="holdingForcePerCup" type="float" description="Required theoretical holding force of one cup in N."/>
+        <property name="formula" type="string" description="Formula of the load case in readable form."/>
+    </transfer>
+
+    <transfer name="GripperSizingCandidate" strict="true">
+        <property name="sku" type="string"/>
+        <property name="family" type="string" description="One of: flat, bellows, generator."/>
+        <property name="diameter" type="float" description="Cup diameter in mm."/>
+        <property name="material" type="string"/>
+        <property name="holdingForce" type="float" description="Theoretical holding force at -0.6 bar in N."/>
+        <property name="suctionRate" type="float" description="Maximum suction rate of a vacuum generator in l/min."/>
+        <property name="name" type="string"/>
+        <property name="url" type="string"/>
+        <property name="idProductConcrete" type="int"/>
+        <property name="idProductAbstract" type="int"/>
+    </transfer>
+
+    <transfer name="GripperSizingSetItem" strict="true">
+        <property name="role" type="string" description="One of: cup, generator, filter, valve, switch."/>
+        <property name="sku" type="string"/>
+        <property name="name" type="string"/>
+        <property name="url" type="string"/>
+        <property name="quantity" type="int"/>
+        <property name="unitPrice" type="int"/>
+        <property name="lineTotal" type="int"/>
+    </transfer>
+
+    <transfer name="GripperSizingResult" strict="true">
+        <property name="calculation" type="GripperSizingCalculation"/>
+        <property name="suctionCup" type="GripperSizingCandidate"/>
+        <property name="vacuumGenerator" type="GripperSizingCandidate"/>
+        <property name="preferredCupFamily" type="string"/>
+        <property name="isFallbackCupFamily" type="bool"/>
+        <property name="requiredSuctionRate" type="float" description="Required suction rate of the set in l/min."/>
+        <property name="setItems" type="GripperSizingSetItem[]" singular="setItem"/>
+        <property name="setTotal" type="int"/>
+        <property name="currencyIsoCode" type="string"/>
+    </transfer>
+
+    <transfer name="PriceProductFilter">
+        <property name="idProduct" type="int"/>
+        <property name="idProductAbstract" type="int"/>
+        <property name="quantity" type="int"/>
+    </transfer>
+
+    <transfer name="CurrentProductPrice">
+        <property name="price" type="int"/>
+        <property name="currency" type="Currency"/>
+    </transfer>
+
+    <transfer name="Currency">
+        <property name="code" type="string"/>
+    </transfer>
+
+    <transfer name="Item">
+        <property name="sku" type="string"/>
+        <property name="quantity" type="int"/>
+    </transfer>
+</transfers>

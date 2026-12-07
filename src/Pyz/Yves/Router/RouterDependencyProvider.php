@@ -10,7 +10,10 @@ declare(strict_types = 1);
 namespace Pyz\Yves\Router;
 
 use Pyz\Yves\ExampleProductSalePage\Plugin\Router\ExampleProductSaleRouteProviderPlugin;
+use Pyz\Yves\GripperSizing\Plugin\Router\GripperSizingRouteProviderPlugin;
 use Pyz\Yves\MultiCartPage\Plugin\Router\MultiCartPageRouteProviderPlugin;
+use Pyz\Yves\ProductCrossReferencePage\Plugin\Router\ProductCrossReferencePageRouteProviderPlugin;
+use Pyz\Yves\SspAssetWearPart\Plugin\Router\SspAssetWearPartRouteProviderPlugin;
 use Spryker\Yves\Captcha\Plugin\Router\CaptchaRouteProviderPlugin;
 use Spryker\Yves\CustomerDataChangeRequest\Plugin\Router\CustomerDataChangeRequestRouteProviderPlugin;
 use Spryker\Yves\HealthCheck\Plugin\Router\HealthCheckRouteProviderPlugin;
@@ -122,6 +125,9 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
     protected function getRouteProvider(): array
     {
         return [
+            new GripperSizingRouteProviderPlugin(),
+            new ProductCrossReferencePageRouteProviderPlugin(),
+            new SspAssetWearPartRouteProviderPlugin(),
             new ErrorPageRouteProviderPlugin(),
             new HomePageRouteProviderPlugin(),
             new CheckoutPageRouteProviderPlugin(),

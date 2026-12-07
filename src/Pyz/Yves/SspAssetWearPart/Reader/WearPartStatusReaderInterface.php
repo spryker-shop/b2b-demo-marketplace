@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * This file is part of the Spryker Commerce OS.
+ * For full license information, please view the LICENSE file that was distributed with this source code.
+ */
+
+declare(strict_types = 1);
+
+namespace Pyz\Yves\SspAssetWearPart\Reader;
+
+use Generated\Shared\Transfer\SspAssetWearPartStatusCollectionTransfer;
+
+interface WearPartStatusReaderInterface
+{
+    public function getWearPartStatusCollection(string $assetReference): SspAssetWearPartStatusCollectionTransfer;
+
+    /**
+     * @return array<\Generated\Shared\Transfer\ItemTransfer>
+     */
+    public function getDueItems(string $assetReference): array;
+}

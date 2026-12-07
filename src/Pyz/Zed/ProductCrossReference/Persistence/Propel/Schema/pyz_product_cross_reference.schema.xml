@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<database xmlns="spryker:schema-01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="zed" xsi:schemaLocation="spryker:schema-01 https://static.spryker.com/schema-01.xsd"
+          namespace="Orm\Zed\ProductCrossReference\Persistence"
+          package="src.Orm.Zed.ProductCrossReference.Persistence">
+
+    <table name="pyz_product_cross_reference" idMethod="native" allowPkInsert="true" phpName="PyzProductCrossReference" identifierQuoting="true">
+        <column name="id_product_cross_reference" required="true" type="INTEGER" autoIncrement="true" primaryKey="true"/>
+        <column name="competitor_brand" required="true" type="VARCHAR" size="255"/>
+        <column name="competitor_sku" required="true" type="VARCHAR" size="255"/>
+        <column name="competitor_sku_normalized" required="true" type="VARCHAR" size="255"/>
+        <column name="sku" required="true" type="VARCHAR" size="255"/>
+        <column name="match_level" required="true" type="VARCHAR" size="32"/>
+        <column name="note" required="false" type="VARCHAR" size="1024"/>
+
+        <unique name="pyz_product_cross_reference-unique-competitor_brand-competitor_sku">
+            <unique-column name="competitor_brand"/>
+            <unique-column name="competitor_sku"/>
+        </unique>
+
+        <index name="pyz_product_cross_reference-competitor_sku_normalized">
+            <index-column name="competitor_sku_normalized"/>
+        </index>
+
+        <index name="pyz_product_cross_reference-sku">
+            <index-column name="sku"/>
+        </index>
+
+        <id-method-parameter value="pyz_product_cross_reference_pk_seq"/>
+
+        <behavior name="timestampable"/>
+    </table>
+
+</database>

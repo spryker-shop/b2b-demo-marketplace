@@ -6,6 +6,50 @@ features:
       enabled: true
       order: 10
       tabs:
+          - key: logos
+            name: Logos
+            icon: image
+            description: Logo images for all application contexts
+            order: 1
+            enabled: true
+            groups:
+                - key: logos
+                  name: Logos
+                  scopes:
+                      - global
+                      - store
+                  enabled: true
+                  settings:
+                      - key: yves_logo_url
+                        name: Storefront Logo
+                        description: Logo image displayed in the storefront header
+                        type: file
+                        file_upload:
+                            storage_name: 'storefront-media'
+                            allowed_mime_types:
+                                - 'image/png'
+                                - 'image/jpeg'
+                                - 'image/gif'
+                                - 'image/webp'
+                                - 'image/svg+xml'
+                            allowed_extensions:
+                                - '.png'
+                                - '.jpg'
+                                - '.jpeg'
+                                - '.gif'
+                                - '.webp'
+                                - '.svg'
+                            max_file_size: '10M'
+                            recommended_width_px: 186
+                            recommended_height_px: 50
+                        default_value: '/demo-images/schmalz/logo-demo.svg'
+                        scopes:
+                            - global
+                            - store
+                        enabled: true
+                        secret: false
+                        storefront: true
+
           - key: storefront
             name: Storefront
             icon: storefront
@@ -25,7 +69,7 @@ features:
                         name: Primary Brand Color
                         description: Primary buttons, cart badge, pagination active page, checkbox/radio/switch checked state, mega-menu active indicator
                         type: color
-                        default_value: '#318272'
+                        default_value: '#0057a3'
                         scopes:
                             - global
                             - store
@@ -42,7 +86,7 @@ features:
                         name: Subtle Brand Color
                         description: Tertiary button hover background, selected option highlight in dropdowns
                         type: color
-                        default_value: '#f3fffc'
+                        default_value: '#eef5fb'
                         scopes:
                             - global
                             - store
@@ -59,7 +103,7 @@ features:
                         name: Hover Color
                         description: Hover state for primary buttons, checkbox, radio, and switch
                         type: color
-                        default_value: '#226558'
+                        default_value: '#00467f'
                         scopes:
                             - global
                             - store
@@ -76,7 +120,7 @@ features:
                         name: Selected Color
                         description: Active/pressed state for primary buttons
                         type: color
-                        default_value: '#15483e'
+                        default_value: '#00345f'
                         scopes:
                             - global
                             - store
@@ -93,7 +137,7 @@ features:
                         name: Focus Outline Color
                         description: Keyboard focus outline on selects, user-account dropdown, cart pill
                         type: color
-                        default_value: '#acffef'
+                        default_value: '#b3d4f0'
                         scopes:
                             - global
                             - store
@@ -110,7 +154,7 @@ features:
                         name: Focus Shadow Color
                         description: Focus glow on buttons, inputs, checkboxes, switches, selects, tabs
                         type: color
-                        default_value: '#acffef'
+                        default_value: '#b3d4f0'
                         scopes:
                             - global
                             - store
@@ -127,7 +171,7 @@ features:
                         name: Text Color
                         description: Links, breadcrumbs, active tabs, navigation hover, shopping list names, mini-cart item links, suggest search highlights
                         type: color
-                        default_value: '#226558'
+                        default_value: '#0057a3'
                         scopes:
                             - global
                             - store
@@ -144,7 +188,7 @@ features:
                         name: Border Color
                         description: Active tab underline, checkout back-button border
                         type: color
-                        default_value: '#318272'
+                        default_value: '#0057a3'
                         scopes:
                             - global
                             - store
@@ -161,7 +205,7 @@ features:
                         name: Icon Color
                         description: Brand-colored icons across the storefront
                         type: color
-                        default_value: '#226558'
+                        default_value: '#0057a3'
                         scopes:
                             - global
                             - store
@@ -186,7 +230,7 @@ features:
                         name: Top Bar
                         description: Background of the top info/utility bar above the main header
                         type: color
-                        default_value: '#3b3b3d'
+                        default_value: '#003a70'
                         scopes:
                             - global
                             - store
@@ -245,7 +289,7 @@ features:
                         name: Newsletter Section
                         description: Background of the newsletter subscription section in the footer
                         type: color
-                        default_value: '#1b3835'
+                        default_value: '#003a70'
                         scopes:
                             - global
                             - store
@@ -279,7 +323,7 @@ features:
                         name: Bottom Bar
                         description: Background of the bottom bar in the footer with payment icons and copyright
                         type: color
-                        default_value: '#f5f5f5'
+                        default_value: '#eef1f4'
                         scopes:
                             - global
                             - store
@@ -304,7 +348,7 @@ features:
                         name: Highlight Background Color
                         description: Accent background for highlighted sections on the page
                         type: color
-                        default_value: '#f9faff'
+                        default_value: '#f2f6fa'
                         scopes:
                             - global
                             - store
@@ -330,7 +374,7 @@ features:
                         description: Custom CSS injected into storefront pages. Use with caution — invalid CSS may break page layout.
                         help_text: 'Enter valid CSS rules. Example: .header { background-color: #333; }'
                         type: text
-                        default_value: ''
+                        default_value: '.logo__image{width:230px;height:50px;object-fit:contain;object-position:left center} body::before{content:''DEMO \2014  Schmalz-style B2B showcase built on Spryker \00B7  not the official Schmalz shop \00B7  fictional data'';display:block;background:#ffd200;color:#1b1b1b;text-align:center;font:600 12px/26px Arial,Helvetica,sans-serif;letter-spacing:.03em}'
                         scopes:
                             - global
                             - store

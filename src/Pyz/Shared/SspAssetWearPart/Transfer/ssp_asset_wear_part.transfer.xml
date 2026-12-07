@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <transfer name="SspAssetWearPart">
+        <property name="idSspAssetWearPart" type="int"/>
+        <property name="assetReference" type="string"/>
+        <property name="sku" type="string"/>
+        <property name="quantity" type="int"/>
+        <property name="lastReplacedAt" type="string" description="Date of the last replacement, Y-m-d."/>
+    </transfer>
+
+    <transfer name="SspAssetWearPartCriteria">
+        <property name="assetReferences" type="string[]" singular="assetReference"/>
+    </transfer>
+
+    <transfer name="SspAssetWearPartCollection">
+        <property name="sspAssetWearParts" type="SspAssetWearPart[]" singular="sspAssetWearPart"/>
+    </transfer>
+
+    <transfer name="SspAssetWearPartStatus">
+        <property name="sku" type="string"/>
+        <property name="name" type="string"/>
+        <property name="url" type="string"/>
+        <property name="quantity" type="int"/>
+        <property name="wearIntervalMonths" type="int"/>
+        <property name="lastReplacedAt" type="string"/>
+        <property name="nextDueAt" type="string"/>
+        <property name="daysUntilDue" type="int"/>
+        <property name="status" type="string" description="overdue, due_soon or ok."/>
+        <property name="unitPrice" type="int"/>
+    </transfer>
+
+    <transfer name="SspAssetWearPartStatusCollection">
+        <property name="assetReference" type="string"/>
+        <property name="statuses" type="SspAssetWearPartStatus[]" singular="status"/>
+        <property name="dueItemCount" type="int"/>
+    </transfer>
+
+    <transfer name="PriceProductFilter">
+        <property name="idProduct" type="int"/>
+        <property name="idProductAbstract" type="int"/>
+        <property name="quantity" type="int"/>
+    </transfer>
+
+    <transfer name="CurrentProductPrice">
+        <property name="price" type="int"/>
+    </transfer>
+
+    <transfer name="Item">
+        <property name="sku" type="string"/>
+        <property name="quantity" type="int"/>
+    </transfer>
+
+</transfers>

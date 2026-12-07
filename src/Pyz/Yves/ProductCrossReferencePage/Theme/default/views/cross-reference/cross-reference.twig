@@ -1,0 +1,121 @@
+{% extends template('page-layout-main') %}
+
+{% define data = {
+    partList: _view.partList,
+    result: _view.crossReferenceResult,
+    searchTokenId: _view.searchTokenId,
+    addToCartTokenId: _view.addToCartTokenId,
+    title: 'cross_reference_page.title' | trans,
+} %}
+
+{% set matchLevelModifiers = {
+    exact: 'success',
+    equivalent: 'info',
+    alternative: 'warning',
+} %}
+
+{% block content %}
+    <div class="box">
+        <p>{{ 'cross_reference_page.intro' | trans }}</p>
+        <p><small>{{ 'cross_reference_page.demo_hint' | trans }}</small></p>
+
+        <form method="post" action="{{ path('cross-reference') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token(data.searchTokenId) }}">
+            <label class="label" for="cross-reference-part-list">{{ 'cross_reference_page.form.label' | trans }}</label>
+            <textarea class="textarea textarea--expand" style="min-height: 12rem; font-family: monospace;" id="cross-reference-part-list" name="partList" rows="8" placeholder="VP-B50-NBR;20">{{ data.partList }}</textarea>
+            <div class="form__actions spacing-top">
+                <button type="submit" class="button button--success">{{ 'cross_reference_page.form.submit' | trans }}</button>
+                <a class="button button--hollow" href="{{ path('cross-reference', { example: 1 }) }}">{{ 'cross_reference_page.form.example' | trans }}</a>
+            </div>
+        </form>
+    </div>
+
+    {% if data.result is not null %}
+        <div class="box spacing-top spacing-top--big">
+            <h2 class="title title--h4">{{ 'cross_reference_page.result.title' | trans }}</h2>
+
+            {% if data.result.items | length == 0 and data.result.unmatchedInputs | length == 0 %}
+                <p>{{ 'cross_reference_page.result.empty' | trans }}</p>
+            {% endif %}
+
+            {% if data.result.items | length > 0 %}
+                <form method="post" action="{{ path('cross-reference/add-to-cart') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(data.addToCartTokenId) }}">
+                    <div style="overflow-x: auto;">
+                        <table class="table table--expand">
+                            <thead>
+                                <tr>
+                                    <th>{{ 'cross_reference_page.result.column.select' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.input' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.brand' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.sku' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.product' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.match' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.note' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.quantity' | trans }}</th>
+                                    <th>{{ 'cross_reference_page.result.column.price' | trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in data.result.items %}
+                                    {% set fieldName = 'items[' ~ loop.index0 ~ ']' %}
+                                    <tr>
+                                        <td>
+                                            {% if item.isAvailableInShop %}
+                                                <input type="checkbox" name="{{ fieldName }}[selected]" value="1" aria-label="{{ item.sku }}" {{ item.matchLevel != 'alternative' ? 'checked' }}>
+                                                <input type="hidden" name="{{ fieldName }}[sku]" value="{{ item.sku }}">
+                                            {% endif %}
+                                        </td>
+                                        <td><code>{{ item.input }}</code></td>
+                                        <td>{{ item.competitorBrand }}</td>
+                                        <td><strong>{{ item.sku }}</strong></td>
+                                        <td>
+                                            {% if item.isAvailableInShop %}
+                                                <a href="{{ item.productUrl }}">{{ item.productName }}</a>
+                                            {% else %}
+                                                <em>{{ 'cross_reference_page.result.not_in_shop' | trans }}</em>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="badge badge--md badge--{{ matchLevelModifiers[item.matchLevel] | default('info') }}">
+                                                {{ ('cross_reference_page.match_level.' ~ item.matchLevel) | trans }}
+                                            </span>
+                                        </td>
+                                        <td>{{ item.note }}</td>
+                                        <td>
+                                            {% if item.isAvailableInShop %}
+                                                <input class="input" type="number" min="1" max="9999" name="{{ fieldName }}[quantity]" value="{{ item.quantity }}" style="width: 6rem;" aria-label="{{ 'cross_reference_page.result.column.quantity' | trans }}">
+                                            {% else %}
+                                                {{ item.quantity }}
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if item.price is not null %}
+                                                {{ item.price | money(true, item.currencyIsoCode) }}
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="form__actions spacing-top text-right">
+                        <button type="submit" class="button button--success">{{ 'cross_reference_page.result.add_to_cart' | trans }}</button>
+                    </div>
+                </form>
+            {% endif %}
+
+            {% if data.result.unmatchedInputs | length > 0 %}
+                <div class="spacing-top spacing-top--big">
+                    <h3 class="title title--h5">{{ 'cross_reference_page.unmatched.title' | trans }}</h3>
+                    <ul>
+                        {% for unmatchedInput in data.result.unmatchedInputs %}
+                            <li><code>{{ unmatchedInput }}</code></li>
+                        {% endfor %}
+                    </ul>
+                    <p>{{ 'cross_reference_page.unmatched.hint' | trans }}</p>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

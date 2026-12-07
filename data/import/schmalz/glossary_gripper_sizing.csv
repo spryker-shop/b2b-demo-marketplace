@@ -1,0 +1,101 @@
+key,translation,locale
+gripper_sizing.title,Gripper sizing assistant,en_US
+gripper_sizing.title,Greifer-Auslegungsassistent,de_DE
+gripper_sizing.intro,Enter your workpiece and handling data. The assistant calculates the required holding force and recommends a complete suction-cup set from the catalogue.,en_US
+gripper_sizing.intro,Geben Sie Werkstück- und Handhabungsdaten ein. Der Assistent berechnet die nötige Haltekraft und empfiehlt ein komplettes Saugerset aus dem Katalog.,de_DE
+gripper_sizing.form.mass,Workpiece mass [kg],en_US
+gripper_sizing.form.mass,Werkstückmasse [kg],de_DE
+gripper_sizing.form.load_case,Load case,en_US
+gripper_sizing.form.load_case,Lastfall,de_DE
+gripper_sizing.form.surface,Workpiece surface,en_US
+gripper_sizing.form.surface,Werkstückoberfläche,de_DE
+gripper_sizing.form.acceleration,Max. acceleration [m/s²],en_US
+gripper_sizing.form.acceleration,Max. Beschleunigung [m/s²],de_DE
+gripper_sizing.form.safety_factor,Safety factor S,en_US
+gripper_sizing.form.safety_factor,Sicherheitsfaktor S,de_DE
+gripper_sizing.form.number_of_cups,Number of suction cups,en_US
+gripper_sizing.form.number_of_cups,Anzahl Sauggreifer,de_DE
+gripper_sizing.form.food_contact,Food contact (silicone cups only),en_US
+gripper_sizing.form.food_contact,Lebensmittelkontakt (nur Silikon-Sauger),de_DE
+gripper_sizing.form.submit,Calculate and recommend,en_US
+gripper_sizing.form.submit,Berechnen und empfehlen,de_DE
+gripper_sizing.load_case.horizontal-vertical-move,"I – horizontal workpiece, vertical movement",en_US
+gripper_sizing.load_case.horizontal-vertical-move,"I – Werkstück waagerecht, Bewegung senkrecht",de_DE
+gripper_sizing.load_case.horizontal-horizontal-move,"II – horizontal workpiece, horizontal movement",en_US
+gripper_sizing.load_case.horizontal-horizontal-move,"II – Werkstück waagerecht, Bewegung waagerecht",de_DE
+gripper_sizing.load_case.vertical,III – vertical workpiece (gripped from the side),en_US
+gripper_sizing.load_case.vertical,III – Werkstück senkrecht (seitlich gegriffen),de_DE
+gripper_sizing.surface.dry,Dry and smooth (μ = 0.5),en_US
+gripper_sizing.surface.dry,"Trocken und glatt (μ = 0,5)",de_DE
+gripper_sizing.surface.wet,Wet (μ = 0.2),en_US
+gripper_sizing.surface.wet,"Nass (μ = 0,2)",de_DE
+gripper_sizing.surface.oily,Oily (μ = 0.1),en_US
+gripper_sizing.surface.oily,"Ölig (μ = 0,1)",de_DE
+gripper_sizing.surface.rough,"Rough, porous or curved (μ = 0.6)",en_US
+gripper_sizing.surface.rough,"Rau, porös oder gewölbt (μ = 0,6)",de_DE
+gripper_sizing.how.title,How it works,en_US
+gripper_sizing.how.title,So funktioniert es,de_DE
+gripper_sizing.how.text,"The assistant uses the standard load cases for vacuum gripping. It reads the holding force and suction rate of each product live from the catalogue and selects the smallest sufficient suction cup, a matching vacuum ejector, a filter and, if necessary, a valve and a vacuum switch.",en_US
+gripper_sizing.how.text,"Der Assistent nutzt die Standard-Lastfälle der Vakuum-Greiftechnik. Er liest Haltekraft und Saugvermögen live aus dem Katalog und wählt den kleinsten ausreichenden Sauger, einen passenden Ejektor, einen Filter und bei Bedarf Ventil und Vakuumschalter.",de_DE
+gripper_sizing.result.calculation,Calculation,en_US
+gripper_sizing.result.calculation,Berechnung,de_DE
+gripper_sizing.result.mass,Mass m,en_US
+gripper_sizing.result.mass,Masse m,de_DE
+gripper_sizing.result.acceleration,Acceleration a,en_US
+gripper_sizing.result.acceleration,Beschleunigung a,de_DE
+gripper_sizing.result.friction,Friction coefficient,en_US
+gripper_sizing.result.friction,Reibwert,de_DE
+gripper_sizing.result.safety_factor,Safety factor,en_US
+gripper_sizing.result.safety_factor,Sicherheitsfaktor,de_DE
+gripper_sizing.result.total_force,Required theoretical holding force (all cups),en_US
+gripper_sizing.result.total_force,Erforderliche theoretische Haltekraft (alle Sauger),de_DE
+gripper_sizing.result.force_per_cup,Required holding force per cup (%count% cups),en_US
+gripper_sizing.result.force_per_cup,Erforderliche Haltekraft je Sauger (%count% Sauger),de_DE
+gripper_sizing.result.recommendation,Recommended set,en_US
+gripper_sizing.result.recommendation,Empfohlenes Set,de_DE
+gripper_sizing.result.no_cup,No single suction cup in the range is strong enough. Increase the number of cups or use an area gripper.,en_US
+gripper_sizing.result.no_cup,Kein einzelner Sauger im Sortiment ist stark genug. Erhöhen Sie die Anzahl der Sauger oder nutzen Sie einen Flächengreifer.,de_DE
+gripper_sizing.result.area_gripper_link,Show area grippers,en_US
+gripper_sizing.result.area_gripper_link,Flächengreifer anzeigen,de_DE
+gripper_sizing.result.cup_summary,Suction cup: %name% (theoretical holding force %force% N at -0.6 bar).,en_US
+gripper_sizing.result.cup_summary,"Sauger: %name% (theoretische Haltekraft %force% N bei -0,6 bar).",de_DE
+gripper_sizing.result.fallback_family.flat,"No flat suction cup is sufficient, so the assistant selected a bellows suction cup.",en_US
+gripper_sizing.result.fallback_family.flat,"Kein Flachsauger reicht aus, daher wurde ein Faltenbalg-Sauger gewählt.",de_DE
+gripper_sizing.result.fallback_family.bellows,"No bellows suction cup is sufficient, so the assistant selected a flat suction cup. Check the surface contact.",en_US
+gripper_sizing.result.fallback_family.bellows,"Kein Faltenbalg-Sauger reicht aus, daher wurde ein Flachsauger gewählt. Prüfen Sie die Auflage.",de_DE
+gripper_sizing.result.suction_rate,Required suction rate of the set: %rate% l/min.,en_US
+gripper_sizing.result.suction_rate,Erforderliches Saugvermögen des Sets: %rate% l/min.,de_DE
+gripper_sizing.result.no_generator,No ejector in the range has a sufficient suction rate. Contact application engineering.,en_US
+gripper_sizing.result.no_generator,Kein Ejektor im Sortiment hat ein ausreichendes Saugvermögen. Kontaktieren Sie die Anwendungstechnik.,de_DE
+gripper_sizing.result.column.role,Component,en_US
+gripper_sizing.result.column.role,Komponente,de_DE
+gripper_sizing.result.column.sku,Article no.,en_US
+gripper_sizing.result.column.sku,Artikel-Nr.,de_DE
+gripper_sizing.result.column.product,Product,en_US
+gripper_sizing.result.column.product,Produkt,de_DE
+gripper_sizing.result.column.quantity,Qty,en_US
+gripper_sizing.result.column.quantity,Menge,de_DE
+gripper_sizing.result.column.unit_price,Unit price,en_US
+gripper_sizing.result.column.unit_price,Einzelpreis,de_DE
+gripper_sizing.result.column.line_total,Total,en_US
+gripper_sizing.result.column.line_total,Gesamt,de_DE
+gripper_sizing.result.set_total,Set total,en_US
+gripper_sizing.result.set_total,Setpreis,de_DE
+gripper_sizing.result.add_to_cart,Add complete set to cart,en_US
+gripper_sizing.result.add_to_cart,Komplettes Set in den Warenkorb,de_DE
+gripper_sizing.result.disclaimer,Calculation based on theoretical holding force at -0.6 bar. Validate the design with application engineering before production use. Demo calculation.,en_US
+gripper_sizing.result.disclaimer,"Berechnung auf Basis der theoretischen Haltekraft bei -0,6 bar. Prüfen Sie die Auslegung vor dem Serieneinsatz mit der Anwendungstechnik. Demo-Berechnung.",de_DE
+gripper_sizing.role.cup,Suction cup,en_US
+gripper_sizing.role.cup,Sauggreifer,de_DE
+gripper_sizing.role.generator,Vacuum ejector,en_US
+gripper_sizing.role.generator,Vakuum-Ejektor,de_DE
+gripper_sizing.role.filter,Vacuum filter,en_US
+gripper_sizing.role.filter,Vakuumfilter,de_DE
+gripper_sizing.role.valve,Solenoid valve,en_US
+gripper_sizing.role.valve,Magnetventil,de_DE
+gripper_sizing.role.switch,Vacuum switch,en_US
+gripper_sizing.role.switch,Vakuumschalter,de_DE
+gripper_sizing.message.nothing_to_add,There are no products to add to the cart.,en_US
+gripper_sizing.message.nothing_to_add,Es gibt keine Produkte für den Warenkorb.,de_DE
+gripper_sizing.message.added_to_cart,The recommended gripper set is in your cart.,en_US
+gripper_sizing.message.added_to_cart,Das empfohlene Greiferset ist im Warenkorb.,de_DE

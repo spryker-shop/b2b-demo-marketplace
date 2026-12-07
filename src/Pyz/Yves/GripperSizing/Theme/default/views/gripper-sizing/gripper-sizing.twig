@@ -1,0 +1,175 @@
+{% extends template('page-layout-main') %}
+
+{% define data = {
+    sizingRequest: _view.sizingRequest,
+    result: _view.sizingResult,
+    numbersOfCups: _view.numbersOfCups,
+    loadCases: _view.loadCases,
+    surfaces: _view.surfaces,
+    areaGripperUrl: _view.areaGripperUrl,
+    calculateTokenId: _view.calculateTokenId,
+    addToCartTokenId: _view.addToCartTokenId,
+    title: 'gripper_sizing.title' | trans,
+} %}
+
+{% block content %}
+    {% set sizingRequest = data.sizingRequest %}
+    {% set result = data.result %}
+
+    <div class="grid grid--gap">
+        <div class="col col--sm-12 col--lg-5">
+            <div class="box">
+                <p>{{ 'gripper_sizing.intro' | trans }}</p>
+
+                <form method="post" action="{{ path('gripper-sizing') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(data.calculateTokenId) }}">
+
+                    <div class="spacing-bottom">
+                        <label class="label" for="gripper-sizing-mass">{{ 'gripper_sizing.form.mass' | trans }}</label>
+                        <input class="input input--expand" type="number" id="gripper-sizing-mass" name="massKg" min="0.1" max="100" step="0.1" value="{{ sizingRequest.massKg }}" required>
+                    </div>
+
+                    <div class="spacing-bottom">
+                        <label class="label" for="gripper-sizing-load-case">{{ 'gripper_sizing.form.load_case' | trans }}</label>
+                        <select class="input input--expand" id="gripper-sizing-load-case" name="loadCase">
+                            {% for loadCase in data.loadCases %}
+                                <option value="{{ loadCase }}" {{ sizingRequest.loadCase == loadCase ? 'selected' }}>{{ ('gripper_sizing.load_case.' ~ loadCase) | trans }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="spacing-bottom">
+                        <label class="label" for="gripper-sizing-surface">{{ 'gripper_sizing.form.surface' | trans }}</label>
+                        <select class="input input--expand" id="gripper-sizing-surface" name="surface">
+                            {% for surface in data.surfaces %}
+                                <option value="{{ surface }}" {{ sizingRequest.surface == surface ? 'selected' }}>{{ ('gripper_sizing.surface.' ~ surface) | trans }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="grid grid--gap">
+                        <div class="col col--sm-6 spacing-bottom">
+                            <label class="label" for="gripper-sizing-acceleration">{{ 'gripper_sizing.form.acceleration' | trans }}</label>
+                            <input class="input input--expand" type="number" id="gripper-sizing-acceleration" name="acceleration" min="0" max="50" step="0.5" value="{{ sizingRequest.acceleration }}">
+                        </div>
+                        <div class="col col--sm-6 spacing-bottom">
+                            <label class="label" for="gripper-sizing-safety-factor">{{ 'gripper_sizing.form.safety_factor' | trans }}</label>
+                            <input class="input input--expand" type="number" id="gripper-sizing-safety-factor" name="safetyFactor" min="1.5" max="5" step="0.1" value="{{ sizingRequest.safetyFactor }}">
+                        </div>
+                    </div>
+
+                    <div class="spacing-bottom">
+                        <label class="label" for="gripper-sizing-cups">{{ 'gripper_sizing.form.number_of_cups' | trans }}</label>
+                        <select class="input input--expand" id="gripper-sizing-cups" name="numberOfCups">
+                            {% for numberOfCups in data.numbersOfCups %}
+                                <option value="{{ numberOfCups }}" {{ sizingRequest.numberOfCups == numberOfCups ? 'selected' }}>{{ numberOfCups }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="spacing-bottom">
+                        <label for="gripper-sizing-food">
+                            <input type="checkbox" id="gripper-sizing-food" name="isFoodContact" value="1" {{ sizingRequest.isFoodContact ? 'checked' }}>
+                            {{ 'gripper_sizing.form.food_contact' | trans }}
+                        </label>
+                    </div>
+
+                    <button type="submit" class="button button--success button--expand">{{ 'gripper_sizing.form.submit' | trans }}</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col col--sm-12 col--lg-7">
+            {% if result is null %}
+                <div class="box">
+                    <h2 class="title title--h4">{{ 'gripper_sizing.how.title' | trans }}</h2>
+                    <p>{{ 'gripper_sizing.how.text' | trans }}</p>
+                </div>
+            {% else %}
+                {% set calculation = result.calculation %}
+                <div class="box">
+                    <h2 class="title title--h4">{{ 'gripper_sizing.result.calculation' | trans }}</h2>
+                    <p><code>{{ calculation.formula }}</code></p>
+                    <table class="table table--expand">
+                        <tbody>
+                            <tr><td>{{ 'gripper_sizing.result.mass' | trans }}</td><td>{{ sizingRequest.massKg }} kg</td></tr>
+                            <tr><td>{{ 'gripper_sizing.result.acceleration' | trans }}</td><td>{{ sizingRequest.acceleration }} m/s² · g = 9.81 m/s²</td></tr>
+                            <tr><td>{{ 'gripper_sizing.result.friction' | trans }}</td><td>μ = {{ calculation.frictionCoefficient }}</td></tr>
+                            <tr><td>{{ 'gripper_sizing.result.safety_factor' | trans }}</td><td>S = {{ sizingRequest.safetyFactor }}</td></tr>
+                            <tr><td><strong>{{ 'gripper_sizing.result.total_force' | trans }}</strong></td><td><strong>{{ calculation.totalHoldingForce }} N</strong></td></tr>
+                            <tr><td><strong>{{ 'gripper_sizing.result.force_per_cup' | trans({ '%count%': sizingRequest.numberOfCups }) }}</strong></td><td><strong>{{ calculation.holdingForcePerCup }} N</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="box spacing-top">
+                    <h2 class="title title--h4">{{ 'gripper_sizing.result.recommendation' | trans }}</h2>
+
+                    {% if result.suctionCup is null %}
+                        <p>{{ 'gripper_sizing.result.no_cup' | trans }}</p>
+                        <a class="button button--hollow" href="{{ data.areaGripperUrl }}">{{ 'gripper_sizing.result.area_gripper_link' | trans }}</a>
+                    {% else %}
+                        <p>
+                            {{ 'gripper_sizing.result.cup_summary' | trans({
+                                '%name%': result.suctionCup.name,
+                                '%force%': result.suctionCup.holdingForce,
+                            }) }}
+                            {% if result.isFallbackCupFamily %}
+                                <br><small>{{ ('gripper_sizing.result.fallback_family.' ~ result.preferredCupFamily) | trans }}</small>
+                            {% endif %}
+                        </p>
+                        <p>{{ 'gripper_sizing.result.suction_rate' | trans({ '%rate%': result.requiredSuctionRate }) }}</p>
+                        {% if result.vacuumGenerator is null %}
+                            <p>{{ 'gripper_sizing.result.no_generator' | trans }}</p>
+                        {% endif %}
+
+                        <form method="post" action="{{ path('gripper-sizing/add-to-cart') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token(data.addToCartTokenId) }}">
+                            <div style="overflow-x: auto;">
+                                <table class="table table--expand">
+                                    <thead>
+                                        <tr>
+                                            <th>{{ 'gripper_sizing.result.column.role' | trans }}</th>
+                                            <th>{{ 'gripper_sizing.result.column.sku' | trans }}</th>
+                                            <th>{{ 'gripper_sizing.result.column.product' | trans }}</th>
+                                            <th>{{ 'gripper_sizing.result.column.quantity' | trans }}</th>
+                                            <th>{{ 'gripper_sizing.result.column.unit_price' | trans }}</th>
+                                            <th>{{ 'gripper_sizing.result.column.line_total' | trans }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for setItem in result.setItems %}
+                                            <tr>
+                                                <td>{{ ('gripper_sizing.role.' ~ setItem.role) | trans }}</td>
+                                                <td><a href="{{ setItem.url }}">{{ setItem.sku }}</a></td>
+                                                <td>{{ setItem.name }}</td>
+                                                <td>
+                                                    {{ setItem.quantity }}
+                                                    <input type="hidden" name="items[{{ loop.index0 }}][sku]" value="{{ setItem.sku }}">
+                                                    <input type="hidden" name="items[{{ loop.index0 }}][quantity]" value="{{ setItem.quantity }}">
+                                                </td>
+                                                <td>{{ setItem.unitPrice | money(true, result.currencyIsoCode) }}</td>
+                                                <td>{{ setItem.lineTotal | money(true, result.currencyIsoCode) }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="5"><strong>{{ 'gripper_sizing.result.set_total' | trans }}</strong></td>
+                                            <td><strong>{{ result.setTotal | money(true, result.currencyIsoCode) }}</strong></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="form__actions spacing-top text-right">
+                                <button type="submit" class="button button--success">{{ 'gripper_sizing.result.add_to_cart' | trans }}</button>
+                            </div>
+                        </form>
+                    {% endif %}
+
+                    <p class="spacing-top"><small>{{ 'gripper_sizing.result.disclaimer' | trans }}</small></p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

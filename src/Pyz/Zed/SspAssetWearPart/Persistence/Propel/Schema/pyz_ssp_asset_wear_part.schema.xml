@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<database xmlns="spryker:schema-01"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          name="zed"
+          xsi:schemaLocation="spryker:schema-01 https://static.spryker.com/schema-01.xsd"
+          namespace="Orm\Zed\SspAssetWearPart\Persistence"
+          package="src.Orm.Zed.SspAssetWearPart.Persistence">
+
+    <table name="pyz_ssp_asset_wear_part" idMethod="native" phpName="PyzSspAssetWearPart">
+        <column name="id_ssp_asset_wear_part" required="true" type="INTEGER" autoIncrement="true" primaryKey="true"/>
+        <column name="asset_reference" required="true" type="VARCHAR" size="255"/>
+        <column name="sku" required="true" type="VARCHAR" size="255"/>
+        <column name="quantity" required="true" type="INTEGER" defaultValue="1"/>
+        <column name="last_replaced_at" required="true" type="DATE"/>
+
+        <unique name="pyz_ssp_asset_wear_part-unique-asset_reference-sku">
+            <unique-column name="asset_reference"/>
+            <unique-column name="sku"/>
+        </unique>
+
+        <index name="pyz_ssp_asset_wear_part-asset_reference">
+            <index-column name="asset_reference"/>
+        </index>
+
+        <id-method-parameter value="pyz_ssp_asset_wear_part_pk_seq"/>
+
+        <behavior name="timestampable"/>
+    </table>
+</database>
