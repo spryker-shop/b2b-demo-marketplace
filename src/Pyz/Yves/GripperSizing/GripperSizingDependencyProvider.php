@@ -11,6 +11,7 @@ namespace Pyz\Yves\GripperSizing;
 
 use Spryker\Yves\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Yves\Kernel\Container;
+use SprykerShop\Yves\MerchantProductWidget\Plugin\CartPage\MerchantProductPreAddToCartPlugin;
 
 class GripperSizingDependencyProvider extends AbstractBundleDependencyProvider
 {
@@ -27,12 +28,15 @@ class GripperSizingDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const string SERVICE_FORM_CSRF_PROVIDER = 'form.csrf_provider';
 
+    public const string PLUGINS_PRE_ADD_TO_CART = 'PLUGINS_PRE_ADD_TO_CART';
+
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
         $container = $this->addProductStorageClient($container);
         $container = $this->addPriceProductStorageClient($container);
         $container = $this->addCartClient($container);
+        $container = $this->addPreAddToCartPlugins($container);
         $container = $this->addGripperSizingService($container);
         $container = $this->addCsrfProviderService($container);
 
@@ -82,5 +86,24 @@ class GripperSizingDependencyProvider extends AbstractBundleDependencyProvider
         });
 
         return $container;
+    }
+
+    private function addPreAddToCartPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_PRE_ADD_TO_CART, function () {
+            return $this->getPreAddToCartPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CartPageExtension\Dependency\Plugin\PreAddToCartPluginInterface>
+     */
+    protected function getPreAddToCartPlugins(): array
+    {
+        return [
+            new MerchantProductPreAddToCartPlugin(),
+        ];
     }
 }

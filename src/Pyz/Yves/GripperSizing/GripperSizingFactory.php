@@ -62,4 +62,12 @@ class GripperSizingFactory extends AbstractFactory
     {
         return $this->getProvidedDependency(GripperSizingDependencyProvider::SERVICE_FORM_CSRF_PROVIDER);
     }
+
+    /**
+     * @return array<\SprykerShop\Yves\CartPageExtension\Dependency\Plugin\PreAddToCartPluginInterface>
+     */
+    public function getPreAddToCartPlugins(): array
+    {
+        return $this->getProvidedDependency(GripperSizingDependencyProvider::PLUGINS_PRE_ADD_TO_CART);
+    }
 }

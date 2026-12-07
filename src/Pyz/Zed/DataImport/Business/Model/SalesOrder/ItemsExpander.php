@@ -14,6 +14,7 @@ use Generated\Shared\Transfer\ItemTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
 use Generated\Shared\Transfer\ServicePointTransfer;
 use Generated\Shared\Transfer\ShipmentTypeTransfer;
+use Orm\Zed\MerchantProduct\Persistence\SpyMerchantProductAbstractQuery;
 use Orm\Zed\ProductOffer\Persistence\SpyProductOffer;
 use Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery;
 use Orm\Zed\ProductOfferServicePoint\Persistence\SpyProductOfferServiceQuery;
@@ -90,6 +91,10 @@ class ItemsExpander
                 $itemTransfer = $this->expandItemWithProductOffer($itemTransfer, $itemParts[2]);
             }
 
+            if (empty($itemParts[2])) {
+                $itemTransfer = $this->expandItemWithMerchantProductReference($itemTransfer);
+            }
+
             $itemTransfers[] = $itemTransfer;
         }
 
@@ -103,6 +108,24 @@ class ItemsExpander
         }
 
         return $itemTransfers;
+    }
+
+    protected function expandItemWithMerchantProductReference(ItemTransfer $itemTransfer): ItemTransfer
+    {
+        $merchantProductAbstractEntity = SpyMerchantProductAbstractQuery::create()
+            ->joinWithMerchant()
+            ->useProductAbstractQuery()
+                ->useSpyProductQuery()
+                    ->filterBySku($itemTransfer->getSkuOrFail())
+                ->endUse()
+            ->endUse()
+            ->findOne();
+
+        if (!$merchantProductAbstractEntity) {
+            return $itemTransfer;
+        }
+
+        return $itemTransfer->setMerchantReference($merchantProductAbstractEntity->getMerchant()->getMerchantReference());
     }
 
     protected function expandItemWithProductOffer(ItemTransfer $itemTransfer, string $productOfferReference): ItemTransfer

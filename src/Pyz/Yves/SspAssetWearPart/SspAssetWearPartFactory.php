@@ -90,4 +90,12 @@ class SspAssetWearPartFactory extends AbstractFactory
     {
         return $this->getProvidedDependency(SspAssetWearPartDependencyProvider::CLIENT_LOCALE);
     }
+
+    /**
+     * @return array<\SprykerShop\Yves\CartPageExtension\Dependency\Plugin\PreAddToCartPluginInterface>
+     */
+    public function getPreAddToCartPlugins(): array
+    {
+        return $this->getProvidedDependency(SspAssetWearPartDependencyProvider::PLUGINS_PRE_ADD_TO_CART);
+    }
 }

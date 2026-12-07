@@ -11,6 +11,7 @@ namespace Pyz\Yves\ProductCrossReferencePage;
 
 use Spryker\Yves\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Yves\Kernel\Container;
+use SprykerShop\Yves\MerchantProductWidget\Plugin\CartPage\MerchantProductPreAddToCartPlugin;
 
 class ProductCrossReferencePageDependencyProvider extends AbstractBundleDependencyProvider
 {
@@ -46,6 +47,8 @@ class ProductCrossReferencePageDependencyProvider extends AbstractBundleDependen
      */
     public const SERVICE_FORM_CSRF_PROVIDER = 'form.csrf_provider';
 
+    public const string PLUGINS_PRE_ADD_TO_CART = 'PLUGINS_PRE_ADD_TO_CART';
+
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -53,6 +56,7 @@ class ProductCrossReferencePageDependencyProvider extends AbstractBundleDependen
         $container = $this->addProductStorageClient($container);
         $container = $this->addPriceProductStorageClient($container);
         $container = $this->addCartClient($container);
+        $container = $this->addPreAddToCartPlugins($container);
         $container = $this->addProductCrossReferenceService($container);
         $container = $this->addCsrfProviderService($container);
 
@@ -111,5 +115,24 @@ class ProductCrossReferencePageDependencyProvider extends AbstractBundleDependen
         });
 
         return $container;
+    }
+
+    private function addPreAddToCartPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_PRE_ADD_TO_CART, function () {
+            return $this->getPreAddToCartPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CartPageExtension\Dependency\Plugin\PreAddToCartPluginInterface>
+     */
+    protected function getPreAddToCartPlugins(): array
+    {
+        return [
+            new MerchantProductPreAddToCartPlugin(),
+        ];
     }
 }

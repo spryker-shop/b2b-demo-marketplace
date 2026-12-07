@@ -70,4 +70,12 @@ class ProductCrossReferencePageFactory extends AbstractFactory
     {
         return $this->getProvidedDependency(ProductCrossReferencePageDependencyProvider::SERVICE_FORM_CSRF_PROVIDER);
     }
+
+    /**
+     * @return array<\SprykerShop\Yves\CartPageExtension\Dependency\Plugin\PreAddToCartPluginInterface>
+     */
+    public function getPreAddToCartPlugins(): array
+    {
+        return $this->getProvidedDependency(ProductCrossReferencePageDependencyProvider::PLUGINS_PRE_ADD_TO_CART);
+    }
 }

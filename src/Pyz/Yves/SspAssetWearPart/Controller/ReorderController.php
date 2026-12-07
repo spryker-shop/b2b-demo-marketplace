@@ -60,9 +60,30 @@ class ReorderController extends AbstractController
             return $this->redirectResponseInternal(static::ROUTE_NAME_CART);
         }
 
+        $itemTransfers = $this->executePreAddToCartPlugins($itemTransfers, []);
+
         $this->getFactory()->getCartClient()->addItems($itemTransfers);
         $this->addSuccessMessage(static::GLOSSARY_KEY_REORDER_SUCCESS);
 
         return $this->redirectResponseInternal(static::ROUTE_NAME_CART);
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ItemTransfer> $itemTransfers
+     * @param array<mixed> $params
+     *
+     * @return array<\Generated\Shared\Transfer\ItemTransfer>
+     */
+    private function executePreAddToCartPlugins(array $itemTransfers, array $params): array
+    {
+        $preAddToCartPlugins = $this->getFactory()->getPreAddToCartPlugins();
+
+        foreach (array_keys($itemTransfers) as $index) {
+            foreach ($preAddToCartPlugins as $preAddToCartPlugin) {
+                $itemTransfers[$index] = $preAddToCartPlugin->preAddToCart($itemTransfers[$index], $params);
+            }
+        }
+
+        return $itemTransfers;
     }
 }

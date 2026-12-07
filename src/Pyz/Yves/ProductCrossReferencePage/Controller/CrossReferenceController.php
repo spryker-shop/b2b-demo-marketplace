@@ -154,6 +154,8 @@ class CrossReferenceController extends AbstractController
             return $this->redirectResponseInternal(ProductCrossReferencePageRouteProviderPlugin::ROUTE_NAME_CROSS_REFERENCE);
         }
 
+        $itemTransfers = $this->executePreAddToCartPlugins($itemTransfers, $request->request->all());
+
         $this->getFactory()->getCartClient()->addItems($itemTransfers, $request->request->all());
         $this->addSuccessMessage(static::GLOSSARY_KEY_ADDED_TO_CART);
 
@@ -201,5 +203,24 @@ class CrossReferenceController extends AbstractController
         }
 
         return $this->can(AddCartItemPermissionPlugin::KEY);
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ItemTransfer> $itemTransfers
+     * @param array<mixed> $params
+     *
+     * @return array<\Generated\Shared\Transfer\ItemTransfer>
+     */
+    private function executePreAddToCartPlugins(array $itemTransfers, array $params): array
+    {
+        $preAddToCartPlugins = $this->getFactory()->getPreAddToCartPlugins();
+
+        foreach (array_keys($itemTransfers) as $index) {
+            foreach ($preAddToCartPlugins as $preAddToCartPlugin) {
+                $itemTransfers[$index] = $preAddToCartPlugin->preAddToCart($itemTransfers[$index], $params);
+            }
+        }
+
+        return $itemTransfers;
     }
 }

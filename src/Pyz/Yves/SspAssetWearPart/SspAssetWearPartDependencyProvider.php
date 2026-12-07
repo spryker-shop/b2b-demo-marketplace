@@ -12,6 +12,7 @@ namespace Pyz\Yves\SspAssetWearPart;
 use Spryker\Shared\Application\ApplicationConstants;
 use Spryker\Yves\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Yves\Kernel\Container;
+use SprykerShop\Yves\MerchantProductWidget\Plugin\CartPage\MerchantProductPreAddToCartPlugin;
 
 class SspAssetWearPartDependencyProvider extends AbstractBundleDependencyProvider
 {
@@ -45,6 +46,8 @@ class SspAssetWearPartDependencyProvider extends AbstractBundleDependencyProvide
      */
     public const FORM_FACTORY = ApplicationConstants::FORM_FACTORY;
 
+    public const string PLUGINS_PRE_ADD_TO_CART = 'PLUGINS_PRE_ADD_TO_CART';
+
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -52,6 +55,7 @@ class SspAssetWearPartDependencyProvider extends AbstractBundleDependencyProvide
         $container = $this->addProductStorageClient($container);
         $container = $this->addPriceProductStorageClient($container);
         $container = $this->addCartClient($container);
+        $container = $this->addPreAddToCartPlugins($container);
         $container = $this->addLocaleClient($container);
 
         return $container;
@@ -100,5 +104,24 @@ class SspAssetWearPartDependencyProvider extends AbstractBundleDependencyProvide
         });
 
         return $container;
+    }
+
+    private function addPreAddToCartPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_PRE_ADD_TO_CART, function () {
+            return $this->getPreAddToCartPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CartPageExtension\Dependency\Plugin\PreAddToCartPluginInterface>
+     */
+    protected function getPreAddToCartPlugins(): array
+    {
+        return [
+            new MerchantProductPreAddToCartPlugin(),
+        ];
     }
 }
