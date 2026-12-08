@@ -20,7 +20,7 @@ return static function (FrameworkConfig $framework, ContainerConfigurator $conta
         'base_path' => '/assets',
     ]);
 
-    $framework->test(in_array($env, ['dockerdev', 'dockerci'], true));
+    $framework->test(in_array($env, ['dockerdev', 'dockerci', 'devtest'], true));
 
     $container->parameters()->set('.container.dumper.inline_factories', $env !== 'dockerdev');
 };
