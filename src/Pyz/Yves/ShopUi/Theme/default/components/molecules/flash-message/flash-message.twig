@@ -16,6 +16,7 @@
 {% define attributes = {
     'default-duration': 4000,
     'max-visible-messages': 3,
+    persistent: false,
 } %}
 
 {% set modifiers = [data.action] | merge(modifiers | default([])) | merge(data.isStatic ? ['static'] : []) %}

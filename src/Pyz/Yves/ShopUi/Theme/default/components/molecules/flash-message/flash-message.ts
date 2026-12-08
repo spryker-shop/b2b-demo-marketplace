@@ -33,7 +33,19 @@ export default class FlashMessage extends Component {
 
         this.isVisible = true;
         this.classList.add(`${this.name}--show`);
+
+        if (this.hasAttribute('persistent')) {
+            return;
+        }
+
         this.durationTimeoutId = window.setTimeout(() => this.hide(), duration);
+    }
+
+    disconnectedCallback(): void {
+        clearTimeout(this.durationTimeoutId);
+        FlashMessage.queue = FlashMessage.queue.filter((queued) => queued !== this);
+        this.isVisible = false;
+        FlashMessage.onHidden(this);
     }
 
     hide() {
