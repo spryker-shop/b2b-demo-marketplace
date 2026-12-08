@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace Pyz\Zed\SecurityGui;
 
 use Spryker\Zed\Captcha\Communication\Plugin\SecurityGui\UserLoginFormCaptchaExpanderPlugin;
+use Spryker\Zed\Captcha\Communication\Plugin\SecurityGui\UserPasswordResetRequestFormCaptchaExpanderPlugin;
 use Spryker\Zed\MerchantUser\Communication\Plugin\SecurityGui\MerchantUserUserRoleFilterPlugin;
 use Spryker\Zed\MultiFactorAuth\Communication\Plugin\AuthenticationHandler\User\UserMultiFactorAuthenticationHandlerPlugin;
 use Spryker\Zed\SecurityGui\Communication\Plugin\Security\Handler\LastVisitedPageBackOfficeUserRedirectStrategyPlugin;
@@ -65,6 +66,16 @@ class SecurityGuiDependencyProvider extends SprykerSecurityGuiDependencyProvider
     {
         return [
             new UserLoginFormCaptchaExpanderPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\SecurityGuiExtension\Dependency\Plugin\UserPasswordResetRequestFormExpanderPluginInterface>
+     */
+    protected function getUserPasswordResetRequestFormExpanderPlugins(): array
+    {
+        return [
+            new UserPasswordResetRequestFormCaptchaExpanderPlugin(),
         ];
     }
 }
