@@ -78,6 +78,12 @@ export default class FlashMessage extends Component {
      * Adds the instance to the queue and tries to show messages while we have free slots.
      */
     protected static enqueue(instance: FlashMessage): void {
+        if (instance.hasAttribute('persistent')) {
+            instance.showFor(instance.getDurationFromDataset());
+
+            return;
+        }
+
         this.queue.push(instance);
         this.processQueue();
     }

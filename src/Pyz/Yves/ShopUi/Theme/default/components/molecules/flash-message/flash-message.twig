@@ -52,7 +52,7 @@
     {% endblock %}
 
     {% if not data.isStatic %}
-        <button type="button" class="{{ config.name }}__close">
+        <button type="button" class="{{ config.name }}__close" aria-label="{{ 'global.close' | trans }}">
             {% include atom('font-icon') with {
                 modifiers: ['big'],
                 data: {
