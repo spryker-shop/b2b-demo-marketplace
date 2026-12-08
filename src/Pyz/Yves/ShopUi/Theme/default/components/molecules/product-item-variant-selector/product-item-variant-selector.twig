@@ -43,7 +43,7 @@
                 {% endfor %}
 
                 <li class="{{ config.name }}__item">
-                    <label class="{{ config.name }}__row">
+                    <div class="{{ config.name }}__row">
                         <span class="{{ config.name }}__label">{{ ('product.attribute.' ~ attributeName) | trans }}:</span>
                         <span class="{{ config.name }}__select">
                             {% block variantSelector %}
@@ -58,11 +58,12 @@
                                         disabled: not data.canEdit or isProductSalesUnit,
                                         (submitterKey): submitterValue,
                                         'config-theme': 'small',
+                                        'aria-label': ('product.attribute.' ~ attributeName) | trans,
                                     },
                                 } only %}
                             {% endblock %}
                         </span>
-                    </label>
+                    </div>
                     <input name="selectedAttributes[{{ attributeName }}]" type="hidden" />
                 </li>
             {% endfor %}

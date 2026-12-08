@@ -290,6 +290,7 @@
                         disabled: not data.canEdit or isProductSalesUnit,
                         (submitterKey): submitterValue,
                         'config-theme': 'xs',
+                        'aria-label': ('product.attribute.' ~ attributeName) | trans,
                     },
                 } only %}
             {% endblock %}
