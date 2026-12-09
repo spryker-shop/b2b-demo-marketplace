@@ -30,6 +30,7 @@ use Spryker\Zed\Router\Communication\Plugin\Application\BackofficeRouterApplicat
 use Spryker\Zed\Router\Communication\Plugin\Application\RouterApplicationPlugin;
 use Spryker\Zed\Security\Communication\Plugin\Application\ZedSecurityApplicationPlugin;
 use Spryker\Zed\SecurityOauthKnpu\Communication\Plugin\Application\OauthKnpuApplicationPlugin;
+use Spryker\Zed\SecurityOauthKnpu\Communication\Plugin\Application\OauthKnpuClientRegistryApplicationPlugin;
 use Spryker\Zed\Session\Communication\Plugin\Application\MockArraySessionApplicationPlugin;
 use Spryker\Zed\Session\Communication\Plugin\Application\SessionApplicationPlugin;
 use Spryker\Zed\Store\Communication\Plugin\Application\BackofficeStoreApplicationPlugin;
@@ -127,6 +128,7 @@ class ApplicationDependencyProvider extends SprykerApplicationDependencyProvider
             new BackendGatewayRouterApplicationPlugin(),
             new HttpApplicationPlugin(),
             new ConfigurationApplicationPlugin(),
+            new OauthKnpuClientRegistryApplicationPlugin(),
         ];
 
         if (class_exists(WebProfilerApplicationPlugin::class)) {
