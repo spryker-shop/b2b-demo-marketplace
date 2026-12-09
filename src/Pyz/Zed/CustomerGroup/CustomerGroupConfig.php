@@ -12,6 +12,7 @@ namespace Pyz\Zed\CustomerGroup;
 use Spryker\Zed\CustomerGroup\CustomerGroupConfig as SprykerCustomerGroupConfig;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupFormTabExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupFormTabExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ManageRelationsCustomerGroupFormTabExpanderPlugin;
 
 class CustomerGroupConfig extends SprykerCustomerGroupConfig
 {
@@ -30,6 +31,7 @@ class CustomerGroupConfig extends SprykerCustomerGroupConfig
             CompanyCustomerGroupFormTabExpanderPlugin::TAB_NAME,
             CompanyBusinessUnitCustomerGroupFormTabExpanderPlugin::TAB_NAME,
             static::FORM_TAB_NAME_CUSTOMER_ASSIGNMENT,
+            ManageRelationsCustomerGroupFormTabExpanderPlugin::TAB_NAME,
         ];
     }
 }
