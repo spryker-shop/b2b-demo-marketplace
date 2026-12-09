@@ -53,6 +53,9 @@ suites:
                 - \SprykerTest\ApiPlatform\Helper\StorefrontApiIntegrationHelper:
                       environmentModule: '\PyzTest\Shared\Testify\Helper\Environment'
                       projectNamespaces: ['Pyz']
+                      applicationPluginProvider:
+                          class: Spryker\Glue\GlueApplication\GlueApplicationFactory
+                          method: getApplicationPlugins
                 - \SprykerTest\ApiPlatform\Helper\OauthKeyContentsHelper
                 - \SprykerTest\Client\SecurityBlocker\Helper\SecurityBlockerRedisHelper
                 - \SprykerTest\Client\StorageDatabase\Helper\SqliteStorageHelper

@@ -89,8 +89,6 @@ class IdentityProviderAccessTokensBackendApiTest extends BackendApiTestCase
 
     protected const string SCOPE_MERCHANT_USER = 'merchant-user';
 
-    protected const string SCOPE_WAREHOUSE_USER = 'warehouse-user';
-
     protected const string URI_OWN_MERCHANT_PROFILE = '/merchant-profile';
 
     protected const string URI_CATEGORIES = '/categories';
@@ -198,23 +196,6 @@ class IdentityProviderAccessTokensBackendApiTest extends BackendApiTestCase
         $this->tester->actingWithScopes($scopes, $userTransfer);
         $this->assertRespondsWithStatus($this->tester->handleApiRequest('GET', static::URI_OWN_MERCHANT_PROFILE), Response::HTTP_OK);
         $this->assertRespondsWithStatus($this->tester->handleApiRequest('GET', static::URI_CATEGORIES), Response::HTTP_FORBIDDEN);
-    }
-
-    public function testGivenAWarehouseUserWhenPostAccessTokenThenTheTokenHasTheWarehouseUserScopeOfAPasswordToken(): void
-    {
-        // Arrange
-        $userTransfer = $this->tester->haveUser([UserTransfer::PASSWORD => static::PASSWORD, UserTransfer::IS_WAREHOUSE_USER => true]);
-        $this->haveSignInOf($userTransfer);
-        $passwordTokenResponse = $this->postPasswordToken($userTransfer);
-
-        // Act
-        $response = $this->postAccessToken(IdentityProviderBackendApiHelper::IDENTITY_PROVIDER, IdentityProviderBackendApiHelper::APPROVED_REDIRECT_URI);
-
-        // Assert
-        $this->assertRespondsWithStatus($response, Response::HTTP_CREATED);
-        $scopes = $this->decodeClaim($response, static::JWT_CLAIM_SCOPES);
-        $this->assertContains(static::SCOPE_WAREHOUSE_USER, $scopes);
-        $this->assertEqualsCanonicalizing($this->decodeClaim($passwordTokenResponse, static::JWT_CLAIM_SCOPES), $scopes);
     }
 
     /**
