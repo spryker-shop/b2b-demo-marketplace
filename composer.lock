@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7be2844a18714e63b2e09a0f3eea29d8",
+    "content-hash": "7286b454a120d2e3ecf1b8330ec5dc61",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10600,22 +10600,22 @@
         },
         {
             "name": "spryker-eco/punchout-gateway",
-            "version": "1.4.1",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/punchout-gateway.git",
-                "reference": "e9ba37f4cbe64ad39533fdd0969e076ae2a24ddb"
+                "reference": "fd3145ed3d8897c868c531155138cad729ef463e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/punchout-gateway/zipball/e9ba37f4cbe64ad39533fdd0969e076ae2a24ddb",
-                "reference": "e9ba37f4cbe64ad39533fdd0969e076ae2a24ddb",
+                "url": "https://api.github.com/repos/spryker-eco/punchout-gateway/zipball/fd3145ed3d8897c868c531155138cad729ef463e",
+                "reference": "fd3145ed3d8897c868c531155138cad729ef463e",
                 "shasum": ""
             },
             "require": {
                 "friendsofcxml/cxml-php": "^2.2.4",
                 "php": ">=8.3",
-                "spryker-shop/cart-page": "^3.58.0",
+                "spryker-shop/cart-page": "^3.58.0 || ^4.0.0",
                 "spryker-shop/customer-page": "^2.74.0",
                 "spryker/application": "^3.9.0",
                 "spryker/application-extension": "^1.1.0",
@@ -10668,9 +10668,10 @@
             "description": "PunchoutGateway module",
             "support": {
                 "issues": "https://github.com/spryker-eco/punchout-gateway/issues",
-                "source": "https://github.com/spryker-eco/punchout-gateway/tree/1.4.1"
+                "source": "https://github.com/spryker-eco/punchout-gateway/tree/1.5.0"
             },
-            "time": "2026-10-12T12:00:18+00:00"
+            "time": "2026-12-09T09:20:53+00:00",
+            "published-time": "2026-12-09T09:22:50+00:00"
         },
         {
             "name": "spryker-eco/stripe",
@@ -11248,32 +11249,33 @@
         },
         {
             "name": "spryker-feature/cart",
-            "version": "202610.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/cart.git",
-                "reference": "219d1787ece080d701a88bcd5ed14b9fc7b6dbba"
+                "reference": "93db6c61da1e8c0e3607d67e362a6ab64dae8d16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/cart/zipball/219d1787ece080d701a88bcd5ed14b9fc7b6dbba",
-                "reference": "219d1787ece080d701a88bcd5ed14b9fc7b6dbba",
+                "url": "https://api.github.com/repos/spryker-feature/cart/zipball/93db6c61da1e8c0e3607d67e362a6ab64dae8d16",
+                "reference": "93db6c61da1e8c0e3607d67e362a6ab64dae8d16",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
                 "spryker-shop/cart-note-widget": "^1.7.0",
-                "spryker-shop/cart-page": "^3.62.0",
+                "spryker-shop/cart-page": "^4.0.0",
                 "spryker/calculation": "^4.14.0",
                 "spryker/cart": "^7.18.0",
                 "spryker/cart-note": "^1.4.0",
                 "spryker/cart-variant": "^2.1.0",
                 "spryker/persistent-cart": "^3.14.0"
             },
+            "default-branch": true,
             "type": "metapackage",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "202610.x-dev"
+                    "dev-master": "202612.x-dev"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -11282,9 +11284,10 @@
             ],
             "description": "Cart [feature]",
             "support": {
-                "source": "https://github.com/spryker-feature/cart/tree/202610.0"
+                "source": "https://github.com/spryker-feature/cart/tree/master"
             },
-            "time": "2026-10-27T16:34:10+00:00"
+            "time": "2026-12-08T12:00:32+00:00",
+            "published-time": "2026-12-08T12:00:44+00:00"
         },
         {
             "name": "spryker-feature/catalog",
@@ -15356,12 +15359,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/self-service-portal.git",
-                "reference": "86dfa523185dfa2e7693d1a588b7c79a65066218"
+                "reference": "fd03d4e8409c19099415c0caf3560fe979c115fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/self-service-portal/zipball/86dfa523185dfa2e7693d1a588b7c79a65066218",
-                "reference": "86dfa523185dfa2e7693d1a588b7c79a65066218",
+                "url": "https://api.github.com/repos/spryker-feature/self-service-portal/zipball/fd03d4e8409c19099415c0caf3560fe979c115fc",
+                "reference": "fd03d4e8409c19099415c0caf3560fe979c115fc",
                 "shasum": ""
             },
             "require": {
@@ -15518,7 +15521,8 @@
             "support": {
                 "source": "https://github.com/spryker-feature/self-service-portal/tree/master"
             },
-            "time": "2026-11-30T15:41:01+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:56:19+00:00"
         },
         {
             "name": "spryker-feature/service-points",
@@ -16774,16 +16778,16 @@
         },
         {
             "name": "spryker-shop/cart-page",
-            "version": "3.63.0",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/cart-page.git",
-                "reference": "40a9cf0f0dd023402f9500e1b25f5ca7f4db2923"
+                "reference": "65bf95aedd328bcf42302431015abe12c49a61d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/cart-page/zipball/40a9cf0f0dd023402f9500e1b25f5ca7f4db2923",
-                "reference": "40a9cf0f0dd023402f9500e1b25f5ca7f4db2923",
+                "url": "https://api.github.com/repos/spryker-shop/cart-page/zipball/65bf95aedd328bcf42302431015abe12c49a61d2",
+                "reference": "65bf95aedd328bcf42302431015abe12c49a61d2",
                 "shasum": ""
             },
             "require": {
@@ -16793,7 +16797,7 @@
                 "spryker-shop/product-configurator-gateway-page-extension": "^0.1.0 || ^0.2.0 || ^1.0.0",
                 "spryker-shop/product-group-widget-extension": "^1.0.0",
                 "spryker-shop/shop-application": "^1.0.0",
-                "spryker-shop/shop-ui": "^1.74.0 || ^2.0.0",
+                "spryker-shop/shop-ui": "^2.11.0",
                 "spryker/application": "^3.0.0",
                 "spryker/availability-storage": "^1.0.0 || ^2.0.0",
                 "spryker/cart": "^5.9.0 || ^7.0.0",
@@ -16814,7 +16818,6 @@
                 "spryker-shop/gift-card-widget": "*",
                 "spryker-shop/multi-cart-widget": "*",
                 "spryker-shop/order-custom-reference-widget": "*",
-                "spryker-shop/product-measurement-unit-widget": "*",
                 "spryker-shop/product-option-widget": "*",
                 "spryker-shop/product-packaging-unit-widget": "*",
                 "spryker/code-sniffer": "*",
@@ -16829,15 +16832,15 @@
                 "spryker-shop/asset-widget": "If you want to use components from module AssetWidget",
                 "spryker-shop/availability-widget": "If you want to use components from module AvailabilityWidget",
                 "spryker-shop/configurable-bundle-widget": "Add the module if you want to use QuoteConfiguredBundleWidget.",
-                "spryker-shop/discount-widget": "If you want to use components from module DiscountWidget or DiscountSummaryWidgetPlugin",
+                "spryker-shop/discount-widget": "If you want to use components from module DiscountWidget",
                 "spryker-shop/gift-card-widget": "If you want to use components from module GiftCardWidget.",
-                "spryker-shop/multi-cart-widget": "If you want to use components from module MultiCartWidget or CartOperationsWidgetPlugin",
+                "spryker-shop/multi-cart-widget": "If you want to use components from module MultiCartWidget",
                 "spryker-shop/order-custom-reference-widget": "Add the module if you want to use order custom reference functionality",
                 "spryker-shop/payment-app-widget": "If you want to use ExpressCheckoutPaymentWidget.",
                 "spryker-shop/product-configuration-cart-widget": "Add the module if you want to use ProductConfigurationCartItemDisplayWidget or ProductConfigurationCartPageButtonWidget.",
                 "spryker-shop/product-measurement-unit-widget": "^0.7.2: If you want to use measurement-unit-item molecule from module ProductMeasurementUnitWidget",
-                "spryker-shop/product-option-widget": "If you want to use components from module ProductOptionWidget or CartItemProductOptionWidgetPlugin",
-                "spryker-shop/product-packaging-unit-widget": "If you want to use components from module ProductPackagingUnitWidget or CartProductPackagingUnitWidgetPlugin",
+                "spryker-shop/product-option-widget": "If you want to use components from module ProductOptionWidget",
+                "spryker-shop/product-packaging-unit-widget": "If you want to use components from module ProductPackagingUnitWidget",
                 "spryker-shop/sales-order-amendment-widget": "If you want to use CancelOrderAmendmentWidget or OrderAmendmentItemLinkWidget.",
                 "spryker-shop/traceable-event-widget": "^1.5.0: If you want cart changes reported to the traceable events, e.g. as CART_ITEMS_CHANGE.",
                 "spryker/container": "If you want to use the CartTwigPlugin",
@@ -16863,9 +16866,10 @@
             ],
             "description": "CartPage module",
             "support": {
-                "source": "https://github.com/spryker-shop/cart-page/tree/3.63.0"
+                "source": "https://github.com/spryker-shop/cart-page/tree/4.0.0"
             },
-            "time": "2026-11-20T15:49:47+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:04+00:00"
         },
         {
             "name": "spryker-shop/cart-page-extension",
@@ -20729,21 +20733,21 @@
         },
         {
             "name": "spryker-shop/persistent-cart-share-page",
-            "version": "1.3.0",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/persistent-cart-share-page.git",
-                "reference": "03ff0e205ea02715b3d79fe0d9d2514c33227f8d"
+                "reference": "f2c047b053386cb2c532b7ba3dc1709c9d20fc4f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/persistent-cart-share-page/zipball/03ff0e205ea02715b3d79fe0d9d2514c33227f8d",
-                "reference": "03ff0e205ea02715b3d79fe0d9d2514c33227f8d",
+                "url": "https://api.github.com/repos/spryker-shop/persistent-cart-share-page/zipball/f2c047b053386cb2c532b7ba3dc1709c9d20fc4f",
+                "reference": "f2c047b053386cb2c532b7ba3dc1709c9d20fc4f",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.4",
-                "spryker-shop/cart-page": "^3.0.0",
+                "php": ">=8.3",
+                "spryker-shop/cart-page": "^3.0.0 || ^4.0.0",
                 "spryker-shop/resource-share-page-extension": "^1.0.0",
                 "spryker-shop/shop-application": "^1.0.0",
                 "spryker/kernel": "^3.52.0",
@@ -20777,9 +20781,10 @@
             ],
             "description": "PersistentCartSharePage module",
             "support": {
-                "source": "https://github.com/spryker-shop/persistent-cart-share-page/tree/1.3.0"
+                "source": "https://github.com/spryker-shop/persistent-cart-share-page/tree/1.4.0"
             },
-            "time": "2022-03-22T12:23:05+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:04+00:00"
         },
         {
             "name": "spryker-shop/persistent-cart-share-widget",
@@ -21930,16 +21935,16 @@
         },
         {
             "name": "spryker-shop/product-measurement-unit-widget",
-            "version": "1.5.1",
+            "version": "1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/product-measurement-unit-widget.git",
-                "reference": "a250dfc1c6987abd132d9a0c9e0029acc03cf7c0"
+                "reference": "ac043b2852ec01822e047e7259d5fe5563a77b81"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/product-measurement-unit-widget/zipball/a250dfc1c6987abd132d9a0c9e0029acc03cf7c0",
-                "reference": "a250dfc1c6987abd132d9a0c9e0029acc03cf7c0",
+                "url": "https://api.github.com/repos/spryker-shop/product-measurement-unit-widget/zipball/ac043b2852ec01822e047e7259d5fe5563a77b81",
+                "reference": "ac043b2852ec01822e047e7259d5fe5563a77b81",
                 "shasum": ""
             },
             "require": {
@@ -21947,10 +21952,11 @@
                 "spryker-shop/availability-widget-extension": "^1.0.0",
                 "spryker-shop/shop-ui": "^1.13.0 || ^2.0.0",
                 "spryker/glossary-storage": "^1.0.0",
-                "spryker/kernel": "^3.30.0",
+                "spryker/kernel": "^3.52.0",
                 "spryker/locale": "^3.0.0 || ^4.0.0",
                 "spryker/product-measurement-unit-storage": "^1.1.0",
                 "spryker/product-quantity-storage": "^1.0.0 || ^3.0.0",
+                "spryker/symfony": "^3.0.0",
                 "spryker/twig": "^3.18.0",
                 "spryker/util-encoding": "^2.0.0",
                 "spryker/util-number": "^1.0.0"
@@ -21981,9 +21987,10 @@
             ],
             "description": "ProductMeasurementUnitWidget module",
             "support": {
-                "source": "https://github.com/spryker-shop/product-measurement-unit-widget/tree/1.5.1"
+                "source": "https://github.com/spryker-shop/product-measurement-unit-widget/tree/1.6.0"
             },
-            "time": "2026-10-26T09:11:27+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:05+00:00"
         },
         {
             "name": "spryker-shop/product-new-page",
@@ -22297,16 +22304,16 @@
         },
         {
             "name": "spryker-shop/product-relation-widget",
-            "version": "1.6.0",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/product-relation-widget.git",
-                "reference": "6bd334c1be7009ca92659b5efc69aa344325a0ed"
+                "reference": "7983f6e7c324119f617897ef8088656a122913f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/product-relation-widget/zipball/6bd334c1be7009ca92659b5efc69aa344325a0ed",
-                "reference": "6bd334c1be7009ca92659b5efc69aa344325a0ed",
+                "url": "https://api.github.com/repos/spryker-shop/product-relation-widget/zipball/7983f6e7c324119f617897ef8088656a122913f5",
+                "reference": "7983f6e7c324119f617897ef8088656a122913f5",
                 "shasum": ""
             },
             "require": {
@@ -22343,9 +22350,10 @@
             ],
             "description": "ProductRelationWidget module",
             "support": {
-                "source": "https://github.com/spryker-shop/product-relation-widget/tree/1.6.0"
+                "source": "https://github.com/spryker-shop/product-relation-widget/tree/1.7.0"
             },
-            "time": "2026-11-20T15:49:47+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:08+00:00"
         },
         {
             "name": "spryker-shop/product-replacement-for-widget",
@@ -22902,16 +22910,16 @@
         },
         {
             "name": "spryker-shop/quote-approval-widget",
-            "version": "1.7.0",
+            "version": "1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/quote-approval-widget.git",
-                "reference": "a5913d77dccbf0f8050b369c95d0fc00385d217f"
+                "reference": "1a3044a0565be85889381444645d83a8ec61f309"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/quote-approval-widget/zipball/a5913d77dccbf0f8050b369c95d0fc00385d217f",
-                "reference": "a5913d77dccbf0f8050b369c95d0fc00385d217f",
+                "url": "https://api.github.com/repos/spryker-shop/quote-approval-widget/zipball/1a3044a0565be85889381444645d83a8ec61f309",
+                "reference": "1a3044a0565be85889381444645d83a8ec61f309",
                 "shasum": ""
             },
             "require": {
@@ -22955,9 +22963,10 @@
             ],
             "description": "QuoteApprovalWidget module",
             "support": {
-                "source": "https://github.com/spryker-shop/quote-approval-widget/tree/1.7.0"
+                "source": "https://github.com/spryker-shop/quote-approval-widget/tree/1.7.1"
             },
-            "time": "2026-10-09T10:57:26+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:11+00:00"
         },
         {
             "name": "spryker-shop/quote-request-agent-page",
@@ -24916,23 +24925,26 @@
         },
         {
             "name": "spryker-shop/shop-ui",
-            "version": "2.10.2",
+            "version": "2.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/shop-ui.git",
-                "reference": "d2d7734dbe1811018f737e7c6eb6735d7f705731"
+                "reference": "353b3103794ff604d27f0e9826d5f9444f309fc2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/shop-ui/zipball/d2d7734dbe1811018f737e7c6eb6735d7f705731",
-                "reference": "d2d7734dbe1811018f737e7c6eb6735d7f705731",
+                "url": "https://api.github.com/repos/spryker-shop/shop-ui/zipball/353b3103794ff604d27f0e9826d5f9444f309fc2",
+                "reference": "353b3103794ff604d27f0e9826d5f9444f309fc2",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.3",
+                "spryker/container": "^1.1.0",
+                "spryker/event-dispatcher-extension": "^1.0.0",
                 "spryker/form-extension": "^1.0.0",
                 "spryker/kernel": "^3.83.0",
                 "spryker/locale": "^3.0.0 || ^4.0.0",
+                "spryker/log": "^3.0.0",
                 "spryker/store": "^1.19.0",
                 "spryker/symfony": "^3.0.0",
                 "spryker/transfer": "^3.25.0",
@@ -24947,7 +24959,7 @@
                 "spryker-shop/product-group-widget": "*",
                 "spryker-shop/traceable-event-widget": "*",
                 "spryker/code-sniffer": "*",
-                "spryker/container": "*",
+                "spryker/event-dispatcher": "*",
                 "spryker/testify": "*"
             },
             "suggest": {
@@ -24958,7 +24970,7 @@
                 "spryker-shop/newsletter-widget": "If you want to use components from module NewsletterWidget.",
                 "spryker-shop/product-group-widget": "If you want to use components from module ProductGroupColorWidget or ProductGroupWidget",
                 "spryker-shop/traceable-event-widget": "^1.5.0: If you want product cards and the tracking-details model to carry the product tracking details for the traceable events, and the product lists of the page reported as viewed (traceable-item-list-view-tracker molecule).",
-                "spryker/container": "If you want to use Twig Plugins"
+                "spryker/event-dispatcher": "If you want to wire the MemoizedIncludeEventDispatcherPlugin into the event dispatcher stack."
             },
             "type": "library",
             "extra": {
@@ -24977,10 +24989,10 @@
             ],
             "description": "ShopUi module",
             "support": {
-                "source": "https://github.com/spryker-shop/shop-ui/tree/2.10.2"
+                "source": "https://github.com/spryker-shop/shop-ui/tree/2.11.0"
             },
-            "time": "2026-12-02T12:04:48+00:00",
-            "published-time": "2026-12-02T12:08:54+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:18+00:00"
         },
         {
             "name": "spryker-shop/shopping-list-note-widget",
@@ -25149,16 +25161,16 @@
         },
         {
             "name": "spryker-shop/shopping-list-widget",
-            "version": "1.8.1",
+            "version": "1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/shopping-list-widget.git",
-                "reference": "3becd56baf2cfc79c6ac81debdcc55fb9e25b18d"
+                "reference": "39c374b3b7ebdf2fd00d287a96643ad6c7d065e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/shopping-list-widget/zipball/3becd56baf2cfc79c6ac81debdcc55fb9e25b18d",
-                "reference": "3becd56baf2cfc79c6ac81debdcc55fb9e25b18d",
+                "url": "https://api.github.com/repos/spryker-shop/shopping-list-widget/zipball/39c374b3b7ebdf2fd00d287a96643ad6c7d065e6",
+                "reference": "39c374b3b7ebdf2fd00d287a96643ad6c7d065e6",
                 "shasum": ""
             },
             "require": {
@@ -25204,9 +25216,10 @@
             ],
             "description": "ShoppingListWidget module",
             "support": {
-                "source": "https://github.com/spryker-shop/shopping-list-widget/tree/1.8.1"
+                "source": "https://github.com/spryker-shop/shopping-list-widget/tree/1.9.0"
             },
-            "time": "2026-09-29T16:09:01+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:15+00:00"
         },
         {
             "name": "spryker-shop/storage-router",
@@ -25443,16 +25456,16 @@
         },
         {
             "name": "spryker-shop/traceable-event-widget",
-            "version": "1.5.0",
+            "version": "1.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/traceable-event-widget.git",
-                "reference": "e626ec3aab605bad5e5c3e8e618c91f00096e0d1"
+                "reference": "d14d3f13e679dd17bc669c19d2f48a73b23d00d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/traceable-event-widget/zipball/e626ec3aab605bad5e5c3e8e618c91f00096e0d1",
-                "reference": "e626ec3aab605bad5e5c3e8e618c91f00096e0d1",
+                "url": "https://api.github.com/repos/spryker-shop/traceable-event-widget/zipball/d14d3f13e679dd17bc669c19d2f48a73b23d00d2",
+                "reference": "d14d3f13e679dd17bc669c19d2f48a73b23d00d2",
                 "shasum": ""
             },
             "require": {
@@ -25493,9 +25506,10 @@
             ],
             "description": "TraceableEventWidget module",
             "support": {
-                "source": "https://github.com/spryker-shop/traceable-event-widget/tree/1.5.0"
+                "source": "https://github.com/spryker-shop/traceable-event-widget/tree/1.5.1"
             },
-            "time": "2026-11-20T15:49:47+00:00"
+            "time": "2026-12-08T11:52:24+00:00",
+            "published-time": "2026-12-08T11:57:20+00:00"
         },
         {
             "name": "spryker-shop/url-page",
@@ -37796,16 +37810,16 @@
         },
         {
             "name": "spryker/configuration",
-            "version": "1.11.0",
+            "version": "1.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/configuration.git",
-                "reference": "ee1b6efbd8752f12cd788466c6b3870c736c02ad"
+                "reference": "1ec453b97c625e24c81c3fd68ec19665b46a383f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/configuration/zipball/ee1b6efbd8752f12cd788466c6b3870c736c02ad",
-                "reference": "ee1b6efbd8752f12cd788466c6b3870c736c02ad",
+                "url": "https://api.github.com/repos/spryker/configuration/zipball/1ec453b97c625e24c81c3fd68ec19665b46a383f",
+                "reference": "1ec453b97c625e24c81c3fd68ec19665b46a383f",
                 "shasum": ""
             },
             "require": {
@@ -37857,9 +37871,10 @@
             ],
             "description": "Configuration module",
             "support": {
-                "source": "https://github.com/spryker/configuration/tree/1.11.0"
+                "source": "https://github.com/spryker/configuration/tree/1.12.0"
             },
-            "time": "2026-12-01T08:52:39+00:00"
+            "time": "2026-12-09T10:06:50+00:00",
+            "published-time": "2026-12-09T10:12:35+00:00"
         },
         {
             "name": "spryker/configuration-extension",
@@ -94107,6 +94122,12 @@
             "alias_normalized": "202610.0"
         },
         {
+            "package": "spryker-feature/cart",
+            "version": "9999999-dev",
+            "alias": "202610.0",
+            "alias_normalized": "202610.0"
+        },
+        {
             "package": "spryker-feature/customer-experience-management",
             "version": "9999999-dev",
             "alias": "202610.0",
@@ -94134,6 +94155,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "spryker-feature/ai-commerce": 20,
+        "spryker-feature/cart": 20,
         "spryker-feature/customer-experience-management": 20,
         "spryker-feature/development-tools": 20,
         "spryker-feature/purchasing-control": 20,
