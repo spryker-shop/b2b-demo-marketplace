@@ -155,6 +155,11 @@ class SymfonySchedulerConfig extends SprykerSymfonySchedulerConfig
                 'schedule' => '* * * * *',
                 'priority' => 200,
             ],
+            'import-job-run' => [
+                'command' => $logger . '$PHP_BIN vendor/bin/console import:job:run',
+                'schedule' => '* * * * *',
+                'priority' => 200,
+            ],
         ];
 
         /* Message broker */
