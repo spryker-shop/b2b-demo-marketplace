@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "449b136c814e9030eb4d1e358217b5af",
+    "content-hash": "62c245cdaf649ccafafaa4679e9e7f2f",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10201,22 +10201,22 @@
         },
         {
             "name": "spryker-eco/punchout-gateway",
-            "version": "1.4.1",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/punchout-gateway.git",
-                "reference": "e9ba37f4cbe64ad39533fdd0969e076ae2a24ddb"
+                "reference": "fd3145ed3d8897c868c531155138cad729ef463e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/punchout-gateway/zipball/e9ba37f4cbe64ad39533fdd0969e076ae2a24ddb",
-                "reference": "e9ba37f4cbe64ad39533fdd0969e076ae2a24ddb",
+                "url": "https://api.github.com/repos/spryker-eco/punchout-gateway/zipball/fd3145ed3d8897c868c531155138cad729ef463e",
+                "reference": "fd3145ed3d8897c868c531155138cad729ef463e",
                 "shasum": ""
             },
             "require": {
                 "friendsofcxml/cxml-php": "^2.2.4",
                 "php": ">=8.3",
-                "spryker-shop/cart-page": "^3.58.0",
+                "spryker-shop/cart-page": "^3.58.0 || ^4.0.0",
                 "spryker-shop/customer-page": "^2.74.0",
                 "spryker/application": "^3.9.0",
                 "spryker/application-extension": "^1.1.0",
@@ -10269,9 +10269,10 @@
             "description": "PunchoutGateway module",
             "support": {
                 "issues": "https://github.com/spryker-eco/punchout-gateway/issues",
-                "source": "https://github.com/spryker-eco/punchout-gateway/tree/1.4.1"
+                "source": "https://github.com/spryker-eco/punchout-gateway/tree/1.5.0"
             },
-            "time": "2026-10-12T12:00:18+00:00"
+            "time": "2026-12-09T09:20:53+00:00",
+            "published-time": "2026-12-09T09:22:50+00:00"
         },
         {
             "name": "spryker-eco/stripe",
@@ -94036,12 +94037,6 @@
             "version": "9999999-dev",
             "alias": "202610.0",
             "alias_normalized": "202610.0"
-        },
-        {
-            "package": "spryker-shop/cart-page",
-            "version": "4.0.0.0",
-            "alias": "3.999.0",
-            "alias_normalized": "3.999.0.0"
         }
     ],
     "minimum-stability": "dev",
