@@ -20,7 +20,10 @@
             "operations": [
                 { "type": "remove_constant", "constant_name": "RULE_TYPE_DENY" },
                 { "type": "remove_method", "method_name": "addMerchantPortalInstallerRules" },
-                { "type": "remove_method", "method_name": "getInstallerRules" },
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "$installerRules = $this->addMerchantPortalInstallerRules($installerRules);"
+                },
                 { "type": "remove_array_entry", "key": "agent-merchant@spryker.com" },
                 { "type": "remove_constant", "constant_name": "MERCHANT_PORTAL_ACCESS_DENIED_URI" },
                 { "type": "remove_constant", "constant_name": "APPLICATION_MERCHANT_PORTAL" },
@@ -30,13 +33,21 @@
                     "pattern": "\\n            \\[\\n                'bundle' => 'captcha',\\n                'controller' => 'merchant-portal-challenge',\\n                'action' => 'index',\\n                'type' => AclConstants::ALLOW,\\n            \\],",
                     "replacement": "",
                     "flags": ""
+                },
+                {
+                    "type": "regex_replace",
+                    "pattern": "\\n            \\[\\n                'bundle' => '(?:multi-factor-auth-merchant-portal|security-merchant-portal-gui|agent-security-merchant-portal-gui|security-oauth-knpu)',\\n                'controller' => AclConstants::VALIDATOR_WILDCARD,\\n                'action' => AclConstants::VALIDATOR_WILDCARD,\\n                'type' => AclConstants::ALLOW,\\n            \\],",
+                    "replacement": "",
+                    "flags": ""
                 }
             ],
             "success_messages": [
                 "✓ AclConfig cleaned from marketplace-specific code",
                 "✓ Removed agent-merchant@spryker.com user",
+                "✓ Removed the Merchant Portal installer rules (the Discount Manager rules stay)",
                 "✓ Removed Merchant Portal access-denied URI override",
-                "✓ Removed the Merchant Portal CAPTCHA challenge endpoint rule"
+                "✓ Removed the Merchant Portal CAPTCHA challenge endpoint rule",
+                "✓ Removed the default rules of the removed Merchant Portal and SecurityOauthKnpu bundles"
             ]
         },
         "src/Pyz/Zed/Acl/AclDependencyProvider.php": {
@@ -152,6 +163,15 @@
                 { "type": "remove_plugin", "plugin_class": "MerchantProductCartReorderItemHydratorPlugin" }
             ],
             "success_messages": ["✓ CartReorderDependencyProvider cleaned from marketplace-specific plugins"]
+        },
+        "src/Pyz/Zed/CartsRestApi/CartReorder/CartReorderDependencyProvider.php": {
+            "operations": [
+                { "type": "remove_use", "class_name": "MerchantProductCartReorderItemHydratorPlugin" },
+                { "type": "remove_plugin", "plugin_class": "MerchantProductCartReorderItemHydratorPlugin" }
+            ],
+            "success_messages": [
+                "✓ CartsRestApi CartReorderDependencyProvider cleaned from marketplace-specific plugins"
+            ]
         },
         "src/Pyz/Zed/Category/CategoryDependencyProvider.php": {
             "operations": [
@@ -487,13 +507,18 @@
                 { "type": "remove_use", "class_name": "MerchantProfileMerchantPostCreatePlugin" },
                 { "type": "remove_use", "class_name": "MerchantProfileMerchantPostUpdatePlugin" },
                 { "type": "remove_use", "class_name": "MerchantProfileMerchantBulkExpanderPlugin" },
+                { "type": "remove_use", "class_name": "SyncMerchantUsersStatusMerchantPostUpdatePlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantAclEntitiesMerchantPostCreatePlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantCategoryMerchantBulkExpanderPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantPostCreatePlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantPostUpdatePlugin" },
-                { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantBulkExpanderPlugin" }
+                { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantBulkExpanderPlugin" },
+                { "type": "remove_method", "method_name": "getMerchantPostUpdatePlugins" }
             ],
-            "success_messages": ["✓ MerchantDependencyProvider cleaned from marketplace-specific plugins"]
+            "success_messages": [
+                "✓ MerchantDependencyProvider cleaned from marketplace-specific plugins",
+                "✓ Removed getMerchantPostUpdatePlugins method (merchant user status sync)"
+            ]
         },
         "src/Pyz/Zed/MerchantGui/MerchantGuiDependencyProvider.php": {
             "operations": [
@@ -1099,6 +1124,8 @@
                     "type": "remove_plugin",
                     "plugin_class": "MerchantSalesReturnCreateFormWidgetCacheKeyGeneratorStrategyPlugin"
                 },
+                { "type": "remove_use", "class_name": "SoldByMerchantWidgetCacheKeyGeneratorStrategyPlugin" },
+                { "type": "remove_plugin", "plugin_class": "SoldByMerchantWidgetCacheKeyGeneratorStrategyPlugin" },
                 { "type": "remove_use", "class_name": "OauthKnpuApplicationPlugin" },
                 { "type": "remove_use", "class_name": "OauthAuthenticationLinksWidget" },
                 { "type": "remove_plugin", "plugin_class": "OauthAuthenticationLinksWidget" },
@@ -1169,6 +1196,12 @@
             ],
             "success_messages": [
                 "✓ Client SymfonyMessengerConfig cleaned from marketplace-specific queue configurations"
+            ]
+        },
+        "src/Pyz/Client/SymfonyScheduler/SymfonySchedulerConfig.php": {
+            "operations": [{ "type": "remove_array_entry", "key": "data-import-merchant-import" }],
+            "success_messages": [
+                "✓ Removed the data-import-merchant-import scheduler job (its console command is uninstalled)"
             ]
         },
         "src/Pyz/Client/Search/SearchDependencyProvider.php": {
@@ -1308,12 +1341,6 @@
                 },
                 { "type": "remove_line_containing", "pattern": "$merchantPortalPort = " },
                 { "type": "remove_line_containing", "pattern": "// >>> Security Blocker MerchantPortal" },
-                {
-                    "type": "regex_replace",
-                    "pattern": "\\n    \\[\\n        'bundle' => '(?:multi-factor-auth-merchant-portal|security-merchant-portal-gui|agent-security-merchant-portal-gui)',\\n        'controller' => '\\*',\\n        'action' => '\\*',\\n        'type' => 'allow',\\n    \\],",
-                    "replacement": "",
-                    "flags": ""
-                },
                 { "type": "remove_array_value", "array_value": "MarketplacePayment01" },
                 {
                     "type": "replace_string",
@@ -1323,7 +1350,7 @@
             ],
             "success_messages": [
                 "✓ Removed merchant portal configuration from config_default.php",
-                "✓ Removed Merchant Portal ACL whitelist rules, audit logger and media filesystem from config_default.php",
+                "✓ Removed Merchant Portal audit logger and media filesystem from config_default.php",
                 "✓ Removed MarketplacePayment01 from ACTIVE_PROCESSES in config_default.php",
                 "✓ Replaced StripeManualMarketplace01 with StripeManual01"
             ]
@@ -1341,9 +1368,18 @@
                     "pattern": "// -+\\n// -+ MERCHANT PORTAL -+\\n// -+\\n\\n?",
                     "replacement": "",
                     "flags": ""
+                },
+                {
+                    "type": "regex_replace",
+                    "pattern": "if \\(!getenv\\('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET'\\)\\) \\{\\n.*?\\n\\}\\n\\n",
+                    "replacement": "",
+                    "flags": "DOTALL"
                 }
             ],
-            "success_messages": ["✓ Removed merchant portal configuration from config_default-docker.dev.php"]
+            "success_messages": [
+                "✓ Removed merchant portal configuration from config_default-docker.dev.php",
+                "✓ Removed the Merchant Portal file import filesystems from config_default-docker.dev.php"
+            ]
         },
         "config/Shared/config_default-ci.php": {
             "operations": [
@@ -1364,8 +1400,14 @@
             "success_messages": ["✓ Removed merchant portal configuration from config_default-ci.php"]
         },
         "config/Shared/config_default-docker.ci.php": {
-            "operations": [{ "type": "remove_line_containing", "pattern": "'merchant-portal-media' =>" }],
-            "success_messages": ["✓ Removed merchant-portal-media filesystem from config_default-docker.ci.php"]
+            "operations": [
+                { "type": "remove_line_containing", "pattern": "'merchant-portal-media' =>" },
+                { "type": "remove_filesystem_config", "filesystem_name": "merchant-product-data-import-files" },
+                { "type": "remove_filesystem_config", "filesystem_name": "merchant-product-offer-data-import-files" }
+            ],
+            "success_messages": [
+                "✓ Removed merchant-portal-media and the Merchant Portal file import filesystems from config_default-docker.ci.php"
+            ]
         },
         "config/Shared/config_default-docker.ci.cypress.php": {
             "operations": [
@@ -1417,6 +1459,32 @@
                 }
             ],
             "success_messages": ["✓ Removed acl-entity:synchronize section from config/install/production.yml"]
+        },
+        "config/install/EU/production.dynamic-store-off.yml": {
+            "operations": [
+                {
+                    "type": "regex_replace",
+                    "pattern": "^    acl:\\n(?:[ ]{8,}.*\\n)+\\n?",
+                    "replacement": "",
+                    "flags": "MULTILINE"
+                }
+            ],
+            "success_messages": [
+                "✓ Removed acl-entity:synchronize section from config/install/EU/production.dynamic-store-off.yml"
+            ]
+        },
+        "config/install/US/production.dynamic-store-off.yml": {
+            "operations": [
+                {
+                    "type": "regex_replace",
+                    "pattern": "^    acl:\\n(?:[ ]{8,}.*\\n)+\\n?",
+                    "replacement": "",
+                    "flags": "MULTILINE"
+                }
+            ],
+            "success_messages": [
+                "✓ Removed acl-entity:synchronize section from config/install/US/production.dynamic-store-off.yml"
+            ]
         },
         "src/Pyz/Yves/ShopUi/Theme/default/components/molecules/product-item/product-item.twig": {
             "operations": [
@@ -1534,7 +1602,22 @@
         "config/MerchantPortal:MerchantPortal application config",
         "config/Zed/oms/MarketplaceSubprocess:Marketplace OMS subprocesses",
         "src/Pyz/Zed/OauthBackendApi:OauthBackendApi (SecurityOauthKnpu identity provider plugins only)",
-        "tests/PyzTest/Glue/Auth/StorefrontApi:Auth Storefront API identity provider tests"
+        "tests/PyzTest/Glue/Auth/StorefrontApi:Auth Storefront API identity provider tests",
+        "src/Orm/Zed/DataImportMerchant:DataImportMerchant ORM classes",
+        "src/Orm/Zed/MerchantCategory:MerchantCategory ORM classes",
+        "src/Orm/Zed/MerchantCommission:MerchantCommission ORM classes",
+        "src/Orm/Zed/MerchantOpeningHours:MerchantOpeningHours ORM classes",
+        "src/Orm/Zed/MerchantOpeningHoursStorage:MerchantOpeningHoursStorage ORM classes",
+        "src/Orm/Zed/MerchantProductOption:MerchantProductOption ORM classes",
+        "src/Orm/Zed/MerchantSalesOrder:MerchantSalesOrder ORM classes",
+        "src/Orm/Zed/SalesMerchantCommission:SalesMerchantCommission ORM classes",
+        "src/Orm/Zed/SecurityOauthKnpu:SecurityOauthKnpu ORM classes",
+        "src/Orm/Zed/WeekdaySchedule:WeekdaySchedule ORM classes",
+        "config/Zed/StateMachine/Merchant:Merchant state machine (Marketplace Order Management)",
+        "tests/cypress-boilerplate/cypress/e2e/merchant-portal:Merchant Portal Cypress boilerplate specs",
+        "tests/cypress-boilerplate/cypress/fixtures/merchant-portal:Merchant Portal Cypress boilerplate fixtures",
+        "tests/cypress-boilerplate/cypress/support/page-objects/merchant-portal:Merchant Portal Cypress boilerplate page objects",
+        "tests/cypress-boilerplate/cypress/support/types/merchant-portal:Merchant Portal Cypress boilerplate types"
     ],
     "files_to_remove": [
         "config/Zed/navigation-main-merchant-portal.xml:Merchant Portal main navigation",
@@ -1553,7 +1636,9 @@
         "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/AbstractIdentityProviderApiHelper.php:AbstractIdentityProviderApiHelper",
         "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/IdentityProviderBackendApiHelper.php:IdentityProviderBackendApiHelper",
         "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/KnpuClientRegistryHelper.php:KnpuClientRegistryHelper",
-        "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/SwappableKnpuClientRegistry.php:SwappableKnpuClientRegistry"
+        "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/SwappableKnpuClientRegistry.php:SwappableKnpuClientRegistry",
+        "data/import/common/marketplace_import_config_EU.yml:Marketplace import configuration (EU)",
+        "data/import/common/marketplace_import_config_US.yml:Marketplace import configuration (US)"
     ],
     "xml_files": {
         "config/Zed/navigation.xml": {
@@ -1652,12 +1737,13 @@
         },
         "tests/PyzTest/Zed/Acl/Communication/AclConfigTest.php": {
             "operations": [
+                { "type": "remove_method", "method_name": "testGetRulesIncludesTheMerchantPortalDefaultRule" },
                 {
                     "type": "remove_method",
                     "method_name": "testGetRulesAllowsTheMerchantPortalCaptchaChallengeEndpoint"
                 }
             ],
-            "success_messages": ["✓ Removed the Merchant Portal CAPTCHA challenge endpoint rule test"]
+            "success_messages": ["✓ Removed the Merchant Portal default rule and CAPTCHA challenge endpoint rule tests"]
         },
         "tests/PyzTest/Zed/Security/Communication/CaptchaChallengeEndpointAccessTest.php": {
             "operations": [
@@ -1858,9 +1944,29 @@
                     "type": "replace_string",
                     "old_value": "(`Spryker\\Yves\\DummyMarketplacePayment`)",
                     "new_value": "(`Pyz\\Yves\\DummyPayment`)"
+                },
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "- **Merchant Portal:** Example tests for order management."
+                },
+                {
+                    "type": "replace_string",
+                    "old_value": "rather than demodata. It sits in `shared/` because specs across Glue, Backoffice and\n  Merchant Portal all place their setup order the same way.",
+                    "new_value": "rather than demodata. It sits in `shared/` because the Glue and Backoffice specs\n  place their setup order the same way."
                 }
             ],
-            "success_messages": ["✓ Updated cypress-boilerplate README payment module reference"]
+            "success_messages": [
+                "✓ Updated cypress-boilerplate README payment module reference",
+                "✓ Removed the Merchant Portal examples from the cypress-boilerplate README"
+            ]
+        },
+        "tests/cypress-boilerplate/.envs/.env.ci": {
+            "operations": [{ "type": "remove_line_containing", "pattern": "MP_URL=" }],
+            "success_messages": ["✓ Removed MP_URL from the cypress-boilerplate .env.ci"]
+        },
+        "tests/cypress-boilerplate/.envs/.env.local": {
+            "operations": [{ "type": "remove_line_containing", "pattern": "MP_URL=" }],
+            "success_messages": ["✓ Removed MP_URL from the cypress-boilerplate .env.local"]
         }
     },
     "payment_config_updates": {
@@ -2014,71 +2120,6 @@
                 }
             ],
             "success_messages": ["✓ Re-added DummyPaymentCheckoutPreConditionPlugin to CheckoutDependencyProvider"]
-        },
-        "src/Pyz/Yves/CheckoutPage/Theme/default/views/payment/payment.twig": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "                    {% block contentItem %}\n                        {% embed molecule('form') with {",
-                    "new_value": "                    {% block contentItem %}\n                        {% if embed.form.paymentSelection[key].vars.value == 'dummyPaymentInvoice' %}\n                            {% include atom('icon') with {\n                                modifiers: ['invoice-logo', 'payment-logo'],\n                                data: {\n                                    name: 'dummyPaymentInvoice.icon' | trans,\n                                },\n                            } only %}\n                        {% endif %}\n\n                        {% embed molecule('form') with {"
-                }
-            ],
-            "success_messages": ["✓ Re-added dummyPaymentInvoice icon block to payment.twig"]
-        },
-        "data/import/common/common/payment_method.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,Invoice,DummyMarketplacePayment,Dummy Marketplace Payment,1",
-                    "new_value": "dummyPaymentInvoice,Invoice,DummyPayment,Dummy Payment,1\ndummyPaymentCreditCard,Credit Card,DummyPayment,Dummy Payment,1\ndummyMarketplacePaymentInvoice,Invoice,DummyMarketplacePayment,Dummy Marketplace Payment,1"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to payment_method.csv"]
-        },
-        "data/import/common/DE/payment_method_store.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,DE",
-                    "new_value": "dummyPaymentInvoice,DE\ndummyPaymentCreditCard,DE\ndummyMarketplacePaymentInvoice,DE"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to DE payment_method_store.csv"]
-        },
-        "data/import/common/AT/payment_method_store.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,AT",
-                    "new_value": "dummyPaymentInvoice,AT\ndummyPaymentCreditCard,AT\ndummyMarketplacePaymentInvoice,AT"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to AT payment_method_store.csv"]
-        },
-        "data/import/common/US/payment_method_store.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,US",
-                    "new_value": "dummyPaymentInvoice,US\ndummyPaymentCreditCard,US\ndummyMarketplacePaymentInvoice,US"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to US payment_method_store.csv"]
-        },
-        "data/import/common/common/glossary.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "DummyMarketplacePaymentInvoice,Marketplace Invoice,en_US",
-                    "new_value": "DummyPaymentCreditCard,Credit Card,en_US\nDummyPaymentCreditCard,Kreditkarte,de_DE\npayment.dummy-payment.credit-card,Pay with the following credit card:,en_US\npayment.dummy-payment.credit-card,Mit der folgenden Kreditkarte bezahlen:,de_DE\ndummyPaymentCreditCard.card_type,Card Type,en_US\ndummyPaymentCreditCard.card_type,Kartentyp,de_DE\ndummyPaymentCreditCard.card_number,Card Number,en_US\ndummyPaymentCreditCard.card_number,Nummer,de_DE\ndummyPaymentCreditCard.name_on_card,Name on the Card,en_US\ndummyPaymentCreditCard.name_on_card,Name auf der Karte,de_DE\ndummyPaymentCreditCard.card_expires,Expiry Date,en_US\ndummyPaymentCreditCard.card_expires,Gültig bis,de_DE\ndummyPaymentCreditCard.card_security_code,CVC,en_US\ndummyPaymentCreditCard.card_security_code,CVC,de_DE\nDummyPaymentInvoice,Invoice,en_US\nDummyPaymentInvoice,Auf Rechnung,de_DE\ndummyPaymentInvoice.invoice,Pay with invoice:,en_US\ndummyPaymentInvoice.invoice,Auf Rechnung bezahlen:,de_DE\ndummyPaymentInvoice.date_of_birth,Date of Birth,en_US\ndummyPaymentInvoice.date_of_birth,Geburtsdatum,de_DE\ndummyPaymentInvoice.icon,invoice-logo,en_US\ndummyPaymentInvoice.icon,rechnung-logo,de_DE\nDummyMarketplacePaymentInvoice,Marketplace Invoice,en_US"
-                },
-                {
-                    "type": "replace_string",
-                    "old_value": "checkout.order.duplicate,Order with given reference {{reference}} already exists,en_US",
-                    "new_value": "checkout.payment.provider.DummyPayment,Dummy Payment,en_US\ncheckout.payment.provider.DummyPayment,Beispiel-Zahlungsart,de_DE\ncheckout.order.duplicate,Order with given reference {{reference}} already exists,en_US"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment glossary keys to glossary.csv"]
         }
     }
 }

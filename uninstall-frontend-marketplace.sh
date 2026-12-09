@@ -2,11 +2,12 @@
 
 # Script to uninstall marketplace-specific frontend files from B2B Marketplace
 #
-# The Merchant Portal build tooling now ships inside spryker/zed-ui rather than living in the
-# project, so this script only has to undo what the project itself still declares: the npm scripts
-# that drive the mp-zed-ui workspace. Everything else — the Angular toolchain, the lint and
-# TypeScript configurations, the builder itself — disappears with the module when
-# uninstall-marketplace-modules.sh removes it via composer.
+# The Merchant Portal build tooling (the Angular toolchain, its lint and TypeScript configurations,
+# the builder itself) ships inside spryker/zed-ui as the mp-zed-ui npm workspace. B2B mode keeps
+# spryker/zed-ui installed because spryker/captcha requires it, so this script only edits
+# package.json: it removes the npm scripts that drive the workspace and excludes the workspace from
+# the npm workspaces, as B2B Demo Shop does. package-lock.json stays as it is: "npm ci" accepts its
+# extra entries, and the next "npm install" drops them.
 
 set -e
 
@@ -20,9 +21,12 @@ if [ -f "package.json" ]; then
     cat > /tmp/cleanup_package_json.py << 'PYTHON_SCRIPT'
 import json
 
+# B2B Demo Shop declares the same exclusion.
+MERCHANT_PORTAL_WORKSPACE_EXCLUSION = '!vendor/spryker/zed-ui'
+
 
 def cleanup_package_json(file_path):
-    """Remove Merchant Portal scripts from package.json"""
+    """Remove Merchant Portal scripts from package.json and exclude the Merchant Portal workspace"""
     with open(file_path, 'r') as f:
         package_data = json.load(f)
 
@@ -33,10 +37,9 @@ def cleanup_package_json(file_path):
             del package_data['scripts'][script]
             scripts_removed += 1
 
-        # Also strip the Merchant Portal steps from postinstall. The project owned that tooling
-        # before ("mp:update:paths"); it now delegates to the mp-zed-ui workspace shipped by
-        # spryker/zed-ui, which uninstall-marketplace-modules.sh removes right after this script.
-        # Leaving those steps behind makes every later "npm ci" fail on a workspace that is gone.
+        # Also strip the Merchant Portal steps from postinstall: "mp:update:paths" and the steps that
+        # run in the mp-zed-ui workspace. The workspace is excluded below, so leaving those steps
+        # behind makes every later "npm ci" fail on a workspace that is not part of the project.
         # The remaining steps (update:config for the Zed and Yves builders) must stay: they
         # generate the tsconfig files the Zed and Yves builds read.
         postinstall_markers = ('mp:update:paths', 'mp-zed-ui')
@@ -50,11 +53,23 @@ def cleanup_package_json(file_path):
                 del package_data['scripts']['postinstall']
             scripts_removed += 1
 
+    # spryker/zed-ui stays installed, so the "vendor/spryker/*" workspace glob would still make its
+    # mp-zed-ui workspace part of every "npm ci" (about 670 packages of Merchant Portal tooling).
+    workspaces = package_data.get('workspaces')
+    workspace_excluded = False
+    if isinstance(workspaces, list) and MERCHANT_PORTAL_WORKSPACE_EXCLUSION not in workspaces:
+        workspaces.append(MERCHANT_PORTAL_WORKSPACE_EXCLUSION)
+        workspace_excluded = True
+
     with open(file_path, 'w') as f:
         json.dump(package_data, f, indent=4)
         f.write('\n')
 
     print(f"  ✓ Removed {scripts_removed} Merchant Portal scripts")
+    if workspace_excluded:
+        print(f"  ✓ Excluded the Merchant Portal workspace from the npm workspaces ({MERCHANT_PORTAL_WORKSPACE_EXCLUSION})")
+    elif not isinstance(workspaces, list):
+        print("  ⚠ package.json has no workspaces list; the Merchant Portal workspace is not excluded")
 
 
 if __name__ == '__main__':
