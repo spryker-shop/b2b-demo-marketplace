@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "168a1fa16f7c5a8f2f01b82a7cc79727",
+    "content-hash": "4d9f1006344cf8effd84c3e46485e8af",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -2232,28 +2232,25 @@
         },
         {
             "name": "doctrine/lexer",
-            "version": "2.1.1",
+            "version": "3.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/lexer.git",
-                "reference": "861c870e8b75f7c8f69c146c7f89cc1c0f1b49b6"
+                "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/lexer/zipball/861c870e8b75f7c8f69c146c7f89cc1c0f1b49b6",
-                "reference": "861c870e8b75f7c8f69c146c7f89cc1c0f1b49b6",
+                "url": "https://api.github.com/repos/doctrine/lexer/zipball/71d305eaa6480d3d3460c7d053d1da7749fa9cca",
+                "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca",
                 "shasum": ""
             },
             "require": {
-                "doctrine/deprecations": "^1.0",
-                "php": "^7.1 || ^8.0"
+                "php": "^8.1"
             },
             "require-dev": {
-                "doctrine/coding-standard": "^9 || ^12",
-                "phpstan/phpstan": "^1.3",
-                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.6",
-                "psalm/plugin-phpunit": "^0.18.3",
-                "vimeo/psalm": "^4.11 || ^5.21"
+                "doctrine/coding-standard": "^14",
+                "phpstan/phpstan": "^2",
+                "phpunit/phpunit": "^10.5.58 || ^12.5.4"
             },
             "type": "library",
             "autoload": {
@@ -2290,7 +2287,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/lexer/issues",
-                "source": "https://github.com/doctrine/lexer/tree/2.1.1"
+                "source": "https://github.com/doctrine/lexer/tree/3.0.3"
             },
             "funding": [
                 {
@@ -2306,8 +2303,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-02-05T11:35:39+00:00",
-            "published-time": "2024-02-05T11:57:39+00:00"
+            "time": "2026-10-01T06:59:29+00:00",
+            "published-time": "2026-10-01T07:01:28+00:00"
         },
         {
             "name": "dragonmantank/cron-expression",
@@ -2375,26 +2372,26 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "3.2.6",
+            "version": "4.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7"
+                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7",
-                "reference": "e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/9bef884e12278a7b89b64adbfb9379c021d3c102",
+                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
                 "shasum": ""
             },
             "require": {
-                "doctrine/lexer": "^1.2|^2",
-                "php": ">=7.2",
-                "symfony/polyfill-intl-idn": "^1.15"
+                "doctrine/lexer": "^3.0.3",
+                "php": ">=8.1",
+                "symfony/polyfill-intl-idn": "^1.43"
             },
             "require-dev": {
-                "phpunit/phpunit": "^8.5.8|^9.3.3",
-                "vimeo/psalm": "^4"
+                "phpunit/phpunit": "^10.5.67",
+                "vimeo/psalm": "^5.26.1"
             },
             "suggest": {
                 "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
@@ -2402,7 +2399,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "3.0.x-dev"
+                    "dev-master": "4.0.x-dev"
                 }
             },
             "autoload": {
@@ -2430,7 +2427,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/3.2.6"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.5"
             },
             "funding": [
                 {
@@ -2438,8 +2435,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-06-01T07:04:22+00:00",
-            "published-time": "2023-06-01T07:06:03+00:00"
+            "time": "2026-11-22T16:52:20+00:00",
+            "published-time": "2026-11-22T22:05:57+00:00"
         },
         {
             "name": "elasticsearch/elasticsearch",
@@ -4576,39 +4573,38 @@
         },
         {
             "name": "lcobucci/jwt",
-            "version": "4.3.0",
+            "version": "5.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lcobucci/jwt.git",
-                "reference": "4d7de2fe0d51a96418c0d04004986e410e87f6b4"
+                "reference": "5e82acfd2b5944dd9a43c59690fb3dc3563d1c87"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/4d7de2fe0d51a96418c0d04004986e410e87f6b4",
-                "reference": "4d7de2fe0d51a96418c0d04004986e410e87f6b4",
+                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/5e82acfd2b5944dd9a43c59690fb3dc3563d1c87",
+                "reference": "5e82acfd2b5944dd9a43c59690fb3dc3563d1c87",
                 "shasum": ""
             },
             "require": {
-                "ext-hash": "*",
-                "ext-json": "*",
-                "ext-mbstring": "*",
                 "ext-openssl": "*",
                 "ext-sodium": "*",
-                "lcobucci/clock": "^2.0 || ^3.0",
-                "php": "^7.4 || ^8.0"
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+                "psr/clock": "^1.0"
             },
             "require-dev": {
-                "infection/infection": "^0.21",
-                "lcobucci/coding-standard": "^6.0",
-                "mikey179/vfsstream": "^1.6.7",
+                "infection/infection": "^0.29",
+                "lcobucci/clock": "^3.2",
+                "lcobucci/coding-standard": "^11.0",
                 "phpbench/phpbench": "^1.2",
-                "phpstan/extension-installer": "^1.0",
-                "phpstan/phpstan": "^1.4",
-                "phpstan/phpstan-deprecation-rules": "^1.0",
-                "phpstan/phpstan-phpunit": "^1.0",
-                "phpstan/phpstan-strict-rules": "^1.0",
-                "phpunit/php-invoker": "^3.1",
-                "phpunit/phpunit": "^9.5"
+                "phpstan/extension-installer": "^1.2",
+                "phpstan/phpstan": "^1.10.7",
+                "phpstan/phpstan-deprecation-rules": "^1.1.3",
+                "phpstan/phpstan-phpunit": "^1.3.10",
+                "phpstan/phpstan-strict-rules": "^1.5.0",
+                "phpunit/phpunit": "^11.1"
+            },
+            "suggest": {
+                "lcobucci/clock": ">= 3.2"
             },
             "type": "library",
             "autoload": {
@@ -4634,7 +4630,7 @@
             ],
             "support": {
                 "issues": "https://github.com/lcobucci/jwt/issues",
-                "source": "https://github.com/lcobucci/jwt/tree/4.3.0"
+                "source": "https://github.com/lcobucci/jwt/tree/5.6.2"
             },
             "funding": [
                 {
@@ -4646,8 +4642,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2023-01-02T13:28:00+00:00",
-            "published-time": "2023-01-02T19:03:31+00:00"
+            "time": "2026-11-19T17:12:02+00:00",
+            "published-time": "2026-11-19T19:43:04+00:00"
         },
         {
             "name": "league/csv",
@@ -7523,26 +7519,27 @@
         },
         {
             "name": "predis/predis",
-            "version": "v2.4.1",
+            "version": "v3.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "07105e050622ed80bd60808367ced9e379f31530"
+                "reference": "874b4e62982c541ffeea4dc7227a8965e695462d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/07105e050622ed80bd60808367ced9e379f31530",
-                "reference": "07105e050622ed80bd60808367ced9e379f31530",
+                "url": "https://api.github.com/repos/predis/predis/zipball/874b4e62982c541ffeea4dc7227a8965e695462d",
+                "reference": "874b4e62982c541ffeea4dc7227a8965e695462d",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.2 || ^8.0"
+                "php": "^7.2 || ^8.0",
+                "psr/http-message": "^1.0|^2.0"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.3",
                 "phpstan/phpstan": "^1.9",
                 "phpunit/phpcov": "^6.0 || ^8.0",
-                "phpunit/phpunit": "^8.0 || ^9.4"
+                "phpunit/phpunit": "^8.0 || ^9.6"
             },
             "suggest": {
                 "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
@@ -7573,7 +7570,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v2.4.1"
+                "source": "https://github.com/predis/predis/tree/v3.8.0"
             },
             "funding": [
                 {
@@ -7581,8 +7578,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-11-12T18:00:11+00:00",
-            "published-time": "2025-11-12T18:01:06+00:00"
+            "time": "2026-11-23T20:38:59+00:00",
+            "published-time": "2026-11-23T20:39:42+00:00"
         },
         {
             "name": "propel/propel",
@@ -10562,7 +10559,7 @@
         },
         {
             "name": "spryker-feature/mailing-notifications",
-            "version": "202610.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/mailing-notifications.git",
@@ -10582,6 +10579,7 @@
                 "spryker/newsletter": "^4.7.0",
                 "spryker/symfony-mailer": "^1.6.0"
             },
+            "default-branch": true,
             "type": "metapackage",
             "extra": {
                 "branch-alias": {
@@ -10594,9 +10592,10 @@
             ],
             "description": "Mailing & Notifications [feature]",
             "support": {
-                "source": "https://github.com/spryker-feature/mailing-notifications/tree/202610.0"
+                "source": "https://github.com/spryker-feature/mailing-notifications/tree/master"
             },
-            "time": "2026-10-27T16:35:07+00:00"
+            "time": "2026-10-27T16:35:07+00:00",
+            "published-time": "2026-10-27T16:35:20+00:00"
         },
         {
             "name": "spryker-feature/marketplace-agent-assist",
@@ -40619,21 +40618,21 @@
         },
         {
             "name": "spryker/egulias",
-            "version": "1.1.1",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/egulias.git",
-                "reference": "4b9ce41e72b56f7c422bf03ada2d00521d15e569"
+                "reference": "50d0bde6c66e0c08e89c04fb1af4da0bd5715c1a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/egulias/zipball/4b9ce41e72b56f7c422bf03ada2d00521d15e569",
-                "reference": "4b9ce41e72b56f7c422bf03ada2d00521d15e569",
+                "url": "https://api.github.com/repos/spryker/egulias/zipball/50d0bde6c66e0c08e89c04fb1af4da0bd5715c1a",
+                "reference": "50d0bde6c66e0c08e89c04fb1af4da0bd5715c1a",
                 "shasum": ""
             },
             "require": {
-                "egulias/email-validator": "^2.1.22 || ^3.1.1",
-                "php": ">=7.3"
+                "egulias/email-validator": "^2.1.22 || ^3.1.1 || ^4.0.5",
+                "php": ">=8.3"
             },
             "type": "library",
             "extra": {
@@ -40647,10 +40646,10 @@
             ],
             "description": "Egulias module",
             "support": {
-                "source": "https://github.com/spryker/egulias/tree/1.1.1"
+                "source": "https://github.com/spryker/egulias/tree/1.2.0"
             },
-            "time": "2021-08-30T13:35:56+00:00",
-            "published-time": "2021-09-09T09:44:37+00:00"
+            "time": "2026-12-08T17:32:46+00:00",
+            "published-time": "2026-12-08T17:38:36+00:00"
         },
         {
             "name": "spryker/elastica",
@@ -50887,16 +50886,16 @@
         },
         {
             "name": "spryker/oauth",
-            "version": "2.19.0",
+            "version": "2.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth.git",
-                "reference": "8487b3df7dbfd8d8f0b656f64e07c24b1202cc02"
+                "reference": "39343ff70230e51c0aa6f64ca2a0e8416daaa0d4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth/zipball/8487b3df7dbfd8d8f0b656f64e07c24b1202cc02",
-                "reference": "8487b3df7dbfd8d8f0b656f64e07c24b1202cc02",
+                "url": "https://api.github.com/repos/spryker/oauth/zipball/39343ff70230e51c0aa6f64ca2a0e8416daaa0d4",
+                "reference": "39343ff70230e51c0aa6f64ca2a0e8416daaa0d4",
                 "shasum": ""
             },
             "require": {
@@ -50912,6 +50911,9 @@
                 "spryker/transfer": "^3.27.0",
                 "spryker/util-encoding": "^2.0.0",
                 "spryker/zed-request": "^3.0.0"
+            },
+            "conflict": {
+                "lcobucci/clock": "<2.3.0"
             },
             "require-dev": {
                 "spryker/auth-rest-api": "*",
@@ -50945,9 +50947,10 @@
             ],
             "description": "Oauth module",
             "support": {
-                "source": "https://github.com/spryker/oauth/tree/2.19.0"
+                "source": "https://github.com/spryker/oauth/tree/2.20.0"
             },
-            "time": "2026-12-08T16:55:28+00:00"
+            "time": "2026-12-09T11:07:51+00:00",
+            "published-time": "2026-12-09T11:12:42+00:00"
         },
         {
             "name": "spryker/oauth-agent-connector",
@@ -51608,21 +51611,21 @@
         },
         {
             "name": "spryker/oauth-dummy",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-dummy.git",
-                "reference": "f1d11b1c748060362a12c2893b88cc96479914c5"
+                "reference": "8c6056a1b5e9e80e2bbeabd383b6880d6f25554b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-dummy/zipball/f1d11b1c748060362a12c2893b88cc96479914c5",
-                "reference": "f1d11b1c748060362a12c2893b88cc96479914c5",
+                "url": "https://api.github.com/repos/spryker/oauth-dummy/zipball/8c6056a1b5e9e80e2bbeabd383b6880d6f25554b",
+                "reference": "8c6056a1b5e9e80e2bbeabd383b6880d6f25554b",
                 "shasum": ""
             },
             "require": {
-                "lcobucci/jwt": "^4.0.0",
-                "php": ">=8.0",
+                "lcobucci/jwt": "^4.0.0 || ^5.6.2",
+                "php": ">=8.3",
                 "spryker/kernel": "^3.30.0",
                 "spryker/oauth-client-extension": "^1.0.0",
                 "spryker/transfer": "^3.27.0"
@@ -51648,9 +51651,10 @@
             ],
             "description": "OauthDummy module",
             "support": {
-                "source": "https://github.com/spryker/oauth-dummy/tree/1.1.0"
+                "source": "https://github.com/spryker/oauth-dummy/tree/1.2.0"
             },
-            "time": "2022-10-18T17:47:15+00:00"
+            "time": "2026-12-09T11:07:51+00:00",
+            "published-time": "2026-12-09T11:12:43+00:00"
         },
         {
             "name": "spryker/oauth-extension",
@@ -67032,22 +67036,22 @@
         },
         {
             "name": "spryker/redis",
-            "version": "2.16.1",
+            "version": "2.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/redis.git",
-                "reference": "86e04b81a40d9c85b8cc820ca7ab25232b11f6cc"
+                "reference": "60fd6558449ff2fed3823f6bffd2e90c299dc7b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/redis/zipball/86e04b81a40d9c85b8cc820ca7ab25232b11f6cc",
-                "reference": "86e04b81a40d9c85b8cc820ca7ab25232b11f6cc",
+                "url": "https://api.github.com/repos/spryker/redis/zipball/60fd6558449ff2fed3823f6bffd2e90c299dc7b6",
+                "reference": "60fd6558449ff2fed3823f6bffd2e90c299dc7b6",
                 "shasum": ""
             },
             "require": {
                 "ext-redis": "*",
                 "php": ">=8.3",
-                "predis/predis": "^1.1.1 || ^2.3.0",
+                "predis/predis": "^1.1.1 || ^2.3.0 || ^3.7.1",
                 "spryker/kernel": "^3.30.0",
                 "spryker/symfony": "^3.0.0",
                 "spryker/transfer": "^3.8.0",
@@ -67079,10 +67083,10 @@
             ],
             "description": "Redis module",
             "support": {
-                "source": "https://github.com/spryker/redis/tree/2.16.1"
+                "source": "https://github.com/spryker/redis/tree/2.17.0"
             },
-            "time": "2026-11-17T18:01:48+00:00",
-            "published-time": "2026-11-17T19:32:40+00:00"
+            "time": "2026-12-09T14:03:20+00:00",
+            "published-time": "2026-12-09T14:08:40+00:00"
         },
         {
             "name": "spryker/refund",
@@ -76535,7 +76539,8 @@
             "support": {
                 "source": "https://github.com/spryker/symfony-mailer/tree/1.6.0"
             },
-            "time": "2026-09-14T12:38:19+00:00"
+            "time": "2026-09-14T12:38:19+00:00",
+            "published-time": "2026-09-15T06:55:02+00:00"
         },
         {
             "name": "spryker/symfony-messenger",
@@ -86600,16 +86605,16 @@
         },
         {
             "name": "webmozart/assert",
-            "version": "2.5.1",
+            "version": "2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webmozarts/assert.git",
-                "reference": "e578132c01bd0c64108386ab20d8217cd175ddec"
+                "reference": "b0d359fa709f74e89a1bd1e83c502aed6209f4eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webmozarts/assert/zipball/e578132c01bd0c64108386ab20d8217cd175ddec",
-                "reference": "e578132c01bd0c64108386ab20d8217cd175ddec",
+                "url": "https://api.github.com/repos/webmozarts/assert/zipball/b0d359fa709f74e89a1bd1e83c502aed6209f4eb",
+                "reference": "b0d359fa709f74e89a1bd1e83c502aed6209f4eb",
                 "shasum": ""
             },
             "require": {
@@ -86660,10 +86665,10 @@
             ],
             "support": {
                 "issues": "https://github.com/webmozarts/assert/issues",
-                "source": "https://github.com/webmozarts/assert/tree/2.5.1"
+                "source": "https://github.com/webmozarts/assert/tree/2.6.0"
             },
-            "time": "2026-11-15T13:41:13+00:00",
-            "published-time": "2026-11-15T13:41:42+00:00"
+            "time": "2026-12-09T11:00:09+00:00",
+            "published-time": "2026-12-09T11:00:28+00:00"
         },
         {
             "name": "webmozart/glob",
@@ -92151,6 +92156,12 @@
             "alias_normalized": "202610.0"
         },
         {
+            "package": "spryker-feature/mailing-notifications",
+            "version": "9999999-dev",
+            "alias": "202610.0",
+            "alias_normalized": "202610.0"
+        },
+        {
             "package": "spryker-feature/purchasing-control",
             "version": "9999999-dev",
             "alias": "202610.0",
@@ -92175,6 +92186,7 @@
         "spryker-feature/cart": 20,
         "spryker-feature/customer-experience-management": 20,
         "spryker-feature/development-tools": 20,
+        "spryker-feature/mailing-notifications": 20,
         "spryker-feature/purchasing-control": 20,
         "spryker-feature/self-service-portal": 20,
         "spryker-feature/spryker-core": 20,
