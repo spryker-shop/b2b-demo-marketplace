@@ -20,7 +20,7 @@ require 'common/config_oauth.php';
 // loads them. Without it no payment method maps to a process and order placement cannot run.
 require 'common/config_oms-development.php';
 
-// The shared API Platform checkout tests (spryker/e2e-tests) pay with the DummyPayment
+// The shared API Platform checkout tests (spryker/cypress-tests) pay with the DummyPayment
 // invoice, the payment method every demoshop ships. The marketplace pays with its own dummy method,
 // so this environment also maps that invoice to the DummyPayment01 process the shop ships.
 $config[OmsConstants::ACTIVE_PROCESSES] = array_merge(['DummyPayment01'], $config[OmsConstants::ACTIVE_PROCESSES]);
