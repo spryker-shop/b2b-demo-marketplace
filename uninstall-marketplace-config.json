@@ -403,9 +403,47 @@
                 { "type": "remove_use", "class_name": "MerchantUserTypeOauthScopeProviderPlugin" },
                 { "type": "remove_use", "class_name": "MerchantUserTypeOauthScopeAuthorizationCheckerPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantUserTypeOauthScopeProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "MerchantUserTypeOauthScopeAuthorizationCheckerPlugin" }
+                { "type": "remove_plugin", "plugin_class": "MerchantUserTypeOauthScopeAuthorizationCheckerPlugin" },
+                { "type": "remove_use", "class_name": "OauthUserResourceOwnerResolverPlugin" },
+                { "type": "remove_method", "method_name": "getOauthUserResourceOwnerResolverPlugins" }
             ],
-            "success_messages": ["✓ OauthUserConnectorDependencyProvider cleaned from marketplace-specific plugins"]
+            "success_messages": [
+                "✓ OauthUserConnectorDependencyProvider cleaned from marketplace-specific and identity provider plugins"
+            ]
+        },
+        "src/Pyz/Zed/Oauth/OauthDependencyProvider.php": {
+            "operations": [
+                { "type": "remove_use", "class_name": "CustomerOauthIdentityProviderAuthenticatorPlugin" },
+                { "type": "remove_use", "class_name": "UserOauthIdentityProviderAuthenticatorPlugin" },
+                {
+                    "type": "remove_use",
+                    "class_name": "CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
+                },
+                {
+                    "type": "remove_use",
+                    "class_name": "UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
+                },
+                { "type": "remove_use", "class_name": "CustomerIdentityProviderOauthUserProviderPlugin" },
+                { "type": "remove_use", "class_name": "UserIdentityProviderOauthUserProviderPlugin" },
+                { "type": "remove_use", "class_name": "CustomerIdentityProviderOauthScopeProviderPlugin" },
+                { "type": "remove_use", "class_name": "UserIdentityProviderOauthScopeProviderPlugin" },
+                {
+                    "type": "remove_plugin",
+                    "plugin_class": "CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
+                },
+                {
+                    "type": "remove_plugin",
+                    "plugin_class": "UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
+                },
+                { "type": "remove_plugin", "plugin_class": "CustomerIdentityProviderOauthUserProviderPlugin" },
+                { "type": "remove_plugin", "plugin_class": "UserIdentityProviderOauthUserProviderPlugin" },
+                { "type": "remove_plugin", "plugin_class": "CustomerIdentityProviderOauthScopeProviderPlugin" },
+                { "type": "remove_plugin", "plugin_class": "UserIdentityProviderOauthScopeProviderPlugin" },
+                { "type": "remove_method", "method_name": "getOauthIdentityProviderAuthenticatorPlugins" }
+            ],
+            "success_messages": [
+                "✓ OauthDependencyProvider cleaned from the identity provider grant, user, scope and authenticator plugins"
+            ]
         },
         "src/Pyz/Zed/Oms/OmsDependencyProvider.php": {
             "operations": [
@@ -1567,21 +1605,50 @@
                     "new_value": "\n"
                 }
             ],
-            "success_messages": ["✓ Removed the Storefront API identity provider suite (SecurityOauthKnpu) from the Auth codeception.yml"]
+            "success_messages": [
+                "✓ Removed the Storefront API identity provider suite (SecurityOauthKnpu) from the Auth codeception.yml"
+            ]
         },
         "tests/PyzTest/Glue/MultiFactorAuthBackend/codeception.yml": {
             "operations": [
-                { "type": "remove_line_containing", "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\KnpuClientRegistryHelper" },
-                { "type": "remove_line_containing", "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\IdentityProviderBackendApiHelper" }
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\KnpuClientRegistryHelper"
+                },
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\IdentityProviderBackendApiHelper"
+                }
             ],
-            "success_messages": ["✓ Removed the SecurityOauthKnpu identity provider helpers from the MultiFactorAuthBackend codeception.yml"]
+            "success_messages": [
+                "✓ Removed the SecurityOauthKnpu identity provider helpers from the MultiFactorAuthBackend codeception.yml"
+            ]
         },
         "tests/PyzTest/Glue/OauthBackendApi/codeception.yml": {
             "operations": [
-                { "type": "remove_line_containing", "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\KnpuClientRegistryHelper" },
-                { "type": "remove_line_containing", "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\IdentityProviderBackendApiHelper" }
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\KnpuClientRegistryHelper"
+                },
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\IdentityProviderBackendApiHelper"
+                }
             ],
-            "success_messages": ["✓ Removed the SecurityOauthKnpu identity provider helpers from the OauthBackendApi codeception.yml"]
+            "success_messages": [
+                "✓ Removed the SecurityOauthKnpu identity provider helpers from the OauthBackendApi codeception.yml"
+            ]
+        },
+        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/LegacyTokenContractBackendApiTest.php": {
+            "operations": [
+                {
+                    "type": "remove_method",
+                    "method_name": "testGivenTheIdentityProviderGrantWithAForgedUsernameWhenCreatingTokenThenNoTokenIsIssued"
+                },
+                { "type": "remove_constant", "constant_name": "ERROR_CODE_INVALID_REQUEST" },
+                { "type": "remove_constant", "constant_name": "GRANT_TYPE_IDENTITY_PROVIDER" }
+            ],
+            "success_messages": ["✓ Removed the identity provider grant test from LegacyTokenContractBackendApiTest"]
         },
         "tests/PyzTest/Zed/Acl/Communication/AclConfigTest.php": {
             "operations": [
