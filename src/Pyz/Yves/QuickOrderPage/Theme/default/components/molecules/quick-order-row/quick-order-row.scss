@@ -1,4 +1,19 @@
 @include quick-order-page-quick-order-row() {
+    position: relative;
+
+    &:has(.quick-order-row-partial__product-details) {
+        margin-bottom: rem(20);
+    }
+
+    .quick-order-row-partial__product-details {
+        position: absolute;
+        top: 100%;
+        left: rem(4);
+        flex: none;
+        padding: 0;
+        margin-top: rem(-6);
+    }
+
     &__message {
         margin-left: rem(24);
         padding: rem(6) rem(12);

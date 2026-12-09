@@ -1,5 +1,10 @@
 @mixin quick-order-page-quick-order-row-partial($name: '.quick-order-row-partial') {
     #{$name} {
+        &__product-details {
+            flex: 0 0 100%;
+            padding: 0 rem(12) rem(6);
+        }
+
         &__message {
             margin-left: rem(24);
             padding: rem(6) rem(12);

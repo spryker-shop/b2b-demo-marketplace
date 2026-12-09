@@ -73,6 +73,12 @@ use Spryker\Shared\SearchHttp\SearchHttpConfig;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaProductConcreteSearchQueryPlugin;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaSearchQueryPlugin;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaSuggestionSearchQueryPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Catalog\CustomerItemNumberProductConcreteStorageSearchPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberCompletionResultFormatterPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberProductConcreteCatalogSearchResultFormatterPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberSearchQueryExpanderPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberSpellingSuggestionResultFormatterPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberSuggestionByTypeResultFormatterPlugin;
 use SprykerFeature\Client\SelfServicePortal\Plugin\Catalog\ProductClassFacetConfigTransferBuilderPlugin;
 use SprykerFeature\Client\SelfServicePortal\Plugin\Catalog\SspAssetQueryExpanderPlugin;
 
@@ -132,6 +138,7 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new ProductListSearchProductListQueryExpanderPlugin(),
             new MerchantReferenceQueryExpanderPlugin(),
             new SspAssetQueryExpanderPlugin(),
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
 
             /*
              * FacetQueryExpanderPlugin needs to be after other query expanders which filters down the results.
@@ -154,7 +161,9 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new CurrencyAwareCatalogSearchResultFormatterPlugin(
                 new RawCatalogSearchResultFormatterPlugin(),
             ),
-            new SpellingSuggestionResultFormatterPlugin(),
+            new CustomerItemNumberSpellingSuggestionResultFormatterPlugin(
+                new SpellingSuggestionResultFormatterPlugin(),
+            ),
             new CategoryTreeFilterPageSearchResultFormatterPlugin(),
         ];
     }
@@ -173,6 +182,7 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new IsActiveInDateRangeQueryExpanderPlugin(),
             new CustomerCatalogProductListQueryExpanderPlugin(),
             new MerchantReferenceQueryExpanderPlugin(),
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
     }
 
@@ -189,6 +199,14 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new CompletionResultFormatterPlugin(),
             new CurrencyAwareSuggestionByTypeResultFormatterPlugin(
                 $suggestionByTypeResultFormatterPlugin,
+            ),
+            new CustomerItemNumberCompletionResultFormatterPlugin(
+                new CompletionResultFormatterPlugin(),
+            ),
+            new CustomerItemNumberSuggestionByTypeResultFormatterPlugin(
+                new CurrencyAwareSuggestionByTypeResultFormatterPlugin(
+                    new SuggestionByTypeResultFormatterPlugin(),
+                ),
             ),
         ];
     }
@@ -216,7 +234,9 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
     protected function getProductConcreteCatalogSearchResultFormatterPlugins(): array
     {
         return [
-            new ProductConcreteCatalogSearchResultFormatterPlugin(),
+            new CustomerItemNumberProductConcreteCatalogSearchResultFormatterPlugin(
+                new ProductConcreteCatalogSearchResultFormatterPlugin(),
+            ),
         ];
     }
 
@@ -232,6 +252,7 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new ProductListSearchProductListQueryExpanderPlugin(),
             new MerchantReferenceQueryExpanderPlugin(),
             new MerchantProductReferenceQueryExpanderPlugin(),
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
     }
 
@@ -389,7 +410,9 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
     protected function getProductConcreteStorageSearchPlugins(): array
     {
         return [
-            new ProductConcreteStorageSearchPlugin(),
+            new CustomerItemNumberProductConcreteStorageSearchPlugin(
+                new ProductConcreteStorageSearchPlugin(),
+            ),
         ];
     }
 

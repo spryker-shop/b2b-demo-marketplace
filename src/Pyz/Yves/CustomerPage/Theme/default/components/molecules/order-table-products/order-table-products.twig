@@ -37,6 +37,11 @@
                                 {{ 'customer.order.item_sku' | trans }}: {{ data.sku }}
                             </span>
                         {% endif %}
+                        {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                            data: {
+                                customerItemNumber: data.product.customerItemNumber,
+                            },
+                        } only %}
                     </div>
                     <div class="{{ config.name }}__price col col--sm-12 col--md-4 col--lg-2">
                         {% set price = (embed.priceMode == priceModeGross) ?

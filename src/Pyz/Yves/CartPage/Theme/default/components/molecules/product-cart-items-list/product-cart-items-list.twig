@@ -1,6 +1,8 @@
 {% extends molecule('product-cart-items-list', 'SprykerShop:CartPage') %}
 
 {% block body %}
+    {% set customerItemNumberWidget = findWidget('CustomerItemNumberBatchWidget', [data.cartItems]) %}
+    {% set customerItemNumbers = customerItemNumberWidget ? customerItemNumberWidget.customerItemNumbers : [] %}
     {% set ajaxTriggerAttribute = 'data-cart-ajax-form-submitter' %}
     {% set rowMemoSubjects = {} %}
     {% for cartItem in data.cartItems %}
@@ -47,6 +49,7 @@
                 data.isQuoteEditable,
                 data.attributes[cartItem.sku] | default([]),
                 data.isReadOnly,
+                customerItemNumbers[cartItem.id] | default(null),
             ],
         }) %}
     {% endfor %}
@@ -58,6 +61,7 @@
             isQuoteEditable: data.isQuoteEditable and not data.isReadOnly,
             attributes: data.attributes,
             ajaxTriggerAttribute: ajaxTriggerAttribute,
+            customerItemNumbers: customerItemNumbers,
             rowMemoSubjects: rowMemoSubjects,
         },
     } only %}
@@ -73,6 +77,7 @@
                         hasAdditionalTitle: cartItem.cartNote | default(false),
                         currencyIsoCode: embed.cart.currency.code | default(null),
                         ajaxTriggerAttribute: embed.ajaxTriggerAttribute,
+                        customerItemNumber: embed.customerItemNumbers[cartItem.id] | default(null),
                     },
                     fragment: {
                         memo: [embed.rowMemoSubjects['row-' ~ cartItem.groupKey] ?? cartItem],
@@ -96,6 +101,7 @@
                             hasAdditionalTitle: cartItem.cartNote | default(false),
                             currencyIsoCode: data.cart.currency.code | default(null),
                             ajaxTriggerAttribute: ajaxTriggerAttribute,
+                            customerItemNumber: customerItemNumbers[cartItem.id] | default(null),
                         },
                         fragment: {
                             memo: [rowMemoSubjects['row-' ~ cartItem.groupKey] ?? cartItem],

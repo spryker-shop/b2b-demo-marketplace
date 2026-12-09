@@ -8,6 +8,7 @@
 {% define data = {
     priceModifiers: ['cart', 'block'],
     imageModifiers: ['cart'],
+    customerItemNumber: null,
 } %}
 
 {% set listItem = data.listItem %}
@@ -43,6 +44,14 @@
                         <div class="{{ config.name }}__meta">
                             <span class="{{ config.name }}__meta-item" data-qa="cart-item-sku">
                                 {{ 'cart.item.sku' | trans }}: <span itemprop="sku">{{ listItem.sku }}</span>
+                            </span>
+
+                            <span class="{{ config.name }}__meta-item">
+                                {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                    data: {
+                                        customerItemNumber: data.customerItemNumber,
+                                    },
+                                } only %}
                             </span>
 
                             {% block metaSoldBy %}
