@@ -1,0 +1,30 @@
+{% set cartQuantity = getCartQuantity() %}
+
+<template data-out-of-band="mini-cart-header">
+    {% widget 'MiniCartWidget' args [cartQuantity] with {
+        data: {
+            view: 'header',
+        },
+    } only %}
+    {% endwidget %}
+</template>
+
+<template data-out-of-band="mini-cart-side-drawer">
+    {% widget 'MiniCartWidget' args [cartQuantity] with {
+        data: {
+            view: 'side-drawer',
+            ajaxClassSuffix: 'side-drawer-trigger',
+        },
+    } only %}
+    {% endwidget %}
+</template>
+
+<template data-out-of-band="mini-cart-panel">
+    {% widget 'MiniCartWidget' args [cartQuantity] with {
+        data: {
+            view: 'mini-cart',
+            ajaxClassSuffix: 'side-drawer-panel',
+        },
+    } only %}
+    {% endwidget %}
+</template>

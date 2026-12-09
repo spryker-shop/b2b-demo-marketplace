@@ -288,8 +288,9 @@
                     attributes: {
                         name: 'preselectedAttributes[' ~ attributeName ~ ']',
                         disabled: not data.canEdit or isProductSalesUnit,
-                        (submitterKey): submitterValue,
+                        'data-cart-ajax-form-submitter': 'change',
                         'config-theme': 'xs',
+                        'aria-label': ('product.attribute.' ~ attributeName) | trans,
                     },
                 } only %}
             {% endblock %}

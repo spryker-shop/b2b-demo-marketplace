@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 namespace Pyz\Yves\CustomerPage;
 
+use Spryker\Yves\Captcha\Plugin\CustomerPage\CustomerForgottenPasswordFormCaptchaExpanderPlugin;
 use Spryker\Yves\Captcha\Plugin\CustomerPage\CustomerLoginFormCaptchaExpanderPlugin;
 use Spryker\Yves\Kernel\Container;
 use Spryker\Yves\MerchantShipment\Plugin\CustomerPage\MerchantShipmentCheckoutAddressStepPreGroupItemsByShipmentPlugin;
@@ -201,6 +202,16 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
     {
         return [
             new CustomerLoginFormCaptchaExpanderPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerForgottenPasswordFormExpanderPluginInterface>
+     */
+    protected function getCustomerForgottenPasswordFormExpanderPlugins(): array
+    {
+        return [
+            new CustomerForgottenPasswordFormCaptchaExpanderPlugin(),
         ];
     }
 }

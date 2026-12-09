@@ -496,6 +496,9 @@ $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE] = [
 $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE_BACKEND] = [
     GlueBackendSecurityAuditLoggerConfigPlugin::class,
 ];
+$config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE_STOREFRONT] = [
+    GlueSecurityAuditLoggerConfigPlugin::class,
+];
 $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_MERCHANT_PORTAL] = [
     MerchantPortalSecurityAuditLoggerConfigPlugin::class,
 ];
@@ -528,6 +531,7 @@ $config[QueueConstants::QUEUE_WORKER_MEMORY_READ_PROCESS_TIMEOUT] = (int)getenv(
 $config[EventBehaviorConstants::EVENT_BEHAVIOR_TRIGGERING_ACTIVE] = true;
 
 $config[EventConstants::MAX_RETRY_ON_FAIL] = 2;
+$config[QueueConstants::QUEUE_WORKER_MAX_THRESHOLD_SECONDS] = 600; // 10 min
 $config[QueueConstants::QUEUE_WORKER_MAX_PROCESSES] = 5;
 $config[QueueConstants::QUEUE_WORKER_DELAY_WHEN_NOT_EMPTY_MILLISECONDS] = 500;
 $config[QueueConstants::QUEUE_PROCESS_TRIGGER_INTERVAL_MICROSECONDS] = 1001;

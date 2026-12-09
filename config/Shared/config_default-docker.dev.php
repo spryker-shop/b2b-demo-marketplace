@@ -71,6 +71,7 @@ $config[ApplicationConstants::ENABLE_APPLICATION_DEBUG]
 $config[PropelConstants::PROPEL_DEBUG] = $debug;
 $config[CalculationPageConstants::ENABLE_CART_DEBUG] = $debug;
 $config[ErrorPageConstants::ENABLE_ERROR_404_STACK_TRACE] = $debug;
+$config[ShopUiConstants::IS_MEMOIZED_INCLUDE_DEBUG_HEADER_ENABLED] = $debug;
 $config[GlueApplicationConstants::GLUE_APPLICATION_REST_DEBUG] = $debug;
 $config[GlueApplicationConstants::ENABLE_APPLICATION_DEBUG]
     = $config[GlueBackendApiApplicationConstants::ENABLE_APPLICATION_DEBUG]

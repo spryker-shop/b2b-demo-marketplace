@@ -16,6 +16,7 @@
 {% define attributes = {
     'default-duration': 4000,
     'max-visible-messages': 3,
+    persistent: false,
 } %}
 
 {% set modifiers = [data.action] | merge(modifiers | default([])) | merge(data.isStatic ? ['static'] : []) %}
@@ -51,7 +52,7 @@
     {% endblock %}
 
     {% if not data.isStatic %}
-        <button type="button" class="{{ config.name }}__close">
+        <button type="button" class="{{ config.name }}__close" aria-label="{{ 'global.close' | trans }}">
             {% include atom('font-icon') with {
                 modifiers: ['big'],
                 data: {
