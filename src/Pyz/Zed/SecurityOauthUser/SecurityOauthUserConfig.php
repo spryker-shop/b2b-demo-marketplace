@@ -14,4 +14,9 @@ use Spryker\Zed\SecurityOauthUser\SecurityOauthUserConfig as SprykerSecurityOaut
 class SecurityOauthUserConfig extends SprykerSecurityOauthUserConfig
 {
     protected const string HOME_PATH = '/dashboard';
+
+    public function getAuthenticationStrategy(): string
+    {
+        return static::AUTHENTICATION_STRATEGY_ACCEPT_ONLY_EXISTING_USERS;
+    }
 }

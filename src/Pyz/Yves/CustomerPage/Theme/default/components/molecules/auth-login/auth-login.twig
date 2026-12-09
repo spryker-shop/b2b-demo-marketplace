@@ -15,6 +15,7 @@
     authenticationFailedMessage: '',
     errorText: 'customer.login.error',
     mfaUrl: '',
+    showAuthenticationLinks: false,
 } %}
 
 {% block body %}
@@ -36,6 +37,7 @@
             showForgotPassword: data.showForgotPassword,
             hasCredentialError: hasCredentialError,
             errorMessages: errorMessages,
+            showAuthenticationLinks: data.showAuthenticationLinks,
         },
     } only %}
         {% block card %}
@@ -136,6 +138,10 @@
                 {% endif %}
 
                 {{ form_end(embed.loginForm) }}
+
+                {% if embed.showAuthenticationLinks %}
+                    {% widget 'OauthAuthenticationLinksWidget' only %}{% endwidget %}
+                {% endif %}
         {% endblock %}
     {% endembed %}
 
