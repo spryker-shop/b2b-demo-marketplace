@@ -26533,36 +26533,37 @@
         },
         {
             "name": "spryker/api-platform",
-            "version": "1.51.1",
+            "version": "1.58.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/api-platform.git",
-                "reference": "99ad371a16b1523a7d4f2b2efedff012d831ff98"
+                "reference": "c985b11b3413256115e5263d90afab30de8a8085"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/api-platform/zipball/99ad371a16b1523a7d4f2b2efedff012d831ff98",
-                "reference": "99ad371a16b1523a7d4f2b2efedff012d831ff98",
+                "url": "https://api.github.com/repos/spryker/api-platform/zipball/c985b11b3413256115e5263d90afab30de8a8085",
+                "reference": "c985b11b3413256115e5263d90afab30de8a8085",
                 "shasum": ""
             },
             "require": {
                 "api-platform/api-pack": "^1.4.0",
-                "api-platform/doctrine-common": "^4.3.0",
-                "api-platform/doctrine-orm": "^4.3.0",
-                "api-platform/documentation": "^4.3.0",
-                "api-platform/hal": "^4.3.0",
-                "api-platform/http-cache": "^4.3.0",
-                "api-platform/hydra": "^4.3.0",
-                "api-platform/json-api": "^4.3.14",
-                "api-platform/json-schema": "^4.3.0",
-                "api-platform/jsonld": "^4.3.0",
-                "api-platform/metadata": "^4.3.0",
-                "api-platform/openapi": "^4.3.0",
-                "api-platform/serializer": "^4.3.0",
-                "api-platform/state": "^4.3.0",
-                "api-platform/symfony": "^4.3.17",
-                "api-platform/validator": "^4.3.0",
+                "api-platform/doctrine-common": "^4.3.0 || ^5.0.6",
+                "api-platform/doctrine-orm": "^4.3.0 || ^5.0.6",
+                "api-platform/documentation": "^4.3.0 || ^5.0.6",
+                "api-platform/hal": "^4.3.0 || ^5.0.6",
+                "api-platform/http-cache": "^4.3.0 || ^5.0.6",
+                "api-platform/hydra": "^4.3.0 || ^5.0.6",
+                "api-platform/json-api": "^4.3.14 || ^5.0.6",
+                "api-platform/json-schema": "^4.3.0 || ^5.0.6",
+                "api-platform/jsonld": "^4.3.0 || ^5.0.6",
+                "api-platform/metadata": "^4.3.5 || ^5.0.6",
+                "api-platform/openapi": "^4.3.0 || ^5.0.6",
+                "api-platform/serializer": "^4.3.0 || ^5.0.6",
+                "api-platform/state": "^4.3.0 || ^5.0.6",
+                "api-platform/symfony": "^4.3.17 || ^5.0.6",
+                "api-platform/validator": "^4.3.0 || ^5.0.6",
                 "friendsofcxml/cxml-php": "^2.2.2",
+                "mcp/sdk": "^0.8.1 || ^0.9",
                 "nikic/php-parser": "^5.0.0",
                 "php": ">=8.3",
                 "spryker/doctrine-inflector": "^1.0.0 || ^2.0.0",
@@ -26584,6 +26585,7 @@
                 "symfony/yaml": "^6.0.0 || ^7.4.0"
             },
             "conflict": {
+                "spryker/glue-application": "<1.82.0",
                 "spryker/serializer": "<1.1.1"
             },
             "require-dev": {
@@ -26611,6 +26613,11 @@
                 "spryker/zed-request": "*",
                 "symfony/framework-bundle": "*"
             },
+            "suggest": {
+                "api-platform/mcp": "Required to expose resource operations as MCP tools.",
+                "api-platform/test": "Required on API Platform 5 to use the shipped API test cases.",
+                "symfony/mcp-bundle": "Required to serve the MCP tools over HTTP."
+            },
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -26636,9 +26643,9 @@
                 "spryker"
             ],
             "support": {
-                "source": "https://github.com/spryker/api-platform/tree/1.51.1"
+                "source": "https://github.com/spryker/api-platform/tree/1.58.0"
             },
-            "time": "2026-10-20T10:54:52+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/app-catalog-gui",
@@ -26977,26 +26984,27 @@
         },
         {
             "name": "spryker/auth-rest-api",
-            "version": "2.19.2",
+            "version": "2.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/auth-rest-api.git",
-                "reference": "6d7aeaef52cfaf815e963b28cafd811638843d0d"
+                "reference": "a412f5594c6d569a92fee8b54cb834c5ec0a8ee5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/auth-rest-api/zipball/6d7aeaef52cfaf815e963b28cafd811638843d0d",
-                "reference": "6d7aeaef52cfaf815e963b28cafd811638843d0d",
+                "url": "https://api.github.com/repos/spryker/auth-rest-api/zipball/a412f5594c6d569a92fee8b54cb834c5ec0a8ee5",
+                "reference": "a412f5594c6d569a92fee8b54cb834c5ec0a8ee5",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.3",
-                "spryker/auth-rest-api-extension": "^1.1.0",
+                "spryker/auth-rest-api-extension": "^1.2.0",
                 "spryker/glue-application": "^1.30.0",
                 "spryker/glue-application-extension": "^1.4.0",
                 "spryker/kernel": "^3.58.0",
                 "spryker/log": "^3.17.0",
                 "spryker/oauth": "^1.9.0 || ^2.0.0",
+                "spryker/oauth-extension": "^1.12.0",
                 "spryker/symfony": "^3.0.0",
                 "spryker/transfer": "^3.42.0",
                 "spryker/util-encoding": "^2.0.0",
@@ -27007,6 +27015,7 @@
                 "spryker/code-sniffer": "*",
                 "spryker/container": "*",
                 "spryker/customer": "*",
+                "spryker/monolog": "*",
                 "spryker/oauth-customer-connector": "*",
                 "spryker/propel": "*",
                 "spryker/store": "*",
@@ -27035,31 +27044,31 @@
             ],
             "description": "AuthRestApi module",
             "support": {
-                "source": "https://github.com/spryker/auth-rest-api/tree/2.19.2"
+                "source": "https://github.com/spryker/auth-rest-api/tree/2.20.0"
             },
-            "time": "2026-11-16T14:58:53+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/auth-rest-api-extension",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/auth-rest-api-extension.git",
-                "reference": "be7e5ebe15c469f7e12b300161842dae70986392"
+                "reference": "1a96d6733c67f4bcfd7d89eca949168ea26371d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/auth-rest-api-extension/zipball/be7e5ebe15c469f7e12b300161842dae70986392",
-                "reference": "be7e5ebe15c469f7e12b300161842dae70986392",
+                "url": "https://api.github.com/repos/spryker/auth-rest-api-extension/zipball/1a96d6733c67f4bcfd7d89eca949168ea26371d9",
+                "reference": "1a96d6733c67f4bcfd7d89eca949168ea26371d9",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.1"
+                "php": ">=8.3",
+                "spryker/transfer": "^3.27.0"
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
-                "spryker/glue-application": "*",
-                "spryker/testify": "*"
+                "spryker/glue-application": "*"
             },
             "suggest": {
                 "spryker/glue-application": "If you want to use plugins with glue application."
@@ -27081,9 +27090,9 @@
             ],
             "description": "AuthRestApiExtension module",
             "support": {
-                "source": "https://github.com/spryker/auth-rest-api-extension/tree/1.1.0"
+                "source": "https://github.com/spryker/auth-rest-api-extension/tree/1.2.0"
             },
-            "time": "2019-09-25T13:31:36+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/authentication",
@@ -52009,16 +52018,16 @@
         },
         {
             "name": "spryker/oauth",
-            "version": "2.16.0",
+            "version": "2.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth.git",
-                "reference": "4479325489b6373dafbb78c2ff458fa096759442"
+                "reference": "8487b3df7dbfd8d8f0b656f64e07c24b1202cc02"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth/zipball/4479325489b6373dafbb78c2ff458fa096759442",
-                "reference": "4479325489b6373dafbb78c2ff458fa096759442",
+                "url": "https://api.github.com/repos/spryker/oauth/zipball/8487b3df7dbfd8d8f0b656f64e07c24b1202cc02",
+                "reference": "8487b3df7dbfd8d8f0b656f64e07c24b1202cc02",
                 "shasum": ""
             },
             "require": {
@@ -52028,7 +52037,7 @@
                 "spryker/config": "^3.0.0",
                 "spryker/guzzle": "^2.0.0",
                 "spryker/kernel": "^3.30.0",
-                "spryker/oauth-extension": "^1.8.0",
+                "spryker/oauth-extension": "^1.12.0",
                 "spryker/propel-orm": "^1.0.0",
                 "spryker/symfony": "^3.0.0",
                 "spryker/transfer": "^3.27.0",
@@ -52067,9 +52076,9 @@
             ],
             "description": "Oauth module",
             "support": {
-                "source": "https://github.com/spryker/oauth/tree/2.16.0"
+                "source": "https://github.com/spryker/oauth/tree/2.19.0"
             },
-            "time": "2026-10-30T16:42:32+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-agent-connector",
@@ -52230,16 +52239,16 @@
         },
         {
             "name": "spryker/oauth-backend-api",
-            "version": "1.8.3",
+            "version": "1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-backend-api.git",
-                "reference": "36b7d88201b663a47ce5fe58397e10332f6b4655"
+                "reference": "4bb3b67430bf77534bfaf3cc47e6c27dc464ce9b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-backend-api/zipball/36b7d88201b663a47ce5fe58397e10332f6b4655",
-                "reference": "36b7d88201b663a47ce5fe58397e10332f6b4655",
+                "url": "https://api.github.com/repos/spryker/oauth-backend-api/zipball/4bb3b67430bf77534bfaf3cc47e6c27dc464ce9b",
+                "reference": "4bb3b67430bf77534bfaf3cc47e6c27dc464ce9b",
                 "shasum": ""
             },
             "require": {
@@ -52249,16 +52258,24 @@
                 "spryker/kernel": "^3.66.0",
                 "spryker/log": "^3.17.0",
                 "spryker/oauth": "^2.4.0",
-                "spryker/oauth-backend-api-extension": "^1.0.0",
+                "spryker/oauth-backend-api-extension": "^1.1.0",
+                "spryker/oauth-extension": "^1.12.0",
                 "spryker/symfony": "^3.5.0",
                 "spryker/transfer": "^3.42.0",
                 "spryker/util-encoding": "^2.0.0"
             },
             "require-dev": {
                 "spryker/api-platform": "*",
+                "spryker/authentication-oauth": "*",
                 "spryker/code-sniffer": "*",
+                "spryker/container": "*",
                 "spryker/glue-application": "*",
-                "spryker/testify": "*"
+                "spryker/monolog": "*",
+                "spryker/oauth-user-connector": "*",
+                "spryker/oauth-user-connector-extension": "*",
+                "spryker/propel": "*",
+                "spryker/testify": "*",
+                "spryker/user": "*"
             },
             "suggest": {
                 "spryker/api-platform": "Use this package when you want to use the API Platform code.",
@@ -52281,26 +52298,27 @@
             ],
             "description": "OauthBackendApi module",
             "support": {
-                "source": "https://github.com/spryker/oauth-backend-api/tree/1.8.3"
+                "source": "https://github.com/spryker/oauth-backend-api/tree/1.9.0"
             },
-            "time": "2026-11-16T14:58:53+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-backend-api-extension",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-backend-api-extension.git",
-                "reference": "145540f0f52a6af36f246769af00b7589b7c1235"
+                "reference": "faf1f828731f232ad02d976377d7732c3f5b0104"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-backend-api-extension/zipball/145540f0f52a6af36f246769af00b7589b7c1235",
-                "reference": "145540f0f52a6af36f246769af00b7589b7c1235",
+                "url": "https://api.github.com/repos/spryker/oauth-backend-api-extension/zipball/faf1f828731f232ad02d976377d7732c3f5b0104",
+                "reference": "faf1f828731f232ad02d976377d7732c3f5b0104",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.0"
+                "php": ">=8.3",
+                "spryker/transfer": "^3.27.0"
             },
             "require-dev": {
                 "spryker/code-sniffer": "*"
@@ -52322,9 +52340,9 @@
             ],
             "description": "OauthBackendApiExtension module",
             "support": {
-                "source": "https://github.com/spryker/oauth-backend-api-extension/tree/1.0.0"
+                "source": "https://github.com/spryker/oauth-backend-api-extension/tree/1.1.0"
             },
-            "time": "2023-03-16T13:08:01+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-client",
@@ -52573,31 +52591,34 @@
         },
         {
             "name": "spryker/oauth-customer-connector",
-            "version": "1.9.0",
+            "version": "1.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-customer-connector.git",
-                "reference": "8687c3549f368c02b8ae344a22c97a6c8d247ca2"
+                "reference": "617d52955040d2182ae2cdf33ab6d00d94a9d82c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-customer-connector/zipball/8687c3549f368c02b8ae344a22c97a6c8d247ca2",
-                "reference": "8687c3549f368c02b8ae344a22c97a6c8d247ca2",
+                "url": "https://api.github.com/repos/spryker/oauth-customer-connector/zipball/617d52955040d2182ae2cdf33ab6d00d94a9d82c",
+                "reference": "617d52955040d2182ae2cdf33ab6d00d94a9d82c",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.3",
                 "psr/http-message": "^1.0.0 || ^2.0.0",
-                "spryker/customer": "^7.33.0",
+                "spryker/customer": "^7.78.0",
                 "spryker/kernel": "^3.30.0",
+                "spryker/log": "^3.0.0",
                 "spryker/oauth": "^1.2.0 || ^2.0.0",
                 "spryker/oauth-customer-connector-extension": "^1.0.0",
                 "spryker/oauth-extension": "^1.0.0",
-                "spryker/transfer": "^3.25.0",
+                "spryker/transfer": "^3.27.0",
                 "spryker/util-encoding": "^2.0.0"
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
+                "spryker/container": "*",
+                "spryker/customer-extension": "*",
                 "spryker/installer": "*",
                 "spryker/propel": "*",
                 "spryker/testify": "*"
@@ -52622,9 +52643,9 @@
             ],
             "description": "OauthCustomerConnector module",
             "support": {
-                "source": "https://github.com/spryker/oauth-customer-connector/tree/1.9.0"
+                "source": "https://github.com/spryker/oauth-customer-connector/tree/1.10.0"
             },
-            "time": "2026-10-30T16:42:32+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-customer-connector-extension",
@@ -52764,23 +52785,24 @@
         },
         {
             "name": "spryker/oauth-extension",
-            "version": "1.8.0",
+            "version": "1.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-extension.git",
-                "reference": "2e657b82733b3569d2fba91617d455fcbb1a6041"
+                "reference": "52aa9299365ccc274a6d7a262ff9b2d1f821c3b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-extension/zipball/2e657b82733b3569d2fba91617d455fcbb1a6041",
-                "reference": "2e657b82733b3569d2fba91617d455fcbb1a6041",
+                "url": "https://api.github.com/repos/spryker/oauth-extension/zipball/52aa9299365ccc274a6d7a262ff9b2d1f821c3b8",
+                "reference": "52aa9299365ccc274a6d7a262ff9b2d1f821c3b8",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.0"
+                "php": ">=8.3",
+                "spryker/transfer": "^3.27.0"
             },
             "require-dev": {
-                "psr/http-message": "^1.0.0",
+                "psr/http-message": "^1.0.0 || ^2.0.0",
                 "spryker/code-sniffer": "*",
                 "spryker/oauth": "^2.0.0"
             },
@@ -52806,9 +52828,9 @@
             ],
             "description": "OauthExtension module",
             "support": {
-                "source": "https://github.com/spryker/oauth-extension/tree/1.8.0"
+                "source": "https://github.com/spryker/oauth-extension/tree/1.12.0"
             },
-            "time": "2023-02-08T18:31:45+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-merchant-user",
@@ -53014,26 +53036,27 @@
         },
         {
             "name": "spryker/oauth-user-connector",
-            "version": "1.4.0",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-user-connector.git",
-                "reference": "11a2df1b16c788a23c89ca55bf699117d2b56000"
+                "reference": "ff1cc7b97669623da73d61f198ea03c18bd2617c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-user-connector/zipball/11a2df1b16c788a23c89ca55bf699117d2b56000",
-                "reference": "11a2df1b16c788a23c89ca55bf699117d2b56000",
+                "url": "https://api.github.com/repos/spryker/oauth-user-connector/zipball/ff1cc7b97669623da73d61f198ea03c18bd2617c",
+                "reference": "ff1cc7b97669623da73d61f198ea03c18bd2617c",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1",
+                "php": ">=8.3",
                 "spryker/authorization-extension": "^1.2.0",
                 "spryker/glue-backend-api-application-authorization-connector-extension": "^1.2.0",
                 "spryker/kernel": "^3.52.0",
+                "spryker/log": "^3.0.0",
                 "spryker/oauth": "^2.4.0",
                 "spryker/oauth-extension": "^1.5.0",
-                "spryker/oauth-user-connector-extension": "^1.0.0",
+                "spryker/oauth-user-connector-extension": "^1.1.0",
                 "spryker/transfer": "^3.27.0",
                 "spryker/user": "^3.17.0",
                 "spryker/util-encoding": "^2.0.0"
@@ -53065,26 +53088,26 @@
             ],
             "description": "OauthUserConnector module",
             "support": {
-                "source": "https://github.com/spryker/oauth-user-connector/tree/1.4.0"
+                "source": "https://github.com/spryker/oauth-user-connector/tree/1.5.0"
             },
-            "time": "2024-02-01T12:59:57+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-user-connector-extension",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-user-connector-extension.git",
-                "reference": "5ca58045ce5b17fe808a93eef21d02e0d7f916e6"
+                "reference": "6e204f68d7a14b0e4ed692b82aa085e9f5ea22b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-user-connector-extension/zipball/5ca58045ce5b17fe808a93eef21d02e0d7f916e6",
-                "reference": "5ca58045ce5b17fe808a93eef21d02e0d7f916e6",
+                "url": "https://api.github.com/repos/spryker/oauth-user-connector-extension/zipball/6e204f68d7a14b0e4ed692b82aa085e9f5ea22b8",
+                "reference": "6e204f68d7a14b0e4ed692b82aa085e9f5ea22b8",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1",
+                "php": ">=8.3",
                 "spryker/transfer": "^3.27.0"
             },
             "require-dev": {
@@ -53107,9 +53130,9 @@
             ],
             "description": "OauthUserConnectorExtension module",
             "support": {
-                "source": "https://github.com/spryker/oauth-user-connector-extension/tree/1.0.0"
+                "source": "https://github.com/spryker/oauth-user-connector-extension/tree/1.1.0"
             },
-            "time": "2024-02-01T12:59:57+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/oauth-warehouse",
@@ -72304,16 +72327,16 @@
         },
         {
             "name": "spryker/security-blocker-rest-api",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/security-blocker-rest-api.git",
-                "reference": "6889abe9950110585f23ff29fe3d7bcaef819d22"
+                "reference": "c382cb5f5170394d6cbe6d86f10dc6fe22e38975"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/security-blocker-rest-api/zipball/6889abe9950110585f23ff29fe3d7bcaef819d22",
-                "reference": "6889abe9950110585f23ff29fe3d7bcaef819d22",
+                "url": "https://api.github.com/repos/spryker/security-blocker-rest-api/zipball/c382cb5f5170394d6cbe6d86f10dc6fe22e38975",
+                "reference": "c382cb5f5170394d6cbe6d86f10dc6fe22e38975",
                 "shasum": ""
             },
             "require": {
@@ -72354,9 +72377,9 @@
             ],
             "description": "SecurityBlockerRestApi module",
             "support": {
-                "source": "https://github.com/spryker/security-blocker-rest-api/tree/1.2.0"
+                "source": "https://github.com/spryker/security-blocker-rest-api/tree/1.3.0"
             },
-            "time": "2026-11-16T14:58:53+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/security-blocker-storefront-agent",
@@ -72740,31 +72763,35 @@
         },
         {
             "name": "spryker/security-oauth-knpu",
-            "version": "1.2.1",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/security-oauth-knpu.git",
-                "reference": "33d8a68e0e08413e7abe7a3620920415a71d156d"
+                "reference": "7483c67ca0ebc484c55b973101e72702ae1bda6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/security-oauth-knpu/zipball/33d8a68e0e08413e7abe7a3620920415a71d156d",
-                "reference": "33d8a68e0e08413e7abe7a3620920415a71d156d",
+                "url": "https://api.github.com/repos/spryker/security-oauth-knpu/zipball/7483c67ca0ebc484c55b973101e72702ae1bda6c",
+                "reference": "7483c67ca0ebc484c55b973101e72702ae1bda6c",
                 "shasum": ""
             },
             "require": {
                 "knpuniversity/oauth2-client-bundle": "^2.0.0",
                 "league/oauth2-client": "^2.0.0",
                 "php": ">=8.3",
+                "psr/http-client": "^1.0.0",
                 "spryker-shop/customer-page-extension": "^1.9.0",
                 "spryker/acl-merchant-portal-extension": "^1.0.0",
                 "spryker/application-extension": "^1.1.0",
+                "spryker/auth-rest-api-extension": "^1.2.0",
                 "spryker/container": "^1.10.0",
                 "spryker/customer": "^7.0.0",
                 "spryker/customer-extension": "^1.7.0",
                 "spryker/kernel": "^3.30.0",
                 "spryker/log": "^3.0.0",
+                "spryker/oauth-backend-api-extension": "^1.1.0",
                 "spryker/propel-orm": "^1.0.0",
+                "spryker/router-extension": "^1.0.0",
                 "spryker/security-extension": "^1.0.0",
                 "spryker/security-gui-extension": "^1.5.0",
                 "spryker/security-merchant-portal-gui-extension": "^1.5.0",
@@ -72777,10 +72804,13 @@
             "require-dev": {
                 "spryker/application": "*",
                 "spryker/code-sniffer": "*",
+                "spryker/guzzle": "*",
                 "spryker/locale": "*",
                 "spryker/merchant": "*",
+                "spryker/monolog": "*",
                 "spryker/propel": "*",
                 "spryker/router": "*",
+                "spryker/security-oauth-user": "*",
                 "spryker/testify": "*"
             },
             "suggest": {
@@ -72804,22 +72834,22 @@
             ],
             "description": "SecurityOauthKnpu module",
             "support": {
-                "source": "https://github.com/spryker/security-oauth-knpu/tree/1.2.1"
+                "source": "https://github.com/spryker/security-oauth-knpu/tree/1.4.0"
             },
-            "time": "2026-10-13T09:36:26+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/security-oauth-user",
-            "version": "1.9.1",
+            "version": "1.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/security-oauth-user.git",
-                "reference": "9628ac6b07c6458e27581ec779be51bd55d317e1"
+                "reference": "ac097ab303eb8c5b7b02a991dc5596b03e6fb234"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/security-oauth-user/zipball/9628ac6b07c6458e27581ec779be51bd55d317e1",
-                "reference": "9628ac6b07c6458e27581ec779be51bd55d317e1",
+                "url": "https://api.github.com/repos/spryker/security-oauth-user/zipball/ac097ab303eb8c5b7b02a991dc5596b03e6fb234",
+                "reference": "ac097ab303eb8c5b7b02a991dc5596b03e6fb234",
                 "shasum": ""
             },
             "require": {
@@ -72828,6 +72858,7 @@
                 "spryker/container": "^1.1.0",
                 "spryker/kernel": "^3.30.0",
                 "spryker/messenger": "^3.0.0",
+                "spryker/oauth-user-connector-extension": "^1.1.0",
                 "spryker/security-extension": "^1.0.0",
                 "spryker/security-gui-extension": "^1.0.0",
                 "spryker/security-oauth-user-extension": "^1.1.0",
@@ -72863,9 +72894,9 @@
             ],
             "description": "SecurityOauthUser module",
             "support": {
-                "source": "https://github.com/spryker/security-oauth-user/tree/1.9.1"
+                "source": "https://github.com/spryker/security-oauth-user/tree/1.10.0"
             },
-            "time": "2026-10-13T09:36:26+00:00"
+            "time": "2026-12-08T16:55:28+00:00"
         },
         {
             "name": "spryker/security-oauth-user-extension",
@@ -76821,16 +76852,16 @@
         },
         {
             "name": "spryker/store",
-            "version": "1.41.2",
+            "version": "1.42.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/store.git",
-                "reference": "aba8fd076496ef56f81bf3e3eb0c0ecf37638981"
+                "reference": "516a40fc7c22ab239ba3347f22705ca6954a70c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/store/zipball/aba8fd076496ef56f81bf3e3eb0c0ecf37638981",
-                "reference": "aba8fd076496ef56f81bf3e3eb0c0ecf37638981",
+                "url": "https://api.github.com/repos/spryker/store/zipball/516a40fc7c22ab239ba3347f22705ca6954a70c0",
+                "reference": "516a40fc7c22ab239ba3347f22705ca6954a70c0",
                 "shasum": ""
             },
             "require": {
@@ -76888,10 +76919,10 @@
             ],
             "description": "Store module",
             "support": {
-                "source": "https://github.com/spryker/store/tree/1.41.2"
+                "source": "https://github.com/spryker/store/tree/1.42.0"
             },
-            "time": "2026-10-13T09:36:26+00:00",
-            "published-time": "2026-10-13T11:03:08+00:00"
+            "time": "2026-12-08T16:55:28+00:00",
+            "published-time": "2026-12-08T17:05:42+00:00"
         },
         {
             "name": "spryker/store-context",
