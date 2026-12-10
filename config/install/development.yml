@@ -70,6 +70,9 @@ sections:
         generate-transfers:
             command: 'vendor/bin/console transfer:generate'
 
+        configuration-synchronisation:
+            command: 'vendor/bin/console configuration:sync'
+
         generate-transfer-databuilders:
             command: 'vendor/bin/console transfer:databuilder:generate'
 
@@ -231,6 +234,12 @@ sections:
                 - US
                 - DE
 
+        captcha-altcha-hmac-secret-generate:
+            command: 'vendor/bin/console captcha-altcha:hmac-secret:generate'
+            stores:
+                - US
+                - DE
+
         setup-search-create-sources:
             command: 'vendor/bin/console search:setup:sources'
             stores: true
@@ -295,5 +304,5 @@ sections:
             groups:
                 - zed
 
-        date-time-product-configurator:
-            command: 'vendor/bin/console frontend:date-time-product-configurator:build'
+        water-treatment-product-configurator:
+            command: 'vendor/bin/console frontend:water-treatment-product-configurator:build'

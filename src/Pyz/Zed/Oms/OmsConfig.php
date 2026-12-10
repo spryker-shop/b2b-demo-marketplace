@@ -13,11 +13,13 @@ use Spryker\Zed\Oms\OmsConfig as SprykerOmsConfig;
 
 class OmsConfig extends SprykerOmsConfig
 {
-    /**
-     * @return string
-     */
     public function getFallbackDisplayNamePrefix(): string
     {
         return 'oms.state.';
+    }
+
+    public function isDeferredNewOrderItemProcessingEnabled(): bool
+    {
+        return true;
     }
 }

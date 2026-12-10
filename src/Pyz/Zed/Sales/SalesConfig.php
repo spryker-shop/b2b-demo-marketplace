@@ -37,6 +37,7 @@ class SalesConfig extends SprykerSalesConfig
             'discount' => '/discount/sales/list',
             'refund' => '/refund/sales/list',
             'inquiries' => '/self-service-portal/list-order-inquiry',
+            'documents' => '/sales-invoice/sales/list',
         ];
 
         $externalBlocks = parent::getSalesDetailExternalBlocksUrls();
@@ -46,41 +47,27 @@ class SalesConfig extends SprykerSalesConfig
 
     /**
      * @api
-     *
-     * @return bool
      */
     public function isHydrateOrderHistoryToItems(): bool
     {
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function isOldDeterminationForOrderItemProcessEnabled(): bool
     {
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function shouldPersistModifiedOrderItemProperties(): bool
     {
         return true;
     }
 
-    /**
-     * @return bool
-     */
     public function useUniqueRandomIdOrderReferenceGenerator(): bool
     {
         return true;
     }
 
-    /**
-     * @return string
-     */
     public function getItemHashColumn(): string
     {
         return 'OrderItemReference';

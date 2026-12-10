@@ -3,7 +3,13 @@
 {% block themeStyles %}
     <style>
         :root {
-            {% for key, value in configurationValues('theme:storefront:colors') %}
+            {% set colors = configurationValues('theme:storefront:colors')
+                | merge(configurationValues('theme:storefront:header'))
+                | merge(configurationValues('theme:storefront:footer'))
+                | merge(configurationValues('theme:storefront:other'))
+            %}
+
+            {% for key, value in colors %}
                 {% if value is not empty %}
                     --{{ key | replace({'_': '-'}) }}: {{ value | raw }};
                 {% endif %}
@@ -15,6 +21,16 @@
 
     {% if customCss is not empty %}
         <style>{{ customCss | raw }}</style>
+    {% endif %}
+{% endblock %}
+
+{% block headScripts %}
+    {{ parent() }}
+
+    {% set customHeadScripts = configurationValue('theme:storefront:custom_scripts:yves_head_scripts') %}
+
+    {% if customHeadScripts is not empty %}
+        {{ customHeadScripts | raw }}
     {% endif %}
 {% endblock %}
 

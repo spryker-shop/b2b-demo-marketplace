@@ -7,25 +7,27 @@ runs:
         - name: Set Slack message with user groups
           if: job.status == 'failure' && github.ref == 'refs/heads/master'
           shell: bash
+          env:
+              COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+              JIRA_MAPPING: ${{ env.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}
           run: |
-              COMMIT_MESSAGE="${{ github.event.head_commit.message }}"  
               TEAM_NAME=""
-              
+
               if [[ "$COMMIT_MESSAGE" =~ ^([a-zA-Z]+)-[0-9]+ ]]; then
                 TEAM_NAME="${BASH_REMATCH[1]}"
               fi
-              
+
               if [[ -z "$TEAM_NAME" && "$COMMIT_MESSAGE" =~ /([a-zA-Z]+)-[0-9]+[-/] ]]; then
                 TEAM_NAME="${BASH_REMATCH[1]}"
               fi
-              
+
               if [[ -n "$TEAM_NAME" ]]; then
                 TEAM_NAME=$(echo "$TEAM_NAME" | tr '[:lower:]' '[:upper:]')
               fi
-              
+
               MENTIONS=""
               if [[ -n "$TEAM_NAME" ]]; then
-                USER_GROUPS=$(echo '${{ env.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}' | jq -r --arg team "$TEAM_NAME" '.[$team][]? // empty')
+                USER_GROUPS=$(echo "$JIRA_MAPPING" | jq -r --arg team "$TEAM_NAME" '.[$team][]? // empty')
                 if [[ -n "$USER_GROUPS" ]]; then
                   for group in $USER_GROUPS; do
                     MENTIONS+="<!subteam^$group> "
@@ -36,15 +38,16 @@ runs:
               MESSAGE="❌ Job *${{ github.job }}* on the *${{ github.repository }}* repository failed. Manual intervention is required! ${MENTIONS}
               *Details*: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
               
-              echo "SLACK_MESSAGE<<EOF" >> $GITHUB_ENV
-              echo "$MESSAGE" >> $GITHUB_ENV
-              echo "EOF" >> $GITHUB_ENV
+              # The message spans two lines, so it goes to Slack as a JSON payload file.
+              jq -n --arg channel "$WEEKLY_CI_SLACK_CHANNEL_ID" --arg text "$MESSAGE" \
+                '{channel: $channel, text: $text}' > "$RUNNER_TEMP/slack-job-failure.json"
 
         - name: Notify Slack on master Job Failure
           if: job.status == 'failure' && github.ref == 'refs/heads/master'
-          uses: slackapi/slack-github-action@v1.26.0
-          env:
-              SLACK_BOT_TOKEN: ${{ env.SLACK_BOT_TOKEN }}
+          uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
           with:
-              channel-id: ${{ env.WEEKLY_CI_SLACK_CHANNEL_ID }}
-              slack-message: "${{ env.SLACK_MESSAGE }}"
+              method: chat.postMessage
+              token: ${{ env.SLACK_BOT_TOKEN }}
+              payload-file-path: ${{ runner.temp }}/slack-job-failure.json
+              # v4 swallows send failures by default; keep the step red like v1 did.
+              errors: true

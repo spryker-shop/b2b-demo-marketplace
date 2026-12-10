@@ -1,0 +1,117 @@
+name: _build-db
+
+# Imports full_EU once via a minimal DB-only build (no full docker-sdk stack, no
+# ES/Valkey — see SynchronizationBehaviorConfig::isSynchronizationEnabled()) and
+# publishes the dump as the `spryker-app-db` artifact, for consumers to restore
+# with SPRYKER_PIPELINE=ci.restore-db.stage2.
+
+on:
+    workflow_call:
+
+env:
+    SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+    WEEKLY_CI_SLACK_CHANNEL_ID: ${{ secrets.WEEKLY_CI_SLACK_CHANNEL_ID }}
+    JIRA_TICKET_SLACK_USER_GROUP_MAPPING: ${{ secrets.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}
+
+jobs:
+    build-db:
+        name: "Build DB (EU)"
+        timeout-minutes: 20
+        runs-on: ubuntu-latest
+        env:
+            APPLICATION_ENV: ci
+            SPRYKER_CURRENT_REGION: EU
+            SPRYKER_DYNAMIC_STORE_MODE: true
+            TRAVIS: 1
+            SPRYKER_LOG_STDOUT: 'php://stdout'
+
+            SPRYKER_DB_ENGINE: mysql
+            SPRYKER_DB_HOST: 127.0.0.1
+            SPRYKER_DB_PORT: 3306
+            SPRYKER_DB_USERNAME: root
+            SPRYKER_DB_PASSWORD: ""
+            SPRYKER_DB_DATABASE: eu-docker
+
+            SPRYKER_BROKER_API_HOST: localhost
+            SPRYKER_BROKER_API_PORT: 15672
+            SPRYKER_BROKER_API_USERNAME: guest
+            SPRYKER_BROKER_API_PASSWORD: guest
+            SPRYKER_BROKER_HOST: localhost
+            SPRYKER_BROKER_PORT: 5672
+            SPRYKER_BROKER_USERNAME: guest
+            SPRYKER_BROKER_PASSWORD: guest
+
+            # Elasticsearch and Valkey are not available in this job — disable sync
+            # event enqueuing so publish listeners can write to MySQL storage tables
+            # cleanly without attempting Valkey/ES connections that would fail.
+            SPRYKER_SYNCHRONIZATION_ENABLED: false
+        steps:
+            -   uses: actions/checkout@v7
+                with:
+                    # Nothing downstream needs the checkout token; every repo cloned or
+                    # composer-installed in these jobs is public.
+                    persist-credentials: false
+
+            -   name: Run services in Docker
+                run: docker compose -f .github/ci-build-db-job-services.docker-compose.yml up -d --wait
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+                with:
+                    php-version: '8.5'
+                    tools: composer:v2
+                    extensions: amqp
+                    coverage: none
+
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
+                with:
+                    composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
+
+            -   name: Run Spryker install
+                run: vendor/bin/install -r ci.build-db.stage1.yml -s build -s init-storages-per-region -s demodata -v
+
+            -   name: Dump details
+                run: |
+                    DC="docker compose -f .github/ci-build-db-job-services.docker-compose.yml"
+                    DB="$SPRYKER_DB_DATABASE"
+                    query() { $DC exec -T database mariadb -u "$SPRYKER_DB_USERNAME" "$DB" -sNe "$1"; }
+
+                    echo "spy_product_abstract:                          $(query "SELECT COUNT(*) FROM spy_product_abstract")"
+                    echo "spy_product:                                   $(query "SELECT COUNT(*) FROM spy_product")"
+                    echo "spy_product_abstract_page_search (total keys): $(query "SELECT COUNT(*) FROM spy_product_abstract_page_search")"
+                    echo "spy_product_concrete_storage (total keys):     $(query "SELECT COUNT(*) FROM spy_product_concrete_storage")"
+
+            -   name: Create database dump
+                # Schema then data, skipping the oauth/token-cache tables that setup:init-db
+                # re-initialises on restore.
+                run: |
+                    EXCLUDED_TABLES=(
+                        "spy_oauth_client"
+                        "spy_unauthenticated_customer_access"
+                        "spy_oauth_client_access_token_cache"
+                    )
+
+                    IGNORE_PARAMS=""
+                    for table in "${EXCLUDED_TABLES[@]}"; do
+                        IGNORE_PARAMS="$IGNORE_PARAMS --ignore-table=$SPRYKER_DB_DATABASE.$table"
+                    done
+
+                    # `exec -T` disables the pseudo-TTY so the container's stdout redirects cleanly into the host dump file.
+                    DC="docker compose -f .github/ci-build-db-job-services.docker-compose.yml"
+                    $DC exec -T database mariadb-dump -u "$SPRYKER_DB_USERNAME" "$SPRYKER_DB_DATABASE" --no-data > eu-docker.sql
+                    $DC exec -T database mariadb-dump -u "$SPRYKER_DB_USERNAME" "$SPRYKER_DB_DATABASE" --no-create-info $IGNORE_PARAMS >> eu-docker.sql
+                    echo "eu-docker.sql size: $(wc -c < eu-docker.sql) bytes"
+
+            -   name: Save project artifacts
+                uses: actions/upload-artifact@v7
+                with:
+                    name: spryker-app-db
+                    retention-days: 1
+                    overwrite: true
+                    path: |
+                        eu-docker.sql
+                    compression-level: 6 # 0: No compression, 1: Best speed, 6: Default compression (same as GNU Gzip), 9: Best compression
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()

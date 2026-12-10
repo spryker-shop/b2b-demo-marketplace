@@ -7,7 +7,6 @@
 {% block body %}
     {% block orderActions %}
         {% embed molecule('action-bar') with {
-            modifiers: ['first'],
             data: {
                 title: 'customer.profile.order_details' | trans,
                 actions: [
@@ -79,7 +78,7 @@
                             class: embed.configName ~ '__action',
                             data: {
                                 label: 'cart_reorder_page.reorder_all' | trans,
-                                buttonClass: 'button button--small-space button--expand',
+                                buttonClass: 'button button--small-space button--expand js-cart-reorder-all',
                                 buttonExtraAttributes: {
                                     'data-qa': 'reorder-all-button',
                                 },
@@ -114,13 +113,19 @@
     {% endblock %}
 
     {% block orderInfo %}
-        {% include molecule('order-info', 'CustomerPage') with {
+        {% embed molecule('order-info', 'CustomerPage') with {
             data: {
                 id: data.order.orderReference,
                 date: data.order.createdAt | formatDateTime,
                 order: data.order,
             },
         } only %}
+            {% block body %}
+                {{ parent() }}
+                
+                {% widget 'CostCenterOrderDetailWidget' args [data.order] only %}{% endwidget %}
+            {% endblock %}
+        {% endembed %}
     {% endblock %}
 
     {% block orderDetails %}
@@ -177,6 +182,10 @@
                 order: data.order,
             },
         } only %}
+    {% endblock %}
+
+    {% block invoices %}
+        {% widget 'OrderInvoicesWidget' args [data.order] only %}{% endwidget %}
     {% endblock %}
 
     {% block buttonsStateHandler %}

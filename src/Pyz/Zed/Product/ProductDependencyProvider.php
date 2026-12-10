@@ -9,13 +9,18 @@ declare(strict_types = 1);
 
 namespace Pyz\Zed\Product;
 
+use Spryker\Zed\Category\Communication\Plugin\Product\CategoryExistsProductAbstractCollectionCreateValidatorPlugin;
+use Spryker\Zed\Category\Communication\Plugin\Product\CategoryExistsProductAbstractCollectionUpdateValidatorPlugin;
 use Spryker\Zed\Kernel\Container;
 use Spryker\Zed\MerchantProduct\Communication\Plugin\Product\MerchantProductProductAbstractAfterUpdatePlugin;
 use Spryker\Zed\MerchantProduct\Communication\Plugin\Product\MerchantProductProductAbstractExpanderPlugin;
 use Spryker\Zed\MerchantProduct\Communication\Plugin\Product\MerchantProductProductAbstractPostCreatePlugin;
 use Spryker\Zed\MerchantProductApproval\Communication\Plugin\Product\MerchantProductApprovalProductAbstractPreCreatePlugin;
 use Spryker\Zed\MerchantProductOffer\Communication\Plugin\Product\MerchantProductOfferProductConcreteExpanderPlugin;
+use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductAbstractCollectionCreateValidatorPlugin;
 use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductAbstractPostCreatePlugin;
+use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductConcreteCollectionCreateValidatorPlugin;
+use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductConcreteCollectionUpdateValidatorPlugin;
 use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductConcreteMergerPlugin;
 use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductProductAbstractExpanderPlugin;
 use Spryker\Zed\PriceProduct\Communication\Plugin\Product\PriceProductProductConcreteExpanderPlugin;
@@ -28,20 +33,28 @@ use Spryker\Zed\ProductApproval\Communication\Plugin\Product\ApprovalStatusProdu
 use Spryker\Zed\ProductApproval\Communication\Plugin\Product\ProductApprovalProductAbstractPreCreatePlugin;
 use Spryker\Zed\ProductAttachment\Communication\Plugin\Product\ProductAttachmentProductAbstractAfterUpdatePlugin;
 use Spryker\Zed\ProductAttachment\Communication\Plugin\Product\ProductAttachmentProductAbstractPostCreatePlugin;
+use Spryker\Zed\ProductAttribute\Communication\Plugin\Product\SuperAttributeProductConcreteExpanderPlugin;
 use Spryker\Zed\ProductBundle\Communication\Plugin\Product\ProductBundleDeactivatorProductConcreteAfterUpdatePlugin;
 use Spryker\Zed\ProductBundle\Communication\Plugin\Product\ProductBundleProductConcreteAfterCreatePlugin;
 use Spryker\Zed\ProductBundle\Communication\Plugin\Product\ProductBundleProductConcreteAfterUpdatePlugin;
+use Spryker\Zed\ProductBundle\Communication\Plugin\Product\ProductBundleProductConcreteCollectionCreateValidatorPlugin;
+use Spryker\Zed\ProductBundle\Communication\Plugin\Product\ProductBundleProductConcreteCollectionUpdateValidatorPlugin;
 use Spryker\Zed\ProductBundle\Communication\Plugin\Product\ProductBundleProductConcreteExpanderPlugin;
+use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductCategoryAbstractCollectionExpanderPlugin;
 use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductCategoryProductAbstractAfterUpdatePlugin;
 use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductCategoryProductAbstractPostCreatePlugin;
 use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductConcreteCategoriesExpanderPlugin;
+use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\Product\ProductConfigurationProductConcretePostUpdatePlugin;
 use Spryker\Zed\ProductDiscontinued\Communication\Plugin\SaveDiscontinuedNotesProductConcretePluginUpdate;
 use Spryker\Zed\ProductDiscontinuedProductBundleConnector\Communication\Plugin\Product\DiscontinuedProductConcreteAfterCreatePlugin;
 use Spryker\Zed\ProductDiscontinuedProductBundleConnector\Communication\Plugin\Product\DiscontinuedProductConcreteAfterUpdatePlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\Product\ImageSetProductAbstractPostCreatePlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\Product\ImageSetProductConcreteMergerPlugin;
+use Spryker\Zed\ProductImage\Communication\Plugin\Product\ProductImageAbstractCollectionExpanderPlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\Product\ProductImageProductAbstractExpanderPlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\Product\ProductImageProductConcreteExpanderPlugin;
+use Spryker\Zed\ProductImage\Communication\Plugin\Product\ProductImageSetExistsProductConcreteCollectionCreateValidatorPlugin;
+use Spryker\Zed\ProductImage\Communication\Plugin\Product\ProductImageSetExistsProductConcreteCollectionUpdateValidatorPlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\ProductAbstractAfterUpdatePlugin as ImageSetProductAbstractAfterUpdatePlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\ProductConcreteAfterCreatePlugin as ImageSetProductConcreteAfterCreatePlugin;
 use Spryker\Zed\ProductImage\Communication\Plugin\ProductConcreteAfterUpdatePlugin as ImageSetProductConcreteAfterUpdatePlugin;
@@ -53,13 +66,23 @@ use Spryker\Zed\ProductSearch\Communication\Plugin\ProductConcrete\ProductSearch
 use Spryker\Zed\ProductValidity\Communication\Plugin\Product\ProductValidityProductConcreteExpanderPlugin;
 use Spryker\Zed\ProductValidity\Communication\Plugin\ProductValidityCreatePlugin;
 use Spryker\Zed\ProductValidity\Communication\Plugin\ProductValidityUpdatePlugin;
+use Spryker\Zed\ShipmentType\Communication\Plugin\Product\ShipmentTypeExistsProductConcreteCollectionCreateValidatorPlugin;
+use Spryker\Zed\ShipmentType\Communication\Plugin\Product\ShipmentTypeExistsProductConcreteCollectionUpdateValidatorPlugin;
+use Spryker\Zed\Stock\Communication\Plugin\Product\StockExistsProductConcreteCollectionCreateValidatorPlugin;
+use Spryker\Zed\Stock\Communication\Plugin\Product\StockExistsProductConcreteCollectionUpdateValidatorPlugin;
+use Spryker\Zed\Stock\Communication\Plugin\Product\StockProductConcreteCollectionAfterUpdatePlugin;
 use Spryker\Zed\Stock\Communication\Plugin\Product\StockProductConcreteExpanderPlugin;
 use Spryker\Zed\Stock\Communication\Plugin\ProductConcreteAfterCreatePlugin as StockProductConcreteAfterCreatePlugin;
 use Spryker\Zed\Stock\Communication\Plugin\ProductConcreteAfterUpdatePlugin as StockProductConcreteAfterUpdatePlugin;
+use Spryker\Zed\TaxProductConnector\Communication\Plugin\Product\TaxSetExistsProductAbstractCollectionCreateValidatorPlugin;
+use Spryker\Zed\TaxProductConnector\Communication\Plugin\Product\TaxSetExistsProductAbstractCollectionUpdateValidatorPlugin;
+use Spryker\Zed\TaxProductConnector\Communication\Plugin\Product\TaxSetProductAbstractCollectionExpanderPlugin;
 use Spryker\Zed\TaxProductConnector\Communication\Plugin\Product\TaxSetProductAbstractExpanderPlugin;
 use Spryker\Zed\TaxProductConnector\Communication\Plugin\Product\TaxSetProductAbstractPostCreatePlugin;
 use Spryker\Zed\TaxProductConnector\Communication\Plugin\TaxSetProductAbstractAfterUpdatePlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Product\ProductClassesProductConcreteExpanderPlugin;
+use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Product\ProductClassExistsProductConcreteCollectionCreateValidatorPlugin;
+use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Product\ProductClassExistsProductConcreteCollectionUpdateValidatorPlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Product\ProductClassProductConcreteAfterUpdatePlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Product\ProductClassProductConcretePostCreatePlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Product\ShipmentTypeProductConcreteExpanderPlugin;
@@ -84,8 +107,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductAbstractPluginCreateInterface>
      */
     protected function getProductAbstractBeforeCreatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -94,8 +115,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductAbstractPluginUpdateInterface>
      */
     protected function getProductAbstractBeforeUpdatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -104,8 +123,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductAbstractPluginUpdateInterface>
      */
     protected function getProductAbstractAfterUpdatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -121,8 +138,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return array<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductConcreteCreatePluginInterface>
      */
     protected function getProductConcreteAfterCreatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -141,8 +156,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductConcretePluginUpdateInterface>
      */
     protected function getProductConcreteBeforeUpdatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -153,8 +166,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductConcretePluginUpdateInterface>
      */
     protected function getProductConcreteAfterUpdatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -171,6 +182,7 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
             new ProductBundleDeactivatorProductConcreteAfterUpdatePlugin(),
             new ShipmentTypeProductConcretePostUpdatePlugin(),
             new ProductClassProductConcreteAfterUpdatePlugin(),
+            new ProductConfigurationProductConcretePostUpdatePlugin(),
         ];
     }
 
@@ -188,8 +200,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
     }
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
      * @return list<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductAbstractExpanderPluginInterface>
      */
     protected function getProductAbstractExpanderPlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
@@ -220,6 +230,7 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
             new ProductLabelProductConcreteExpanderPlugin(),
             new ShipmentTypeProductConcreteExpanderPlugin(),
             new ProductClassesProductConcreteExpanderPlugin(),
+            new SuperAttributeProductConcreteExpanderPlugin(),
         ];
     }
 
@@ -232,6 +243,89 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
             new ImageSetProductConcreteMergerPlugin(),
             new PriceProductConcreteMergerPlugin(),
             new ApprovalStatusProductConcreteMergerPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductAbstractCollectionExpanderPluginInterface>
+     */
+    protected function getProductAbstractCollectionExpanderPlugins(): array
+    {
+        return [
+            new TaxSetProductAbstractCollectionExpanderPlugin(),
+            new ProductImageAbstractCollectionExpanderPlugin(),
+            new ProductCategoryAbstractCollectionExpanderPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductConcretePluginUpdateInterface>
+     */
+    protected function getProductConcreteAfterUpdateCollectionPlugins(): array
+    {
+        return [
+            new ImageSetProductConcreteAfterUpdatePlugin(),
+            new PriceProductConcreteAfterUpdatePlugin(),
+            new StockProductConcreteCollectionAfterUpdatePlugin(),
+            new ProductSearchProductConcreteAfterUpdatePlugin(),
+            new ProductValidityUpdatePlugin(),
+            new ProductClassProductConcreteAfterUpdatePlugin(),
+            new ShipmentTypeProductConcretePostUpdatePlugin(),
+            new ProductBundleProductConcreteAfterUpdatePlugin(),
+            new ProductBundleDeactivatorProductConcreteAfterUpdatePlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductConcreteCollectionCreateValidatorPluginInterface>
+     */
+    protected function getProductConcreteCollectionCreateValidatorPlugins(): array
+    {
+        return [
+            new PriceProductConcreteCollectionCreateValidatorPlugin(),
+            new ProductImageSetExistsProductConcreteCollectionCreateValidatorPlugin(),
+            new StockExistsProductConcreteCollectionCreateValidatorPlugin(),
+            new ShipmentTypeExistsProductConcreteCollectionCreateValidatorPlugin(),
+            new ProductClassExistsProductConcreteCollectionCreateValidatorPlugin(),
+            new ProductBundleProductConcreteCollectionCreateValidatorPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductConcreteCollectionUpdateValidatorPluginInterface>
+     */
+    protected function getProductConcreteCollectionUpdateValidatorPlugins(): array
+    {
+        return [
+            new PriceProductConcreteCollectionUpdateValidatorPlugin(),
+            new ProductImageSetExistsProductConcreteCollectionUpdateValidatorPlugin(),
+            new StockExistsProductConcreteCollectionUpdateValidatorPlugin(),
+            new ShipmentTypeExistsProductConcreteCollectionUpdateValidatorPlugin(),
+            new ProductClassExistsProductConcreteCollectionUpdateValidatorPlugin(),
+            new ProductBundleProductConcreteCollectionUpdateValidatorPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductAbstractCollectionCreateValidatorPluginInterface>
+     */
+    protected function getProductAbstractCollectionCreateValidatorPlugins(): array
+    {
+        return [
+            new CategoryExistsProductAbstractCollectionCreateValidatorPlugin(),
+            new TaxSetExistsProductAbstractCollectionCreateValidatorPlugin(),
+            new PriceProductAbstractCollectionCreateValidatorPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Zed\ProductExtension\Dependency\Plugin\ProductAbstractCollectionUpdateValidatorPluginInterface>
+     */
+    protected function getProductAbstractCollectionUpdateValidatorPlugins(): array
+    {
+        return [
+            new CategoryExistsProductAbstractCollectionUpdateValidatorPlugin(),
+            new TaxSetExistsProductAbstractCollectionUpdateValidatorPlugin(),
         ];
     }
 }

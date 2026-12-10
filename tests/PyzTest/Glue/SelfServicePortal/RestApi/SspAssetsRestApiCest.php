@@ -23,6 +23,7 @@ use PyzTest\Glue\SelfServicePortal\SelfServicePortalApiTester;
  * @group RestApi
  * @group SspAssetsRestApiCest
  * Add your own group annotations below this line
+ * @group EndToEnd
  */
 class SspAssetsRestApiCest
 {
@@ -50,7 +51,7 @@ class SspAssetsRestApiCest
         // Assert
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
 
         $I->amSure('The returned resource is of correct type')
             ->whenI()
@@ -76,7 +77,7 @@ class SspAssetsRestApiCest
         // Assert
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
 
         $I->amSure('The returned resource is of correct type')
             ->whenI()
@@ -101,7 +102,7 @@ class SspAssetsRestApiCest
         // Assert
         $I->seeResponseCodeIs(HttpCode::NOT_FOUND);
         $I->seeResponseIsJson();
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
 
         $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
         $I->assertEquals($errors[RestErrorMessageTransfer::STATUS], HttpCode::NOT_FOUND);
@@ -130,7 +131,7 @@ class SspAssetsRestApiCest
         // Assert
         $I->seeResponseCodeIs(HttpCode::CREATED);
         $I->seeResponseIsJson();
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
 
         $I->amSure('The returned resource is of correct type')
             ->whenI()
@@ -161,7 +162,7 @@ class SspAssetsRestApiCest
 
         // Assert
         $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
 
         $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
         $I->assertEquals(HttpCode::UNPROCESSABLE_ENTITY, $errors[RestErrorMessageTransfer::STATUS]);

@@ -20,6 +20,7 @@ use PyzTest\Glue\SelfServicePortalBackend\JsonApi\Fixtures\SspAssetsBackendJsonA
  * @group SelfServicePortalBackend
  * @group CreateSspAssetBackendJsonApiCest
  * Add your own group annotations below this line
+ * @group EndToEnd
  */
 class CreateSspAssetBackendJsonApiCest
 {
@@ -34,8 +35,6 @@ class CreateSspAssetBackendJsonApiCest
 
     /**
      * @depends loadFixtures
-     *
-     * @param \PyzTest\Glue\SelfServicePortalBackend\SelfServicePortalBackendApiTester $I
      */
     public function requestCreateSspAssetWithValidData(SelfServicePortalBackendApiTester $I): void
     {
@@ -69,8 +68,6 @@ class CreateSspAssetBackendJsonApiCest
 
     /**
      * @depends loadFixtures
-     *
-     * @param \PyzTest\Glue\SelfServicePortalBackend\SelfServicePortalBackendApiTester $I
      */
     public function requestCreateSspAssetWithInvalidToken(SelfServicePortalBackendApiTester $I): void
     {

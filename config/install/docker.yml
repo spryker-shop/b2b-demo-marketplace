@@ -6,24 +6,6 @@ sections:
         cache-zed-clear:
             command: 'vendor/bin/console cache:clear'
 
-        cache-glue-api-clear:
-            command: 'vendor/bin/glue cache:clear'
-
-        cache-backend-api-clear:
-            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue cache:clear'
-
-        cache-storefront-api-clear:
-            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue cache:clear'
-
-        provider-processor-glue:
-            command: 'vendor/bin/glue api:generate'
-
-        provider-processor-glue-backend:
-            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate'
-
-        provider-processor-glue-storefront:
-            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate'
-
         generate-transfers:
             command: 'vendor/bin/console transfer:generate'
 
@@ -81,6 +63,33 @@ sections:
         configuration-sync:
             command: 'vendor/bin/console configuration:sync'
 
+        provider-processor-glue:
+            command: 'vendor/bin/glue api:generate'
+
+        provider-processor-glue-backend:
+            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate'
+
+        provider-processor-glue-storefront:
+            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate'
+
+        cache-glue-api-clear:
+            command: 'vendor/bin/glue cache:clear'
+
+        cache-storefront-api-clear:
+            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue cache:clear'
+
+        cache-backend-api-clear:
+            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue cache:clear'
+
+        controller-cache-warmup:
+            command: 'vendor/bin/glue glue-api:controller:cache:warm-up'
+
+        api-router-cache-warmup-storefront:
+            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue cache:warmup'
+
+        api-router-cache-warmup-backend:
+            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue cache:warmup'
+
     build-production:
         excluded: true
         cache-class-resolver-build:
@@ -103,7 +112,7 @@ sections:
             command: 'vendor/bin/console dev:ide-auto-completion:generate'
 
         rest-api-generate-documentation:
-            command: 'vendor/bin/console rest-api:generate:documentation'
+            command: 'vendor/bin/console rest-api:generate:documentation || true'
 
     build-static:
         project-install-dependencies:
@@ -121,8 +130,12 @@ sections:
             command: 'vendor/bin/console frontend:mp:build -e production'
             timeout: 1600
 
-        date-time-product-configurator:
-            command: 'vendor/bin/console frontend:date-time-product-configurator:build'
+        storybook-build-frontend:
+            command: 'vendor/bin/console frontend:storybook:build'
+            timeout: 1600
+
+        water-treatment-product-configurator:
+            command: 'vendor/bin/console frontend:water-treatment-product-configurator:build'
 
     build-static-development:
         yves-build-frontend:
@@ -135,8 +148,12 @@ sections:
             command: 'vendor/bin/console frontend:mp:build'
             timeout: 1600
 
-        date-time-product-configurator:
-            command: 'vendor/bin/console frontend:date-time-product-configurator:build'
+        storybook-build-frontend:
+            command: 'vendor/bin/console frontend:storybook:build'
+            timeout: 1600
+
+        water-treatment-product-configurator:
+            command: 'vendor/bin/console frontend:water-treatment-product-configurator:build'
 
     scheduler-setup:
         jenkins-setup:
@@ -159,6 +176,9 @@ sections:
             command: 'vendor/bin/console search:setup:sources'
 
     init-storages-per-region:
+        queue-setup:
+            command: 'vendor/bin/console queue:setup'
+
         propel-copy-schema:
             command: 'vendor/bin/console propel:schema:copy'
 
@@ -183,10 +203,10 @@ sections:
         init-database:
             command: 'vendor/bin/console setup:init-db'
 
-    demodata:
-        queue-setup:
-            command: 'vendor/bin/console queue:setup'
+        captcha-altcha-hmac-secret-generate:
+            command: 'vendor/bin/console captcha-altcha:hmac-secret:generate'
 
+    demodata:
         import-demodata:
             command: 'vendor/bin/console data:import --config=data/import/local/full_${SPRYKER_REGION}.yml'
 
@@ -198,9 +218,6 @@ sections:
 
         update-product-labels:
             command: 'vendor/bin/console product-label:relations:update'
-
-        controller-cache-warmup:
-            command: 'vendor/bin/glue glue-api:controller:cache:warm-up'
-
+            
         api-generate-documentation:
             command: 'vendor/bin/glue api:generate:documentation'

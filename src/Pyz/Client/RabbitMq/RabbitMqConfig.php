@@ -40,6 +40,7 @@ use Spryker\Shared\PriceProductOfferStorage\PriceProductOfferStorageConfig;
 use Spryker\Shared\PriceProductStorage\PriceProductStorageConfig;
 use Spryker\Shared\PriceProductStorage\PriceProductStorageConstants;
 use Spryker\Shared\ProductAlternativeStorage\ProductAlternativeStorageConfig;
+use Spryker\Shared\ProductAttachmentStorage\ProductAttachmentStorageConfig;
 use Spryker\Shared\ProductCategoryFilterStorage\ProductCategoryFilterStorageConfig;
 use Spryker\Shared\ProductConfigurationStorage\ProductConfigurationStorageConfig;
 use Spryker\Shared\ProductDiscontinuedStorage\ProductDiscontinuedStorageConfig;
@@ -97,9 +98,6 @@ class RabbitMqConfig extends SprykerRabbitMqConfig
         ];
     }
 
-    /**
-     * @return string|null
-     */
     public function getDefaultLocaleCode(): ?string
     {
         return 'en_US';
@@ -148,7 +146,9 @@ class RabbitMqConfig extends SprykerRabbitMqConfig
             PriceProductStorageConfig::PUBLISH_PRICE_PRODUCT_CONCRETE,
             ProductImageStorageConfig::PUBLISH_PRODUCT_ABSTRACT_IMAGE,
             ProductImageStorageConfig::PUBLISH_PRODUCT_CONCRETE_IMAGE,
-            ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE,
+            ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE => [
+                PublisherConfig::PUBLISH_ROUTING_KEY_RETRY => ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE_RETRY,
+            ],
             ProductPageSearchConfig::PUBLISH_PRODUCT_CONCRETE_PAGE,
             ProductStorageConfig::PUBLISH_PRODUCT_ABSTRACT,
             ProductStorageConfig::PUBLISH_PRODUCT_CONCRETE,
@@ -203,6 +203,7 @@ class RabbitMqConfig extends SprykerRabbitMqConfig
             ProductStorageConstants::PRODUCT_SYNC_STORAGE_QUEUE,
             PriceProductStorageConstants::PRICE_SYNC_STORAGE_QUEUE,
             ProductPackagingUnitStorageConfig::PRODUCT_PACKAGING_UNIT_SYNC_STORAGE_QUEUE,
+            ProductAttachmentStorageConfig::PRODUCT_ABSTRACT_ATTACHMENT_SYNC_STORAGE_QUEUE,
             ConfigurableBundleStorageConfig::CONFIGURABLE_BUNDLE_SYNC_STORAGE_QUEUE,
             ConfigurableBundlePageSearchConfig::CONFIGURABLE_BUNDLE_SEARCH_QUEUE,
             CmsStorageConstants::CMS_SYNC_STORAGE_QUEUE,
@@ -240,9 +241,6 @@ class RabbitMqConfig extends SprykerRabbitMqConfig
         ];
     }
 
-    /**
-     * @return string
-     */
     protected function getDefaultBoundQueueNamePrefix(): string
     {
         return 'error';

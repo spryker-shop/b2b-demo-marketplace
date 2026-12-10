@@ -19,7 +19,6 @@ use Spryker\Shared\GlueBackendApiApplication\GlueBackendApiApplicationConstants;
 use Spryker\Shared\GlueStorefrontApiApplication\GlueStorefrontApiApplicationConstants;
 use Spryker\Shared\Http\HttpConstants;
 use Spryker\Shared\Kernel\KernelConstants;
-use Spryker\Shared\Kernel\Store;
 use Spryker\Shared\Log\LogConstants;
 use Spryker\Shared\MerchantPortalApplication\MerchantPortalConstants;
 use Spryker\Shared\MerchantRelationRequest\MerchantRelationRequestConstants;
@@ -44,27 +43,27 @@ use Spryker\Shared\StorageDatabase\StorageDatabaseConstants;
 use Spryker\Shared\StorageRedis\StorageRedisConstants;
 use Spryker\Shared\SymfonyMailer\SymfonyMailerConstants;
 use Spryker\Shared\SymfonyMessenger\SymfonyMessengerConstants;
+use Spryker\Shared\SymfonyScheduler\SymfonySchedulerConstants;
 use Spryker\Shared\Testify\TestifyConstants;
 use Spryker\Shared\ZedRequest\ZedRequestConstants;
 use Spryker\Zed\OauthDummy\OauthDummyConfig;
 use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConstants;
 use SprykerShop\Shared\CustomerPage\CustomerPageConstants;
 use SprykerShop\Shared\ErrorPage\ErrorPageConstants;
+use SprykerShop\Shared\ShopUi\ShopUiConstants;
 
 // ############################################################################
 // ############################## TESTING IN CI ###############################
 // ############################################################################
 
-$dynamicStoreEnabled = (bool)getenv('SPRYKER_DYNAMIC_STORE_MODE');
-
-$yvesHost = $dynamicStoreEnabled ? 'www.eu.spryker.test' : 'www.de.spryker.test';
-$glueHost = $dynamicStoreEnabled ? 'glue.eu.spryker.test' : 'glue.de.spryker.test';
-$glueBackendHost = $dynamicStoreEnabled ? 'gluebackend.eu.spryker.test' : 'gluebackend.de.spryker.test';
-$glueStorefrontHost = $dynamicStoreEnabled ? 'gluestorefront.eu.spryker.test' : 'gluestorefront.de.spryker.test';
-$backofficeHost = $dynamicStoreEnabled ? 'backoffice.eu.spryker.test' : 'backoffice.de.spryker.test';
-$merchantPortalHost = $dynamicStoreEnabled ? 'mp.eu.spryker.test' : 'mp.de.spryker.test';
-$backendGatewayHost = $dynamicStoreEnabled ? 'backend-gateway.eu.spryker.test' : 'backend-gateway.de.spryker.test';
-$backendApiHost = $dynamicStoreEnabled ? 'backend-api.eu.spryker.test' : 'backend-api.de.spryker.test';
+$yvesHost = 'www.eu.spryker.test';
+$glueHost = 'glue.eu.spryker.test';
+$glueBackendHost = 'gluebackend.eu.spryker.test';
+$glueStorefrontHost = 'gluestorefront.eu.spryker.test';
+$backofficeHost = 'backoffice.eu.spryker.test';
+$merchantPortalHost = 'mp.eu.spryker.test';
+$backendGatewayHost = 'backend-gateway.eu.spryker.test';
+$backendApiHost = 'backend-api.eu.spryker.test';
 
 $isTestifyConstantsClassExists = class_exists(TestifyConstants::class);
 
@@ -146,6 +145,13 @@ $config[StorageRedisConstants::STORAGE_REDIS_PORT] = 6379;
 $config[StorageRedisConstants::STORAGE_REDIS_PASSWORD] = false;
 $config[StorageRedisConstants::STORAGE_REDIS_DATABASE] = 3;
 
+$config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_REDIS_PERSISTENT_CONNECTION] = true;
+$config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_REDIS_SCHEME] = 'tcp';
+$config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_REDIS_HOST] = getenv('STORAGE_REDIS_HOST') ?: '127.0.0.1';
+$config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_REDIS_PORT] = 6379;
+$config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_REDIS_PASSWORD] = false;
+$config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_REDIS_DATABASE] = 3;
+
 $config[StorageDatabaseConstants::DB_DEBUG] = false;
 $config[StorageDatabaseConstants::DB_DATABASE] = 'DE_test_zed';
 $config[StorageDatabaseConstants::DB_HOST] = '127.0.0.1';
@@ -177,7 +183,7 @@ $config[SecurityBlockerConstants::SECURITY_BLOCKER_REDIS_PORT] = 6379;
 $config[SecurityBlockerConstants::SECURITY_BLOCKER_REDIS_PASSWORD] = false;
 $config[SecurityBlockerConstants::SECURITY_BLOCKER_REDIS_DATABASE] = 7;
 
-$config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCKING_TTL] = 600;
+$config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCKING_TTL] = 1200;
 $config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCK_FOR] = 300;
 $config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCKING_NUMBER_OF_ATTEMPTS] = 1000;
 
@@ -192,11 +198,12 @@ $config[SchedulerConstants::ENABLED_SCHEDULERS] = [];
 
 $config[EventConstants::EVENT_CHUNK] = 5000;
 $config[QueueConstants::QUEUE_ADAPTER_CONFIGURATION][EventConstants::EVENT_QUEUE][QueueConfig::CONFIG_MAX_WORKER_NUMBER] = 1;
+$config[QueueConstants::QUEUE_WORKER_MAX_WAITING_SECONDS] = 1;
 
 $config[EventBehaviorConstants::EVENT_BEHAVIOR_TRIGGERING_ACTIVE] = getenv('TEST_GROUP') === 'acceptance';
 
 $currentRegion = getenv('SPRYKER_CURRENT_REGION') ?: null;
-$config[RabbitMqEnv::RABBITMQ_CONNECTIONS] = array_map(static function ($storeName) use ($currentRegion, $dynamicStoreEnabled) {
+$config[RabbitMqEnv::RABBITMQ_CONNECTIONS] = array_map(static function ($storeName) use ($currentRegion) {
     return [
         RabbitMqEnv::RABBITMQ_CONNECTION_NAME => $storeName . '-connection',
         RabbitMqEnv::RABBITMQ_HOST => 'localhost',
@@ -204,10 +211,10 @@ $config[RabbitMqEnv::RABBITMQ_CONNECTIONS] = array_map(static function ($storeNa
         RabbitMqEnv::RABBITMQ_PASSWORD => 'guest',
         RabbitMqEnv::RABBITMQ_USERNAME => 'guest',
         RabbitMqEnv::RABBITMQ_VIRTUAL_HOST => '/',
-        RabbitMqEnv::RABBITMQ_STORE_NAMES => $dynamicStoreEnabled ? [] : [$storeName],
-        RabbitMqEnv::RABBITMQ_DEFAULT_CONNECTION => $dynamicStoreEnabled ? $storeName === $currentRegion : $storeName === APPLICATION_STORE,
+        RabbitMqEnv::RABBITMQ_STORE_NAMES => [],
+        RabbitMqEnv::RABBITMQ_DEFAULT_CONNECTION => $storeName === $currentRegion,
     ];
-}, $dynamicStoreEnabled ? [$currentRegion] : Store::getInstance()->getAllowedStores());
+}, [$currentRegion]);
 
 foreach ($config[RabbitMqEnv::RABBITMQ_CONNECTIONS] as $connection) {
     if ($connection[RabbitMqEnv::RABBITMQ_DEFAULT_CONNECTION] === false) {
@@ -351,15 +358,22 @@ if ($isTestifyConstantsClassExists) {
 
 // >>> FILESYSTEM
 $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
+    // This whole array replaces (not merges with) config_default.php's, so any
+    // service used here has to be repeated even though its definition is identical.
+    'import-files' => [
+        'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
+        'root' => APPLICATION_ROOT_DIR . '/data/import',
+        'path' => '/',
+    ],
     'merchant-product-data-import-files' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/merchant-product-data-import-files',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'merchant-product-data-import-files',
     ],
     'merchant-product-offer-data-import-files' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/merchant-product-offer-data-import-files',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'merchant-product-offer-data-import-files',
     ],
     'files' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
@@ -368,32 +382,34 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
     ],
     'ssp-inquiry' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/ssp-inquiry',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'ssp-inquiry',
     ],
     'ssp-files' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/ssp-files',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'ssp-files',
     ],
     'ssp-asset-image' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/ssp-asset-image',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'ssp-asset-image',
     ],
     'ssp-model-image' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/ssp-model-image',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'ssp-model-image',
     ],
     'product-experience-management-imports' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/pim-imports',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'pim-imports',
     ],
     'product-experience-management-exports' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
-        'root' => '/data',
-        'path' => '/data/pim-exports',
+        'root' => APPLICATION_ROOT_DIR . '/data',
+        'path' => 'pim-exports',
     ],
 ];
+
+$config[ShopUiConstants::IS_QA_ATTRIBUTES_ENABLED] = true;

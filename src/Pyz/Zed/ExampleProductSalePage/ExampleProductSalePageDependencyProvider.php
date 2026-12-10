@@ -25,10 +25,10 @@ class ExampleProductSalePageDependencyProvider extends AbstractBundleDependencyP
     public const QUERY_CONTAINER_PRODUCT = 'QUERY_CONTAINER_PRODUCT';
 
     /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
+     * @var string
      */
+    public const FACADE_PRODUCT_LABEL = 'FACADE_PRODUCT_LABEL';
+
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -38,11 +38,23 @@ class ExampleProductSalePageDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
+    public function provideBusinessLayerDependencies(Container $container): Container
+    {
+        $container = parent::provideBusinessLayerDependencies($container);
+        $container = $this->addProductLabelFacade($container);
+
+        return $container;
+    }
+
+    protected function addProductLabelFacade(Container $container): Container
+    {
+        $container->set(static::FACADE_PRODUCT_LABEL, function (Container $container) {
+            return $container->getLocator()->productLabel()->facade();
+        });
+
+        return $container;
+    }
+
     protected function addProductLabelQueryContainer(Container $container): Container
     {
         $container->set(static::QUERY_CONTAINER_PRODUCT_LABEL, function (Container $container) {
@@ -52,11 +64,6 @@ class ExampleProductSalePageDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductQueryContainer(Container $container): Container
     {
         $container->set(static::QUERY_CONTAINER_PRODUCT, function (Container $container) {

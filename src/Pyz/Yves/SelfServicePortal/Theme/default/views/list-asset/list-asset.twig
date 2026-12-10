@@ -23,7 +23,6 @@
 
 {% block customerContent %}
     {% include molecule('action-bar') with {
-        modifiers: ['first'],
         data: {
             title: 'customer.account.ssp_assets' | trans,
             actions: [
@@ -53,7 +52,7 @@
 {% endblock %}
 
 {% block filters %}
-    {% include molecule('filters', 'SelfServicePortal') with {
+    {% include molecule('form-filters') with {
         class: 'is-hidden box box--small js-filter-section spacing-bottom--bigger',
         data: {
             filters: filters | map(_filter => _filter | merge({

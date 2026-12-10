@@ -11,8 +11,6 @@ export default class CustomSelect extends Component {
     protected isInited = false;
     protected timeout = 300;
 
-    protected readyCallback(): void {}
-
     protected init(): void {
         this.select = <HTMLSelectElement>this.getElementsByClassName(`${this.jsName}`)[0];
         this.$select = $(this.select);
@@ -26,6 +24,33 @@ export default class CustomSelect extends Component {
         if (this.autoInit) {
             this.initSelect();
         }
+
+        this.observeSelectMarkup();
+    }
+
+    protected observeSelectMarkup(): void {
+        new MutationObserver(() => this.restoreSelectMarkup()).observe(this, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class'],
+        });
+    }
+
+    protected restoreSelectMarkup(): void {
+        if (!this.isConnected || !this.isInited || this.hasSelectMarkup()) {
+            return;
+        }
+
+        this.isInited = false;
+        this.initSelect();
+    }
+
+    protected hasSelectMarkup(): boolean {
+        return (
+            this.select.classList.contains('select2-hidden-accessible') &&
+            this.getElementsByClassName('select2-container').length > 0
+        );
     }
 
     protected mapEvents(): void {
@@ -71,6 +96,7 @@ export default class CustomSelect extends Component {
     initSelect(): void {
         if (window.innerWidth >= this.mobileResolution && !this.isInited) {
             this.isInited = true;
+            this.removeStaleDropdowns();
             this.$select.select2({
                 minimumResultsForSearch: Infinity,
                 width: this.configWidth,
@@ -81,6 +107,10 @@ export default class CustomSelect extends Component {
             this.isInited = false;
             this.$select.select2('destroy');
         }
+    }
+
+    protected removeStaleDropdowns(): void {
+        Array.from(this.getElementsByClassName('select2-container')).forEach((dropdown: Element) => dropdown.remove());
     }
 
     protected get configWidth(): string {

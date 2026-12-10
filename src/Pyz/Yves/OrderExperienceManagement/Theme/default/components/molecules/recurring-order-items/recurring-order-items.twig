@@ -1,0 +1,133 @@
+{% extends molecule('recurring-order-items', '@SprykerFeature:OrderExperienceManagement') %}
+
+{% block title %}{% endblock %}
+
+{% block table %}
+    {% set itemColumns = [
+        { id: 'product', title: 'recurring_orders.detail.order_items.column.product' },
+        {
+            id: 'priceTolerance',
+            title: 'recurring_orders.detail.sidebar.price_tolerance',
+            hint: {
+                text: 'recurring_orders.detail.order_items.price_tolerance.hint',
+                label: 'recurring_orders.detail.order_items.price_tolerance.hint_label',
+                attributes: {
+                    'data-qa': 'recurring-order-price-tolerance-hint',
+                },
+            },
+        },
+        { id: 'quantity', title: 'recurring_orders.detail.order_items.column.quantity'},
+        { id: 'price', title: 'recurring_orders.detail.order_items.column.price' },
+        { id: 'total', title: 'recurring_orders.detail.order_items.column.total' },
+    ] %}
+
+    {% set orderTolerance = data.schedule.priceTolerancePercent %}
+    {% set isProductCheckIgnored = data.schedule.isProductPriceChangeIgnored and orderTolerance and orderTolerance.isPositive() %}
+
+    {% set itemRows = [] %}
+    {% for item in data.schedule.items %}
+        {% set soldBy %}{% widget 'SoldByMerchantWidget' args [item] only %}{% endwidget %}{% endset %}
+        {% set itemQuantity = item.nextDeliveryQuantity ?? item.quantity %}
+
+        {% set productCell %}
+            <div>
+                <strong class="{{ config.name }}__product-name" title="{{- item.productName ?: item.sku -}}">{{- item.productName ?: item.sku -}}</strong>
+                
+                {%- if item.productName %}<span class="{{ config.name }}__product-sku">{{ 'recurring_orders.sku' | trans({'%sku%': item.sku}) }}</span>{% endif -%}
+                {%- if item.configurableBundleName %}
+                    <br><small class="text-muted">{{ 'recurring_orders.item.configurable_bundle_label' | trans({'%name%': item.configurableBundleName | trans | e}) }}</small>
+                {%- endif -%}
+                {%- for flag in item.flags %}
+                    <br><span class="status status--{{ data.itemFlagBadgeMap[flag] ?? '' }}">{{ (data.itemFlagLabelMap[flag] ?? flag) | trans }}</span>
+                {%- endfor -%}
+                {{- soldBy -}}
+            </div>
+        {% endset %}
+
+        {% set quantityCell %}
+            <span class="{{ config.jsName }}__qty-display" data-qa="recurring-order-detail-item-quantity">{{ itemQuantity }}</span>
+            <input type="number" class="{{ config.jsName }}__qty-input is-hidden" data-item-id="{{ item.idRecurringScheduleItem }}" value="{{ itemQuantity }}" min="1">
+        {% endset %}
+
+        {% set priceTolerance = item.priceTolerancePercent %}
+
+        {% if isProductCheckIgnored %}
+            {% set priceToleranceLabel = 'recurring_orders.price_tolerance.order_total.title' | trans %}
+        {% elseif priceTolerance is not null and priceTolerance.isPositive() %}
+            {% set priceToleranceLabel = '+' ~ priceTolerance.trim() ~ '%' %}
+        {% else %}
+            {% set priceToleranceLabel = 'recurring_orders.price_tolerance.products.any_increase' | trans %}
+        {% endif %}
+        {% set priceToleranceCell %}
+            <span class="status" data-qa="recurring-order-detail-item-price-tolerance">{{ priceToleranceLabel }}</span>
+        {% endset %}
+
+        {% set priceCell = item.referenceGrossPrice | money(true, data.schedule.currencyIsoCode) %}
+
+        {% set totalCell = item.itemTotal | money(true, data.schedule.currencyIsoCode) %}
+
+        {% set itemRows = itemRows | merge([{
+            product: productCell,
+            priceTolerance: priceToleranceCell,
+            quantity: quantityCell,
+            price: priceCell,
+            total: totalCell,
+        }]) %}
+    {% endfor %}
+
+    {% embed molecule('advanced-table') with {
+        class: config.name ~ '__table',
+        data: {
+            columns: itemColumns,
+            rows: itemRows,
+            emptyText: 'recurring_orders.detail.order_items.empty',
+        },
+        embed: {
+            configName: config.name,
+        },
+    } only %}
+        {% block headCol %}
+            <div class="{{ config.name }}__heading">
+                {{ columnData.title | default('') | trans }}
+                {{ _self.hint(columnData) }}
+                {{ _self.sortingIcon(columnData, config, data) }}
+
+                {% if columnData.tooltip is defined %}
+                    {% include atom('font-icon') with {
+                        class: embed.configName ~ '__tooltip-trigger',
+                        attributes: {
+                            title: columnData.tooltip | trans,
+                        },
+                        data: {
+                            name: 'info',
+                        },
+                    } only %}
+                {% endif %}
+            </div>
+        {% endblock %}
+    {% endembed %}
+{% endblock %}
+
+{% block summary%}
+    <div class="{{ config.name }}__summary">
+        <div class="col col--expand">
+            <strong class="{{ config.name }}__summary-label">{{ 'recurring_orders.detail.estimated_total.label' | trans }}</strong>
+            <br>
+            <span class="{{ config.name }}__note">{{ 'recurring_orders.detail.estimated_total.info' | trans }}</span>
+        </div>
+        <div class="col {{ config.name }}__summary-total">
+            {{ data.schedule.estimatedTotal | money(true, data.schedule.currencyIsoCode) }}
+            {% block autoApprovedLimit %}
+                {% if data.orderReviewThreshold is not null %}
+                    <br>
+                    <small class="{{ config.name }}__auto-approved" {{ qa('recurring-order-detail-auto-approved-limit') }}>
+                        {{ 'recurring_orders.detail.estimated_total.auto_approved' | trans({
+                            '%threshold%': data.orderReviewThreshold | money(true, data.schedule.currencyIsoCode),
+                            '%tolerance%': data.schedule.priceTolerancePercent.trim() ~ '%',
+                        }) }}
+                    </small>
+                {% endif %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

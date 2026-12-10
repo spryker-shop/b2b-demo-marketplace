@@ -11,8 +11,10 @@ namespace Pyz\Zed\Configuration;
 
 use Spryker\Zed\Configuration\ConfigurationDependencyProvider as SprykerConfigurationDependencyProvider;
 use Spryker\Zed\Store\Communication\Plugin\Configuration\StoreConfigurationScopeIdentifierProviderPlugin;
+use Spryker\Zed\Store\Communication\Plugin\Configuration\StoreScopeConfigurationValueRequestExpanderPlugin;
 use SprykerEco\Zed\Algolia\Communication\Plugin\Configuration\AlgoliaCredentialsPreSavePlugin;
 use SprykerEco\Zed\Stripe\Communication\Plugin\Configuration\StripeCredentialsPreSavePlugin;
+use SprykerEco\Zed\Vertex\Communication\Plugin\Configuration\VertexTaxProviderPreSavePlugin;
 
 class ConfigurationDependencyProvider extends SprykerConfigurationDependencyProvider
 {
@@ -27,6 +29,16 @@ class ConfigurationDependencyProvider extends SprykerConfigurationDependencyProv
     }
 
     /**
+     * @return array<\Spryker\Zed\ConfigurationExtension\Dependency\Plugin\ConfigurationValueRequestExpanderPluginInterface>
+     */
+    protected function getConfigurationValueRequestExpanderPlugins(): array
+    {
+        return [
+            new StoreScopeConfigurationValueRequestExpanderPlugin(),
+        ];
+    }
+
+    /**
      * @return array<\Spryker\Zed\ConfigurationExtension\Dependency\Plugin\ConfigurationValuePreSavePluginInterface>
      */
     protected function getConfigurationValuePreSavePlugins(): array
@@ -34,6 +46,7 @@ class ConfigurationDependencyProvider extends SprykerConfigurationDependencyProv
         return [
             new AlgoliaCredentialsPreSavePlugin(),
             new StripeCredentialsPreSavePlugin(),
+            new VertexTaxProviderPreSavePlugin(),
         ];
     }
 }

@@ -46,6 +46,7 @@ use SprykerShop\Shared\ContentNavigationWidget\ContentNavigationWidgetConstants;
 use SprykerShop\Shared\CustomerPage\CustomerPageConstants;
 use SprykerShop\Shared\ErrorPage\ErrorPageConstants;
 use SprykerShop\Shared\ShopApplication\ShopApplicationConstants;
+use SprykerShop\Shared\ShopUi\ShopUiConstants;
 use SprykerShop\Shared\WebProfilerWidget\WebProfilerWidgetConstants;
 
 // ############################################################################
@@ -57,32 +58,42 @@ use SprykerShop\Shared\WebProfilerWidget\WebProfilerWidgetConstants;
 // ----------------------------------------------------------------------------
 
 // >>> Debug
+$debug = (bool)getenv('SPRYKER_DEBUG_ENABLED');
+$testing = (bool)getenv('SPRYKER_TESTING_ENABLED');
+
+$config[KernelConstants::RESOLVABLE_CLASS_NAMES_CACHE_ENABLED] = !$testing;
+$config[KernelConstants::RESOLVED_INSTANCE_CACHE_ENABLED] = !$testing;
 
 $config[ApplicationConstants::ENABLE_APPLICATION_DEBUG]
     = $config[ShopApplicationConstants::ENABLE_APPLICATION_DEBUG]
-    = (bool)getenv('SPRYKER_DEBUG_ENABLED');
+    = $debug;
 
-$config[PropelConstants::PROPEL_DEBUG] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
-$config[CalculationPageConstants::ENABLE_CART_DEBUG] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
-$config[ErrorPageConstants::ENABLE_ERROR_404_STACK_TRACE] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
-$config[GlueApplicationConstants::GLUE_APPLICATION_REST_DEBUG] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
+$config[PropelConstants::PROPEL_DEBUG] = $debug;
+$config[CalculationPageConstants::ENABLE_CART_DEBUG] = $debug;
+$config[ErrorPageConstants::ENABLE_ERROR_404_STACK_TRACE] = $debug;
+$config[ShopUiConstants::IS_MEMOIZED_INCLUDE_DEBUG_HEADER_ENABLED] = $debug;
+$config[GlueApplicationConstants::GLUE_APPLICATION_REST_DEBUG] = $debug;
+$config[GlueApplicationConstants::ENABLE_APPLICATION_DEBUG]
+    = $config[GlueBackendApiApplicationConstants::ENABLE_APPLICATION_DEBUG]
+    = $config[GlueStorefrontApiApplicationConstants::ENABLE_APPLICATION_DEBUG]
+    = $debug;
 
 // >>> Dev tools
 
 if (interface_exists(WebProfilerConstants::class, true)) {
     $config[WebProfilerConstants::IS_WEB_PROFILER_ENABLED]
         = $config[WebProfilerWidgetConstants::IS_WEB_PROFILER_ENABLED]
-        = (bool)getenv('SPRYKER_DEBUG_ENABLED');
+        = $debug;
 }
-$config[KernelConstants::ENABLE_CONTAINER_OVERRIDING] = (bool)getenv('SPRYKER_TESTING_ENABLED');
+$config[KernelConstants::ENABLE_CONTAINER_OVERRIDING] = $testing;
 $config[DocumentationGeneratorRestApiConstants::ENABLE_REST_API_DOCUMENTATION_GENERATION] = true;
 
 // >>> Error handler
 
 $config[ErrorHandlerConstants::DISPLAY_ERRORS] = true;
-$config[ErrorHandlerConstants::ERROR_RENDERER] = getenv('SPRYKER_DEBUG_ENABLED') ? WebExceptionErrorRenderer::class : WebHtmlErrorRenderer::class;
-$config[ErrorHandlerConstants::API_ERROR_RENDERER] = getenv('SPRYKER_DEBUG_ENABLED') ? ApiDebugErrorRenderer::class : ApiErrorRenderer::class;
-$config[ErrorHandlerConstants::IS_PRETTY_ERROR_HANDLER_ENABLED] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
+$config[ErrorHandlerConstants::ERROR_RENDERER] = $debug ? WebExceptionErrorRenderer::class : WebHtmlErrorRenderer::class;
+$config[ErrorHandlerConstants::API_ERROR_RENDERER] = $debug ? ApiDebugErrorRenderer::class : ApiErrorRenderer::class;
+$config[ErrorHandlerConstants::IS_PRETTY_ERROR_HANDLER_ENABLED] = $debug;
 $config[ErrorHandlerConstants::ERROR_LEVEL] = getenv('SPRYKER_DEBUG_DEPRECATIONS_ENABLED') ? E_ALL : $config[ErrorHandlerConstants::ERROR_LEVEL];
 
 // ----------------------------------------------------------------------------
@@ -102,12 +113,12 @@ $config[QueueConstants::QUEUE_ADAPTER_CONFIGURATION][EventConstants::EVENT_QUEUE
 
 $config[EventConstants::LOGGER_ACTIVE] = true;
 $config[PropelOrmConstants::PROPEL_SHOW_EXTENDED_EXCEPTION] = true;
-$config[LogConstants::LOG_LEVEL] = getenv('SPRYKER_DEBUG_ENABLED') ? Logger::INFO : Logger::DEBUG;
+$config[LogConstants::LOG_LEVEL] = $debug ? Logger::INFO : Logger::DEBUG;
 
 // >>> ZED REQUEST
 
-$config[ZedRequestConstants::TRANSFER_DEBUG_SESSION_FORWARD_ENABLED] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
-$config[ZedRequestConstants::SET_REPEAT_DATA] = (bool)getenv('SPRYKER_DEBUG_ENABLED');
+$config[ZedRequestConstants::TRANSFER_DEBUG_SESSION_FORWARD_ENABLED] = $debug && filter_has_var(INPUT_COOKIE, 'XDEBUG_SESSION');
+$config[ZedRequestConstants::SET_REPEAT_DATA] = $debug;
 
 $isTestifyConstantsClassExists = class_exists(TestifyConstants::class);
 
@@ -225,7 +236,7 @@ $sprykerGlueStorefrontPort = (int)(getenv('SPRYKER_GLUE_STOREFRONT_PORT')) ?: 80
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_HOST] = $sprykerGlueStorefrontHost;
 
 if ($isTestifyConstantsClassExists) {
-    $config[TestifyConstants::GLUE_STOREFRONT_API_DOMAIN] = sprintf(
+    $config[TestifyConstants::GLUE_STOREFRONT_API_DOMAIN] = $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? sprintf(
         'http://%s%s',
         $sprykerGlueStorefrontHost,
         $sprykerGlueStorefrontPort !== 80 ? ':' . $sprykerGlueStorefrontPort : '',
@@ -247,13 +258,15 @@ if (!getenv('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET')) {
     ];
 }
 
-if (!getenv('SPRYKER_S3_PEM_IMPORT_KEY')) {
+if (!getenv('SPRYKER_S3_PEM_IMPORT_BUCKET')) {
       $config[FileSystemConstants::FILESYSTEM_SERVICE]['product-experience-management-imports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
         'path' => '/data/pim-imports',
       ];
+}
 
+if (!getenv('SPRYKER_S3_PEM_EXPORT_BUCKET')) {
       $config[FileSystemConstants::FILESYSTEM_SERVICE]['product-experience-management-exports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
@@ -261,7 +274,7 @@ if (!getenv('SPRYKER_S3_PEM_IMPORT_KEY')) {
       ];
 }
 
-if (!getenv('SPRYKER_S3_SSP_ASSETS_BUCKET')) {
+if (!getenv('SPRYKER_S3_SSP_ASSET_IMAGES_BUCKET')) {
     $config[FileSystemConstants::FILESYSTEM_SERVICE]['ssp-inquiry'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
@@ -309,6 +322,7 @@ if (!getenv('SPRYKER_S3_PUBLIC_ASSETS_BUCKET')) {
 }
 
 $config[ContentNavigationWidgetConstants::NAVIGATION_REVALIDATION_TIME_IN_SECONDS] = 300;//5 min for local development
+$config[ShopUiConstants::IS_QA_ATTRIBUTES_ENABLED] = true;
 
 $config[KernelConstants::DOMAIN_WHITELIST] = array_merge(
     $config[KernelConstants::DOMAIN_WHITELIST],

@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 namespace Pyz\Client\ProductConfiguration;
 
+use Pyz\Client\WaterTreatmentConfiguratorPageExample\Plugin\ProductConfiguration\ExampleWaterTreatmentProductConfiguratorRequestExpanderPlugin;
 use Spryker\Client\ProductConfiguration\Plugin\PriceProductVolumeProductConfigurationPriceExtractorPlugin;
 use Spryker\Client\ProductConfiguration\ProductConfigurationDependencyProvider as SprykerProductConfigurationDependencyProvider;
 use SprykerShop\Client\DateTimeConfiguratorPageExample\Plugin\ProductConfiguration\ExampleDateTimeProductConfiguratorRequestExpanderPlugin;
@@ -25,6 +26,7 @@ class ProductConfigurationDependencyProvider extends SprykerProductConfiguration
     {
         return [
             new ExampleDateTimeProductConfiguratorRequestExpanderPlugin(),
+            new ExampleWaterTreatmentProductConfiguratorRequestExpanderPlugin(),
         ];
     }
 

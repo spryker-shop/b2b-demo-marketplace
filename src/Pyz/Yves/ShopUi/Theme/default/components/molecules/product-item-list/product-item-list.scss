@@ -9,6 +9,7 @@
             border: var(--stroke-sm) solid var(--border-default);
             background: var(--background-page);
             position: relative;
+            width: 100%;
 
             @include helper-breakpoint-media-min($md) {
                 padding: 0;
@@ -67,9 +68,7 @@
         }
 
         &__name {
-            font-size: var(--heading-sm-size);
-            font-weight: var(--heading-sm-weight);
-            line-height: var(--heading-sm-line-height);
+            @include typography(heading-sm);
             color: var(--text-primary);
             display: block;
             text-decoration: none;

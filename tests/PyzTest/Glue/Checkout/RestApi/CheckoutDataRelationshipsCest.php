@@ -24,19 +24,12 @@ use Spryker\Glue\ShipmentsRestApi\ShipmentsRestApiConfig;
  * @group RestApi
  * @group CheckoutDataRelationshipsCest
  * Add your own group annotations below this line
+ * @group EndToEnd
  */
 class CheckoutDataRelationshipsCest
 {
-    /**
-     * @var \PyzTest\Glue\Checkout\RestApi\Fixtures\CheckoutDataShipmentRelationshipsFixtures
-     */
     protected CheckoutDataShipmentRelationshipsFixtures $checkoutDataShipmentRelationshipsFixtures;
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
-     */
     public function loadShipmentFixtures(CheckoutApiTester $I): void
     {
         /** @var \PyzTest\Glue\Checkout\RestApi\Fixtures\CheckoutDataShipmentRelationshipsFixtures $fixtures */
@@ -46,10 +39,6 @@ class CheckoutDataRelationshipsCest
 
     /**
      * @depends loadShipmentFixtures
-     *
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
      */
     public function requestCheckoutDataIncludesShipmentsRelationship(CheckoutApiTester $I): void
     {
@@ -76,7 +65,7 @@ class CheckoutDataRelationshipsCest
         // Assert
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
 
         $I->amSure('The response contains included shipments')
             ->whenI()
@@ -105,10 +94,6 @@ class CheckoutDataRelationshipsCest
 
     /**
      * @depends loadShipmentFixtures
-     *
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
      */
     public function requestCheckoutDataIncludesShipmentMethodsRelationship(CheckoutApiTester $I): void
     {
@@ -136,7 +121,7 @@ class CheckoutDataRelationshipsCest
         // Assert
         $I->seeResponseCodeIs(HttpCode::OK);
         $I->seeResponseIsJson();
-        $I->seeResponseMatchesOpenApiSchema();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
 
         $I->amSure('The response contains included shipment methods')
             ->whenI()
@@ -145,13 +130,13 @@ class CheckoutDataRelationshipsCest
             ->whenI()
             ->seeIncludesContainsResourceByTypeAndId(
                 ShipmentsRestApiConfig::RESOURCE_SHIPMENT_METHODS,
-                $shipmentMethodTransfer->getIdShipmentMethod(),
+                (string)$shipmentMethodTransfer->getIdShipmentMethodOrFail(),
             );
         $I->amSure('The included shipment-methods resource contains correct attributes')
             ->whenI()
             ->seeIncludedResourceByTypeAndIdContainsAttributes(
                 ShipmentsRestApiConfig::RESOURCE_SHIPMENT_METHODS,
-                $shipmentMethodTransfer->getIdShipmentMethodOrFail(),
+                (string)$shipmentMethodTransfer->getIdShipmentMethodOrFail(),
                 [
                     'name' => $shipmentMethodTransfer->getNameOrFail(),
                     'carrierName' => $shipmentMethodTransfer->getCarrierNameOrFail(),

@@ -13,10 +13,12 @@ use Spryker\Zed\Store\StoreConfig as SprykerStoreConfig;
 
 class StoreConfig extends SprykerStoreConfig
 {
-    /**
-     * @return bool
-     */
     public function isMultiStorePerZedEnabled(): bool
+    {
+        return true;
+    }
+
+    public function isVisibleToCustomerEnabled(): bool
     {
         return true;
     }
