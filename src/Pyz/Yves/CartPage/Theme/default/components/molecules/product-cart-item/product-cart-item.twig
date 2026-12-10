@@ -46,7 +46,7 @@
                                 {{ 'cart.item.sku' | trans }}: <span itemprop="sku">{{ listItem.sku }}</span>
                             </span>
 
-                            {% if data.customerItemNumber %}
+                            {% if data.customerItemNumber is not empty %}
                                 <span class="{{ config.name }}__meta-item">
                                     {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
                                         data: {
