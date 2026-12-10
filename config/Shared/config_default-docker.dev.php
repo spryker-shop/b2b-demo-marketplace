@@ -18,6 +18,7 @@ use Spryker\Shared\FileSystem\FileSystemConstants;
 use Spryker\Shared\Flysystem\FlysystemConstants;
 use Spryker\Shared\GlueApplication\GlueApplicationConstants;
 use Spryker\Shared\GlueBackendApiApplication\GlueBackendApiApplicationConstants;
+use Spryker\Shared\GlueJsonApiConvention\GlueJsonApiConventionConstants;
 use Spryker\Shared\GlueStorefrontApiApplication\GlueStorefrontApiApplicationConstants;
 use Spryker\Shared\Kernel\KernelConstants;
 use Spryker\Shared\Log\LogConstants;
@@ -40,6 +41,7 @@ use Spryker\Shared\Testify\TestifyConstants;
 use Spryker\Shared\WebProfiler\WebProfilerConstants;
 use Spryker\Shared\ZedRequest\ZedRequestConstants;
 use Spryker\Zed\OauthDummy\OauthDummyConfig;
+use SprykerFeature\Shared\AgenticCommerce\AgenticCommerceConstants;
 use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConstants;
 use SprykerShop\Shared\CalculationPage\CalculationPageConstants;
 use SprykerShop\Shared\ContentNavigationWidget\ContentNavigationWidgetConstants;
@@ -194,6 +196,14 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
     if ($isTestifyConstantsClassExists) {
         $config[TestifyConstants::GLUE_APPLICATION_DOMAIN] = $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN];
     }
+
+    $glueStorefrontPort = (int)(getenv('SPRYKER_GLUE_STOREFRONT_PORT')) ?: 80;
+    $config[GlueJsonApiConventionConstants::GLUE_DOMAIN] = sprintf(
+        'http://%s%s',
+        getenv('SPRYKER_GLUE_STOREFRONT_HOST') ?: $glueHost,
+        $glueStorefrontPort !== 80 ? ':' . $glueStorefrontPort : '',
+    );
+    $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_BASE_URL] = $config[GlueJsonApiConventionConstants::GLUE_DOMAIN];
 }
 
 // ----------------------------------------------------------------------------
@@ -209,6 +219,11 @@ $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_MESSAGE_BROKER] = OauthDum
 $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_PAYMENT_AUTHORIZE] = OauthDummyConfig::PROVIDER_NAME;
 $config[AppCatalogGuiConstants::OAUTH_PROVIDER_NAME] = OauthDummyConfig::PROVIDER_NAME;
 $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_ACP] = OauthDummyConfig::PROVIDER_NAME;
+
+// Development only: the committed delegated access key pair and refresh token encryption key must never be used outside a local environment.
+$config[AgenticCommerceConstants::PRIVATE_KEY] = $config[AgenticCommerceConstants::PRIVATE_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_private.key');
+$config[AgenticCommerceConstants::PUBLIC_KEY] = $config[AgenticCommerceConstants::PUBLIC_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_public.key');
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
 
 // ----------------------------------------------------------------------------
 // ------------------------------ Glue Backend API -------------------------------
@@ -242,6 +257,21 @@ if ($isTestifyConstantsClassExists) {
         $sprykerGlueStorefrontPort !== 80 ? ':' . $sprykerGlueStorefrontPort : '',
     );
 }
+
+// ----------------------------------------------------------------------------
+// ------------------------------ AgenticCommerce ----------------------
+// ----------------------------------------------------------------------------
+$agenticCommerceIssuer = $sprykerGlueStorefrontHost ? sprintf(
+    'http://%s%s',
+    $sprykerGlueStorefrontHost,
+    $sprykerGlueStorefrontPort !== 80 ? ':' . $sprykerGlueStorefrontPort : '',
+) : '';
+$config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
+$config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+// Development only: clients may register themselves through a Client ID Metadata Document or Dynamic Client Registration.
+$config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;
+$config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = true;
 
 // >>> FILESYSTEM
 if (!getenv('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET')) {

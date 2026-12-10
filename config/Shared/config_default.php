@@ -142,6 +142,7 @@ use Spryker\Zed\Propel\PropelConfig;
 use SprykerEco\Shared\PunchoutGateway\PunchoutGatewayConstants;
 use SprykerEco\Shared\Stripe\StripeConfig;
 use SprykerEco\Shared\Vertex\VertexConstants;
+use SprykerFeature\Shared\AgenticCommerce\AgenticCommerceConstants;
 use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConstants;
 use SprykerShop\Shared\AgentPage\AgentPageConstants;
 use SprykerShop\Shared\ContentNavigationWidget\ContentNavigationWidgetConstants;
@@ -1092,6 +1093,7 @@ $config[GlueJsonApiConventionConstants::GLUE_DOMAIN] = sprintf(
     $protocol,
     $sprykerGlueStorefrontHost ?: $sprykerGlueBackendHost ?: 'localhost',
 );
+$config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_BASE_URL] = $config[GlueJsonApiConventionConstants::GLUE_DOMAIN];
 
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_CORS_ALLOW_ORIGIN] = getenv('SPRYKER_GLUE_APPLICATION_CORS_ALLOW_ORIGIN') ?: '*';
 
@@ -1103,6 +1105,33 @@ if ($isTestifyConstantsClassExists) {
     );
     $config[TestifyConstants::GLUE_STOREFRONT_API_OPEN_API_SCHEMA] = APPLICATION_SOURCE_DIR . '/Generated/GlueStorefront/Specification/spryker_storefront_api.schema.yml';
 }
+
+// ----------------------------------------------------------------------------
+// ------------------------------ AgenticCommerce ----------------------
+// ----------------------------------------------------------------------------
+$agenticCommerceIssuer = $sprykerGlueStorefrontHost ? sprintf(
+    '%s://%s%s',
+    $gluePort === 443 ? 'https' : 'http',
+    $sprykerGlueStorefrontHost,
+    in_array($gluePort, [80, 443], true) ? '' : ':' . $gluePort,
+) : '';
+$config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
+$config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+$config[AgenticCommerceConstants::PRIVATE_KEY] = str_replace('__LINE__', PHP_EOL, (string)getenv('SPRYKER_AGENTIC_COMMERCE_KEY_PRIVATE'));
+$config[AgenticCommerceConstants::PUBLIC_KEY] = str_replace('__LINE__', PHP_EOL, (string)getenv('SPRYKER_AGENTIC_COMMERCE_KEY_PUBLIC'));
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = (string)getenv('SPRYKER_AGENTIC_COMMERCE_REFRESH_TOKEN_ENCRYPTION_KEY');
+// Clients that register themselves stay off until the shop switches them on.
+$config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = false;
+$config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = false;
+$config[AgenticCommerceConstants::RATE_LIMIT_ENABLED] = true;
+$config[AgenticCommerceConstants::REDIS_PERSISTENT_CONNECTION] = true;
+$config[AgenticCommerceConstants::REDIS_SCHEME] = getenv('SPRYKER_KEY_VALUE_STORE_PROTOCOL') ?: 'tcp';
+$config[AgenticCommerceConstants::REDIS_HOST] = getenv('SPRYKER_KEY_VALUE_STORE_HOST');
+$config[AgenticCommerceConstants::REDIS_PORT] = getenv('SPRYKER_KEY_VALUE_STORE_PORT');
+$config[AgenticCommerceConstants::REDIS_USER] = getenv('SPRYKER_KEY_VALUE_USERNAME');
+$config[AgenticCommerceConstants::REDIS_PASSWORD] = getenv('SPRYKER_KEY_VALUE_PASSWORD');
+$config[AgenticCommerceConstants::REDIS_DATABASE] = 7;
 
 // Configuration system
 $config[ConfigurationConstants::ENCRYPTION_KEY] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_KEY') ?: '') ?: null;

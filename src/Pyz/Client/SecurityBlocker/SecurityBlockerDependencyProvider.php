@@ -17,6 +17,7 @@ use Spryker\Client\SecurityBlockerMerchantPortal\Plugin\SecurityBlocker\Merchant
 use Spryker\Client\SecurityBlockerStorefrontAgent\Plugin\SecurityBlocker\AgentSecurityBlockerConfigurationSettingsExpanderPlugin;
 use Spryker\Client\SecurityBlockerStorefrontCustomer\Plugin\SecurityBlocker\CustomerSecurityBlockerConfigurationSettingsExpanderPlugin;
 use Spryker\Client\SecurityBlockerStorefrontCustomer\Plugin\SecurityBlocker\CustomerSecurityBlockerLoginRealmConfigurationExpanderPlugin;
+use SprykerFeature\Client\AgenticCommerce\Plugin\SecurityBlocker\AgenticCommerceSecurityBlockerConfigurationSettingsExpanderPlugin;
 
 /**
  * @method \Spryker\Client\SecurityBlocker\SecurityBlockerConfig getConfig()
@@ -34,6 +35,7 @@ class SecurityBlockerDependencyProvider extends SprykerSecurityBlockerDependency
             new AgentSecurityBlockerConfigurationSettingsExpanderPlugin(),
             new CustomerSecurityBlockerConfigurationSettingsExpanderPlugin(),
             new AgentMerchantPortalSecurityBlockerConfigurationSettingsExpanderPlugin(),
+            new AgenticCommerceSecurityBlockerConfigurationSettingsExpanderPlugin(),
         ];
     }
 

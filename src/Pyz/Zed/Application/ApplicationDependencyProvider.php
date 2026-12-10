@@ -42,6 +42,7 @@ use Spryker\Zed\UtilNumber\Communication\Plugin\Application\NumberFormatterAppli
 use Spryker\Zed\Validator\Communication\Plugin\Application\ValidatorApplicationPlugin;
 use Spryker\Zed\WebProfiler\Communication\Plugin\Application\WebProfilerApplicationPlugin;
 use Spryker\Zed\ZedRequest\Communication\Plugin\Application\RequestBackendGatewayApplicationPlugin;
+use SprykerFeature\Zed\AgenticCommerce\Communication\Plugin\Application\AgenticCommerceBackendGatewayApplicationPlugin;
 
 class ApplicationDependencyProvider extends SprykerApplicationDependencyProvider
 {
@@ -121,6 +122,7 @@ class ApplicationDependencyProvider extends SprykerApplicationDependencyProvider
             new StoreBackendGatewayApplicationPlugin(),
             new LocaleBackendGatewayApplicationPlugin(),
             new CurrencyBackendGatewayApplicationPlugin(),
+            new AgenticCommerceBackendGatewayApplicationPlugin(),
             new MockArraySessionApplicationPlugin(),
             new TranslatorApplicationPlugin(),
             new TwigGatewayApplicationPlugin(),
