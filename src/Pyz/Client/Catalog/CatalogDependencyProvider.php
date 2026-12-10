@@ -145,7 +145,8 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new FacetQueryExpanderPlugin(),
 
             /*
-             * CustomerItemNumberSearchQueryExpanderPlugin has to be registered last.
+             * CustomerItemNumberSearchQueryExpanderPlugin only boosts the full-text query and does not filter,
+             * so it does not conflict with the facet expander above. It is registered last as its API contract requires.
              */
             new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
