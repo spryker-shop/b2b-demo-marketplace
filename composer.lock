@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a544a85af20884389caba1306148f9b0",
+    "content-hash": "6b4d3ea1120f8c8a5fb6fc0a9365d264",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10278,12 +10278,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/customer-experience-management.git",
-                "reference": "8b191d28379a0e52782e6721cf7d1bb55998fc7c"
+                "reference": "f1cebcf279a7c07333480024da71ef79a4586b96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/customer-experience-management/zipball/8b191d28379a0e52782e6721cf7d1bb55998fc7c",
-                "reference": "8b191d28379a0e52782e6721cf7d1bb55998fc7c",
+                "url": "https://api.github.com/repos/spryker-feature/customer-experience-management/zipball/f1cebcf279a7c07333480024da71ef79a4586b96",
+                "reference": "f1cebcf279a7c07333480024da71ef79a4586b96",
                 "shasum": ""
             },
             "require": {
@@ -10303,6 +10303,7 @@
                 "spryker/customer-group": "^2.16.0",
                 "spryker/customer-group-extension": "^1.1.0",
                 "spryker/customer-note": "^1.3.0",
+                "spryker/data-exchange-extension": "^1.0.0",
                 "spryker/data-import": "^1.29.0",
                 "spryker/glossary": "^3.0.0",
                 "spryker/gui": "^5.10.0",
@@ -10359,8 +10360,8 @@
             "support": {
                 "source": "https://github.com/spryker-feature/customer-experience-management/tree/master"
             },
-            "time": "2026-12-08T14:37:13+00:00",
-            "published-time": "2026-12-08T14:42:11+00:00"
+            "time": "2026-12-10T14:02:56+00:00",
+            "published-time": "2026-12-10T14:08:16+00:00"
         },
         {
             "name": "spryker-feature/data-exchange-api",
@@ -12807,12 +12808,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/product-experience-management.git",
-                "reference": "6a36b59a93b7e16aaa47f6b9c7d4588f1e6d3c1a"
+                "reference": "1af4f2750cac0448b2b5aa4b9e012c82272d747c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/product-experience-management/zipball/6a36b59a93b7e16aaa47f6b9c7d4588f1e6d3c1a",
-                "reference": "6a36b59a93b7e16aaa47f6b9c7d4588f1e6d3c1a",
+                "url": "https://api.github.com/repos/spryker-feature/product-experience-management/zipball/1af4f2750cac0448b2b5aa4b9e012c82272d747c",
+                "reference": "1af4f2750cac0448b2b5aa4b9e012c82272d747c",
                 "shasum": ""
             },
             "require": {
@@ -12822,6 +12823,7 @@
                 "spryker/availability": "^9.0.0",
                 "spryker/catalog-extension": "^1.2.0",
                 "spryker/category": "^5.0.0",
+                "spryker/category-image": "^1.6.0",
                 "spryker/company": "^1.7.0",
                 "spryker/company-business-unit": "^2.9.0",
                 "spryker/company-business-unit-gui": "^2.17.0",
@@ -12829,7 +12831,7 @@
                 "spryker/company-user": "^2.26.0",
                 "spryker/currency": "^4.0.0",
                 "spryker/customer": "^7.0.0",
-                "spryker/data-exchange-extension": "^0.2.0",
+                "spryker/data-exchange-extension": "^1.0.0",
                 "spryker/data-import": "^1.33.0",
                 "spryker/decimal-object": "^1.2.0",
                 "spryker/elastica": "^6.0.0",
@@ -12924,8 +12926,8 @@
             "support": {
                 "source": "https://github.com/spryker-feature/product-experience-management/tree/master"
             },
-            "time": "2026-12-09T15:29:47+00:00",
-            "published-time": "2026-12-09T15:34:28+00:00"
+            "time": "2026-12-10T14:02:56+00:00",
+            "published-time": "2026-12-10T14:09:55+00:00"
         },
         {
             "name": "spryker-feature/product-groups",
@@ -39255,17 +39257,81 @@
             "time": "2021-08-16T16:27:47+00:00"
         },
         {
-            "name": "spryker/data-exchange-extension",
-            "version": "0.2.2",
+            "name": "spryker/data-exchange",
+            "version": "0.8.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/spryker/data-exchange-extension.git",
-                "reference": "7cb63c794ebbe1b79f22927e939bfd35dfa05654"
+                "url": "https://github.com/spryker/data-exchange.git",
+                "reference": "849576fb86003bcddfbe5592324db377c80eeaab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/data-exchange-extension/zipball/7cb63c794ebbe1b79f22927e939bfd35dfa05654",
-                "reference": "7cb63c794ebbe1b79f22927e939bfd35dfa05654",
+                "url": "https://api.github.com/repos/spryker/data-exchange/zipball/849576fb86003bcddfbe5592324db377c80eeaab",
+                "reference": "849576fb86003bcddfbe5592324db377c80eeaab",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "spryker/data-exchange-extension": "^1.0.0",
+                "spryker/data-import": "^1.29.0",
+                "spryker/event": "^2.0.0",
+                "spryker/event-behavior": "^1.30.0",
+                "spryker/file-system": "^2.0.0",
+                "spryker/file-system-extension": "^1.0.0",
+                "spryker/gui": "^5.18.0",
+                "spryker/kernel": "^3.83.0",
+                "spryker/log": "^3.16.0",
+                "spryker/propel-orm": "^1.0.0",
+                "spryker/symfony": "^3.0.0",
+                "spryker/transfer": "^3.27.0",
+                "spryker/util-date-time": "^1.0.0",
+                "spryker/util-encoding": "^2.0.0",
+                "spryker/util-text": "^1.0.0"
+            },
+            "require-dev": {
+                "spryker/code-sniffer": "*",
+                "spryker/container": "*",
+                "spryker/flysystem": "*",
+                "spryker/flysystem-local-file-system": "*",
+                "spryker/propel": "*",
+                "spryker/testify": "*",
+                "spryker/twig": "*"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Spryker\\": "src/Spryker/",
+                    "SprykerTest\\Shared\\DataExchange\\Helper\\": "tests/SprykerTest/Shared/DataExchange/_support/Helper/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "DataExchange module",
+            "support": {
+                "source": "https://github.com/spryker/data-exchange/tree/0.8.0"
+            },
+            "time": "2026-12-10T14:02:56+00:00",
+            "published-time": "2026-12-10T14:56:51+00:00"
+        },
+        {
+            "name": "spryker/data-exchange-extension",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spryker/data-exchange-extension.git",
+                "reference": "d68d2fcb217a0ec23f6ecf81453b55b1c4450d1a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker/data-exchange-extension/zipball/d68d2fcb217a0ec23f6ecf81453b55b1c4450d1a",
+                "reference": "d68d2fcb217a0ec23f6ecf81453b55b1c4450d1a",
                 "shasum": ""
             },
             "require": {
@@ -39295,10 +39361,10 @@
             ],
             "description": "DataExchangeExtension module",
             "support": {
-                "source": "https://github.com/spryker/data-exchange-extension/tree/0.2.2"
+                "source": "https://github.com/spryker/data-exchange-extension/tree/1.0.0"
             },
-            "time": "2026-11-17T11:14:11+00:00",
-            "published-time": "2026-11-17T11:16:46+00:00"
+            "time": "2026-12-10T14:02:56+00:00",
+            "published-time": "2026-12-10T14:56:53+00:00"
         },
         {
             "name": "spryker/data-export",
@@ -41947,23 +42013,24 @@
         },
         {
             "name": "spryker/glossary",
-            "version": "3.22.3",
+            "version": "3.23.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/glossary.git",
-                "reference": "c05fc6f8adee03fe4f42f4bfa4648119296011ac"
+                "reference": "f3d522382dac785a06238562891b52d514343b5c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/glossary/zipball/c05fc6f8adee03fe4f42f4bfa4648119296011ac",
-                "reference": "c05fc6f8adee03fe4f42f4bfa4648119296011ac",
+                "url": "https://api.github.com/repos/spryker/glossary/zipball/f3d522382dac785a06238562891b52d514343b5c",
+                "reference": "f3d522382dac785a06238562891b52d514343b5c",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.3",
                 "spryker/acl-merchant-portal-extension": "^1.0.0",
+                "spryker/data-exchange-extension": "^1.0.0",
                 "spryker/gui": "^3.0.0 || ^4.0.0 || ^5.8.0",
-                "spryker/kernel": "^3.52.0",
+                "spryker/kernel": "^3.76.0",
                 "spryker/key-builder": "^1.0.0",
                 "spryker/locale": "^3.0.0 || ^4.0.0",
                 "spryker/messenger": "^3.0.0",
@@ -41994,6 +42061,7 @@
             "suggest": {
                 "spryker/api-platform": "Required to expose the glossary-keys Backend API resource; without it the resource schema is never discovered.",
                 "spryker/installer": "If you want to use Installer plugins.",
+                "spryker/propel": "If you want to use the glossary CSV import job type (glossary-csv-import), whose import steps persist keys and translations through ActiveRecordBatchProcessorTrait, minimum required version: 3.24.0.",
                 "spryker/twig": "If you want to use Twig with Gui."
             },
             "type": "library",
@@ -42015,10 +42083,10 @@
             ],
             "description": "Glossary module",
             "support": {
-                "source": "https://github.com/spryker/glossary/tree/3.22.3"
+                "source": "https://github.com/spryker/glossary/tree/3.23.0"
             },
-            "time": "2026-10-07T15:45:57+00:00",
-            "published-time": "2026-10-07T16:49:17+00:00"
+            "time": "2026-12-10T14:02:56+00:00",
+            "published-time": "2026-12-10T14:56:57+00:00"
         },
         {
             "name": "spryker/glossary-storage",
@@ -42866,16 +42934,16 @@
         },
         {
             "name": "spryker/gui",
-            "version": "5.16.3",
+            "version": "5.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/gui.git",
-                "reference": "0b7795e07a4241852210e16a5be24984dc7f2450"
+                "reference": "13b97946c74f4cdbd5198757ae09e087a8244b8c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/gui/zipball/0b7795e07a4241852210e16a5be24984dc7f2450",
-                "reference": "0b7795e07a4241852210e16a5be24984dc7f2450",
+                "url": "https://api.github.com/repos/spryker/gui/zipball/13b97946c74f4cdbd5198757ae09e087a8244b8c",
+                "reference": "13b97946c74f4cdbd5198757ae09e087a8244b8c",
                 "shasum": ""
             },
             "require": {
@@ -42925,10 +42993,10 @@
             ],
             "description": "Gui module",
             "support": {
-                "source": "https://github.com/spryker/gui/tree/5.16.3"
+                "source": "https://github.com/spryker/gui/tree/5.18.0"
             },
-            "time": "2026-12-07T12:57:58+00:00",
-            "published-time": "2026-12-07T13:02:49+00:00"
+            "time": "2026-12-10T14:02:56+00:00",
+            "published-time": "2026-12-10T14:57:02+00:00"
         },
         {
             "name": "spryker/gui-extension",
@@ -91405,19 +91473,18 @@
         },
         {
             "name": "spryker/cypress-tests",
-            "version": "dev-master",
+            "version": "dev-feature/cc-38246/import-export-improvement-integration",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cypress-tests.git",
-                "reference": "7008e7840aa40e6764fd066b78339c5f7d3f08dd"
+                "reference": "a03bb27e8e105ad694814c6dd26ef98ede730259"
             },
-            "default-branch": true,
             "type": "spryker-test",
             "license": [
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-12-04T13:12:51+00:00"
+            "time": "2026-12-10T15:53:12+00:00"
         },
         {
             "name": "spryker/development",
