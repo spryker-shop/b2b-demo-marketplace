@@ -39,7 +39,7 @@
                         {% endif %}
                         {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
                             data: {
-                                customerItemNumber: data.product.customerItemNumber,
+                                customerItemNumber: data.product.customerItemNumber | default(null),
                             },
                         } only %}
                     </div>

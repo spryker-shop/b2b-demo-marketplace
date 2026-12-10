@@ -138,12 +138,16 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new ProductListSearchProductListQueryExpanderPlugin(),
             new MerchantReferenceQueryExpanderPlugin(),
             new SspAssetQueryExpanderPlugin(),
-            new CustomerItemNumberSearchQueryExpanderPlugin(),
 
             /*
              * FacetQueryExpanderPlugin needs to be after other query expanders which filters down the results.
              */
             new FacetQueryExpanderPlugin(),
+
+            /*
+             * CustomerItemNumberSearchQueryExpanderPlugin has to be registered last.
+             */
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
     }
 
@@ -196,16 +200,12 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
         $suggestionByTypeResultFormatterPlugin = new SuggestionByTypeResultFormatterPlugin();
 
         return [
-            new CompletionResultFormatterPlugin(),
-            new CurrencyAwareSuggestionByTypeResultFormatterPlugin(
-                $suggestionByTypeResultFormatterPlugin,
-            ),
             new CustomerItemNumberCompletionResultFormatterPlugin(
                 new CompletionResultFormatterPlugin(),
             ),
             new CustomerItemNumberSuggestionByTypeResultFormatterPlugin(
                 new CurrencyAwareSuggestionByTypeResultFormatterPlugin(
-                    new SuggestionByTypeResultFormatterPlugin(),
+                    $suggestionByTypeResultFormatterPlugin,
                 ),
             ),
         ];

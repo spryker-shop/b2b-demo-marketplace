@@ -46,13 +46,15 @@
                                 {{ 'cart.item.sku' | trans }}: <span itemprop="sku">{{ listItem.sku }}</span>
                             </span>
 
-                            <span class="{{ config.name }}__meta-item">
-                                {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
-                                    data: {
-                                        customerItemNumber: data.customerItemNumber,
-                                    },
-                                } only %}
-                            </span>
+                            {% if data.customerItemNumber %}
+                                <span class="{{ config.name }}__meta-item">
+                                    {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                        data: {
+                                            customerItemNumber: data.customerItemNumber,
+                                        },
+                                    } only %}
+                                </span>
+                            {% endif %}
 
                             {% block metaSoldBy %}
                                 {% set soldByMerchant = findWidget('SoldByMerchantWidget', [listItem]) %}
