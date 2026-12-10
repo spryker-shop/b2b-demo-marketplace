@@ -282,12 +282,12 @@ def add_skip_annotation(content, method_name=None, class_name=None):
     if method_name:
         escaped_method = re.escape(method_name)
         pattern = rf'(/\*\*.*?)(\s*\*/\s*\n\s*public function {escaped_method})'
-        replacement = r'\1\n     * @skip\n     *\2'
+        replacement = r'\1\n     * @skip\2'
         content = re.sub(pattern, replacement, content, flags=re.DOTALL)
     elif class_name:
         escaped_class = re.escape(class_name)
         pattern = rf'(/\*\*.*?)(\s*\*/\s*\nclass {escaped_class})'
-        replacement = r'\1\n * @skip\n *\2'
+        replacement = r'\1\n * @skip\2'
         content = re.sub(pattern, replacement, content, flags=re.DOTALL)
     return content
 

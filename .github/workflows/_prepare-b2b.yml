@@ -26,11 +26,19 @@ jobs:
 
             # Turns the checkout into the B2B shop: removes the marketplace npm scripts and the
             # marketplace composer packages, and edits the project files that use them.
+            # Every "⚠" line is configuration drift (an operation that matched nothing, a file that is
+            # gone, see UNINSTALL_MAINTENANCE_GUIDE.md), so the job fails on it instead of handing a
+            # partial uninstall to the b2b jobs. The log stays outside the checkout, so the patch skips it.
             -   name: Uninstall marketplace
                 run: |
+                    set -o pipefail
                     chmod +x uninstall-marketplace-modules.sh uninstall-frontend-marketplace.sh
-                    ./uninstall-frontend-marketplace.sh
-                    ./uninstall-marketplace-modules.sh
+                    ./uninstall-frontend-marketplace.sh 2>&1 | tee "$RUNNER_TEMP/uninstall.log"
+                    ./uninstall-marketplace-modules.sh 2>&1 | tee -a "$RUNNER_TEMP/uninstall.log"
+                    if grep -n '⚠' "$RUNNER_TEMP/uninstall.log"; then
+                        echo "::error::The marketplace uninstall reported configuration drift (the ⚠ lines above). Update uninstall-marketplace-config.json, see UNINSTALL_MAINTENANCE_GUIDE.md."
+                        exit 1
+                    fi
 
             -   name: Save the b2b changes
                 run: |

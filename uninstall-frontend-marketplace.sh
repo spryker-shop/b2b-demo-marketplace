@@ -2,11 +2,15 @@
 
 # Script to uninstall marketplace-specific frontend files from B2B Marketplace
 #
-# The Merchant Portal build tooling now ships inside spryker/zed-ui rather than living in the
-# project, so this script only has to undo what the project itself still declares: the npm scripts
-# that drive the mp-zed-ui workspace. Everything else — the Angular toolchain, the lint and
-# TypeScript configurations, the builder itself — disappears with the module when
-# uninstall-marketplace-modules.sh removes it via composer.
+# The Merchant Portal build tooling (the Angular toolchain, its lint and TypeScript configurations,
+# the builder itself) ships inside spryker/zed-ui as the mp-zed-ui npm workspace. B2B mode keeps
+# spryker/zed-ui installed because spryker/captcha requires it, so this script only removes the npm
+# scripts that drive the workspace.
+#
+# Do not exclude the workspace from the npm workspaces (B2B Demo Shop does, with
+# "!vendor/spryker/zed-ui"): the Storybook build of this project needs esbuild at the top of
+# node_modules, and only the workspace's Angular toolchain puts it there. esbuild-register declares
+# esbuild as a peer dependency, and .npmrc sets legacy-peer-deps, so npm does not install it otherwise.
 
 set -e
 
@@ -33,11 +37,9 @@ def cleanup_package_json(file_path):
             del package_data['scripts'][script]
             scripts_removed += 1
 
-        # Also strip the Merchant Portal steps from postinstall. The project owned that tooling
-        # before ("mp:update:paths"); it now delegates to the mp-zed-ui workspace shipped by
-        # spryker/zed-ui, which uninstall-marketplace-modules.sh removes right after this script.
-        # Leaving those steps behind makes every later "npm ci" fail on a workspace that is gone.
-        # The remaining steps (update:config for the Zed and Yves builders) must stay: they
+        # Also strip the Merchant Portal steps from postinstall: "mp:update:paths" and the steps that
+        # run in the mp-zed-ui workspace. They prepare the Merchant Portal build, which B2B mode does
+        # not run. The remaining steps (update:config for the Zed and Yves builders) must stay: they
         # generate the tsconfig files the Zed and Yves builds read.
         postinstall_markers = ('mp:update:paths', 'mp-zed-ui')
         postinstall = package_data['scripts'].get('postinstall', '')
