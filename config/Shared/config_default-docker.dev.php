@@ -327,6 +327,6 @@ $config[ShopUiConstants::IS_QA_ATTRIBUTES_ENABLED] = true;
 $config[KernelConstants::DOMAIN_WHITELIST] = array_merge(
     $config[KernelConstants::DOMAIN_WHITELIST],
     [
-        'keycloak.b2b-mp.local', // trusted OAuth provider domain
+        'keycloak.spryker.local', // trusted OAuth provider domain
     ],
 );

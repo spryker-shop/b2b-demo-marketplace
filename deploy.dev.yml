@@ -18,6 +18,33 @@ image:
         SPRYKER_WATER_TREATMENT_CONFIGURATOR_PORT: 80
         SPRYKER_DYNAMIC_STORE_MODE: true
         SPRYKER_YVES_HOST_EU: yves.eu.spryker.local
+        # Keycloak SSO (local only). Clients and secrets: data/keycloak/spryker-realm.json; service: keycloak-docker-compose.yml.
+        SPRYKER_OAUTH_SSO_YVES_BASE_URL: 'http://keycloak.spryker.local:28080'
+        SPRYKER_OAUTH_SSO_YVES_REALM: 'spryker'
+        SPRYKER_OAUTH_SSO_YVES_CLIENT_ID: 'spryker-yves'
+        SPRYKER_OAUTH_SSO_YVES_CLIENT_SECRET: 'spryker-yves-secret'
+        SPRYKER_OAUTH_REDIRECT_URI_YVES: 'http://yves.eu.spryker.local/login/oauth-callback'
+        SPRYKER_OAUTH_SSO_ZED_BASE_URL: 'http://keycloak.spryker.local:28080'
+        SPRYKER_OAUTH_SSO_ZED_REALM: 'spryker'
+        SPRYKER_OAUTH_SSO_ZED_CLIENT_ID: 'spryker-zed'
+        SPRYKER_OAUTH_SSO_ZED_CLIENT_SECRET: 'spryker-zed-secret'
+        SPRYKER_OAUTH_REDIRECT_URI_ZED: 'http://backoffice.eu.spryker.local/security-oauth-user/login'
+        SPRYKER_OAUTH_SSO_MP_BASE_URL: 'http://keycloak.spryker.local:28080'
+        SPRYKER_OAUTH_SSO_MP_REALM: 'spryker'
+        SPRYKER_OAUTH_SSO_MP_CLIENT_ID: 'spryker-merchant-portal'
+        SPRYKER_OAUTH_SSO_MP_CLIENT_SECRET: 'spryker-merchant-portal-secret'
+        SPRYKER_OAUTH_REDIRECT_URI_MERCHANT_PORTAL: 'http://mp.eu.spryker.local/security-merchant-portal-gui/oauth-login'
+        # Storefront API / Backend API: each request overrides the redirect URI with an approved frontend address.
+        SPRYKER_OAUTH_SSO_GLUE_STOREFRONT_BASE_URL: 'http://keycloak.spryker.local:28080'
+        SPRYKER_OAUTH_SSO_GLUE_STOREFRONT_REALM: 'spryker'
+        SPRYKER_OAUTH_SSO_GLUE_STOREFRONT_CLIENT_ID: 'spryker-glue-storefront'
+        SPRYKER_OAUTH_SSO_GLUE_STOREFRONT_CLIENT_SECRET: 'spryker-glue-storefront-secret'
+        SPRYKER_OAUTH_REDIRECT_URI_GLUE_STOREFRONT: 'http://localhost:3000/auth/callback'
+        SPRYKER_OAUTH_SSO_GLUE_BACKEND_BASE_URL: 'http://keycloak.spryker.local:28080'
+        SPRYKER_OAUTH_SSO_GLUE_BACKEND_REALM: 'spryker'
+        SPRYKER_OAUTH_SSO_GLUE_BACKEND_CLIENT_ID: 'spryker-glue-backend'
+        SPRYKER_OAUTH_SSO_GLUE_BACKEND_CLIENT_SECRET: 'spryker-glue-backend-secret'
+        SPRYKER_OAUTH_REDIRECT_URI_GLUE_BACKEND: 'http://localhost:3000/auth/callback'
     node:
         version: 24
         npm: 10
@@ -166,6 +193,10 @@ services:
         engine: chromedriver
 
 docker:
+    compose:
+        yamls:
+            - keycloak-docker-compose.yml
+
     ssl:
         enabled: false
         redirect: true

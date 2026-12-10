@@ -1,0 +1,23 @@
+# Only Backend API clients (sso_backend_api_*). A client name must not be used in another configuration group.
+# The defaults let the container build each client where the variables are not set, for example in CI.
+parameters:
+  env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_BASE_URL): ''
+  env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_REALM): ''
+  env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_CLIENT_ID): ''
+  env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_CLIENT_SECRET): ''
+  # Must be an absolute URL: KnpU sends any other value to the router, which has no such route.
+  env(SPRYKER_OAUTH_REDIRECT_URI_GLUE_BACKEND): 'http://localhost'
+
+knpu_oauth2_client:
+  clients:
+    # Backend API SSO. Enable it in the Back Office: integrations > federated_authentication > backend_api > providers.
+    sso_backend_api_keycloak:
+      type: keycloak
+      auth_server_url: '%env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_BASE_URL)%'
+      realm: '%env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_REALM)%'
+      client_id: '%env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_CLIENT_ID)%'
+      client_secret: '%env(SPRYKER_OAUTH_SSO_GLUE_BACKEND_CLIENT_SECRET)%'
+      # The Backend API overrides it per request with an approved redirect URI.
+      redirect_route: '%env(SPRYKER_OAUTH_REDIRECT_URI_GLUE_BACKEND)%'
+      redirect_params: {}
+      version: '25.0.0'
