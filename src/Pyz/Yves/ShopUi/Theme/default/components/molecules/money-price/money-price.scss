@@ -43,6 +43,26 @@
         background: $setting-color-gray-7;
     }
 
+    &--detail {
+        margin: 0;
+
+        #{$name}__amount {
+            @include typography(price-lg);
+            color: var(--text-primary);
+
+            &--original {
+                @include typography(caption);
+                color: var(--text-tertiary);
+                text-decoration: line-through;
+            }
+        }
+
+        #{$name}__mode {
+            @include typography(body-sm);
+            color: var(--text-tertiary);
+        }
+    }
+
     &__amount {
         font-size: rem(16);
         font-weight: fw(medium);
@@ -89,6 +109,11 @@
         &--block {
             display: block;
         }
+
+        &--cart {
+            @include typography(price-sm);
+            color: var(--text-primary);
+        }
     }
 
     &__mode {
@@ -105,6 +130,11 @@
 
         &--block {
             display: block;
+        }
+
+        &--cart {
+            @include typography(body-sm);
+            color: var(--text-tertiary);
         }
     }
 }

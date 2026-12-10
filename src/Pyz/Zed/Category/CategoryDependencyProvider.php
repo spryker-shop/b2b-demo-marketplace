@@ -30,16 +30,11 @@ class CategoryDependencyProvider extends SprykerDependencyProvider
      */
     protected function getRelationDeletePluginStack(): array
     {
-        /**
-         * @var array<\Spryker\Zed\Category\Dependency\Plugin\CategoryRelationDeletePluginInterface> $deletePlugins
-         */
-        $deletePlugins = [
+        return [
             new RemoveProductCategoryRelationPlugin(),
             new RemoveCategoryImageSetRelationPlugin(),
             new RemoveMerchantCategoryRelationPlugin(),
         ];
-
-        return $deletePlugins;
     }
 
     /**
@@ -94,9 +89,6 @@ class CategoryDependencyProvider extends SprykerDependencyProvider
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryExtension\Dependency\Plugin\CategoryStoreAssignerPluginInterface
-     */
     protected function getCategoryStoreAssignerPlugin(): CategoryStoreAssignerPluginInterface
     {
         return new MainChildrenPropagationCategoryStoreAssignerPlugin();

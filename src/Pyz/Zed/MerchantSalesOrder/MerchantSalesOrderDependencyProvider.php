@@ -13,17 +13,13 @@ use Spryker\Zed\DiscountMerchantSalesOrder\Communication\Plugin\MerchantSalesOrd
 use Spryker\Zed\Kernel\Container;
 use Spryker\Zed\MerchantOms\Communication\Plugin\MerchantSalesOrder\EventTriggerMerchantOrderPostCreatePlugin;
 use Spryker\Zed\MerchantOms\Communication\Plugin\MerchantSalesOrder\MerchantOmsMerchantOrderExpanderPlugin;
+use Spryker\Zed\MerchantSalesInvoice\Communication\Plugin\MerchantSalesOrder\OrderInvoicesMerchantOrderExpanderPlugin;
 use Spryker\Zed\MerchantSalesOrder\MerchantSalesOrderDependencyProvider as SprykerMerchantSalesOrderDependencyProvider;
 use Spryker\Zed\MerchantSalesOrderSalesMerchantCommission\Communication\Plugin\MerchantSalesOrder\UpdateMerchantCommissionTotalsMerchantOrderPostCreatePlugin;
 use Spryker\Zed\SalesDiscountConnector\Communication\Plugin\MerchantSalesOrder\CopyOrderContextMerchantOrderTotalsPreRecalculatePlugin;
 
 class MerchantSalesOrderDependencyProvider extends SprykerMerchantSalesOrderDependencyProvider
 {
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = parent::provideCommunicationLayerDependencies($container);
@@ -39,8 +35,8 @@ class MerchantSalesOrderDependencyProvider extends SprykerMerchantSalesOrderDepe
     protected function getMerchantOrderPostCreatePlugins(): array
     {
         return [
-            new EventTriggerMerchantOrderPostCreatePlugin(),
-            new UpdateMerchantCommissionTotalsMerchantOrderPostCreatePlugin(),
+        new EventTriggerMerchantOrderPostCreatePlugin(),
+        new UpdateMerchantCommissionTotalsMerchantOrderPostCreatePlugin(),
         ];
     }
 
@@ -50,7 +46,8 @@ class MerchantSalesOrderDependencyProvider extends SprykerMerchantSalesOrderDepe
     protected function getMerchantOrderExpanderPlugins(): array
     {
         return [
-            new MerchantOmsMerchantOrderExpanderPlugin(),
+        new MerchantOmsMerchantOrderExpanderPlugin(),
+        new OrderInvoicesMerchantOrderExpanderPlugin(),
         ];
     }
 
@@ -60,7 +57,7 @@ class MerchantSalesOrderDependencyProvider extends SprykerMerchantSalesOrderDepe
     protected function getMerchantOrderFilterPlugins(): array
     {
         return [
-            new DiscountMerchantOrderFilterPlugin(),
+        new DiscountMerchantOrderFilterPlugin(),
         ];
     }
 
@@ -70,7 +67,7 @@ class MerchantSalesOrderDependencyProvider extends SprykerMerchantSalesOrderDepe
     protected function getMerchantOrderTotalsPreRecalculatePlugins(): array
     {
         return [
-            new CopyOrderContextMerchantOrderTotalsPreRecalculatePlugin(),
+        new CopyOrderContextMerchantOrderTotalsPreRecalculatePlugin(),
         ];
     }
 }

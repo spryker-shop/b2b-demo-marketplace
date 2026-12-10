@@ -11,7 +11,6 @@ namespace Pyz\Zed\ExampleProductSalePage\Persistence;
 
 use Orm\Zed\Product\Persistence\SpyProductAbstractQuery;
 use Orm\Zed\ProductLabel\Persistence\SpyProductLabelProductAbstractQuery;
-use Orm\Zed\ProductLabel\Persistence\SpyProductLabelQuery;
 use Propel\Runtime\ActiveQuery\Criteria;
 use Propel\Runtime\ActiveQuery\Criterion\BasicModelCriterion;
 use Spryker\Zed\Kernel\Persistence\AbstractQueryContainer;
@@ -33,24 +32,6 @@ class ExampleProductSalePageQueryContainer extends AbstractQueryContainer implem
 
     /**
      * @api
-     *
-     * @param string $labelName
-     *
-     * @return \Orm\Zed\ProductLabel\Persistence\SpyProductLabelQuery
-     */
-    public function queryProductLabelByName(string $labelName): SpyProductLabelQuery
-    {
-        return $this->getFactory()
-            ->getProductLabelQueryContainer()
-            ->queryProductLabelByName($labelName);
-    }
-
-    /**
-     * @api
-     *
-     * @param int $idProductLabel
-     *
-     * @return \Orm\Zed\ProductLabel\Persistence\SpyProductLabelProductAbstractQuery
      */
     public function queryRelationsBecomingInactive(int $idProductLabel): SpyProductLabelProductAbstractQuery
     {
@@ -113,10 +94,6 @@ class ExampleProductSalePageQueryContainer extends AbstractQueryContainer implem
 
     /**
      * @api
-     *
-     * @param int $idProductLabel
-     *
-     * @return \Orm\Zed\Product\Persistence\SpyProductAbstractQuery
      */
     public function queryRelationsBecomingActive(int $idProductLabel): SpyProductAbstractQuery
     {
@@ -167,11 +144,7 @@ class ExampleProductSalePageQueryContainer extends AbstractQueryContainer implem
     }
 
     /**
-     * @param \Propel\Runtime\ActiveQuery\Criteria $criteria
-     * @param string $clause
      * @param \Propel\Runtime\Map\ColumnMap|string $column
-     *
-     * @return \Propel\Runtime\ActiveQuery\Criterion\BasicModelCriterion
      */
     protected function getBasicModelCriterion(Criteria $criteria, string $clause, $column): BasicModelCriterion
     {

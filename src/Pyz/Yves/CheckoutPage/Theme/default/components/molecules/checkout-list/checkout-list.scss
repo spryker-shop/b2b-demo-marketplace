@@ -11,8 +11,8 @@
         &__item {
             display: block;
             position: relative;
-            padding: rem(var(--scale-12)) rem(var(--scale-6));
-            margin-bottom: rem(var(--scale-2));
+            padding: var(--scale-12) var(--scale-6);
+            margin-bottom: var(--scale-2);
             background-color: #f6f6f6;
         }
 
@@ -20,6 +20,21 @@
             margin-top: rem(-8);
             padding: 0 rem(30) rem(22) rem(64);
             position: relative;
+        }
+
+        &--payment {
+            display: flex;
+            flex-direction: column;
+            gap: var(--scale-8);
+            margin-bottom: 0;
+            padding: 0;
+            list-style: none;
+
+            #{$name}__item {
+                margin-bottom: 0;
+                padding: 0;
+                background-color: transparent;
+            }
         }
 
         @content;

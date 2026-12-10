@@ -10,7 +10,6 @@ declare(strict_types = 1);
 namespace SprykerConfig;
 
 use Spryker\Shared\Kernel\CodeBucket\Config\AbstractCodeBucketConfig;
-use Spryker\Shared\Kernel\Store;
 use Symfony\Component\HttpFoundation\Request;
 
 class CodeBucketConfig extends AbstractCodeBucketConfig
@@ -20,10 +19,6 @@ class CodeBucketConfig extends AbstractCodeBucketConfig
      */
     public function getCodeBuckets(): array
     {
-        if ($this->isAcpDevOn()) {
-            return Store::getInstance()->getAllowedStores();
-        }
-
         return [
             'EU',
             'US',
@@ -34,15 +29,9 @@ class CodeBucketConfig extends AbstractCodeBucketConfig
 
     /**
      * @deprecated This method implementation will be removed when environment configs are cleaned up.
-     *
-     * @return string
      */
     public function getDefaultCodeBucket(): string
     {
-        if ($this->isAcpDevOn()) {
-            return APPLICATION_STORE;
-        }
-
         $codeBuckets = $this->getCodeBuckets();
 
         $parts = explode('/', $this->getPathInfo());
@@ -53,17 +42,6 @@ class CodeBucketConfig extends AbstractCodeBucketConfig
         return defined('APPLICATION_REGION') ? APPLICATION_REGION : reset($codeBuckets);
     }
 
-    /**
-     * @return bool
-     */
-    protected function isAcpDevOn(): bool
-    {
-        return APPLICATION_ENV === 'docker.acp.dev';
-    }
-
-    /**
-     * @return string
-     */
     protected function getPathInfo(): string
     {
         $requestFromGlobals = Request::createFromGlobals();

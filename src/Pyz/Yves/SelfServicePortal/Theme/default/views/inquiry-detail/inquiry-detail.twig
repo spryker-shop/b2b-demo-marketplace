@@ -3,7 +3,6 @@
 {% block customerContent %}
     {% if can('CreateSspInquiryPermissionPlugin') %}
         {% include molecule('action-bar') with {
-            modifiers: ['first'],
             data: {
                 title: data.title | trans,
                 actions: [
@@ -29,7 +28,7 @@
         })),
     })) %}
 
-    {% include molecule('advanced-table', 'SelfServicePortal') with {
+    {% include molecule('advanced-table') with {
         data: {
             columns: columns,
             rows: rows,

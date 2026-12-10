@@ -11,6 +11,7 @@ namespace Pyz\Zed\DataImport\Business\Model\MerchantUser;
 
 use Generated\Shared\Transfer\MerchantUserCriteriaTransfer;
 use Generated\Shared\Transfer\MerchantUserTransfer;
+use Generated\Shared\Transfer\UserConditionsTransfer;
 use Generated\Shared\Transfer\UserCriteriaTransfer;
 use Orm\Zed\Merchant\Persistence\SpyMerchantQuery;
 use Orm\Zed\User\Persistence\SpyUserQuery;
@@ -26,9 +27,6 @@ class MerchantUserWriterStep implements DataImportStepInterface
      */
     protected $merchantUserFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantUser\Business\MerchantUserFacadeInterface $merchantUserFacade
-     */
     public function __construct(MerchantUserFacadeInterface $merchantUserFacade)
     {
         $this->merchantUserFacade = $merchantUserFacade;
@@ -62,9 +60,11 @@ class MerchantUserWriterStep implements DataImportStepInterface
             return;
         }
 
-        $userTransfer = $this->merchantUserFacade->findUser(
-            (new UserCriteriaTransfer())->setIdUser($idUser),
-        );
+        $userTransfer = $this->merchantUserFacade->getUserCollection(
+            (new UserCriteriaTransfer())->setUserConditions(
+                (new UserConditionsTransfer())->setUserIds([$idUser]),
+            ),
+        )->getUsers()->getIterator()->current();
 
         $this->merchantUserFacade->createMerchantUser(
             (new MerchantUserTransfer())
@@ -74,11 +74,7 @@ class MerchantUserWriterStep implements DataImportStepInterface
     }
 
     /**
-     * @param string $merchantReference
-     *
      * @throws \Pyz\Zed\DataImport\Business\Exception\EntityNotFoundException
-     *
-     * @return int
      */
     protected function getIdMerchantByReference(string $merchantReference): int
     {
@@ -93,11 +89,7 @@ class MerchantUserWriterStep implements DataImportStepInterface
     }
 
     /**
-     * @param string $username
-     *
      * @throws \Pyz\Zed\DataImport\Business\Exception\EntityNotFoundException
-     *
-     * @return int
      */
     protected function getIdUserByUsername(string $username): int
     {

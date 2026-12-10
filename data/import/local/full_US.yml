@@ -19,6 +19,12 @@ actions:
       source: data/import/common/US/store_context.csv
     - data_entity: customer
       source: data/import/common/common/customer.csv
+    - data_entity: workflow
+      source: data/import/common/common/workflow.csv
+    - data_entity: customer-group
+      source: data/import/common/common/customer_group.csv
+    - data_entity: customer-group-customer
+      source: data/import/common/common/customer_group_to_customer.csv
     - data_entity: glossary
       source: data/import/common/common/glossary.csv
     - data_entity: tax
@@ -192,6 +198,10 @@ actions:
       source : data/import/common/common/company.csv
     - data_entity: company-business-unit
       source : data/import/common/common/company_business_unit.csv
+    - data_entity: customer-group-company
+      source: data/import/common/common/customer_group_to_company.csv
+    - data_entity: customer-group-company-business-unit
+      source: data/import/common/common/customer_group_to_company_business_unit.csv
     - data_entity: company-unit-address
       source : data/import/common/common/company_unit_address.csv
     - data_entity: company-unit-address-label
@@ -202,6 +212,8 @@ actions:
       source: data/import/common/common/company_user.csv
     - data_entity: company-business-unit-user
       source: data/import/common/common/company_business_unit_user.csv
+    - data_entity: customer-group-product-list
+      source: data/import/common/common/customer_group_to_product_list.csv
     - data_entity: company-business-unit-address
       source: data/import/common/common/company_business_unit_address.csv
     - data_entity: company-role
@@ -335,3 +347,11 @@ actions:
       source: data/import/common/common/product_class.csv
     - data_entity: product-to-product-class
       source: data/import/common/common/product_to_product_class.csv
+
+    # PurchasingControl
+    - data_entity: purchasing-control-cost-center
+      source: data/import/common/common/cost_center.csv
+    - data_entity: purchasing-control-budget
+      source: data/import/common/common/budget.csv
+    - data_entity: purchasing-control-cost-center-to-company-business-unit
+      source: data/import/common/common/cost_center_company_business_unit.csv

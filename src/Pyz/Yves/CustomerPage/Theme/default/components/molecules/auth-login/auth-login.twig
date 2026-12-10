@@ -1,0 +1,158 @@
+{% extends model('component') %}
+{% import _self as component %}
+
+{% define config = {
+    name: 'auth-login',
+} %}
+
+{% define data = {
+    form: required,
+    heading: 'customer.login.welcome_back',
+    subtitle: '',
+    formQa: null,
+    showForgotPassword: false,
+    errorMessages: [],
+    authenticationFailedMessage: '',
+    errorText: 'customer.login.error',
+    mfaUrl: '',
+    showAuthenticationLinks: false,
+} %}
+
+{% block body %}
+    {% set hasCredentialError = data.authenticationFailedMessage in data.errorMessages
+        or data.form.vars.errors | length > 0
+        or data.form.email.vars.errors | length > 0
+        or data.form.password.vars.errors | length > 0 %}
+    {% set errorMessages = data.errorMessages | filter(errorMessage => errorMessage != data.authenticationFailedMessage) %}
+    {% set errorMessages = hasCredentialError ? [data.errorText] | merge(errorMessages) : errorMessages %}
+
+    {% embed molecule('auth-layout', 'CustomerPage') with {
+        data: {
+            heading: data.heading | trans,
+            subtitle: data.subtitle | trans,
+        },
+        embed: {
+            loginForm: data.form,
+            formQa: data.formQa,
+            showForgotPassword: data.showForgotPassword,
+            hasCredentialError: hasCredentialError,
+            errorMessages: errorMessages,
+            showAuthenticationLinks: data.showAuthenticationLinks,
+        },
+    } only %}
+        {% block card %}
+            {% set formAttr = {
+                class: config.name ~ '__form' ~ (embed.errorMessages is not empty ? ' ' ~ config.name ~ '__form--error' : ''),
+                novalidate: 'novalidate',
+            } %}
+            {% if embed.formQa %}
+                {% set formAttr = formAttr | merge({ 'data-qa': embed.formQa }) %}
+            {% endif %}
+
+            {{ form_start(embed.loginForm, { attr: formAttr }) }}
+                <div class="{{ config.name }}__fields">
+                    <div class="{{ config.name }}__field">
+                        <label for="{{ embed.loginForm.email.vars.id }}" class="{{ config.name }}__label">
+                            {{- 'customer.login.email' | trans -}}
+                        </label>
+                        {{ form_widget(embed.loginForm.email, {
+                            attr: {
+                                autocomplete: 'email',
+                                class: embed.hasCredentialError ? 'input--error ' : '',
+                            },
+                        }) }}
+                    </div>
+
+                    <div class="{{ config.name }}__field">
+                        <div class="{{ config.name }}__label-row">
+                            <label for="{{ embed.loginForm.password.vars.id }}" class="{{ config.name }}__label">
+                                {{- 'customer.login.password' | trans -}}
+                            </label>
+                            {% if embed.showForgotPassword %}
+                                <a
+                                    href="{{ url('password/forgotten') }}"
+                                    class="{{ config.name }}__forgot"
+                                    {{ qa('customer-forgot-password-link') }}
+                                >
+                                    {{- 'forms.forgot-password' | trans -}}
+                                </a>
+                            {% endif %}
+                        </div>
+                        {{ form_widget(embed.loginForm.password, {
+                            attr: {
+                                class: embed.hasCredentialError ? 'input--error ' : '',
+                            },
+                        }) }}
+                    </div>
+
+                    {% if embed.loginForm.captcha is defined %}
+                        <div class="{{ config.name }}__field {{ config.name }}__captcha">
+                            {{ form_widget(embed.loginForm.captcha) }}
+                        </div>
+                    {% endif %}
+
+                    {% for errorMessage in embed.errorMessages %}
+                        {% include molecule('flash-message') with {
+                            modifiers: ['alert', 'notification'],
+                            data: {
+                                isStatic: true,
+                                text: errorMessage,
+                            },
+                        } only %}
+                    {% endfor %}
+                </div>
+
+                <button
+                    type="submit"
+                    class="button {{ config.name }}__submit"
+                    data-init-single-click
+                    {{ qa('submit-button') }}
+                >
+                    {{- 'customer.login.submit' | trans -}}
+                </button>
+
+                <a
+                    href="{{ url('company/register') }}"
+                    class="button button--secondary button--expand {{ config.name }}__register"
+                    {{ qa('register-link') }}
+                >
+                    {{- 'customer.sign_up' | trans -}}
+                </a>
+
+                <a
+                    href="{{ url('home') }}"
+                    class="link link--subtle link--no-decoration link--sm {{ config.name }}__guest"
+                    {{ qa('continue-as-guest-link') }}
+                >
+                    {{- 'customer.login.continue_as_guest' | trans -}}
+                    {% include atom('font-icon') with {
+                        class: config.name ~ '__guest-icon',
+                        data: { name: 'arrow_forward' },
+                    } only %}
+                </a>
+
+                {% if embed.loginForm.remember_me is defined %}
+                    <div class="{{ config.name }}__hidden" hidden>
+                        {{ form_row(embed.loginForm.remember_me) }}
+                    </div>
+                {% endif %}
+
+                {{ form_end(embed.loginForm) }}
+
+                {% if embed.showAuthenticationLinks %}
+                    {% widget 'OauthAuthenticationLinksWidget' only %}{% endwidget %}
+                {% endif %}
+        {% endblock %}
+    {% endembed %}
+
+    {% widget 'MultiFactorAuthHandlerWidget' with {
+        data: {
+            id: data.form.vars.name,
+            url: data.mfaUrl,
+            formSelector: '[name="' ~ data.form.vars.name ~ '"]',
+            isLoginFlow: 'true',
+            isJsEnabledHandler: 'true',
+        }
+    } only %}
+    {% endwidget %}
+{% endblock %}

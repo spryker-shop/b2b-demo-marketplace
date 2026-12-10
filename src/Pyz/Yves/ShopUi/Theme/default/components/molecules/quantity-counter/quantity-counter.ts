@@ -5,13 +5,10 @@ export default class QuantityCounter extends Component {
     protected incrementButton: HTMLButtonElement;
     protected decrementButton: HTMLButtonElement;
     protected input: HTMLInputElement;
-    protected value: number;
     protected duration = 1000;
     protected timeout = 0;
     protected numberOfDecimalPlaces = 10;
     protected formattedNumberInput: FormattedNumberInput;
-
-    protected readyCallback(): void {}
 
     protected init(): void {
         this.incrementButton = <HTMLButtonElement>this.getElementsByClassName(`${this.jsName}__button-increment`)[0];
@@ -20,18 +17,76 @@ export default class QuantityCounter extends Component {
         this.formattedNumberInput = <FormattedNumberInput>(
             this.getElementsByClassName(`${this.jsName}__formatted-input`)[0]
         );
-        this.value = this.getValue;
         this.mapEvents();
+        this.updateButtonsState();
     }
 
     protected mapEvents(): void {
         this.decrementButton.addEventListener('click', (event) => this.onChangeQuantity(event, 'decrease'));
         this.incrementButton.addEventListener('click', (event) => this.onChangeQuantity(event, 'increase'));
         this.input?.addEventListener('keydown', (event: KeyboardEvent) => this.onKeyDown(event));
+        this.input?.addEventListener('change', () => this.onManualChange());
 
         if (this.autoUpdate) {
             this.input.addEventListener('change', () => this.delayToSubmit());
         }
+    }
+
+    protected onManualChange(): void {
+        if (!this.isAvailable) {
+            return;
+        }
+
+        const currentValue = this.currentValue;
+
+        if (!Number.isFinite(currentValue) || currentValue < this.minQuantity) {
+            this.setValue(this.minQuantity);
+        } else if (currentValue > this.maxQuantity) {
+            this.setValue(this.maxQuantity);
+        }
+
+        this.updateButtonsState();
+    }
+
+    protected setValue(value: number): void {
+        this.input.value = value.toString();
+        this.input.dispatchEvent(new Event('change'));
+        this.input.dispatchEvent(new Event('input'));
+    }
+
+    protected updateButtonsState(): void {
+        this.updateDecrementState();
+        this.updateIncrementState();
+    }
+
+    protected updateDecrementState(): void {
+        const currentValue = this.currentValue;
+        const shouldDisable = !this.isAvailable || !Number.isFinite(currentValue) || currentValue <= this.minQuantity;
+
+        this.decrementButton.disabled = shouldDisable;
+        this.decrementButton.classList.toggle(`${this.name}__button--disabled`, shouldDisable);
+    }
+
+    protected updateIncrementState(): void {
+        const currentValue = this.currentValue;
+        const shouldDisable = !this.isAvailable || (Number.isFinite(currentValue) && currentValue >= this.maxQuantity);
+
+        this.incrementButton.disabled = shouldDisable;
+        this.incrementButton.classList.toggle(`${this.name}__button--disabled`, shouldDisable);
+    }
+
+    protected get currentValue(): number {
+        try {
+            const formattedValue = this.formattedNumberInput?.unformattedValue;
+
+            if (Number.isFinite(formattedValue)) {
+                return formattedValue;
+            }
+        } catch {
+            return Number(this.input.value);
+        }
+
+        return Number(this.input.value);
     }
 
     protected onChangeQuantity(event: Event, type: 'decrease' | 'increase'): void {
@@ -45,13 +100,14 @@ export default class QuantityCounter extends Component {
         const step = this.step * this.precision;
         const calculatedValue = type === 'increase' ? value * this.precision + step : value * this.precision - step;
         const potentialValue = Number((calculatedValue / this.precision).toFixed(this.numberOfDecimalPlaces));
-        const shouldUpdate = value < this.maxQuantity || potentialValue >= this.minQuantity;
+        const shouldUpdate = potentialValue <= this.maxQuantity && potentialValue >= this.minQuantity;
 
         if (!shouldUpdate) {
             return;
         }
 
         this.input.value = potentialValue.toString();
+        this.updateButtonsState();
 
         if (this.isAjaxMode) {
             this.delayToSubmit(true);
@@ -66,7 +122,7 @@ export default class QuantityCounter extends Component {
     protected delayToSubmit(triggerInput = false): void {
         clearTimeout(this.timeout);
         this.timeout = window.setTimeout(() => {
-            if (this.value === this.getValue) {
+            if (this.renderedValue === this.getValue) {
                 return;
             }
 
@@ -106,6 +162,10 @@ export default class QuantityCounter extends Component {
 
     protected get getValue(): number {
         return Number(this.input.value);
+    }
+
+    protected get renderedValue(): number {
+        return Number(this.input.defaultValue);
     }
 
     protected get autoUpdate(): boolean {

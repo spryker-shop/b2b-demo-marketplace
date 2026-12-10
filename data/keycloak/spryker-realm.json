@@ -1,0 +1,683 @@
+{
+  "realm": "spryker",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Standard user privileges"
+      },
+      {
+        "name": "admin",
+        "description": "Administrator privileges"
+      },
+      {
+        "name": "merchant_user",
+        "description": "Merchant Portal user"
+      }
+    ]
+  },
+  "defaultRoles": ["user"],
+  "users": [
+    {
+      "username": "admin@spryker.com",
+      "email": "admin@spryker.com",
+      "firstName": "Admin",
+      "lastName": "Spryker",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin"]
+    },
+    {
+      "username": "admin_de@spryker.com",
+      "email": "admin_de@spryker.com",
+      "firstName": "Admin",
+      "lastName": "German",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin"]
+    },
+    {
+      "username": "harald@spryker.com",
+      "email": "harald@spryker.com",
+      "firstName": "Harald",
+      "lastName": "Schmidt",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "richard@spryker.com",
+      "email": "richard@spryker.com",
+      "firstName": "Richard",
+      "lastName": "Gere",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "martha@thermotech.nl",
+      "email": "martha@thermotech.nl",
+      "firstName": "Martha",
+      "lastName": "Farmer",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "thomas.becker@ecoheat-systems.de",
+      "email": "thomas.becker@ecoheat-systems.de",
+      "firstName": "Thomas",
+      "lastName": "Becker",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "ben.foster@boilerexpertsltd.com",
+      "email": "ben.foster@boilerexpertsltd.com",
+      "firstName": "Ben",
+      "lastName": "Foster",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "greta.lindqvist@greensteamsupplies.com",
+      "email": "greta.lindqvist@greensteamsupplies.com",
+      "firstName": "Greta",
+      "lastName": "Lindqvist",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "ivo.petrov@industrialthermalco.com",
+      "email": "ivo.petrov@industrialthermalco.com",
+      "firstName": "Ivo",
+      "lastName": "Petrov",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin", "merchant_user"]
+    },
+    {
+      "username": "diego@spryker.com",
+      "email": "diego@spryker.com",
+      "firstName": "Diego",
+      "lastName": "Fernandez",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user", "admin"]
+    },
+    {
+      "username": "spencor.hopkin@acme.com",
+      "email": "spencor.hopkin@acme.com",
+      "firstName": "Spencor",
+      "lastName": "Hopkin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "maria.williams@acme.com",
+      "email": "maria.williams@acme.com",
+      "firstName": "Maria",
+      "lastName": "Williams",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "maggie.may@acme.com",
+      "email": "maggie.may@acme.com",
+      "firstName": "Maggie",
+      "lastName": "May",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "bill.martin@acme.com",
+      "email": "bill.martin@acme.com",
+      "firstName": "Bill",
+      "lastName": "Martin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "george.freeman@acme.com",
+      "email": "george.freeman@acme.com",
+      "firstName": "George",
+      "lastName": "Freeman",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "henry.tudor@acme.com",
+      "email": "henry.tudor@acme.com",
+      "firstName": "Henry",
+      "lastName": "Tudor",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "anne.boleyn@acme.com",
+      "email": "anne.boleyn@acme.com",
+      "firstName": "Anne",
+      "lastName": "Boleyn",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "andrew@ottom.de",
+      "email": "andrew@ottom.de",
+      "firstName": "Andrew",
+      "lastName": "Wedner",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Ahill@ottom.de",
+      "email": "Ahill@ottom.de",
+      "firstName": "Ahill",
+      "lastName": "Grant",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Alexa@ottom.de",
+      "email": "Alexa@ottom.de",
+      "firstName": "Alexa",
+      "lastName": "Simons",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Frida@ottom.de",
+      "email": "Frida@ottom.de",
+      "firstName": "Frida",
+      "lastName": "Grott",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Lisa@ottom.de",
+      "email": "Lisa@ottom.de",
+      "firstName": "Lisa",
+      "lastName": "Pauls",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Kim@ottom.de",
+      "email": "Kim@ottom.de",
+      "firstName": "Kim",
+      "lastName": "Gyeong-min",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Solomon@acme.com",
+      "email": "Solomon@acme.com",
+      "firstName": "Solomon",
+      "lastName": "Wesner",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Richi@acme.com",
+      "email": "Richi@acme.com",
+      "firstName": "Armando",
+      "lastName": "Richi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "karl@acme.com",
+      "email": "karl@acme.com",
+      "firstName": "Karl",
+      "lastName": "Schmid",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Sarah@acme.com",
+      "email": "Sarah@acme.com",
+      "firstName": "Sarah",
+      "lastName": "Muller",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Elizabet@acme.com",
+      "email": "Elizabet@acme.com",
+      "firstName": "Elizabet",
+      "lastName": "Keller",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "donald@acme.com",
+      "email": "donald@acme.com",
+      "firstName": "Donald",
+      "lastName": "Huber",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Trever.m@acme.com",
+      "email": "Trever.m@acme.com",
+      "firstName": "Trever",
+      "lastName": "Meier",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "sonia@acme.com",
+      "email": "sonia@acme.com",
+      "firstName": "Sonia",
+      "lastName": "Wagner",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "Lilu@ottom.de",
+      "email": "Lilu@ottom.de",
+      "firstName": "Lilu",
+      "lastName": "Dallas",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "arnold@acme.com",
+      "email": "arnold@acme.com",
+      "firstName": "Arnold",
+      "lastName": "Kurmann",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "sally@ottom.de",
+      "email": "sally@ottom.de",
+      "firstName": "Sally",
+      "lastName": "Koval",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "kevin@acme.com",
+      "email": "kevin@acme.com",
+      "firstName": "Kevin",
+      "lastName": "Sidorov",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "emma@acme.com",
+      "email": "emma@acme.com",
+      "firstName": "Emma",
+      "lastName": "Schmidt",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change123"
+        }
+      ],
+      "realmRoles": ["user"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "spryker-yves",
+      "name": "Spryker Yves Storefront",
+      "description": "OAuth2 client for Yves storefront authentication",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "spryker-yves-secret",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://yves.eu.b2b-mp.local/*", "http://yves.eu.spryker.local/*"],
+      "webOrigins": ["http://yves.eu.b2b-mp.local", "http://yves.eu.spryker.local"],
+      "defaultClientScopes": ["openid", "profile", "email"],
+      "optionalClientScopes": ["roles"]
+    },
+    {
+      "clientId": "spryker-zed",
+      "name": "Spryker Zed Backoffice",
+      "description": "OAuth2 client for Zed backoffice authentication",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "spryker-zed-secret",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://backoffice.eu.b2b-mp.local/*",
+        "https://backoffice.eu.b2b-mp.local/*",
+        "http://zed.eu.b2b-mp.local/*",
+        "https://zed.eu.b2b-mp.local/*",
+        "http://backoffice.eu.spryker.local/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "webOrigins": [
+        "http://backoffice.eu.b2b-mp.local",
+        "https://backoffice.eu.b2b-mp.local",
+        "http://zed.eu.b2b-mp.local",
+        "https://zed.eu.b2b-mp.local",
+        "http://backoffice.eu.spryker.local",
+        "*"
+      ],
+      "defaultClientScopes": ["openid", "profile", "email"],
+      "optionalClientScopes": ["roles"]
+    },
+    {
+      "clientId": "spryker-merchant-portal",
+      "name": "Spryker Merchant Portal",
+      "description": "OAuth2 client for Merchant Portal authentication",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "spryker-merchant-portal-secret",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://mp.eu.b2b-mp.local/*", "http://mp.eu.spryker.local/*"],
+      "webOrigins": ["http://mp.eu.b2b-mp.local", "http://mp.eu.spryker.local"],
+      "defaultClientScopes": ["openid", "profile", "email"],
+      "optionalClientScopes": ["roles"]
+    },
+    {
+      "clientId": "spryker-glue-storefront",
+      "name": "Spryker Storefront API",
+      "description": "OAuth2 client for Storefront API SSO (authorization code + PKCE)",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "spryker-glue-storefront-secret",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:3000/auth/callback"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": ["openid", "profile", "email"],
+      "optionalClientScopes": ["roles"]
+    },
+    {
+      "clientId": "spryker-glue-backend",
+      "name": "Spryker Backend API",
+      "description": "OAuth2 client for Backend API SSO (authorization code + PKCE)",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "spryker-glue-backend-secret",
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:3000/auth/callback"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": ["openid", "profile", "email"],
+      "optionalClientScopes": ["roles"]
+    }
+  ]
+}

@@ -82,12 +82,13 @@ groups:
 services:
     database:
         engine: postgres
+        version: '17'
         root:
             username: 'root'
             password: 'secret'
     broker:
         engine: rabbitmq
-        version: '4.1'
+        version: '4.2'
         api:
             username: 'spryker'
             password: 'secret'
@@ -97,7 +98,7 @@ services:
         engine: valkey
     search:
         engine: opensearch
-        version: '1.3'
+        version: '3.5'
 
 docker:
     ssl:
@@ -112,4 +113,6 @@ docker:
         region: EU
 
     mount:
-        baked:
+        native:
+            platforms:
+                - linux

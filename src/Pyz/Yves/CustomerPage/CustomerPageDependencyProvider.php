@@ -9,11 +9,15 @@ declare(strict_types = 1);
 
 namespace Pyz\Yves\CustomerPage;
 
+use Spryker\Yves\Captcha\Plugin\CustomerPage\CustomerForgottenPasswordFormCaptchaExpanderPlugin;
+use Spryker\Yves\Captcha\Plugin\CustomerPage\CustomerLoginFormCaptchaExpanderPlugin;
 use Spryker\Yves\Kernel\Container;
 use Spryker\Yves\MerchantShipment\Plugin\CustomerPage\MerchantShipmentCheckoutAddressStepPreGroupItemsByShipmentPlugin;
 use Spryker\Yves\MultiFactorAuth\Plugin\AuthenticationHandler\Customer\CustomerMultiFactorAuthenticationHandlerPlugin;
 use Spryker\Yves\SecurityOauthKnpu\Plugin\CustomerPage\KnpuCustomerAuthenticationLinkPlugin;
 use Spryker\Yves\SecurityOauthKnpu\Plugin\CustomerPage\KnpuOauthCustomerClientStrategyPlugin;
+use SprykerFeature\Yves\PurchasingControl\Plugin\CustomerPage\CostCenterOrderSearchFormExpanderPlugin; #PurchasingControlFeature
+use SprykerFeature\Yves\PurchasingControl\Plugin\CustomerPage\CostCenterOrderSearchFormHandlerPlugin; #PurchasingControlFeature
 use SprykerFeature\Yves\SelfServicePortal\Plugin\CustomerPage\SingleAddressPerShipmentTypeCheckoutMultiShippingAddressesFormExpanderPlugin;
 use SprykerShop\Yves\AgentPage\Plugin\Security\UpdateAgentTokenAfterCustomerAuthenticationSuccessPlugin;
 use SprykerShop\Yves\ClickAndCollectPageExample\Plugin\CustomerPage\ClickAndCollectServiceTypeCheckoutAddressCollectionFormExpanderPlugin;
@@ -41,11 +45,6 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
      */
     public const CLIENT_PYZ_SESSION = 'CLIENT_PYZ_SESSION';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -88,11 +87,6 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
         ];
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addPyzSessionClient(Container $container): Container
     {
         $container->set(static::CLIENT_PYZ_SESSION, function (Container $container) {
@@ -109,6 +103,7 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
     {
         return [
             new CompanyBusinessUnitOrderSearchFormExpanderPlugin(),
+            new CostCenterOrderSearchFormExpanderPlugin(), #PurchasingControlFeature
         ];
     }
 
@@ -119,6 +114,7 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
     {
         return [
             new CompanyBusinessUnitOrderSearchFormHandlerPlugin(),
+            new CostCenterOrderSearchFormHandlerPlugin(), #PurchasingControlFeature
         ];
     }
 
@@ -196,6 +192,26 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
     {
         return [
             new KnpuCustomerAuthenticationLinkPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerLoginFormExpanderPluginInterface>
+     */
+    protected function getCustomerLoginFormExpanderPlugins(): array
+    {
+        return [
+            new CustomerLoginFormCaptchaExpanderPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerForgottenPasswordFormExpanderPluginInterface>
+     */
+    protected function getCustomerForgottenPasswordFormExpanderPlugins(): array
+    {
+        return [
+            new CustomerForgottenPasswordFormCaptchaExpanderPlugin(),
         ];
     }
 }

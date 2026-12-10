@@ -23,7 +23,6 @@
 
 {% block customerContent %}
     {% include molecule('action-bar') with {
-        modifiers: ['first'],
         data: {
             title: data.title | trans,
             actions: [
@@ -50,7 +49,7 @@
 {% endblock %}
 
 {% block filters %}
-    {% include molecule('filters', 'SelfServicePortal') with {
+    {% include molecule('form-filters', 'ShopUi') with {
         class: 'is-hidden box box--small js-filter-section spacing-bottom--bigger',
         data: {
             filters: filters,

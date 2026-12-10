@@ -9,32 +9,25 @@ declare(strict_types = 1);
 
 namespace Pyz\Client\Search;
 
-use Spryker\Client\Catalog\Plugin\Config\CatalogSearchConfigBuilder;
+use Spryker\Client\Catalog\Plugin\SearchElasticsearch\ElasticsearchCatalogSearchConfigBuilderPlugin;
 use Spryker\Client\Kernel\Container;
 use Spryker\Client\MerchantProductOfferSearch\Plugin\Search\MerchantNameSearchConfigExpanderPlugin;
 use Spryker\Client\MerchantProductSearch\Plugin\Search\MerchantProductMerchantNameSearchConfigExpanderPlugin;
 use Spryker\Client\ProductSearchConfigStorage\Plugin\Config\ProductSearchConfigExpanderPlugin;
-use Spryker\Client\Search\Dependency\Plugin\SearchConfigBuilderInterface;
 use Spryker\Client\Search\SearchDependencyProvider as SprykerSearchDependencyProvider;
 use Spryker\Client\SearchElasticsearch\Plugin\ElasticsearchSearchAdapterPlugin;
 use Spryker\Client\SearchElasticsearch\Plugin\ElasticsearchSearchContextExpanderPlugin;
+use Spryker\Client\SearchExtension\Dependency\Plugin\SearchConfigBuilderPluginInterface;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaSearchAdapterPlugin;
 
 class SearchDependencyProvider extends SprykerSearchDependencyProvider
 {
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Search\Dependency\Plugin\SearchConfigBuilderInterface
-     */
-    protected function createSearchConfigBuilderPlugin(Container $container): SearchConfigBuilderInterface // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function createSearchConfigBuilderPlugin(Container $container): SearchConfigBuilderPluginInterface // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
-        return new CatalogSearchConfigBuilder();
+        return new ElasticsearchCatalogSearchConfigBuilderPlugin();
     }
 
     /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
      * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\SearchConfigExpanderPluginInterface>
      */
     protected function createSearchConfigExpanderPlugins(Container $container): array
@@ -54,8 +47,8 @@ class SearchDependencyProvider extends SprykerSearchDependencyProvider
     protected function getClientAdapterPlugins(): array
     {
         return [
-            new AlgoliaSearchAdapterPlugin(),
-            new ElasticsearchSearchAdapterPlugin(),
+        new AlgoliaSearchAdapterPlugin(),
+        new ElasticsearchSearchAdapterPlugin(),
         ];
     }
 
@@ -65,7 +58,7 @@ class SearchDependencyProvider extends SprykerSearchDependencyProvider
     protected function getSearchContextExpanderPlugins(): array
     {
         return [
-            new ElasticsearchSearchContextExpanderPlugin(),
+        new ElasticsearchSearchContextExpanderPlugin(),
         ];
     }
 }

@@ -33,9 +33,9 @@
         &__header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: var(--scale-8);
             height: rem(56);
-            padding: 0 var(--scale-16);
+            padding: 0 var(--scale-8);
             flex-shrink: 0;
         }
 
@@ -54,21 +54,18 @@
         }
 
         &__header-logo {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
             height: rem(52);
+            margin-right: auto;
         }
 
         &__header-cart {
             padding: 0;
         }
 
-        &__header-sign-in {
-            font-size: var(--button-sm-size);
-            line-height: var(--button-sm-line-height);
-            min-height: rem(32);
-            padding: var(--scale-4) var(--scale-12);
+        &__header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--scale-8);
         }
 
         &__panels {
@@ -139,6 +136,12 @@
             flex-shrink: 0;
         }
 
+        &__zone-agent {
+            padding: var(--scale-16);
+            background-color: var(--background-surface);
+            flex-shrink: 0;
+        }
+
         &__guest-auth {
             display: flex;
             flex-direction: column;
@@ -156,11 +159,8 @@
         }
 
         &__zone-label {
+            @include typography(label-sm);
             display: block;
-            font-family: var(--label-sm-family);
-            font-size: var(--label-sm-size);
-            font-weight: var(--label-sm-weight);
-            line-height: var(--label-sm-line-height);
             color: var(--text-tertiary);
             text-transform: uppercase;
             letter-spacing: var(--font-letter-spacing-wide);
@@ -172,15 +172,12 @@
         }
 
         &__quick-link-row {
+            @include typography(body-md);
             display: flex;
             align-items: center;
             justify-content: space-between;
             width: 100%;
             padding: var(--scale-6) 0;
-            font-family: var(--body-md-family);
-            font-size: var(--body-md-size);
-            font-weight: var(--body-md-weight);
-            line-height: var(--body-md-line-height);
             color: var(--text-primary);
             text-decoration: none;
             background: none;

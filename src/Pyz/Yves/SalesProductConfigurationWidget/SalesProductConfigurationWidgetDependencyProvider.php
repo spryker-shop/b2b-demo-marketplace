@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 namespace Pyz\Yves\SalesProductConfigurationWidget;
 
+use Pyz\Yves\WaterTreatmentConfiguratorPageExample\Plugin\SalesProductConfigurationWidget\ExampleWaterTreatmentSalesProductConfigurationRenderStrategyPlugin;
 use SprykerShop\Yves\DateTimeConfiguratorPageExample\Plugin\SalesProductConfigurationWidget\ExampleDateTimeSalesProductConfigurationRenderStrategyPlugin;
 use SprykerShop\Yves\SalesProductConfigurationWidget\SalesProductConfigurationWidgetDependencyProvider as SprykerSalesProductConfigurationWidgetDependencyProvider;
 
@@ -20,6 +21,7 @@ class SalesProductConfigurationWidgetDependencyProvider extends SprykerSalesProd
     protected function getSalesProductConfigurationRenderStrategyPlugins(): array
     {
         return [
+            new ExampleWaterTreatmentSalesProductConfigurationRenderStrategyPlugin(),
             new ExampleDateTimeSalesProductConfigurationRenderStrategyPlugin(),
         ];
     }

@@ -1,0 +1,172 @@
+# Build-once restore pipeline (stage 2).
+#
+# Consumed via `SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up -t`. Stage 1
+# (the _build-db.yml job) boots the normal docker.ci.acceptance pipeline, imports
+# full_EU unchanged, and dumps the DB to eu-docker.sql (schema + data). This stage
+# rebuilds the codebase in the container and restores that dump instead of
+# re-importing demodata.
+#
+# Build sections are b2b's own (from docker.ci.acceptance.yml). The frontend assets come from
+# _build-frontend.yml (restored before the boot), so build-static only copies the configurator.
+# The demodata section mirrors suite's ci.restore-db.stage2.yml: load the dump,
+# fix auth/permissions, recreate search sources, sync storage from DB, then drain
+# the publish queue. NO data:import. NO cost-center hack — full_EU data is real.
+
+env:
+    NEW_RELIC_ENABLED: 0
+    SPRYKER_LOG_STDOUT: /dev/null
+
+sections:
+    build:
+        generate-transfers:
+            command: 'vendor/bin/console transfer:generate'
+
+        router-cache-warmup-yves:
+            command: 'vendor/bin/yves router:cache:warm-up'
+
+        router-cache-warmup-backoffice:
+            command: 'vendor/bin/console router:cache:warm-up:backoffice'
+
+        oms-process-cache-warmup:
+            command: 'vendor/bin/console oms:process-cache:warm-up'
+
+        router-cache-warmup-backend-gateway:
+            command: 'vendor/bin/console router:cache:warm-up:backend-gateway'
+
+        router-cache-warmup-merchant-portal:
+            command: 'vendor/bin/console router:cache:warm-up:merchant-portal'
+
+        twig-cache-warmup:
+            command: 'vendor/bin/console twig:cache:warmer'
+
+        navigation-cache-warmup:
+            command: 'vendor/bin/console navigation:build-cache'
+
+        rest-request-validation-cache-warmup:
+            command: 'vendor/bin/console rest-api:build-request-validation-cache'
+
+        propel-copy-schema:
+            command: 'vendor/bin/console propel:schema:copy'
+
+        propel-build:
+            command: 'vendor/bin/console propel:model:build'
+
+        acl-entity-metadata-validate:
+            command: 'vendor/bin/console acl-entity:metadata:validate'
+
+        generate-entity-transfer:
+            command: 'vendor/bin/console transfer:entity:generate'
+
+        generate-page-source-map:
+            command: 'vendor/bin/console search:setup:source-map'
+
+        translator-generate-cache:
+            command: 'vendor/bin/console translator:generate-cache'
+
+        cache-class-resolver-build:
+            command: 'vendor/bin/console cache:class-resolver:build'
+
+        generate-scope-collection-file:
+            command: 'vendor/bin/console oauth:scope-collection-file:generate'
+
+        provider-processor-glue:
+            command: 'vendor/bin/glue api:generate'
+
+        provider-processor-glue-backend:
+            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate'
+
+        provider-processor-glue-storefront:
+            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate'
+
+        # api:generate's own boot compiles each container before the generated classes exist, and
+        # with debug=false nothing recompiles it (see the ApiPlatform README for the full contract).
+        cache-glue-api-clear:
+            command: 'vendor/bin/glue cache:clear'
+
+        cache-storefront-api-clear:
+            command: 'GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue cache:clear'
+
+        cache-backend-api-clear:
+            command: 'GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue cache:clear'
+
+        configuration-sync:
+            command: 'vendor/bin/console configuration:sync'
+
+    build-development:
+        generate-transfers:
+            command: 'vendor/bin/console transfer:generate'
+
+        generate-transfer-databuilders:
+            command: 'vendor/bin/console transfer:databuilder:generate'
+
+        rest-api-generate-documentation:
+            command: 'vendor/bin/console rest-api:generate:documentation'
+
+    # No build-static section: the Yves, Back Office and Merchant Portal assets are built once by
+    # _build-frontend.yml and restored into public/*/assets before `docker/sdk up`, and docker/sdk then
+    # skips the whole static phase ("Checking assets are built... [BUILT]"). The water-treatment
+    # configurator copy runs at the end of demodata instead.
+
+    init-storages-per-store:
+        queue-setup:
+            command: 'vendor/bin/console queue:setup'
+        setup-search-create-sources:
+            command: 'vendor/bin/console search:setup:sources'
+
+    # Schema is restored from eu-docker.sql (the --no-data dump carries DDL), so the
+    # propel migrate/diff chain from docker.ci.acceptance.yml is dropped here, mirroring
+    # suite's restore stage2 (queue-setup only).
+    init-storages-per-region:
+        queue-setup:
+            command: 'vendor/bin/console queue:setup'
+
+    demodata:
+        load-from-file:
+            command: 'mariadb --ssl=false -h $SPRYKER_DB_HOST -u $SPRYKER_DB_USERNAME -p$SPRYKER_DB_PASSWORD  $SPRYKER_DB_DATABASE < eu-docker.sql'
+
+        fix-auth-permissions:
+            command: 'vendor/bin/console setup:init-db'
+
+        captcha-altcha-hmac-secret-generate:
+            command: 'vendor/bin/console captcha-altcha:hmac-secret:generate'
+
+        import-ci-cypress-configuration:
+            command: 'vendor/bin/console data:import --config=data/import/local/ci_cypress_configuration.yml'
+
+        # requires `spy_store` table
+        setup-search-create-sources:
+            command: 'vendor/bin/console search:setup:sources'
+
+        # The restored dump carries the SOURCE tables + the (complete) storage/search
+        # tables, but ES/Redis are NOT in the dump and start empty. sync:data alone does
+        # not fully rebuild them for b2b's data (product_abstract page collapsed 1800 DB
+        # rows -> 984 ES docs; sync.storage.product_offer left 1637 unacked). Re-publish
+        # from source the same way the original import does (publish -> drain), THEN bulk
+        # sync:data as a backstop, THEN drain again so no sync.* queue is left pending.
+        trigger-publish-events:
+            command: 'vendor/bin/console publish:trigger-events'
+
+        publish-and-sync:
+            command: 'vendor/bin/console queue:worker:start --stop-when-empty'
+            timeout: 2000
+
+        sync-data-from-db:
+            command: 'vendor/bin/console sync:data'
+
+        sync-data-drain:
+            command: 'vendor/bin/console queue:worker:start --stop-when-empty'
+            timeout: 2000
+
+        # requires DB
+        controller-cache-warmup:
+            command: 'vendor/bin/glue glue-api:controller:cache:warm-up'
+
+        # requires DB
+        api-generate-documentation:
+            command: 'vendor/bin/glue api:generate:documentation'
+
+        # Copies the prebuilt configurator app into public/WaterTreatmentConfigurator/dist (PHP, no npm).
+        # Here and not in build-static, because docker/sdk skips the static phase when the restored
+        # assets exist.
+        water-treatment-product-configurator:
+            command: 'vendor/bin/console frontend:water-treatment-product-configurator:build'
