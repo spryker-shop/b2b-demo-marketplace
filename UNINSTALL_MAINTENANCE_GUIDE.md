@@ -1088,10 +1088,13 @@ Remove the worktree afterwards: `git worktree remove --force ../b2b-mode`.
 Document significant changes to the configuration:
 
 ```
+2026-12-10: SOL-696 SSO in B2B mode
+            - Changed: spryker/security-oauth-knpu (SSO sign-in for the storefront, the Back Office and the APIs) stays
+              in B2B mode, as in B2B Demo Shop; only its Merchant Portal wiring is removed
 2026-12-09: CC-42036 B2B mode re-audit against B2B Demo Shop
             - Fixed: the ACL rules moved from config_default.php to AclConfig::getRules(), so the rules of the removed
-              Merchant Portal and SecurityOauthKnpu bundles stayed allowed; the Discount Manager role lost its
-              installer rules together with the Merchant Portal ones
+              Merchant Portal bundles stayed allowed; the Discount Manager role lost its installer rules together with
+              the Merchant Portal ones
             - Fixed: the scheduler ran the removed data-import-merchant:import command every minute; the
               dynamic-store-off production recipes ran the removed acl-entity:synchronize command
             - Documented: spryker/zed-ui stays as a spryker/captcha dependency, and its mp-zed-ui npm workspace stays
@@ -1102,9 +1105,8 @@ Document significant changes to the configuration:
               filesystems, the Merchant Portal Cypress boilerplate specs, the marketplace import configurations and
               leftover merchant plugins (SoldByMerchantWidget cache key, CartsRestApi cart reorder, merchant user
               status sync)
-            - Removed: the payment.twig icon operation (the checkout template was redesigned) and the
-              payment_config_updates edits of data/import/common (B2B mode imports payment methods and glossary from
-              b2b_common)
+            - Removed: the payment_config_updates edits of data/import/common (B2B mode imports payment methods and
+              glossary from b2b_common)
             - Fixed: add_skip_annotation left an empty line at the end of the doc comment (code sniffer)
             - Changed: CI fails the Prepare B2B job on any "⚠" line; new verification checks for references to
               removed packages and for calls of unregistered console commands
