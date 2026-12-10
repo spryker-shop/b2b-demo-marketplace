@@ -29,6 +29,7 @@ use Spryker\Zed\ShoppingList\Communication\Plugin\ReadShoppingListPermissionPlug
 use Spryker\Zed\ShoppingList\Communication\Plugin\ShoppingListPermissionStoragePlugin;
 use Spryker\Zed\ShoppingList\Communication\Plugin\WriteShoppingListPermissionPlugin;
 use SprykerFeature\Shared\AgenticCommerce\Plugin\Permission\ManageCompanyAgenticCommercePermissionPlugin;
+use SprykerFeature\Shared\ProductExperienceManagement\Plugin\Permission\ManageCustomerItemNumbersPermissionPlugin;
 use SprykerFeature\Shared\PurchasingControl\Plugin\Permission\ManageCostCentersPermissionPlugin; #PurchasingControlFeature
 use SprykerFeature\Shared\SelfServicePortal\Plugin\Permission\CreateSspAssetPermissionPlugin;
 use SprykerFeature\Shared\SelfServicePortal\Plugin\Permission\CreateSspInquiryPermissionPlugin;
@@ -96,6 +97,7 @@ class PermissionDependencyProvider extends SprykerPermissionDependencyProvider
             new CreateSspAssetPermissionPlugin(),
             new ManageCostCentersPermissionPlugin(), #PurchasingControlFeature
             new ManageCompanyAgenticCommercePermissionPlugin(),
+            new ManageCustomerItemNumbersPermissionPlugin(),
         ];
     }
 }

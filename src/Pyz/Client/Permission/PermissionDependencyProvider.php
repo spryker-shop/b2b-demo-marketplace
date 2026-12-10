@@ -43,6 +43,7 @@ use Spryker\Shared\Checkout\Plugin\Permission\PlaceOrderWithAmountUpToPermission
 use Spryker\Shared\CompanyUser\Plugin\AddCompanyUserPermissionPlugin;
 use Spryker\Shared\CompanyUserInvitation\Plugin\ManageCompanyUserInvitationPermissionPlugin;
 use SprykerFeature\Shared\AgenticCommerce\Plugin\Permission\ManageCompanyAgenticCommercePermissionPlugin;
+use SprykerFeature\Shared\ProductExperienceManagement\Plugin\Permission\ManageCustomerItemNumbersPermissionPlugin;
 use SprykerFeature\Shared\PurchasingControl\Plugin\Permission\ManageCostCentersPermissionPlugin; #PurchasingControlFeature
 use SprykerFeature\Shared\SelfServicePortal\Plugin\Permission\CreateSspAssetPermissionPlugin;
 use SprykerFeature\Shared\SelfServicePortal\Plugin\Permission\CreateSspInquiryPermissionPlugin;
@@ -136,6 +137,7 @@ class PermissionDependencyProvider extends SprykerPermissionDependencyProvider
             new ViewBusinessUnitSspServicePermissionPlugin(),
             new ManageCostCentersPermissionPlugin(), #PurchasingControlFeature
             new ManageCompanyAgenticCommercePermissionPlugin(),
+            new ManageCustomerItemNumbersPermissionPlugin(),
         ];
     }
 }

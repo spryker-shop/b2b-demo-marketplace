@@ -37,6 +37,8 @@ use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceMenuItemWidget;
 use SprykerFeature\Yves\BuyBox\Widget\BuyBoxWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderMenuItemWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderSelectorWidget;
+use SprykerFeature\Yves\ProductExperienceManagement\Widget\CustomerItemNumberBatchWidget;
+use SprykerFeature\Yves\ProductExperienceManagement\Widget\CustomerItemNumberProductWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityCartWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityPdpWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityPlpWidget;
@@ -454,6 +456,8 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             ProductAttributeVisibilityPdpWidget::class,
             ProductAttributeVisibilityPlpWidget::class,
             ProductAttributeVisibilityCartWidget::class,
+            CustomerItemNumberProductWidget::class,
+            CustomerItemNumberBatchWidget::class,
             CostCenterSelectorWidget::class, #CostCenterFeature
             PurchasingControlSummaryWidget::class, #PurchasingControlFeature
             CostCenterDetailWidget::class, #RecurringOrdersFeature

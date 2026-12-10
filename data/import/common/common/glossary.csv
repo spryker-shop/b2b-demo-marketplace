@@ -1808,10 +1808,10 @@ quick-order.upload-order.errors.upload-order-invalid-format,Invalid format.,en_U
 quick-order.upload-order.errors.upload-order-invalid-format,Ungültiges Format.,de_DE
 quick-order.upload-order.errors.upload-order-no-file,There was no file added.,en_US
 quick-order.upload-order.errors.upload-order-no-file,Es wurde keine Datei hinzugefügt.,de_DE
-quick-order.input-label.sku.name,SKU or Name,en_US
-quick-order.input-label.sku.name,SKU oder Name,de_DE
-quick-order.input.placeholder,Search by SKU or Name,en_US
-quick-order.input.placeholder,Suche per SKU oder Name,de_DE
+quick-order.input-label.sku.name,"SKU, name or your item no.",en_US
+quick-order.input-label.sku.name,"SKU, Name oder Kundenartikelnr.",de_DE
+quick-order.input.placeholder,"Search by SKU, name or your item no.",en_US
+quick-order.input.placeholder,"Suche per SKU, Name oder Kundenartikelnr.",de_DE
 quick-order.input-label.measurement_unit,Measuring Unit,en_US
 quick-order.input-label.measurement_unit,Maßeinheit,de_DE
 quick-order.input-label.merchant,Merchant,en_US
@@ -3623,6 +3623,8 @@ order_invoice.invoice_template.table.quantity,Quantity,en_US
 order_invoice.invoice_template.table.quantity,Menge,de_DE
 order_invoice.invoice_template.table.name,Item,en_US
 order_invoice.invoice_template.table.name,Artikelbezeihnung,de_DE
+order_invoice.invoice_template.table.sku,SKU:,en_US
+order_invoice.invoice_template.table.sku,SKU:,de_DE
 order_invoice.invoice_template.table.tax,Tax rate,en_US
 order_invoice.invoice_template.table.tax,Steuersatz,de_DE
 order_invoice.invoice_template.table.price,Price,en_US
@@ -8110,3 +8112,53 @@ agentic_commerce.company.validation.manage_permission_missing,You are not allowe
 agentic_commerce.company.validation.manage_permission_missing,Sie dürfen die verbundenen Apps Ihres Unternehmens nicht verwalten.,de_DE
 permission.name.ManageCompanyAgenticCommercePermissionPlugin,Manage the connected apps of the company,en_US
 permission.name.ManageCompanyAgenticCommercePermissionPlugin,Verbundene Apps des Unternehmens verwalten,de_DE
+permission.name.ManageCustomerItemNumbersPermissionPlugin,Manage customer item numbers,en_US
+permission.name.ManageCustomerItemNumbersPermissionPlugin,Kundenartikelnummern verwalten,de_DE
+product_experience_management.customer_item_number.label,Your item no.,en_US
+product_experience_management.customer_item_number.label,Ihre Kundenartikelnr.,de_DE
+product_experience_management.customer_item_number.form.save,Save,en_US
+product_experience_management.customer_item_number.form.save,Speichern,de_DE
+product_experience_management.customer_item_number.form.hint,"Save your own item number for this product. Then you can find and order the product with it.",en_US
+product_experience_management.customer_item_number.form.hint,"Speichern Sie Ihre eigene Artikelnummer für dieses Produkt. Dann finden und bestellen Sie das Produkt damit.",de_DE
+product_experience_management.customer_item_number.form.saved,"The item number is saved. The change is applied within a few minutes.",en_US
+product_experience_management.customer_item_number.form.saved,"Die Kundenartikelnummer ist gespeichert. Die Änderung wird in wenigen Minuten übernommen.",de_DE
+product_experience_management.customer_item_number.form.request_error,"The item number could not be saved. Try again.",en_US
+product_experience_management.customer_item_number.form.request_error,"Die Kundenartikelnummer konnte nicht gespeichert werden. Versuchen Sie es erneut.",de_DE
+product_experience_management.customer_item_number.error.generic,"The item number could not be saved.",en_US
+product_experience_management.customer_item_number.error.generic,"Die Kundenartikelnummer konnte nicht gespeichert werden.",de_DE
+product_experience_management.customer_item_number.error.limit_exceeded,"You can save max. %limit% item numbers.",en_US
+product_experience_management.customer_item_number.error.limit_exceeded,"Sie können max. %limit% Kundenartikelnummern speichern.",de_DE
+product_experience_management.customer_item_number.error.item_number_duplicate,"This item number is already used for another product.",en_US
+product_experience_management.customer_item_number.error.item_number_duplicate,"Diese Kundenartikelnummer ist bereits einem anderen Produkt zugeordnet.",de_DE
+product_experience_management.customer_item_number.error.product_already_mapped,"This product already has an item number.",en_US
+product_experience_management.customer_item_number.error.product_already_mapped,"Dieses Produkt hat bereits eine Kundenartikelnummer.",de_DE
+product_experience_management.customer_item_number.error.item_number_required,"Enter an item number.",en_US
+product_experience_management.customer_item_number.error.item_number_required,"Geben Sie eine Kundenartikelnummer ein.",de_DE
+product_experience_management.customer_item_number.error.item_number_too_long,"The item number can have max. %max% characters.",en_US
+product_experience_management.customer_item_number.error.item_number_too_long,"Die Kundenartikelnummer darf max. %max% Zeichen haben.",de_DE
+product_experience_management.customer_item_number.error.item_number_invalid_characters,"The item number contains characters that are not allowed.",en_US
+product_experience_management.customer_item_number.error.item_number_invalid_characters,"Die Kundenartikelnummer enthält unzulässige Zeichen.",de_DE
+product_experience_management.customer_item_number.error.product_not_found,"Product not found.",en_US
+product_experience_management.customer_item_number.error.product_not_found,"Produkt nicht gefunden.",de_DE
+product_experience_management.customer_item_number.error.owner_not_found,"Log in with a company account to save item numbers.",en_US
+product_experience_management.customer_item_number.error.owner_not_found,"Melden Sie sich mit einem Firmenkonto an, um Kundenartikelnummern zu speichern.",de_DE
+product_experience_management.customer_item_number.error.owner_level_not_supported,"Item numbers are not available.",en_US
+product_experience_management.customer_item_number.error.owner_level_not_supported,"Kundenartikelnummern sind nicht verfügbar.",de_DE
+product_experience_management.customer_item_number.error.not_found,"Item number not found.",en_US
+product_experience_management.customer_item_number.error.not_found,"Kundenartikelnummer nicht gefunden.",de_DE
+product_experience_management.customer_item_number.error.access_denied,"You are not allowed to manage item numbers.",en_US
+product_experience_management.customer_item_number.error.access_denied,"Sie dürfen keine Kundenartikelnummern verwalten.",de_DE
+product_experience_management.customer_item_number.form.edit,Edit,en_US
+product_experience_management.customer_item_number.form.edit,Bearbeiten,de_DE
+product_experience_management.customer_item_number.form.suggest,"Set your item no.",en_US
+product_experience_management.customer_item_number.form.suggest,"Ihre Kundenartikelnr. festlegen",de_DE
+product_experience_management.customer_item_number.form.cancel,Cancel,en_US
+product_experience_management.customer_item_number.form.cancel,Abbrechen,de_DE
+product_experience_management.customer_item_number.form.delete,Delete,en_US
+product_experience_management.customer_item_number.form.delete,Löschen,de_DE
+product_experience_management.customer_item_number.form.delete_title,"Delete item number",en_US
+product_experience_management.customer_item_number.form.delete_title,"Kundenartikelnummer löschen",de_DE
+product_experience_management.customer_item_number.form.delete_confirm,"Delete your item number for this product?",en_US
+product_experience_management.customer_item_number.form.delete_confirm,"Ihre Kundenartikelnummer für dieses Produkt löschen?",de_DE
+product_experience_management.customer_item_number.form.deleted,"The item number is deleted. The change is applied within a few minutes.",en_US
+product_experience_management.customer_item_number.form.deleted,"Die Kundenartikelnummer ist gelöscht. Die Änderung wird in wenigen Minuten übernommen.",de_DE

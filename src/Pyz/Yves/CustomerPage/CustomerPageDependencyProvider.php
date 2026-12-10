@@ -19,6 +19,7 @@ use Spryker\Yves\SecurityOauthKnpu\Plugin\CustomerPage\KnpuOauthCustomerClientSt
 use SprykerFeature\Yves\AgenticCommerce\Plugin\CustomerPage\AgenticCommerceAuthenticationTimeAfterCustomerAuthenticationSuccessPlugin;
 use SprykerFeature\Yves\AgenticCommerce\Plugin\CustomerPage\AgenticCommerceAuthorizationCustomerRedirectStrategyPlugin;
 use SprykerFeature\Yves\AgenticCommerce\Plugin\CustomerPage\AgenticCommerceCartHandoffCustomerRedirectStrategyPlugin;
+use SprykerFeature\Yves\ProductExperienceManagement\Plugin\CustomerPage\CustomerItemNumberOrderSearchTypeProviderPlugin;
 use SprykerFeature\Yves\PurchasingControl\Plugin\CustomerPage\CostCenterOrderSearchFormExpanderPlugin; #PurchasingControlFeature
 use SprykerFeature\Yves\PurchasingControl\Plugin\CustomerPage\CostCenterOrderSearchFormHandlerPlugin; #PurchasingControlFeature
 use SprykerFeature\Yves\SelfServicePortal\Plugin\CustomerPage\SingleAddressPerShipmentTypeCheckoutMultiShippingAddressesFormExpanderPlugin;
@@ -110,6 +111,16 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
         return [
             new CompanyBusinessUnitOrderSearchFormExpanderPlugin(),
             new CostCenterOrderSearchFormExpanderPlugin(), #PurchasingControlFeature
+        ];
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchTypeProviderPluginInterface>
+     */
+    protected function getOrderSearchTypeProviderPlugins(): array
+    {
+        return [
+            new CustomerItemNumberOrderSearchTypeProviderPlugin(), #ProductExperienceManagement
         ];
     }
 

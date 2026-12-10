@@ -23,5 +23,6 @@ class SearchElasticsearchConfig extends SprykerSearchElasticsearchConfig
         'merchant',
         'service_point',
         'ssp_asset',
+        'customer_item_number',
     ];
 }
