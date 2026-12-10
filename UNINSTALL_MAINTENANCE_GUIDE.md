@@ -760,6 +760,14 @@ Use exact class names without namespace:
 - ✅ `"plugin_class": "ExamplePlugin"`
 - ❌ `"plugin_class": "Spryker\\Zed\\Example\\ExamplePlugin"`
 
+### 7. Check the Baseline Before Removing Anything
+
+A plugin or method that B2B Demo Shop wires as well is not marketplace-specific, even when it sits next to marketplace
+plugins in the same dependency provider. Look it up in B2B Demo Shop's `src/Pyz` before adding a removal, and remove a
+single call instead of a whole method when the method also serves non-marketplace features. Both mistakes have happened:
+removing `CartBundleItemsPreReloadPlugin` broke bundle prices, and removing `AclConfig::getInstallerRules()` dropped the
+Discount Manager rules.
+
 ## Troubleshooting
 
 ### Issue: "⚠ No match in &lt;file&gt;: &lt;operation&gt;"
@@ -859,7 +867,6 @@ chmod +x uninstall-frontend-marketplace.sh
 This script will:
 - Remove the `mp:*` scripts from `package.json`
 - Remove the Merchant Portal steps (`mp-zed-ui`, `mp:update:paths`) from the `postinstall` script
-- Exclude the Merchant Portal workspace (`!vendor/spryker/zed-ui`) from the npm workspaces
 
 See [Frontend Uninstall Script](#frontend-uninstall-script) for why nothing else is needed.
 
@@ -897,20 +904,24 @@ For questions or issues with the uninstall script:
 
 The Merchant Portal build tooling (Angular workspace, lint and TypeScript configuration) ships inside `spryker/zed-ui` as
 the `mp-zed-ui` npm workspace. B2B mode keeps `spryker/zed-ui` installed because `spryker/captcha` requires it (B2B Demo
-Shop has it for the same reason), so the project's `vendor/spryker/*` workspace glob would still pick the workspace up.
+Shop has it for the same reason), and the project's `vendor/spryker/*` workspace glob keeps the workspace in every
+`npm ci`.
 
-`uninstall-frontend-marketplace.sh` therefore changes only `package.json`:
+`uninstall-frontend-marketplace.sh` therefore changes only `package.json`, and only the parts that drive the workspace:
 
 - Removes all `mp:*` scripts.
-- Removes the `postinstall` steps that reference `mp:update:paths` or `mp-zed-ui`. The remaining steps (`update:config`
-  for the Zed and Yves builders) must stay: they generate the TypeScript configuration the Zed and Yves builds read.
-  Leaving the Merchant Portal steps behind makes every later `npm ci` fail on a workspace that is no longer part of the
-  project.
-- Adds `!vendor/spryker/zed-ui` to `workspaces`, as B2B Demo Shop does, so `npm ci` skips the Merchant Portal toolchain
-  (about 1,300 instead of 1,970 packages).
+- Removes the `postinstall` steps that reference `mp:update:paths` or `mp-zed-ui`. They prepare the Merchant Portal
+  build, which B2B mode does not run. The remaining steps (`update:config` for the Zed and Yves builders) must stay: they
+  generate the TypeScript configuration the Zed and Yves builds read.
 
-`package-lock.json` stays as it is: `npm ci` accepts its extra entries, and the next `npm install` drops them. The script
-does not run `npm install`; `docker/sdk up` rebuilds the frontend.
+Unlike B2B Demo Shop, B2B mode does **not** exclude the workspace with `!vendor/spryker/zed-ui`, although that would save
+about 670 packages per `npm ci`. The Storybook build of this project (`frontend:storybook:build` in the install recipes)
+loads its configuration through `esbuild-register`, which declares `esbuild` as a peer dependency. `.npmrc` sets
+`legacy-peer-deps=true`, so npm never installs peers, and only the workspace's Angular toolchain puts `esbuild` at the
+top of `node_modules`. Without the workspace, `docker/sdk up` aborts with `Cannot find module 'esbuild'`. Declaring
+`esbuild` as a project dev dependency would remove that coupling.
+
+The script does not run `npm install`; `docker/sdk up` rebuilds the frontend.
 
 To test a `package.json` change outside the project root, copy `.npmrc` (`legacy-peer-deps=true`) along with
 `package.json`, `package-lock.json` and `vendor/`. Without it, `npm ci` reports lock file mismatches that CI does not have.
@@ -930,12 +941,11 @@ the following, because the B2B mode demo data and features need them:
 | Offer storefront widgets: `MerchantProductOfferWidget`, `MerchantProductOffersSelectWidget`, `MerchantProductWidget`, `ShoppingListProductOfferWidget`, the quick order offer column and the product offer shopping list plugins | Offer selection and display for the offers above. |
 | Merchants Backend API (`merchants`, `merchant-profiles`) | API Platform publishes the resources of every installed module (`vendor/*/*/resources/api/`), and `spryker/merchant` and `spryker/merchant-profile` stay installed for the features above. |
 | Merchant search publishing, the merchant app wiring (`MerchantAppRequestExpanderPlugin`, the `merchant-app-events` and `merchant-commands` message channels), the merchant profile and merchant user importers, the `ExampleWorkflow` merchant triggers | Part of the features above, and nothing in B2B mode uses them: no storefront entry point, no demo data, no workflow definition. Removing them is feature reduction, not leak cleanup. |
-| `spryker/zed-ui` | Required by `spryker/captcha`, as in B2B Demo Shop. The frontend script excludes its `mp-zed-ui` npm workspace instead (see [Frontend Uninstall Script](#frontend-uninstall-script)). |
+| `spryker/zed-ui` and its `mp-zed-ui` npm workspace | `spryker/captcha` requires the package, as in B2B Demo Shop. Unlike B2B Demo Shop, the workspace stays in the npm workspaces: the Storybook build needs the `esbuild` that its Angular toolchain installs (see [Frontend Uninstall Script](#frontend-uninstall-script)). |
 
 Everything Merchant Portal-specific must be removed: applications, routers, security, ACL rules, navigation, console
 commands and the scheduled jobs and install recipe steps that run them, audit logging, filesystems, OMS processes and
-state machines, data import entities, project modules and their ORM classes, Cypress boilerplate specs and the npm
-workspace.
+state machines, data import entities, project modules and their ORM classes, and Cypress boilerplate specs.
 
 Known limitations:
 
@@ -1058,16 +1068,18 @@ cd ../b2b-mode
    subprocess.run(['grep', '-rnF', *[f'--regexp={command}' for command in commands], 'config/install', 'src/Pyz/Client/SymfonyScheduler'])
    EOF
    ```
-9. **npm accepts the frontend changes.** `npm ci --ignore-scripts --dry-run` must pass, and its output must not mention
-   `mp-zed-ui`.
+9. **npm accepts the frontend changes.** `npm ci --ignore-scripts --dry-run` must pass. It does not run the builds: a
+   change to the npm dependencies or workspaces also needs the runtime smoke test, because only `docker/sdk up` runs the
+   Storybook build.
 10. **CI.** Open the pull request and check the Prepare B2B job and the Cypress `b2b` jobs.
 11. **Runtime smoke test** (for larger changes). Boot the scratch worktree with its own namespace so it does not reuse the
     marketplace environment's volumes (`sed -i '' 's/^namespace: .*/namespace: spryker_b2b_mode_dev/' deploy.dev.yml`,
     copy `docker/` without `docker/deployment`, stop the marketplace environment, then
     `PROGRESS_TYPE=plain docker/sdk boot deploy.dev.yml && PROGRESS_TYPE=plain docker/sdk up`). Check the Back Office
     menu pages, a Back Office login as the Discount Manager (`diego@spryker.com`), a storefront checkout with
-    `dummyPaymentInvoice`, the product page of an offer-backed product (the `SPK-*` spare parts, Buy Box), the scheduler
-    log, and the storefront for raw glossary keys (see [Keeping the B2B Datasets in Sync](#keeping-the-b2b-datasets-in-sync)).
+    `dummyPaymentInvoice`, the product page of an offer-backed product (the `SPK-*` spare parts, Buy Box), a product
+    bundle in the cart (it must keep the bundle price after the cart page reloads it), the scheduler log, and the
+    storefront for raw glossary keys (see [Keeping the B2B Datasets in Sync](#keeping-the-b2b-datasets-in-sync)).
 
 Remove the worktree afterwards: `git worktree remove --force ../b2b-mode`.
 
@@ -1082,8 +1094,10 @@ Document significant changes to the configuration:
               installer rules together with the Merchant Portal ones
             - Fixed: the scheduler ran the removed data-import-merchant:import command every minute; the
               dynamic-store-off production recipes ran the removed acl-entity:synchronize command
-            - Fixed: npm still installed the Merchant Portal workspace, because spryker/zed-ui stays as a
-              spryker/captcha dependency; the frontend script excludes it like B2B Demo Shop
+            - Documented: spryker/zed-ui stays as a spryker/captcha dependency, and its mp-zed-ui npm workspace stays
+              as well, because the Storybook build needs the esbuild of its Angular toolchain
+            - Fixed (runtime check): the configuration removed the core CartBundleItemsPreReloadPlugin, which B2B Demo
+              Shop wires as well, so every cart reload re-priced a bundle at the sum of its bundled items
             - Added: removal of the orphaned ORM classes, the Merchant state machine, the Merchant Portal file import
               filesystems, the Merchant Portal Cypress boilerplate specs, the marketplace import configurations and
               leftover merchant plugins (SoldByMerchantWidget cache key, CartsRestApi cart reorder, merchant user
