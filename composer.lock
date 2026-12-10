@@ -32963,16 +32963,16 @@
         },
         {
             "name": "spryker/comment-merchant-portal-gui",
-            "version": "2.1.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/comment-merchant-portal-gui.git",
-                "reference": "77372f31faba08ffaa2a1d087a498096f35006b8"
+                "reference": "a4f188b6e6930ca36f271305d886fbf716cdc0c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/comment-merchant-portal-gui/zipball/77372f31faba08ffaa2a1d087a498096f35006b8",
-                "reference": "77372f31faba08ffaa2a1d087a498096f35006b8",
+                "url": "https://api.github.com/repos/spryker/comment-merchant-portal-gui/zipball/a4f188b6e6930ca36f271305d886fbf716cdc0c9",
+                "reference": "a4f188b6e6930ca36f271305d886fbf716cdc0c9",
                 "shasum": ""
             },
             "require": {
@@ -32986,8 +32986,22 @@
                 "spryker/translator": "^1.1.0",
                 "spryker/zed-ui": "^4.3.0"
             },
+            "conflict": {
+                "spryker/merchant-relationship": "<1.14.0"
+            },
             "require-dev": {
-                "spryker/code-sniffer": "*"
+                "spryker/code-sniffer": "*",
+                "spryker/company": "*",
+                "spryker/company-business-unit": "*",
+                "spryker/company-user": "*",
+                "spryker/container": "*",
+                "spryker/customer": "*",
+                "spryker/merchant": "*",
+                "spryker/merchant-relation-request": "*",
+                "spryker/merchant-relationship": "*",
+                "spryker/propel": "*",
+                "spryker/store": "*",
+                "spryker/testify": "*"
             },
             "type": "library",
             "extra": {
@@ -33006,9 +33020,10 @@
             ],
             "description": "CommentMerchantPortalGui module",
             "support": {
-                "source": "https://github.com/spryker/comment-merchant-portal-gui/tree/2.1.0"
+                "source": "https://github.com/spryker/comment-merchant-portal-gui/tree/2.2.0"
             },
-            "time": "2026-09-07T11:40:38+00:00"
+            "time": "2026-12-10T11:19:30+00:00",
+            "published-time": "2026-12-10T11:24:59+00:00"
         },
         {
             "name": "spryker/comment-merchant-relation-request-connector",
@@ -33172,20 +33187,20 @@
         },
         {
             "name": "spryker/comment-user-connector",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/comment-user-connector.git",
-                "reference": "e80ce326061e130dad0a6f04465633eb900ca83d"
+                "reference": "dc42163eea4a84b75a305e062602d83c938ac42d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/comment-user-connector/zipball/e80ce326061e130dad0a6f04465633eb900ca83d",
-                "reference": "e80ce326061e130dad0a6f04465633eb900ca83d",
+                "url": "https://api.github.com/repos/spryker/comment-user-connector/zipball/dc42163eea4a84b75a305e062602d83c938ac42d",
+                "reference": "dc42163eea4a84b75a305e062602d83c938ac42d",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1",
+                "php": ">=8.3",
                 "spryker/comment": "^1.4.0",
                 "spryker/comment-extension": "^1.1.0",
                 "spryker/kernel": "^3.30.0",
@@ -33214,9 +33229,10 @@
             ],
             "description": "CommentUserConnector module",
             "support": {
-                "source": "https://github.com/spryker/comment-user-connector/tree/1.0.0"
+                "source": "https://github.com/spryker/comment-user-connector/tree/1.1.0"
             },
-            "time": "2024-03-27T10:11:29+00:00"
+            "time": "2026-12-10T11:19:30+00:00",
+            "published-time": "2026-12-10T11:25:00+00:00"
         },
         {
             "name": "spryker/companies-rest-api",
@@ -54302,16 +54318,16 @@
         },
         {
             "name": "spryker/price-product-merchant-relationship-merchant-portal-gui",
-            "version": "3.1.1",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/price-product-merchant-relationship-merchant-portal-gui.git",
-                "reference": "3622b1c3a80afd9a45d32eead39b7d490e738522"
+                "reference": "7451185e80e439212db83d5d0b052e279c4f79f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/price-product-merchant-relationship-merchant-portal-gui/zipball/3622b1c3a80afd9a45d32eead39b7d490e738522",
-                "reference": "3622b1c3a80afd9a45d32eead39b7d490e738522",
+                "url": "https://api.github.com/repos/spryker/price-product-merchant-relationship-merchant-portal-gui/zipball/7451185e80e439212db83d5d0b052e279c4f79f2",
+                "reference": "7451185e80e439212db83d5d0b052e279c4f79f2",
                 "shasum": ""
             },
             "require": {
@@ -54330,7 +54346,9 @@
                 "spryker/util-encoding": "^2.0.0"
             },
             "require-dev": {
-                "spryker/code-sniffer": "*"
+                "spryker/code-sniffer": "*",
+                "spryker/container": "*",
+                "spryker/testify": "*"
             },
             "type": "library",
             "extra": {
@@ -54349,9 +54367,10 @@
             ],
             "description": "PriceProductMerchantRelationshipMerchantPortalGui module",
             "support": {
-                "source": "https://github.com/spryker/price-product-merchant-relationship-merchant-portal-gui/tree/3.1.1"
+                "source": "https://github.com/spryker/price-product-merchant-relationship-merchant-portal-gui/tree/3.2.0"
             },
-            "time": "2026-09-29T16:09:01+00:00"
+            "time": "2026-12-10T11:19:30+00:00",
+            "published-time": "2026-12-10T11:25:02+00:00"
         },
         {
             "name": "spryker/price-product-merchant-relationship-storage",
@@ -60610,16 +60629,16 @@
         },
         {
             "name": "spryker/product-merchant-portal-gui",
-            "version": "5.7.0",
+            "version": "5.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/product-merchant-portal-gui.git",
-                "reference": "911f1c44aeb6a9b9605f96b94cdfebf12b7f0d34"
+                "reference": "06cfcfcafca22142b06b7cb27792d9c3498f33b0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/product-merchant-portal-gui/zipball/911f1c44aeb6a9b9605f96b94cdfebf12b7f0d34",
-                "reference": "911f1c44aeb6a9b9605f96b94cdfebf12b7f0d34",
+                "url": "https://api.github.com/repos/spryker/product-merchant-portal-gui/zipball/06cfcfcafca22142b06b7cb27792d9c3498f33b0",
+                "reference": "06cfcfcafca22142b06b7cb27792d9c3498f33b0",
                 "shasum": ""
             },
             "require": {
@@ -60661,10 +60680,14 @@
                 "spryker/zed-ui": "^4.3.0"
             },
             "require-dev": {
+                "spryker/application": "*",
                 "spryker/code-sniffer": "*",
                 "spryker/container": "*",
+                "spryker/event-dispatcher": "*",
+                "spryker/form": "*",
                 "spryker/propel": "*",
-                "spryker/testify": "*"
+                "spryker/testify": "*",
+                "spryker/validator": "*"
             },
             "type": "library",
             "extra": {
@@ -60683,9 +60706,10 @@
             ],
             "description": "ProductMerchantPortalGui module",
             "support": {
-                "source": "https://github.com/spryker/product-merchant-portal-gui/tree/5.7.0"
+                "source": "https://github.com/spryker/product-merchant-portal-gui/tree/5.8.0"
             },
-            "time": "2026-11-10T14:29:25+00:00"
+            "time": "2026-12-10T11:19:30+00:00",
+            "published-time": "2026-12-10T11:25:07+00:00"
         },
         {
             "name": "spryker/product-merchant-portal-gui-extension",
@@ -61230,16 +61254,16 @@
         },
         {
             "name": "spryker/product-offer-merchant-portal-gui",
-            "version": "4.3.1",
+            "version": "4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/product-offer-merchant-portal-gui.git",
-                "reference": "454d917bb3c63179f4cf2f5a9cb72766abe71f58"
+                "reference": "0a899fead4fd821f3f2ca1c1c959e52239b82295"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/product-offer-merchant-portal-gui/zipball/454d917bb3c63179f4cf2f5a9cb72766abe71f58",
-                "reference": "454d917bb3c63179f4cf2f5a9cb72766abe71f58",
+                "url": "https://api.github.com/repos/spryker/product-offer-merchant-portal-gui/zipball/0a899fead4fd821f3f2ca1c1c959e52239b82295",
+                "reference": "0a899fead4fd821f3f2ca1c1c959e52239b82295",
                 "shasum": ""
             },
             "require": {
@@ -61281,6 +61305,8 @@
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
+                "spryker/container": "*",
+                "spryker/propel": "*",
                 "spryker/testify": "*"
             },
             "type": "library",
@@ -61300,9 +61326,10 @@
             ],
             "description": "ProductOfferMerchantPortalGui module",
             "support": {
-                "source": "https://github.com/spryker/product-offer-merchant-portal-gui/tree/4.3.1"
+                "source": "https://github.com/spryker/product-offer-merchant-portal-gui/tree/4.4.0"
             },
-            "time": "2026-09-14T12:38:19+00:00"
+            "time": "2026-12-10T11:19:30+00:00",
+            "published-time": "2026-12-10T11:25:13+00:00"
         },
         {
             "name": "spryker/product-offer-merchant-portal-gui-extension",
@@ -68176,16 +68203,16 @@
         },
         {
             "name": "spryker/sales-merchant-portal-gui",
-            "version": "4.3.1",
+            "version": "4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/sales-merchant-portal-gui.git",
-                "reference": "721ea2c72d502ef39ff639cb10ce95bd1c450bf1"
+                "reference": "a551e62b606274b36798cf0a330cfce5b5d8f511"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/sales-merchant-portal-gui/zipball/721ea2c72d502ef39ff639cb10ce95bd1c450bf1",
-                "reference": "721ea2c72d502ef39ff639cb10ce95bd1c450bf1",
+                "url": "https://api.github.com/repos/spryker/sales-merchant-portal-gui/zipball/a551e62b606274b36798cf0a330cfce5b5d8f511",
+                "reference": "a551e62b606274b36798cf0a330cfce5b5d8f511",
                 "shasum": ""
             },
             "require": {
@@ -68216,6 +68243,7 @@
             "require-dev": {
                 "spryker/code-sniffer": "*",
                 "spryker/container": "*",
+                "spryker/locale": "*",
                 "spryker/oms": "*",
                 "spryker/propel": "*",
                 "spryker/testify": "*"
@@ -68241,9 +68269,10 @@
             ],
             "description": "SalesMerchantPortalGui module",
             "support": {
-                "source": "https://github.com/spryker/sales-merchant-portal-gui/tree/4.3.1"
+                "source": "https://github.com/spryker/sales-merchant-portal-gui/tree/4.4.0"
             },
-            "time": "2026-11-16T21:16:39+00:00"
+            "time": "2026-12-10T11:19:30+00:00",
+            "published-time": "2026-12-10T11:25:13+00:00"
         },
         {
             "name": "spryker/sales-merchant-portal-gui-extension",
