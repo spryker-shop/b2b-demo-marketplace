@@ -93,6 +93,8 @@ use Spryker\Zed\TaxProductStorage\Communication\Plugin\Synchronization\TaxProduc
 use Spryker\Zed\TaxStorage\Communication\Plugin\Synchronization\TaxSynchronizationDataPlugin;
 use Spryker\Zed\UrlStorage\Communication\Plugin\Synchronization\UrlRedirectSynchronizationDataPlugin;
 use Spryker\Zed\UrlStorage\Communication\Plugin\Synchronization\UrlSynchronizationDataPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Synchronization\CustomerItemNumberSearchSynchronizationDataBulkRepositoryPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Synchronization\CustomerItemNumberStorageSynchronizationDataBulkRepositoryPlugin;
 use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Synchronization\ProductAttributeSynchronizationDataBulkRepositoryPlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Synchronization\SspAsset\Search\SspAssetListSynchronizationDataBulkRepositoryPlugin as SearchSspAssetListSynchronizationDataBulkRepositoryPlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Synchronization\Storage\SspAssetListSynchronizationDataBulkRepositoryPlugin;
@@ -190,6 +192,8 @@ class SynchronizationDependencyProvider extends SprykerSynchronizationDependency
             new ProductOfferServiceSynchronizationDataBulkRepositoryPlugin(),
             new ProductOfferShipmentTypeSynchronizationDataBulkRepositoryPlugin(),
             new ProductAttributeSynchronizationDataBulkRepositoryPlugin(),
+            new CustomerItemNumberSearchSynchronizationDataBulkRepositoryPlugin(),
+            new CustomerItemNumberStorageSynchronizationDataBulkRepositoryPlugin(),
             new ProductAbstractAttachmentSynchronizationDataPlugin(),
             new MerchantRelationBusinessUnitSynchronizationDataBulkPlugin(),
         ];
