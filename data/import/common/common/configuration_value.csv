@@ -2,5 +2,5 @@ setting_key,scope,scope_identifier,value
 integrations:federated_authentication:storefront:providers,global,,"[{""client_name"":""sso_yves"",""state_prefix"":""sso_yves"",""link_text"":""security_oauth_knpu:login:sso""}]"
 integrations:federated_authentication:backoffice:providers,global,,"[{""client_name"":""sso_zed"",""state_prefix"":""knpu_oauth"",""link_text"":""Login with SSO""}]"
 integrations:federated_authentication:merchant_portal:providers,global,,"[{""client_name"":""sso_merchant_portal"",""state_prefix"":""oauth_mp"",""link_text"":""Login with SSO""}]"
-integrations:federated_authentication:storefront_api:providers,global,,"[{""client_name"":""sso_api_keycloak"",""redirect_uris"":[""http://localhost:3000/auth/callback""]}]"
-integrations:federated_authentication:backend_api:providers,global,,"[{""client_name"":""sso_backend_api_keycloak"",""redirect_uris"":[""http://localhost:3000/auth/callback""]}]"
+integrations:federated_authentication:storefront_api:providers,global,,"[{""client_name"":""sso_api_keycloak"",""link_text"":""Login with SSO"",""redirect_uris"":[""http://localhost:3000/auth/callback""]}]"
+integrations:federated_authentication:backend_api:providers,global,,"[{""client_name"":""sso_backend_api_keycloak"",""link_text"":""Login with SSO"",""redirect_uris"":[""http://localhost:3000/auth/callback""]}]"
