@@ -1425,15 +1425,7 @@
         "config/install/dynamic-store.yml",
         "config/install/testing.yml"
     ],
-    "deploy_files": [
-        "deploy.dev.yml",
-        "deploy.dev.multi-region.yml",
-        "deploy.aop-demoshop-b2b.yml",
-        "deploy.aws-env-template.yml",
-        "deploy.spryker-icp.yml",
-        "deploy.spryker-scos.yml",
-        "deploy.spryker-sns.yml"
-    ],
+    "deploy_files": ["deploy.dev.yml", "deploy.dev.multi-region.yml", "deploy.aws-env-template.yml"],
     "docker_config_substitutions": {
         "data:import --config=data/import/local/full_${SPRYKER_REGION}.yml": "data:import --config=data/import/local/b2b_full_EU.yml",
         "data:import --config=data/import/local/full_${SPRYKER_CURRENT_REGION}.yml": "data:import --config=data/import/local/b2b_full_EU.yml",
