@@ -220,10 +220,11 @@ $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_PAYMENT_AUTHORIZE] = Oauth
 $config[AppCatalogGuiConstants::OAUTH_PROVIDER_NAME] = OauthDummyConfig::PROVIDER_NAME;
 $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_ACP] = OauthDummyConfig::PROVIDER_NAME;
 
-// Development only: the committed delegated access key pair and refresh token encryption key must never be used outside a local environment.
-$config[AgenticCommerceConstants::PRIVATE_KEY] = $config[AgenticCommerceConstants::PRIVATE_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_private.key');
-$config[AgenticCommerceConstants::PUBLIC_KEY] = $config[AgenticCommerceConstants::PUBLIC_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_public.key');
-$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
+if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
+    $config[AgenticCommerceConstants::PRIVATE_KEY] = $config[AgenticCommerceConstants::PRIVATE_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_private.key');
+    $config[AgenticCommerceConstants::PUBLIC_KEY] = $config[AgenticCommerceConstants::PUBLIC_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_public.key');
+    $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
+}
 
 // ----------------------------------------------------------------------------
 // ------------------------------ Glue Backend API -------------------------------
@@ -269,9 +270,10 @@ $agenticCommerceIssuer = $sprykerGlueStorefrontHost ? sprintf(
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
 $config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
-// Development only: clients may register themselves through a Client ID Metadata Document or Dynamic Client Registration.
-$config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;
-$config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = true;
+if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
+    $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;
+    $config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = true;
+}
 
 // >>> FILESYSTEM
 if (!getenv('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET')) {

@@ -155,11 +155,6 @@ class SymfonySchedulerConfig extends SprykerSymfonySchedulerConfig
                 'schedule' => '* * * * *',
                 'priority' => 200,
             ],
-            'agentic-commerce-housekeeping' => [
-                'command' => $logger . '$PHP_BIN vendor/bin/console agentic-commerce:housekeeping',
-                'schedule' => '0 * * * *',
-                'priority' => 30,
-            ],
             'import-job-run' => [
                 'command' => $logger . '$PHP_BIN vendor/bin/console import:job:run',
                 'schedule' => '* * * * *',

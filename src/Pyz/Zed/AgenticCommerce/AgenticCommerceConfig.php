@@ -14,12 +14,9 @@ use SprykerFeature\Zed\AgenticCommerce\AgenticCommerceConfig as SprykerAgenticCo
 
 class AgenticCommerceConfig extends SprykerAgenticCommerceConfig
 {
-    protected const string SHOP_MERCHANT_REFERENCE = 'MER000001';
+    protected const string SHOP_MERCHANT_REFERENCE = 'MER000008';
 
     /**
-     * The scopes a self-registered assistant may ask for. The customer still allows each one on the consent page;
-     * a shop in production narrows this list or names its known assistants in the scope ceiling maps.
-     *
      * @var list<string>
      */
     protected const array SELF_REGISTERED_CLIENT_SCOPE_CEILING = [
