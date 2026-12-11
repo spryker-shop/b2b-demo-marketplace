@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "21180c0da63b6e9009f811a471090677",
+    "content-hash": "ca8499d462c1ea8a8d7b51356c726d40",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -91473,19 +91473,18 @@
         },
         {
             "name": "spryker/cypress-tests",
-            "version": "dev-master",
+            "version": "dev-feature/cc-40645-move-api-glie-tests-from-suite",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cypress-tests.git",
-                "reference": "e951135fc1e886a5ed7e7a96fa1ecddf2718214b"
+                "reference": "63ac1be5c6d30c6dc325713b542ce0fba79620ec"
             },
-            "default-branch": true,
             "type": "spryker-test",
             "license": [
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-12-10T16:16:23+00:00"
+            "time": "2026-12-11T13:09:14+00:00"
         },
         {
             "name": "spryker/development",
@@ -92407,6 +92406,12 @@
             "version": "9999999-dev",
             "alias": "202610.0",
             "alias_normalized": "202610.0"
+        },
+        {
+            "package": "spryker/cypress-tests",
+            "version": "dev-feature/cc-40645-move-api-glie-tests-from-suite",
+            "alias": "dev-master",
+            "alias_normalized": "dev-master"
         }
     ],
     "minimum-stability": "dev",

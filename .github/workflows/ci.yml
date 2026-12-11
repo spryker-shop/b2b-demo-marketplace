@@ -358,3 +358,99 @@ jobs:
         if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
         uses: ./.github/workflows/_cypress.yml
         secrets: inherit
+
+    # [remove for project]
+    # The Glue API tests suite shares with the demoshops, from the api/ folder of the spryker/cypress-tests
+    # dev dependency (installed to tests/cypress-tests/). Only their API Platform tiers run here, on the host
+    # over SQLite; the legacy RestApi suites in the same configs belong to suite, this shop keeps its own
+    # in tests/PyzTest/Glue. A test whose operation this shop does not serve is skipped by the suites' own
+    # helper, so API_PLATFORM_TESTS_REQUIRE_SERVED_OPERATIONS stays unset here.
+    shared-api-tests:
+        name: "Shared API tests"
+        needs: [js-validation, validation]
+        # The suites boot the Glue kernel in-process under a process-global, first-wins APPLICATION
+        # constant, so each module config gets its own codecept process.
+        timeout-minutes: 30
+        runs-on: ubuntu-latest
+        env:
+            APPLICATION_ENV: devtest
+            SPRYKER_DYNAMIC_STORE_MODE: true
+            SPRYKER_CURRENT_REGION: EU
+            # Without this transfer:databuilder:generate is not registered.
+            DEVELOPMENT_CONSOLE_COMMANDS: 1
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+                with:
+                    php-version: '8.5'
+                    extensions: bcmath, gmp, grpc, intl, redis
+                    tools: composer:v2
+                    coverage: none
+
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
+                with:
+                    composer-options: "--ignore-platform-req=ext-* --optimize-autoloader --no-interaction --prefer-install=auto"
+
+            -   name: Generate code (transfers, Propel models, API resources)
+                run: |
+                    vendor/bin/console transfer:generate --quiet-meta
+                    vendor/bin/console transfer:databuilder:generate --quiet-meta
+                    # Entity transfers derive from the merged Propel schema, so the copy and the model
+                    # build come first.
+                    vendor/bin/console propel:schema:copy --quiet-meta
+                    vendor/bin/console propel:model:build --quiet-meta
+                    vendor/bin/console transfer:entity:generate --quiet-meta
+                    # The catalog query plugins reference Generated\Shared\Search classes at construction.
+                    vendor/bin/console search:setup:source-map
+                    # api:generate ships with the Glue applications; the Zed console has no such command.
+                    GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate
+                    GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate
+                    # The Storefront app reaches the legacy Glue plugins through the compatibility bridge,
+                    # whose request validator refuses to run without its cache file.
+                    vendor/bin/console rest-api:build-request-validation-cache --quiet-meta
+
+            -   name: Build SQLite Zed template
+                run: vendor/bin/console testify:build:sqlite-template
+
+            -   name: Run the shared API Platform suites
+                # Shared modules for features this shop does not ship: their helpers come from
+                # spryker/quote-request-agents-rest-api, spryker/quote-requests-rest-api and
+                # spryker/wishlist, which the shop does not install.
+                env:
+                    SKIPPED_MODULES: Agents QuoteRequests Wishlists
+                run: |
+                    EXIT_CODE=0
+                    RAN=0
+                    for cfg in tests/cypress-tests/api/tests/SprykerApiTest/Glue/*/codeception.yml; do
+                        grep -qE "StorefrontApi(Logic|Integration):" "$cfg" || continue
+                        module=$(basename "$(dirname "$cfg")")
+                        if [[ " $SKIPPED_MODULES " == *" $module "* ]]; then
+                            echo "::notice::Skipped the shared API suites of $module: the shop does not ship the feature."
+                            continue
+                        fi
+                        echo "Shared API suites: $module"
+                        if ! vendor/bin/codecept build -q -c "$cfg"; then
+                            echo "::error::Could not build the shared API suites of $module."
+                            EXIT_CODE=1
+                            continue
+                        fi
+                        for suite in StorefrontApiLogic StorefrontApiIntegration; do
+                            grep -q "$suite:" "$cfg" || continue
+                            RAN=$((RAN + 1))
+                            vendor/bin/codecept run --ext DotReporter -c "$cfg" "$suite" --xml "report-shared-api-$module-$suite.xml" || EXIT_CODE=1
+                        done
+                    done
+                    # spryker/cypress-tests is a required dev dependency, so a run that found no suite
+                    # means the pinned commit lost them or the path moved: fail instead of passing empty.
+                    if [ "$RAN" -eq 0 ]; then
+                        echo "::error::No StorefrontApi suite matched tests/cypress-tests/api/tests/SprykerApiTest/Glue/*/codeception.yml."
+                        exit 1
+                    fi
+                    echo "Ran $RAN shared API Platform suite(s) from spryker/cypress-tests."
+                    exit $EXIT_CODE
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()

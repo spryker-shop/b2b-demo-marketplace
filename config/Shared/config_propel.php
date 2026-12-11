@@ -11,13 +11,18 @@ use Spryker\Zed\PropelOrm\Business\Builder\QueryBuilder;
 
 $placeholder = '%s:host=%s;port=%d;dbname=%s';
 
-$dsn = sprintf(
-    $placeholder,
-    $config[PropelConstants::ZED_DB_ENGINE],
-    $config[PropelConstants::ZED_DB_HOST],
-    $config[PropelConstants::ZED_DB_PORT],
-    $config[PropelConstants::ZED_DB_DATABASE],
-);
+// SQLite has no host/port — the database value is the file path.
+if ($config[PropelConstants::ZED_DB_ENGINE] === PropelConfig::DB_ENGINE_SQLITE) {
+    $dsn = 'sqlite:' . $config[PropelConstants::ZED_DB_DATABASE];
+} else {
+    $dsn = sprintf(
+        $placeholder,
+        $config[PropelConstants::ZED_DB_ENGINE],
+        $config[PropelConstants::ZED_DB_HOST],
+        $config[PropelConstants::ZED_DB_PORT],
+        $config[PropelConstants::ZED_DB_DATABASE],
+    );
+}
 
 $settings = [
     PropelConfig::DB_ENGINE_PGSQL => [],
@@ -26,6 +31,16 @@ $settings = [
         'queries' => [
             'utf8' => 'SET NAMES utf8 COLLATE utf8_unicode_ci, COLLATION_CONNECTION = utf8_unicode_ci, COLLATION_DATABASE = utf8_unicode_ci, COLLATION_SERVER = utf8_unicode_ci',
             'snapshot_isolation' => 'SET SESSION innodb_snapshot_isolation = OFF',
+        ],
+    ],
+    PropelConfig::DB_ENGINE_SQLITE => [
+        'queries' => [
+            // Throwaway test databases trade durability for speed: no fsync per commit
+            // (macOS F_FULLFSYNC makes those pathologically slow) and an in-memory journal.
+            'synchronous' => 'PRAGMA synchronous = OFF',
+            'journal_mode' => 'PRAGMA journal_mode = MEMORY',
+            // Parity with MySQL/PostgreSQL — SQLite leaves FK enforcement off by default.
+            'foreign_keys' => 'PRAGMA foreign_keys = ON',
         ],
     ],
 ];
@@ -62,6 +77,14 @@ $connections = [
         'password' => $config[PropelConstants::ZED_DB_PASSWORD],
         'slaves' => $slaves,
         'settings' => $settings[PropelConfig::DB_ENGINE_MYSQL],
+    ],
+    // Only the SQLite host lane of the API Platform tests (APPLICATION_ENV=devtest) selects it.
+    PropelConfig::DB_ENGINE_SQLITE => [
+        'adapter' => PropelConfig::DB_ENGINE_SQLITE,
+        'dsn' => $dsn,
+        'user' => '',
+        'password' => '',
+        'settings' => $settings[PropelConfig::DB_ENGINE_SQLITE],
     ],
 ];
 
