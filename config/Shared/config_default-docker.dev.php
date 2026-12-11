@@ -289,18 +289,18 @@ if (!getenv('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET')) {
 }
 
 if (!getenv('SPRYKER_S3_PEM_IMPORT_BUCKET')) {
-      $config[FileSystemConstants::FILESYSTEM_SERVICE]['product-experience-management-imports'] = [
+      $config[FileSystemConstants::FILESYSTEM_SERVICE]['data-exchange-imports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
-        'path' => '/data/pim-imports',
+        'path' => '/data/data-exchange-imports',
       ];
 }
 
 if (!getenv('SPRYKER_S3_PEM_EXPORT_BUCKET')) {
-      $config[FileSystemConstants::FILESYSTEM_SERVICE]['product-experience-management-exports'] = [
+      $config[FileSystemConstants::FILESYSTEM_SERVICE]['data-exchange-exports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
-        'path' => '/data/pim-exports',
+        'path' => '/data/data-exchange-exports',
       ];
 }
 
