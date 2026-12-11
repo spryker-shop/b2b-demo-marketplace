@@ -1,7 +1,1 @@
-{{ mail.availabilityNotificationSubscriptionMailData.productName }} {{ 'mail.trans.availability_notification.title.part2' | trans }}
-
-{{ 'mail.trans.availability_notification.subtitle' | trans }}
-
-{{ 'mail.trans.common.go_to_shop' | trans }} ({{ mail.availabilityNotificationSubscriptionMailData.productUrl }})
-
-{% include '@AvailabilityNotification/Mail/unsubscribe-link.text.twig' %}
+{{ mail.availabilityNotificationSubscriptionMailData.productName }} {{ 'mail.trans.availability_notification.title.part2' | trans }}  {{ 'mail.trans.availability_notification.subtitle' | trans }}  {{ 'mail.trans.common.go_to_shop' | trans }} ({{ mail.availabilityNotificationSubscriptionMailData.productUrl }})  <!--{% if mail.type != 'AVAILABILITY_NOTIFICATION_UNSUBSCRIBED_MAIL' %}-->   {{ 'availability_notification_subscription.mail.unsubscribe' | trans({'%link%': mail.availabilityNotificationSubscriptionMailData.availabilityUnsubscriptionLink}) | raw }} <!--{% endif %}-->

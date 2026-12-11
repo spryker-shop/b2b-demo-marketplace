@@ -1,10 +1,1 @@
-{{ 'recurring_orders.mail.notify_buyer_validation_failed.salutation' | trans }} {{ mail.customer.firstName }} {{ mail.customer.lastName }},
-
-{{ 'recurring_orders.mail.notify_buyer_validation_failed.body.intro' | trans({'%schedule_name%': mail.recurringSchedule.name, '%execution_date%': mail.recurringSchedule.nextTriggerDate}) }}
-
-{{ 'recurring_orders.mail.notify_buyer_validation_failed.body.detail' | trans }}
-
-{% if mail.recurringSchedule.recurringOrderDetailUrl is not null %}
-{{ 'recurring_orders.mail.notify_buyer_validation_failed.body.cta' | trans }}: {{ mail.recurringSchedule.recurringOrderDetailUrl }}
-{% endif %}
-
+{{ 'recurring_orders.mail.notify_buyer_validation_failed.salutation' | trans }} {{ mail.customer.firstName }} {{ mail.customer.lastName }},{{ "\n\n" }}{{ 'recurring_orders.mail.notify_buyer_validation_failed.body.intro' | trans({'%schedule_name%': mail.recurringSchedule.name, '%execution_date%': mail.recurringSchedule.nextTriggerDate}) }}{{ "\n\n" }}{{ 'recurring_orders.mail.notify_buyer_validation_failed.body.detail' | trans }}{{ "\n\n" }}{% if mail.recurringSchedule.recurringOrderDetailUrl is not null %}{{ 'recurring_orders.mail.notify_buyer_validation_failed.body.cta' | trans }}: {{ mail.recurringSchedule.recurringOrderDetailUrl }}{{ "\n" }}{% endif %}

@@ -1,5 +1,1 @@
-{{ 'mail.trans.availability_notification_subscription.title' | trans }}
-
-{{ 'mail.trans.availability_notification_subscription.subtitle' | trans }}
-
-{% include '@AvailabilityNotification/Mail/unsubscribe-link.text.twig' %}
+{{ 'mail.trans.availability_notification_subscription.title' | trans }}  {{ 'mail.trans.availability_notification_subscription.subtitle' | trans }}  <!--{% if mail.type != 'AVAILABILITY_NOTIFICATION_UNSUBSCRIBED_MAIL' %}-->   {{ 'availability_notification_subscription.mail.unsubscribe' | trans({'%link%': mail.availabilityNotificationSubscriptionMailData.availabilityUnsubscriptionLink}) | raw }} <!--{% endif %}-->
