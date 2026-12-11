@@ -1,6 +1,3 @@
-{{ renderCmsBlockAsTwig(
-    'company-status--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.common.hello_for_first_name' | trans }} {{ mail.customer.firstName }} {{ mail.customer.lastName }},
+
+{% include '@CompanyMailConnector/Mail/company-status.text.twig' %}

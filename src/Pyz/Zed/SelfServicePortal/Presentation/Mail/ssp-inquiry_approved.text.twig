@@ -1,0 +1,5 @@
+{{ 'self_service_portal.inquiry.mail.trans.ssp_inquiry_approved.salutation' | trans({'%name%' : mail.customer.firstName ~ ' ' ~ mail.customer.lastName}) }}
+
+{{ 'self_service_portal.inquiry.mail.trans.ssp_inquiry_approved.main_text' | trans({'%reference%' : mail.sspInquiry.reference}) }}
+
+{{ 'self_service_portal.inquiry.mail.trans.ssp_inquiry_list_page' | trans }}: {{ mail.sspInquiryUrl }}

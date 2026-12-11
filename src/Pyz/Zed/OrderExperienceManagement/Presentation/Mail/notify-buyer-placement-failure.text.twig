@@ -1,0 +1,10 @@
+{{ 'recurring_orders.mail.notify_buyer_placement_failure.salutation' | trans }} {{ mail.customer.firstName }} {{ mail.customer.lastName }},
+
+{{ 'recurring_orders.mail.notify_buyer_placement_failure.body.intro' | trans({'%schedule_name%': mail.recurringSchedule.name}) }}
+
+{{ 'recurring_orders.mail.notify_buyer_placement_failure.body.detail' | trans }}
+
+{% if mail.recurringSchedule.recurringOrderDetailUrl is not null %}
+{{ 'recurring_orders.mail.notify_buyer_placement_failure.body.cta' | trans }}: {{ mail.recurringSchedule.recurringOrderDetailUrl }}
+{% endif %}
+{{ 'recurring_orders.mail.notify_buyer_placement_failure.body.sign_off' | trans }}

@@ -1,6 +1,7 @@
-{{ renderCmsBlockAsTwig(
-    'availability-notification--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ mail.availabilityNotificationSubscriptionMailData.productName }} {{ 'mail.trans.availability_notification.title.part2' | trans }}
+
+{{ 'mail.trans.availability_notification.subtitle' | trans }}
+
+{{ 'mail.trans.common.go_to_shop' | trans }} ({{ mail.availabilityNotificationSubscriptionMailData.productUrl }})
+
+{% include '@AvailabilityNotification/Mail/unsubscribe-link.text.twig' %}

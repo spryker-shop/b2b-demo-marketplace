@@ -1,6 +1,7 @@
-{{ renderCmsBlockAsTwig(
-    'customer-registration--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.customer_registration.title' | trans }}
+
+{{ 'mail.trans.common.hello_for_first_name' | trans }} {{ mail.customer.firstName }} {{ mail.customer.lastName }},
+
+{{ 'mail.trans.customer_registration.registration_success' | trans }}
+
+{{ 'mail.trans.customer_registration.change_info' | trans }}
