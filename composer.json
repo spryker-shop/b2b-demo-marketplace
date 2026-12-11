@@ -20,7 +20,7 @@
         "spryker-eco/google-analytics": "^2.0.0",
         "spryker-eco/loggly": "^0.1.1",
         "spryker-eco/new-relic": "^2.2.0",
-        "spryker-eco/punchout-gateway": "^1.4.1",
+        "spryker-eco/punchout-gateway": "^1.5.0",
         "spryker-eco/stripe": "^1.1.1",
         "spryker-eco/vertex": "^1.9.0",
         "spryker-feature/acl": "^202610.0",
@@ -31,7 +31,7 @@
         "spryker-feature/approval-process": "^202610.0",
         "spryker-feature/availability-notification": "^202610.0",
         "spryker-feature/buy-box": "^202610.0",
-        "spryker-feature/cart": "^202610.0",
+        "spryker-feature/cart": "dev-master as 202610.0",
         "spryker-feature/catalog": "^202610.0",
         "spryker-feature/category-management": "^202610.0",
         "spryker-feature/checkout": "^202610.0",
@@ -49,7 +49,7 @@
         "spryker-feature/file-manager": "^202610.0",
         "spryker-feature/inventory-management": "^202610.0",
         "spryker-feature/invoice": "^202610.0",
-        "spryker-feature/mailing-notifications": "^202610.0",
+        "spryker-feature/mailing-notifications": "dev-master as 202610.0",
         "spryker-feature/marketplace-agent-assist": "^202610.0",
         "spryker-feature/marketplace-cart": "^202610.0",
         "spryker-feature/marketplace-comments": "^202610.0",
@@ -101,7 +101,7 @@
         "spryker-feature/product-barcode": "^202610.0",
         "spryker-feature/product-bundles": "^202610.0",
         "spryker-feature/product-customer-restrictions": "^202610.0",
-        "spryker-feature/product-experience-management": "^202610.0",
+        "spryker-feature/product-experience-management": "dev-master as 202610.0",
         "spryker-feature/product-groups": "^202610.0",
         "spryker-feature/product-labels": "^202610.0",
         "spryker-feature/product-lists": "^202610.0",
@@ -152,7 +152,7 @@
         "spryker/api-key-authorization-connector": "^1.1.0",
         "spryker/api-platform": "^1.51.1",
         "spryker/app-catalog-gui": "^1.4.3",
-        "spryker/auth-rest-api": "^2.19.0",
+        "spryker/auth-rest-api": "^2.20.0",
         "spryker/availability-cart-connector": "^7.9.1",
         "spryker/availability-merchant-portal-gui": "^1.0.0",
         "spryker/availability-notifications-rest-api": "^1.8.0",
@@ -220,6 +220,7 @@
         "spryker/customer-user-connector-gui": "^2.2.1",
         "spryker/customers-rest-api": "^1.35.4",
         "spryker/dashboard-merchant-portal-gui": "^4.2.0",
+        "spryker/data-exchange": "^0.8.0",
         "spryker/discount-calculation-connector": "^5.4.0",
         "spryker/discount-promotions-rest-api": "^1.7.2",
         "spryker/documentation-generator-rest-api": "^1.20.2",
@@ -258,15 +259,16 @@
         "spryker/navigations-category-nodes-resource-relationship": "^1.0.1",
         "spryker/navigations-rest-api": "^2.3.2",
         "spryker/nopayment": "^4.3.0",
+        "spryker/oauth": "^2.19.0",
         "spryker/oauth-agent-connector": "^1.3.0",
         "spryker/oauth-api": "^1.4.1",
         "spryker/oauth-auth0": "^1.1.1",
-        "spryker/oauth-backend-api": "^1.8.2",
+        "spryker/oauth-backend-api": "^1.9.0",
         "spryker/oauth-client": "^1.6.0",
         "spryker/oauth-company-user": "^2.3.0",
-        "spryker/oauth-customer-connector": "^1.9.0",
+        "spryker/oauth-customer-connector": "^1.10.0",
         "spryker/oauth-dummy": "^1.1.0",
-        "spryker/oauth-user-connector": "^1.4.0",
+        "spryker/oauth-user-connector": "^1.5.0",
         "spryker/oms-discount-connector": "^3.0.6",
         "spryker/oms-multi-thread": "^1.0.0",
         "spryker/opentelemetry": "^1.24.0",
@@ -333,8 +335,9 @@
         "spryker/secrets-manager": "^1.0.0",
         "spryker/secrets-manager-aws": "^1.0.4",
         "spryker/security-blocker-merchant-portal-gui": "^1.1.0",
-        "spryker/security-blocker-rest-api": "^1.1.0",
-        "spryker/security-oauth-knpu": "^1.2.1",
+        "spryker/security-blocker-rest-api": "^1.3.0",
+        "spryker/security-oauth-knpu": "^1.4.0",
+        "spryker/security-oauth-user": "^1.10.0",
         "spryker/serializer": "^1.1.2",
         "spryker/serializer-extension": "^1.0.0",
         "spryker/service-point-carts-rest-api": "^1.1.0",
@@ -352,6 +355,7 @@
         "spryker/sitemap-extension": "^1.1.0",
         "spryker/state-machine-visualizer": "^0.1.6",
         "spryker/storage-gui": "^2.1.1",
+        "spryker/store": "^1.42.0",
         "spryker/stores-api": "^1.4.2",
         "spryker/stores-backend-api": "^1.0.0",
         "spryker/stores-rest-api": "^1.6.2",
@@ -367,12 +371,12 @@
         "symfony/type-info": "7.4.7"
     },
     "require-dev": {
-        "api-platform/doctrine-orm": "^4.4.6",
-        "api-platform/hal": "^4.4.6",
-        "api-platform/json-api": "^4.4.6",
-        "api-platform/metadata": "^4.4.6",
-        "api-platform/state": "^4.4.6",
-        "api-platform/symfony": "^4.4.6",
+        "api-platform/hal": "^5.0.6",
+        "api-platform/json-api": "^5.0.6",
+        "api-platform/metadata": "^5.0.6",
+        "api-platform/state": "^5.0.6",
+        "api-platform/symfony": "^5.0.6",
+        "api-platform/test": "^5.0.6",
         "behat/gherkin": "^4.18.0",
         "codeception/codeception": "5.3.5",
         "codeception/module-asserts": "^3.3.0",
@@ -381,11 +385,9 @@
         "codeception/module-phpbrowser": "^3.0.2",
         "codeception/module-rest": "^3.4.4",
         "codeception/module-webdriver": "^4.0.5",
-        "composer/package-versions-deprecated": "^1.11.99.5",
         "filp/whoops": "^2.18.7",
         "friendsofphp/proxy-manager-lts": "v1.0.18",
         "nelmio/cors-bundle": "^2.6.1",
-        "oomphinc/composer-installers-extender": "^2.0.1",
         "phpdocumentor/reflection-docblock": "^5.6.7",
         "phpstan/phpdoc-parser": "^1.33",
         "phpstan/phpstan": "2.1.39",
@@ -450,9 +452,7 @@
         "process-timeout": 900,
         "chromium-revision": 814168,
         "allow-plugins": {
-            "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "oomphinc/composer-installers-extender": true,
             "php-http/discovery": true,
             "symfony/flex": true,
             "symfony/runtime": true,
@@ -467,14 +467,6 @@
         }
     ],
     "extra": {
-        "installer-types": [
-            "spryker-test"
-        ],
-        "installer-paths": {
-            "tests/cypress-tests/": [
-                "spryker/cypress-tests"
-            ]
-        },
         "splitting": {
             "namespaces": [
                 "Spryker\\",
@@ -483,6 +475,12 @@
         }
     },
     "scripts": {
+        "post-install-cmd": [
+            "[ ! -f tools/cypress/link-cypress-tests.sh ] || bash tools/cypress/link-cypress-tests.sh"
+        ],
+        "post-update-cmd": [
+            "[ ! -f tools/cypress/link-cypress-tests.sh ] || bash tools/cypress/link-cypress-tests.sh"
+        ],
         "phpstan": [
             "php -d memory_limit=1024M vendor/bin/phpstan analyze -c phpstan.neon src/ -l 6"
         ],

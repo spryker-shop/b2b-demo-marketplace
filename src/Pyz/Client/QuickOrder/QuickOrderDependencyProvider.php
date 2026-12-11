@@ -14,6 +14,7 @@ use Spryker\Client\ProductDiscontinuedStorage\Plugin\QuickOrder\ProductDiscontin
 use Spryker\Client\ProductMeasurementUnitStorage\Plugin\QuickOrder\ProductConcreteTransferBaseMeasurementUnitExpanderPlugin;
 use Spryker\Client\ProductQuantityStorage\Plugin\QuickOrder\ProductQuantityItemValidatorPlugin;
 use Spryker\Client\QuickOrder\QuickOrderDependencyProvider as SprykerQuickOrderDependencyProvider;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\QuickOrder\CustomerItemNumberQuickOrderProductConcreteExpanderPlugin;
 
 class QuickOrderDependencyProvider extends SprykerQuickOrderDependencyProvider
 {
@@ -24,6 +25,7 @@ class QuickOrderDependencyProvider extends SprykerQuickOrderDependencyProvider
     {
         return [
             new ProductConcreteTransferBaseMeasurementUnitExpanderPlugin(),
+            new CustomerItemNumberQuickOrderProductConcreteExpanderPlugin(),
         ];
     }
 

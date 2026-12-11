@@ -30,6 +30,7 @@ use Spryker\Yves\Sitemap\Plugin\Router\SitemapRouteProviderPlugin;
 use SprykerEco\Yves\PunchoutGateway\Plugin\Router\PunchoutGatewayRouteProviderPlugin;
 use SprykerEco\Yves\Stripe\Plugin\Router\StripeRouteProviderPlugin;
 use SprykerFeature\Yves\OrderExperienceManagement\Plugin\Router\RecurringOrderRouteProviderPlugin;
+use SprykerFeature\Yves\ProductExperienceManagement\Plugin\Router\CustomerItemNumberRouteProviderPlugin;
 use SprykerFeature\Yves\PurchasingControl\Plugin\Router\BudgetRouteProviderPlugin;
 use SprykerFeature\Yves\PurchasingControl\Plugin\Router\CostCenterRouteProviderPlugin;
 use SprykerFeature\Yves\SelfServicePortal\Plugin\Router\SelfServicePortalPageRouteProviderPlugin;
@@ -144,6 +145,7 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
             new CartCodeWidgetRouteProviderPlugin(),
             new CartNoteWidgetRouteProviderPlugin(), #CartNoteFeature
             new QuickOrderPageRouteProviderPlugin(),
+            new CustomerItemNumberRouteProviderPlugin(),
             new CompanyPageRouteProviderPlugin(),
             new MultiCartPageRouteProviderPlugin(), #MultiCartFeature
             new SharedCartPageRouteProviderPlugin(), #SharedCartFeature

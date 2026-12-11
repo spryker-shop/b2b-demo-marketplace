@@ -13,6 +13,7 @@ use Spryker\Zed\OauthMerchantUser\Communication\Plugin\OauthUserConnector\Mercha
 use Spryker\Zed\OauthMerchantUser\Communication\Plugin\OauthUserConnector\MerchantUserTypeOauthScopeProviderPlugin;
 use Spryker\Zed\OauthUserConnector\Communication\Plugin\OauthUserConnector\BackofficeUserOauthScopeAuthorizationCheckerPlugin;
 use Spryker\Zed\OauthUserConnector\OauthUserConnectorDependencyProvider as SprykerOauthUserConnectorDependencyProvider;
+use Spryker\Zed\SecurityOauthUser\Communication\Plugin\OauthUserConnector\OauthUserResourceOwnerResolverPlugin;
 
 class OauthUserConnectorDependencyProvider extends SprykerOauthUserConnectorDependencyProvider
 {
@@ -34,6 +35,16 @@ class OauthUserConnectorDependencyProvider extends SprykerOauthUserConnectorDepe
         return [
             new MerchantUserTypeOauthScopeAuthorizationCheckerPlugin(),
             new BackofficeUserOauthScopeAuthorizationCheckerPlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\OauthUserResourceOwnerResolverPluginInterface>
+     */
+    protected function getOauthUserResourceOwnerResolverPlugins(): array
+    {
+        return [
+            new OauthUserResourceOwnerResolverPlugin(),
         ];
     }
 }

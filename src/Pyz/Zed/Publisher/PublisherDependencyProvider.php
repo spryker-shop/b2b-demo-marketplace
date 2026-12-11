@@ -192,6 +192,9 @@ use SprykerEco\Zed\Algolia\Communication\Plugin\Publisher\Product\AlgoliaProduct
 use SprykerEco\Zed\Algolia\Communication\Plugin\Publisher\Product\AlgoliaProductConcreteDeletePublisherPlugin;
 use SprykerEco\Zed\Algolia\Communication\Plugin\Publisher\Product\AlgoliaProductConcretePublisherPlugin;
 use SprykerFeature\Shared\ProductExperienceManagement\ProductExperienceManagementConfig;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Publisher\CustomerItemNumberDeletePublisherPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Publisher\CustomerItemNumberPublisherTriggerPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Publisher\CustomerItemNumberWritePublisherPlugin;
 use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Publisher\ProductAttributePublisherTriggerPlugin;
 use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Publisher\ProductAttributeWritePublisherPlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Publisher\SspAsset\Search\SspAssetToCompanyBusinessUnitWritePublisherPlugin as SearchSspAssetToCompanyBusinessUnitWritePublisherPlugin;
@@ -258,6 +261,7 @@ class PublisherDependencyProvider extends SprykerPublisherDependencyProvider
             $this->getProductOfferShipmentTypeStoragePlugins(),
             $this->getAlgoliaPlugins(),
             $this->getProductAttributeStoragePlugins(),
+            $this->getCustomerItemNumberSearchPlugins(),
             $this->getConfigurationStoragePlugins(),
         );
     }
@@ -324,6 +328,7 @@ class PublisherDependencyProvider extends SprykerPublisherDependencyProvider
             new ProductOfferShipmentTypePublisherTriggerPlugin(),
             new ProductSearchPublisherTriggerPlugin(),
             new ProductAttributePublisherTriggerPlugin(),
+            new CustomerItemNumberPublisherTriggerPlugin(),
         ];
     }
 
@@ -871,6 +876,19 @@ class PublisherDependencyProvider extends SprykerPublisherDependencyProvider
     {
         return [
             new ConfigurationValueWritePublisherPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<string, list<\Spryker\Zed\PublisherExtension\Dependency\Plugin\PublisherPluginInterface>>
+     */
+    protected function getCustomerItemNumberSearchPlugins(): array
+    {
+        return [
+            ProductExperienceManagementConfig::PUBLISH_CUSTOMER_ITEM_NUMBER => [
+                new CustomerItemNumberWritePublisherPlugin(),
+                new CustomerItemNumberDeletePublisherPlugin(),
+            ],
         ];
     }
 }

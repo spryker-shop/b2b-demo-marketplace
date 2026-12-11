@@ -7,17 +7,19 @@
 
 declare(strict_types = 1);
 
-namespace Orm\Zed\ProductExperienceManagement\Persistence;
+namespace Orm\Zed\CustomerExperienceManagement\Persistence;
 
-use SprykerFeature\Zed\ProductExperienceManagement\Persistence\Propel\AbstractSpyImportJobRun;
+use Orm\Zed\CustomerExperienceManagement\Persistence\Base\SpyCustomerGroupToProductList as BaseSpyCustomerGroupToProductList;
 
 /**
- * Skeleton subclass for representing a row from the 'spy_import_job_run' table.
+ * Skeleton subclass for representing a row from the 'spy_customer_group_to_product_list' table.
+ *
+ *
  *
  * You should add additional methods to this class to meet the
  * application requirements. This class will only be generated as
  * long as it does not already exist in the output directory.
  */
-class SpyImportJobRun extends AbstractSpyImportJobRun
+class SpyCustomerGroupToProductList extends BaseSpyCustomerGroupToProductList
 {
 }

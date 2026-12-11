@@ -67,6 +67,16 @@
             color: var(--text-secondary);
         }
 
+        .customer-item-number-suggestion-product {
+            @include typography(caption);
+            color: var(--text-secondary);
+
+            // The package molecule starts with a <br>, which adds an empty line above the item number
+            > span > br:first-child {
+                display: none;
+            }
+        }
+
         &__price {
             text-align: right;
         }

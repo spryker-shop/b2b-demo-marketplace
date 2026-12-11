@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 namespace Pyz\Yves\QuickOrderPage;
 
+use SprykerFeature\Yves\ProductExperienceManagement\Plugin\QuickOrderPage\CustomerItemNumberQuickOrderItemCollectionExpanderPlugin;
 use SprykerShop\Yves\MerchantProductOfferWidget\Plugin\QuickOrderPage\MerchantProductOfferQuickOrderFormColumnPlugin;
 use SprykerShop\Yves\MerchantProductOfferWidget\Plugin\QuickOrderPage\MerchantProductOfferQuickOrderFormExpanderPlugin;
 use SprykerShop\Yves\MerchantProductOfferWidget\Plugin\QuickOrderPage\MerchantProductOfferQuickOrderItemExpanderPlugin;
@@ -106,6 +107,16 @@ class QuickOrderPageDependencyProvider extends SprykerQuickOrderPageDependencyPr
         return [
             new MerchantQuickOrderItemMapperPlugin(),
             new ProductOfferQuickOrderItemMapperPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderItemCollectionExpanderPluginInterface>
+     */
+    protected function getQuickOrderItemCollectionExpanderPlugins(): array
+    {
+        return [
+            new CustomerItemNumberQuickOrderItemCollectionExpanderPlugin(),
         ];
     }
 }

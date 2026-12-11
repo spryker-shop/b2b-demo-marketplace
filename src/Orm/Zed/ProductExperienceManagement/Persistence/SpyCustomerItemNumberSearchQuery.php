@@ -9,15 +9,15 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\ProductExperienceManagement\Persistence;
 
-use SprykerFeature\Zed\ProductExperienceManagement\Persistence\Propel\AbstractSpyImportJobRunErrorQuery;
+use Orm\Zed\ProductExperienceManagement\Persistence\Base\SpyCustomerItemNumberSearchQuery as BaseSpyCustomerItemNumberSearchQuery;
 
 /**
- * Skeleton subclass for performing query and update operations on the 'spy_import_job_run_error' table.
+ * Skeleton subclass for performing query and update operations on the 'spy_customer_item_number_search' table.
  *
  * You should add additional methods to this class to meet the
  * application requirements. This class will only be generated as
  * long as it does not already exist in the output directory.
  */
-class SpyImportJobRunErrorQuery extends AbstractSpyImportJobRunErrorQuery
+class SpyCustomerItemNumberSearchQuery extends BaseSpyCustomerItemNumberSearchQuery
 {
 }

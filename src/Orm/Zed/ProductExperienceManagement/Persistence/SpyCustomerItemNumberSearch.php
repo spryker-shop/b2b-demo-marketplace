@@ -9,15 +9,15 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\ProductExperienceManagement\Persistence;
 
-use SprykerFeature\Zed\ProductExperienceManagement\Persistence\Propel\AbstractSpyImportJobQuery;
+use SprykerFeature\Zed\ProductExperienceManagement\Persistence\Propel\AbstractSpyCustomerItemNumberSearch as BaseSpyCustomerItemNumberSearch;
 
 /**
- * Skeleton subclass for performing query and update operations on the 'spy_import_job' table.
+ * Skeleton subclass for representing a row from the 'spy_customer_item_number_search' table.
  *
  * You should add additional methods to this class to meet the
  * application requirements. This class will only be generated as
  * long as it does not already exist in the output directory.
  */
-class SpyImportJobQuery extends AbstractSpyImportJobQuery
+class SpyCustomerItemNumberSearch extends BaseSpyCustomerItemNumberSearch
 {
 }

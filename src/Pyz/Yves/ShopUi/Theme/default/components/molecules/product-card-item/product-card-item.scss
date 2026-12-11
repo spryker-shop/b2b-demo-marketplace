@@ -143,6 +143,16 @@ $dropdown-top-indent: calc(100% + #{rem(15)});
             }
         }
 
+        &__customer-item-number {
+            @include typography(label-sm);
+            color: var(--text-secondary);
+
+            small {
+                font: inherit;
+                color: inherit;
+            }
+        }
+
         &__title {
             @include typography(label-md);
             color: var(--text-primary);

@@ -27,6 +27,8 @@ actions:
       source: data/import/common/common/customer_group_to_customer.csv
     - data_entity: glossary
       source: data/import/common/common/glossary.csv
+    - data_entity: import-job
+      source: data/import/common/common/import_job.csv
     - data_entity: tax
       source: data/import/common/common/tax.csv
     - data_entity: shipment
@@ -212,6 +214,8 @@ actions:
       source: data/import/common/common/company_user.csv
     - data_entity: company-business-unit-user
       source: data/import/common/common/company_business_unit_user.csv
+    - data_entity: customer-group-product-list
+      source: data/import/common/common/customer_group_to_product_list.csv
     - data_entity: company-business-unit-address
       source: data/import/common/common/company_business_unit_address.csv
     - data_entity: company-role
@@ -353,3 +357,7 @@ actions:
       source: data/import/common/common/budget.csv
     - data_entity: purchasing-control-cost-center-to-company-business-unit
       source: data/import/common/common/cost_center_company_business_unit.csv
+
+    # ProductExperienceManagement
+    - data_entity: customer-item-number
+      source: data/import/common/common/customer_item_number.csv

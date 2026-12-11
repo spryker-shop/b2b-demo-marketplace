@@ -400,15 +400,15 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
         'root' => APPLICATION_ROOT_DIR . '/data',
         'path' => 'ssp-model-image',
     ],
-    'product-experience-management-imports' => [
+    'data-exchange-imports' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => APPLICATION_ROOT_DIR . '/data',
-        'path' => 'pim-imports',
+        'path' => 'data-exchange-imports',
     ],
-    'product-experience-management-exports' => [
+    'data-exchange-exports' => [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => APPLICATION_ROOT_DIR . '/data',
-        'path' => 'pim-exports',
+        'path' => 'data-exchange-exports',
     ],
 ];
 
