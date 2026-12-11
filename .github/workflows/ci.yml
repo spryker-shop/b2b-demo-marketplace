@@ -415,14 +415,27 @@ jobs:
                 run: vendor/bin/console testify:build:sqlite-template
 
             -   name: Run the shared API Platform suites
+                # Shared modules for features this shop does not ship: their helpers come from
+                # spryker/quote-request-agents-rest-api, spryker/quote-requests-rest-api and
+                # spryker/wishlist, which the shop does not install.
+                env:
+                    SKIPPED_MODULES: Agents QuoteRequests Wishlists
                 run: |
                     EXIT_CODE=0
                     RAN=0
                     for cfg in tests/cypress-tests/api/tests/SprykerApiTest/Glue/*/codeception.yml; do
                         grep -qE "StorefrontApi(Logic|Integration):" "$cfg" || continue
                         module=$(basename "$(dirname "$cfg")")
+                        if [[ " $SKIPPED_MODULES " == *" $module "* ]]; then
+                            echo "::notice::Skipped the shared API suites of $module: the shop does not ship the feature."
+                            continue
+                        fi
                         echo "Shared API suites: $module"
-                        vendor/bin/codecept build -q -c "$cfg"
+                        if ! vendor/bin/codecept build -q -c "$cfg"; then
+                            echo "::error::Could not build the shared API suites of $module."
+                            EXIT_CODE=1
+                            continue
+                        fi
                         for suite in StorefrontApiLogic StorefrontApiIntegration; do
                             grep -q "$suite:" "$cfg" || continue
                             RAN=$((RAN + 1))
