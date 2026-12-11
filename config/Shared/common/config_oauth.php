@@ -17,10 +17,10 @@ $config[OauthConstants::PRIVATE_KEY_PATH] = 'file://' . APPLICATION_ROOT_DIR . '
 $config[OauthConstants::PUBLIC_KEY_PATH] = 'file://' . APPLICATION_ROOT_DIR . '/config/Zed/dev_only_public.key';
 $config[OauthConstants::ENCRYPTION_KEY] = 'lxZFUEsBCJ2Yb14IF2ygAHI5N4+ZAUXXaSeeJm6+twsUmIen';
 
-// Demo only: delegated access reuses the storefront OAuth keys, as in config_default.php.
+// Demo only: delegated access reuses the storefront OAuth key pair, as in config_default.php. The refresh token encryption key stays its own.
 $config[AgenticCommerceConstants::PRIVATE_KEY] = (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_private.key');
 $config[AgenticCommerceConstants::PUBLIC_KEY] = (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_public.key');
-$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[OauthConstants::ENCRYPTION_KEY];
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
 $config[OauthConstants::OAUTH_CLIENT_IDENTIFIER] = 'frontend';
 $config[OauthConstants::OAUTH_CLIENT_SECRET] = 'abc123';
 

@@ -1114,10 +1114,11 @@ $agenticCommerceIssuer = $sprykerGlueStorefrontHost ? sprintf(
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
 $config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
-// Demo only: delegated access reuses the storefront OAuth keys. A project creates keys of its own and wires AgenticCommerceStorefrontKeySeparationTokenPreIssuePlugin.
+// Demo only: delegated access reuses the storefront OAuth key pair. A project creates a key pair of its own and wires AgenticCommerceStorefrontKeySeparationTokenPreIssuePlugin.
 $config[AgenticCommerceConstants::PRIVATE_KEY] = (string)$config[OauthConstants::PRIVATE_KEY_PATH];
 $config[AgenticCommerceConstants::PUBLIC_KEY] = (string)$config[OauthConstants::PUBLIC_KEY_PATH];
-$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = (string)$config[OauthConstants::ENCRYPTION_KEY];
+// The refresh token encryption key must never be OauthConstants::ENCRYPTION_KEY: the storefront refresh grant would redeem a delegated access refresh token as a storefront token.
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = (string)getenv('SPRYKER_AGENTIC_COMMERCE_REFRESH_TOKEN_ENCRYPTION_KEY');
 $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = false;
 $config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = false;
 $config[AgenticCommerceConstants::RATE_LIMIT_ENABLED] = true;
