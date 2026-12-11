@@ -256,7 +256,6 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ AgenticCommerce ----------------------
 // ----------------------------------------------------------------------------
-// The OAuth endpoints and the MCP server are served by the Glue application.
 $agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';

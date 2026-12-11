@@ -46,7 +46,7 @@ return static function (ContainerConfigurator $container): void {
         ],
     ];
 
-    // Read when the container is built: the MCP server is served by the Glue application, on its host.
+    // Read when the container is built: a changed Glue application domain needs a container rebuild.
     $apiBaseUrl = rtrim((string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_DOMAIN, ''), '/');
     $mcpAllowedHosts = array_values(array_filter([(string)parse_url($apiBaseUrl, PHP_URL_HOST)]));
 

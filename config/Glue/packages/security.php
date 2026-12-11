@@ -24,7 +24,7 @@ return static function (SecurityConfig $security): void {
     $security->provider('agentic_commerce_provider')
         ->id(AgenticCommerceDelegatedIdentityProvider::class);
 
-    // Delegated access tokens only; storefront tokens fail its signature check. Must stay before `main`.
+    // Must stay before `main`.
     $security->firewall('agentic_commerce')
         ->requestMatcher(AgenticCommerceRequestMatcher::class)
         ->lazy(false)
