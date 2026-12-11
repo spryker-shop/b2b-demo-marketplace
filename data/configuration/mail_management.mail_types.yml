@@ -11,6 +11,11 @@ template_blocks:
         icon: fa-shopping-cart
         html_template: '@Oms/Mail/order-details.html.twig'
         text_template: '@Oms/Mail/order-details.text.twig'
+    order_items:
+        label: Order items
+        icon: fa-truck
+        html_template: '@Oms/Mail/order-items.html.twig'
+        text_template: '@Oms/Mail/order-items.text.twig'
 mail_types:
     AVAILABILITY_NOTIFICATION_MAIL:
         audience: customer
@@ -251,7 +256,8 @@ mail_types:
               name: '{{ mail.order.firstName }} {{ mail.order.lastName }}'
         subject_translation_parameters:
             '%orderReference%': '{{ mail.order.orderReference }}'
-        template_blocks: []
+        template_blocks:
+            - order_items
     recurring_orders.notify_buyer_placement_failure:
         audience: customer
         entity_names:
