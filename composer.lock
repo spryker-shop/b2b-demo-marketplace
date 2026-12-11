@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "21934ad04a37d677cf47a20f89496aec",
+    "content-hash": "ddc6aac23f2424e8ba940306e6100608",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -674,16 +674,16 @@
         },
         {
             "name": "api-platform/mcp",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/mcp.git",
-                "reference": "278d4b9dc7e8ef3658896e915a5fe6571d4d86b4"
+                "reference": "299b2f357cf1d4d18cbe8f6cecb9fc51e43fd73f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/mcp/zipball/278d4b9dc7e8ef3658896e915a5fe6571d4d86b4",
-                "reference": "278d4b9dc7e8ef3658896e915a5fe6571d4d86b4",
+                "url": "https://api.github.com/repos/api-platform/mcp/zipball/299b2f357cf1d4d18cbe8f6cecb9fc51e43fd73f",
+                "reference": "299b2f357cf1d4d18cbe8f6cecb9fc51e43fd73f",
                 "shasum": ""
             },
             "require": {
@@ -753,9 +753,9 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/mcp/issues",
-                "source": "https://github.com/api-platform/mcp/tree/v5.0.13"
+                "source": "https://github.com/api-platform/mcp/tree/v5.0.14"
             },
-            "time": "2026-12-08T14:47:36+00:00"
+            "time": "2026-12-11T10:35:46+00:00"
         },
         {
             "name": "api-platform/metadata",
@@ -9141,16 +9141,16 @@
         },
         {
             "name": "spryker-eco/stripe",
-            "version": "1.1.1",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/stripe.git",
-                "reference": "1d26a45237d0d37b9c3b001762146b987e265a12"
+                "reference": "66affdbe4e26dd2369061820de8ef631911f2da6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/stripe/zipball/1d26a45237d0d37b9c3b001762146b987e265a12",
-                "reference": "1d26a45237d0d37b9c3b001762146b987e265a12",
+                "url": "https://api.github.com/repos/spryker-eco/stripe/zipball/66affdbe4e26dd2369061820de8ef631911f2da6",
+                "reference": "66affdbe4e26dd2369061820de8ef631911f2da6",
                 "shasum": ""
             },
             "require": {
@@ -9169,6 +9169,7 @@
                 "spryker/payment-app": "^2.4.0",
                 "spryker/payment-extension": "^1.1.0",
                 "spryker/refund": "^5.0.0",
+                "spryker/router-extension": "^1.0.0",
                 "spryker/sales": "^11.78.0",
                 "spryker/sales-payment-detail": "^1.5.0",
                 "spryker/sales-payment-merchant-extension": "^1.1.0",
@@ -9216,9 +9217,9 @@
             "description": "Stripe module",
             "support": {
                 "issues": "https://github.com/spryker-eco/stripe/issues",
-                "source": "https://github.com/spryker-eco/stripe/tree/1.1.1"
+                "source": "https://github.com/spryker-eco/stripe/tree/1.2.0"
             },
-            "time": "2026-10-12T14:18:05+00:00"
+            "time": "2026-12-11T13:39:45+00:00"
         },
         {
             "name": "spryker-eco/vertex",
@@ -25582,32 +25583,32 @@
         },
         {
             "name": "spryker/api-platform",
-            "version": "1.60.0",
+            "version": "1.60.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/api-platform.git",
-                "reference": "07112155b7de8c0fc42e12f4e2c22cfeb49c1e90"
+                "reference": "2e5b74954535bad1badb1a28a3c0b870a0d0deef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/api-platform/zipball/07112155b7de8c0fc42e12f4e2c22cfeb49c1e90",
-                "reference": "07112155b7de8c0fc42e12f4e2c22cfeb49c1e90",
+                "url": "https://api.github.com/repos/spryker/api-platform/zipball/2e5b74954535bad1badb1a28a3c0b870a0d0deef",
+                "reference": "2e5b74954535bad1badb1a28a3c0b870a0d0deef",
                 "shasum": ""
             },
             "require": {
-                "api-platform/documentation": "^4.3.0 || ^5.0.6",
-                "api-platform/hal": "^4.3.0 || ^5.0.6",
-                "api-platform/http-cache": "^4.3.0 || ^5.0.6",
-                "api-platform/hydra": "^4.3.0 || ^5.0.6",
-                "api-platform/json-api": "^4.3.14 || ^5.0.6",
-                "api-platform/json-schema": "^4.3.0 || ^5.0.6",
-                "api-platform/jsonld": "^4.3.0 || ^5.0.6",
-                "api-platform/metadata": "^4.3.5 || ^5.0.6",
-                "api-platform/openapi": "^4.3.0 || ^5.0.6",
-                "api-platform/serializer": "^4.3.0 || ^5.0.6",
-                "api-platform/state": "^4.3.0 || ^5.0.6",
-                "api-platform/symfony": "^4.3.17 || ^5.0.6",
-                "api-platform/validator": "^4.3.0 || ^5.0.6",
+                "api-platform/documentation": "^4.3.0 || ^5.0.8",
+                "api-platform/hal": "^4.3.0 || ^5.0.8",
+                "api-platform/http-cache": "^4.3.0 || ^5.0.8",
+                "api-platform/hydra": "^4.3.0 || ^5.0.8",
+                "api-platform/json-api": "^4.3.14 || ^5.0.8",
+                "api-platform/json-schema": "^4.3.0 || ^5.0.8",
+                "api-platform/jsonld": "^4.3.0 || ^5.0.8",
+                "api-platform/metadata": "^4.3.5 || ^5.0.8",
+                "api-platform/openapi": "^4.3.0 || ^5.0.8",
+                "api-platform/serializer": "^4.3.0 || ^5.0.8",
+                "api-platform/state": "^4.3.0 || ^5.0.8",
+                "api-platform/symfony": "^4.3.17 || ^5.0.8",
+                "api-platform/validator": "^4.3.0 || ^5.0.8",
                 "friendsofcxml/cxml-php": "^2.2.2",
                 "mcp/sdk": "^0.8.1 || ^0.9",
                 "nikic/php-parser": "^5.0.0",
@@ -25691,9 +25692,9 @@
                 "spryker"
             ],
             "support": {
-                "source": "https://github.com/spryker/api-platform/tree/1.60.0"
+                "source": "https://github.com/spryker/api-platform/tree/1.60.1"
             },
-            "time": "2026-12-10T07:57:13+00:00"
+            "time": "2026-12-10T17:41:52+00:00"
         },
         {
             "name": "spryker/app-catalog-gui",
@@ -30403,16 +30404,16 @@
         },
         {
             "name": "spryker/cms-block",
-            "version": "3.12.0",
+            "version": "3.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cms-block.git",
-                "reference": "662b560a2578c80181b8fb67de9ddeec0c33ef52"
+                "reference": "8b14deb3e365f9c1a5c3d9304e44fcbeff764db5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/cms-block/zipball/662b560a2578c80181b8fb67de9ddeec0c33ef52",
-                "reference": "662b560a2578c80181b8fb67de9ddeec0c33ef52",
+                "url": "https://api.github.com/repos/spryker/cms-block/zipball/8b14deb3e365f9c1a5c3d9304e44fcbeff764db5",
+                "reference": "8b14deb3e365f9c1a5c3d9304e44fcbeff764db5",
                 "shasum": ""
             },
             "require": {
@@ -30463,9 +30464,9 @@
             ],
             "description": "CmsBlock module",
             "support": {
-                "source": "https://github.com/spryker/cms-block/tree/3.12.0"
+                "source": "https://github.com/spryker/cms-block/tree/3.13.0"
             },
-            "time": "2026-12-01T08:52:39+00:00"
+            "time": "2026-12-10T17:41:52+00:00"
         },
         {
             "name": "spryker/cms-block-category-connector",
@@ -38085,16 +38086,16 @@
         },
         {
             "name": "spryker/customer",
-            "version": "7.92.0",
+            "version": "7.93.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/customer.git",
-                "reference": "1c05e1ce4962228ea25ccd21aee62ff5bf46ff53"
+                "reference": "f393612b1cb1a53f93fb8ab66dc0f3a148cdcc4d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/customer/zipball/1c05e1ce4962228ea25ccd21aee62ff5bf46ff53",
-                "reference": "1c05e1ce4962228ea25ccd21aee62ff5bf46ff53",
+                "url": "https://api.github.com/repos/spryker/customer/zipball/f393612b1cb1a53f93fb8ab66dc0f3a148cdcc4d",
+                "reference": "f393612b1cb1a53f93fb8ab66dc0f3a148cdcc4d",
                 "shasum": ""
             },
             "require": {
@@ -38113,6 +38114,7 @@
                 "spryker/locale": "^3.0.0 || ^4.0.0",
                 "spryker/mail": "^4.13.0",
                 "spryker/mail-extension": "^1.0.0",
+                "spryker/mail-management-extension": "^1.0.0",
                 "spryker/propel": "^3.0.0",
                 "spryker/propel-orm": "^1.16.0",
                 "spryker/router": "^1.12.0",
@@ -38175,9 +38177,9 @@
             ],
             "description": "Customer module",
             "support": {
-                "source": "https://github.com/spryker/customer/tree/7.92.0"
+                "source": "https://github.com/spryker/customer/tree/7.93.0"
             },
-            "time": "2026-12-07T09:06:23+00:00"
+            "time": "2026-12-10T12:47:27+00:00"
         },
         {
             "name": "spryker/customer-access",
@@ -44370,16 +44372,16 @@
         },
         {
             "name": "spryker/mail",
-            "version": "4.15.1",
+            "version": "4.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/mail.git",
-                "reference": "2358b76e09b0c9988ffc0584dc45664107974423"
+                "reference": "82b4db19c9524d5a435549a0606a41429f67a53d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/mail/zipball/2358b76e09b0c9988ffc0584dc45664107974423",
-                "reference": "2358b76e09b0c9988ffc0584dc45664107974423",
+                "url": "https://api.github.com/repos/spryker/mail/zipball/82b4db19c9524d5a435549a0606a41429f67a53d",
+                "reference": "82b4db19c9524d5a435549a0606a41429f67a53d",
                 "shasum": ""
             },
             "require": {
@@ -44388,7 +44390,7 @@
                 "spryker/kernel": "^3.52.0",
                 "spryker/locale": "^3.0.0 || ^4.0.0",
                 "spryker/log": "^3.7.0",
-                "spryker/mail-extension": "^1.0.0",
+                "spryker/mail-extension": "^1.1.0",
                 "spryker/messenger": "^3.0.0",
                 "spryker/transfer": "^3.33.0"
             },
@@ -44416,26 +44418,26 @@
             ],
             "description": "Mail module",
             "support": {
-                "source": "https://github.com/spryker/mail/tree/4.15.1"
+                "source": "https://github.com/spryker/mail/tree/4.16.0"
             },
-            "time": "2026-10-26T09:11:27+00:00"
+            "time": "2026-12-10T12:47:27+00:00"
         },
         {
             "name": "spryker/mail-extension",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/mail-extension.git",
-                "reference": "3008aba62264fcf286518dc799177464c4200bed"
+                "reference": "99c70ccf8e1bc5090418cfcbc55da68d71301b69"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/mail-extension/zipball/3008aba62264fcf286518dc799177464c4200bed",
-                "reference": "3008aba62264fcf286518dc799177464c4200bed",
+                "url": "https://api.github.com/repos/spryker/mail-extension/zipball/99c70ccf8e1bc5090418cfcbc55da68d71301b69",
+                "reference": "99c70ccf8e1bc5090418cfcbc55da68d71301b69",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.0"
+                "php": ">=8.3"
             },
             "require-dev": {
                 "spryker/code-sniffer": "*"
@@ -44457,9 +44459,129 @@
             ],
             "description": "MailExtension module",
             "support": {
-                "source": "https://github.com/spryker/mail-extension/tree/1.0.0"
+                "source": "https://github.com/spryker/mail-extension/tree/1.1.0"
             },
-            "time": "2022-11-11T13:29:11+00:00"
+            "time": "2026-12-10T12:47:27+00:00"
+        },
+        {
+            "name": "spryker/mail-management",
+            "version": "0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spryker/mail-management.git",
+                "reference": "ba1246ed29909783bd95b169519a3782e3290994"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker/mail-management/zipball/ba1246ed29909783bd95b169519a3782e3290994",
+                "reference": "ba1246ed29909783bd95b169519a3782e3290994",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "spryker/cms-block": "^3.13.0",
+                "spryker/configuration-extension": "^1.1.0",
+                "spryker/glossary": "^3.22.0",
+                "spryker/gui": "^5.17.0",
+                "spryker/kernel": "^3.82.0",
+                "spryker/locale": "^3.0.0 || ^4.0.0",
+                "spryker/log": "^3.0.0",
+                "spryker/mail": "^4.16.0",
+                "spryker/mail-extension": "^1.1.0",
+                "spryker/mail-management-extension": "^1.1.0",
+                "spryker/propel-orm": "^1.0.0",
+                "spryker/store": "^1.19.0",
+                "spryker/symfony": "^3.0.0",
+                "spryker/symfony-mailer": "^1.7.0",
+                "spryker/transfer": "^3.27.0",
+                "spryker/translator": "^1.8.0",
+                "spryker/twig": "^3.36.0",
+                "spryker/twig-extension": "^1.0.0",
+                "spryker/user": "^3.17.0",
+                "spryker/util-date-time": "^1.0.0",
+                "spryker/util-sanitize-xss": "^1.3.0",
+                "spryker/util-text": "^1.1.0",
+                "twig/twig": "^3.28"
+            },
+            "require-dev": {
+                "spryker/application": "*",
+                "spryker/code-sniffer": "*",
+                "spryker/container": "*",
+                "spryker/event-dispatcher": "*",
+                "spryker/form": "*",
+                "spryker/http": "*",
+                "spryker/messenger": "*",
+                "spryker/money": "*",
+                "spryker/propel": "*",
+                "spryker/testify": "*",
+                "spryker/validator": "*"
+            },
+            "suggest": {
+                "spryker/container": "If you want to use the Container module."
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Spryker\\": "src/Spryker/",
+                    "SprykerTest\\Zed\\MailManagement\\Helper\\": "tests/SprykerTest/Zed/MailManagement/_support/Helper/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "MailManagement module",
+            "support": {
+                "source": "https://github.com/spryker/mail-management/tree/0.2.0"
+            },
+            "time": "2026-12-10T17:41:52+00:00"
+        },
+        {
+            "name": "spryker/mail-management-extension",
+            "version": "1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spryker/mail-management-extension.git",
+                "reference": "d017b4e30d639f8895c255b90c0c980f86eb4a68"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker/mail-management-extension/zipball/d017b4e30d639f8895c255b90c0c980f86eb4a68",
+                "reference": "d017b4e30d639f8895c255b90c0c980f86eb4a68",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "spryker/transfer": "^3.27.0"
+            },
+            "require-dev": {
+                "spryker/code-sniffer": "*"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Spryker\\": "src/Spryker/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "MailManagementExtension module",
+            "support": {
+                "source": "https://github.com/spryker/mail-management-extension/tree/1.1.0"
+            },
+            "time": "2026-12-10T17:41:52+00:00"
         },
         {
             "name": "spryker/maintenance",
@@ -67791,16 +67913,16 @@
         },
         {
             "name": "spryker/sales",
-            "version": "11.85.4",
+            "version": "11.86.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/sales.git",
-                "reference": "969f2c70fb9eee0cf874d83da01b5b26c40e3d97"
+                "reference": "87e43175a23ff55b1139a8ecc6dec70740e3c615"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/sales/zipball/969f2c70fb9eee0cf874d83da01b5b26c40e3d97",
-                "reference": "969f2c70fb9eee0cf874d83da01b5b26c40e3d97",
+                "url": "https://api.github.com/repos/spryker/sales/zipball/87e43175a23ff55b1139a8ecc6dec70740e3c615",
+                "reference": "87e43175a23ff55b1139a8ecc6dec70740e3c615",
                 "shasum": ""
             },
             "require": {
@@ -67813,6 +67935,7 @@
                 "spryker/gui": "^3.61.0 || ^4.0.0 || ^5.8.0",
                 "spryker/kernel": "^3.77.0",
                 "spryker/locale": "^3.0.0 || ^4.0.0",
+                "spryker/mail-management-extension": "^1.0.0",
                 "spryker/money": "^2.0.0",
                 "spryker/oms": "^10.3.0 || ^11.0.0",
                 "spryker/propel": "^3.43.0",
@@ -67885,9 +68008,9 @@
             ],
             "description": "Sales module",
             "support": {
-                "source": "https://github.com/spryker/sales/tree/11.85.4"
+                "source": "https://github.com/spryker/sales/tree/11.86.0"
             },
-            "time": "2026-11-24T15:34:49+00:00"
+            "time": "2026-12-10T12:47:27+00:00"
         },
         {
             "name": "spryker/sales-configurable-bundle",
@@ -76661,16 +76784,16 @@
         },
         {
             "name": "spryker/symfony-mailer",
-            "version": "1.6.0",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/symfony-mailer.git",
-                "reference": "442d8bc80cd2ce357eac57b5cae169f607c954fd"
+                "reference": "b93542de11ed143a2475ec127c9c91fe65f533e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/symfony-mailer/zipball/442d8bc80cd2ce357eac57b5cae169f607c954fd",
-                "reference": "442d8bc80cd2ce357eac57b5cae169f607c954fd",
+                "url": "https://api.github.com/repos/spryker/symfony-mailer/zipball/b93542de11ed143a2475ec127c9c91fe65f533e4",
+                "reference": "b93542de11ed143a2475ec127c9c91fe65f533e4",
                 "shasum": ""
             },
             "require": {
@@ -76685,6 +76808,7 @@
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
+                "spryker/container": "*",
                 "spryker/propel": "*",
                 "spryker/testify": "*",
                 "spryker/twig": "*"
@@ -76706,9 +76830,9 @@
             ],
             "description": "SymfonyMailer module",
             "support": {
-                "source": "https://github.com/spryker/symfony-mailer/tree/1.6.0"
+                "source": "https://github.com/spryker/symfony-mailer/tree/1.7.0"
             },
-            "time": "2026-09-14T12:38:19+00:00"
+            "time": "2026-12-10T12:47:27+00:00"
         },
         {
             "name": "spryker/symfony-messenger",
@@ -83029,16 +83153,16 @@
         },
         {
             "name": "symfony/object-mapper",
-            "version": "v7.4.24",
+            "version": "v7.4.26",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/object-mapper.git",
-                "reference": "99b805445b5467fa40361ab5b01f83659de61bcc"
+                "reference": "59f9235748edc69b4baeefc1932e7cba9a497682"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/object-mapper/zipball/99b805445b5467fa40361ab5b01f83659de61bcc",
-                "reference": "99b805445b5467fa40361ab5b01f83659de61bcc",
+                "url": "https://api.github.com/repos/symfony/object-mapper/zipball/59f9235748edc69b4baeefc1932e7cba9a497682",
+                "reference": "59f9235748edc69b4baeefc1932e7cba9a497682",
                 "shasum": ""
             },
             "require": {
@@ -83078,7 +83202,7 @@
             "description": "Provides a way to map an object to another object",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/object-mapper/tree/v7.4.24"
+                "source": "https://github.com/symfony/object-mapper/tree/v7.4.26"
             },
             "funding": [
                 {
@@ -83098,7 +83222,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T14:38:07+00:00"
+            "time": "2026-12-10T06:50:46+00:00"
         },
         {
             "name": "symfony/options-resolver",
@@ -84479,16 +84603,16 @@
         },
         {
             "name": "symfony/psr-http-message-bridge",
-            "version": "v7.4.24",
+            "version": "v7.4.26",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/psr-http-message-bridge.git",
-                "reference": "c45b7b6cc7ca77b9e283be11a4155bf4d098caa9"
+                "reference": "b0e18ecdcb42943975e28b16b2551c4342652f6d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/c45b7b6cc7ca77b9e283be11a4155bf4d098caa9",
-                "reference": "c45b7b6cc7ca77b9e283be11a4155bf4d098caa9",
+                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/b0e18ecdcb42943975e28b16b2551c4342652f6d",
+                "reference": "b0e18ecdcb42943975e28b16b2551c4342652f6d",
                 "shasum": ""
             },
             "require": {
@@ -84543,7 +84667,7 @@
                 "psr-7"
             ],
             "support": {
-                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v7.4.24"
+                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v7.4.26"
             },
             "funding": [
                 {
@@ -84563,7 +84687,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T14:11:56+00:00"
+            "time": "2026-11-28T15:55:11+00:00"
         },
         {
             "name": "symfony/routing",
@@ -91558,7 +91682,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cypress-tests.git",
-                "reference": "e951135fc1e886a5ed7e7a96fa1ecddf2718214b"
+                "reference": "0c8c107efeda5334c04e397b678f50587f7dcc8b"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -91566,7 +91690,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-12-10T16:16:23+00:00"
+            "time": "2026-12-11T12:37:49+00:00"
         },
         {
             "name": "spryker/development",
