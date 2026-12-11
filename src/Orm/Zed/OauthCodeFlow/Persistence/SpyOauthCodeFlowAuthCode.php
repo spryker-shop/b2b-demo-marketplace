@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\OauthCodeFlow\Persistence;
 
-use Orm\Zed\OauthCodeFlow\Persistence\Base\SpyOauthCodeFlowAuthCode as BaseSpyOauthCodeFlowAuthCode;
+use Spryker\Zed\OauthCodeFlow\Persistence\Propel\AbstractSpyOauthCodeFlowAuthCode as BaseSpyOauthCodeFlowAuthCode;
 
 /**
  * Skeleton subclass for representing a row from the 'spy_oauth_code_flow_auth_code' table.
