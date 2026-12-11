@@ -32,15 +32,6 @@ class AgenticCommerceDependencyProvider extends SprykerAgenticCommerceDependency
     }
 
     /**
-     * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceScopeFilterPluginInterface>
-     */
-    protected function getAgenticCommerceScopeFilterPlugins(): array
-    {
-        return [
-        ];
-    }
-
-    /**
      * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceScopeProviderPluginInterface>
      */
     protected function getAgenticCommerceScopeProviderPlugins(): array
@@ -51,51 +42,6 @@ class AgenticCommerceDependencyProvider extends SprykerAgenticCommerceDependency
             new AgenticCommerceCompanyScopeProviderPlugin(),
             new AgenticCommerceCartScopeProviderPlugin(),
             new AgenticCommerceOrderScopeProviderPlugin(),
-        ];
-    }
-
-    /**
-     * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceConsentConstraintPluginInterface>
-     */
-    protected function getAgenticCommerceConsentConstraintPlugins(): array
-    {
-        return [
-        ];
-    }
-
-    /**
-     * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceOrderConstraintCheckerPluginInterface>
-     */
-    protected function getAgenticCommerceOrderConstraintCheckerPlugins(): array
-    {
-        return [
-        ];
-    }
-
-    /**
-     * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceOrderPlacementCheckerPluginInterface>
-     */
-    protected function getAgenticCommerceOrderPlacementCheckerPlugins(): array
-    {
-        return [
-        ];
-    }
-
-    /**
-     * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceConsentEventRetentionPluginInterface>
-     */
-    protected function getAgenticCommerceConsentEventRetentionPlugins(): array
-    {
-        return [
-        ];
-    }
-
-    /**
-     * @return list<\SprykerFeature\Zed\AgenticCommerce\Dependency\Plugin\AgenticCommerceConsentPostRevokePluginInterface>
-     */
-    protected function getAgenticCommerceConsentPostRevokePlugins(): array
-    {
-        return [
         ];
     }
 }
