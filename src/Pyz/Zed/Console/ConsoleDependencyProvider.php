@@ -78,6 +78,7 @@ use Spryker\Zed\Kernel\Container;
 use Spryker\Zed\Locale\Communication\Plugin\Application\ConsoleLocaleApplicationPlugin;
 use Spryker\Zed\LocaleDataImport\LocaleDataImportConfig;
 use Spryker\Zed\Log\Communication\Console\DeleteLogFilesConsole;
+use Spryker\Zed\MailManagement\Communication\Console\MailManagementScanConsole;
 use Spryker\Zed\Maintenance\Communication\Console\MaintenanceDisableConsole;
 use Spryker\Zed\Maintenance\Communication\Console\MaintenanceEnableConsole;
 use Spryker\Zed\MerchantCommissionDataImport\MerchantCommissionDataImportConfig;
@@ -486,6 +487,7 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
             new SymfonyMessengerConsumeMessagesConsole(),
             new SchedulerListConsole(),
             new ConfigurationSyncConsole(),
+            new MailManagementScanConsole(),
             new ExportConfigurationConsole(),
             new ImportEnvironmentConfigurationConsole(),
             new RestoreConfigurationConsole(),
