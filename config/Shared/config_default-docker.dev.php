@@ -247,7 +247,7 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ Glue Storefront API -------------------------------
 // ----------------------------------------------------------------------------
-$sprykerGlueStorefrontHost = getenv('SPRYKER_GLUE_STOREFRONT_HOST');
+$sprykerGlueStorefrontHost = getenv('SPRYKER_GLUE_STOREFRONT_HOST') ?: getenv('SPRYKER_GLUE_STOREFRONT_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION'));
 $sprykerGlueStorefrontPort = (int)(getenv('SPRYKER_GLUE_STOREFRONT_PORT')) ?: 80;
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_HOST] = $sprykerGlueStorefrontHost;
 
