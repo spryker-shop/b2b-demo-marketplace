@@ -1,6 +1,1 @@
-{{ renderCmsBlockAsTwig(
-    'order-shipped--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.common.hello_for_first_name' | trans }} {{ mail.order.firstName }} {{ mail.order.lastName }},  {{ 'mail.trans.order_shipped.title' | trans }}  -----  {% include '@Oms/Mail/order-items.text.twig' %}

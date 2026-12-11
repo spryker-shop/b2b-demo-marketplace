@@ -1,6 +1,1 @@
-{{ renderCmsBlockAsTwig(
-    'company-user-invitation--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.customer_registration.title' | trans }}  {{ 'mail.trans.common.hello_for_first_name' | trans }} {{ mail.getCompanyUserInvitation.getFirstName }} {{ mail.getCompanyUserInvitation.getLastName }},   {{ 'mail.trans.customer_registration.registration_success' | trans }}  {{ 'mail.trans.customer_registration.change_info' | trans }}.  {{ 'mail.trans.customer_registration.confirmation_link' | trans }} ({{ mail.getInvitationLink }})
