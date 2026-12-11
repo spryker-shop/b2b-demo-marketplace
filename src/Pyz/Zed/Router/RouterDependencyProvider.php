@@ -17,6 +17,7 @@ use Spryker\Zed\Router\Communication\Plugin\Router\ZedDevelopmentRouterPlugin;
 use Spryker\Zed\Router\Communication\Plugin\Router\ZedRouterPlugin;
 use Spryker\Zed\Router\RouterDependencyProvider as SprykerRouterDependencyProvider;
 use Spryker\Zed\SecurityOauthKnpu\Communication\Plugin\Router\OauthKnpuMerchantPortalRouterPlugin;
+use SprykerEco\Zed\Stripe\Communication\Plugin\Router\StripeMerchantPortalRouterPlugin;
 
 class RouterDependencyProvider extends SprykerRouterDependencyProvider
 {
@@ -57,6 +58,7 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
         return [
             new MerchantPortalRouterPlugin(),
             new OauthKnpuMerchantPortalRouterPlugin(),
+            new StripeMerchantPortalRouterPlugin(),
         ];
     }
 
