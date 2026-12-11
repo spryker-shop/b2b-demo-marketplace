@@ -8,13 +8,13 @@
 declare(strict_types = 1);
 
 use Spryker\Shared\Config\Config;
-use Spryker\Shared\GlueStorefrontApiApplication\GlueStorefrontApiApplicationConstants;
+use Spryker\Shared\GlueApplication\GlueApplicationConstants;
 use SprykerFeature\Service\AgenticCommerce\AgenticCommerceService;
 use Symfony\Config\NelmioCorsConfig;
 
 // Read when the container is built, as the resource routes are: a newly declared protected resource needs a container rebuild.
 return static function (NelmioCorsConfig $nelmioCors): void {
-    $allowOrigin = (string)Config::get(GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_CORS_ALLOW_ORIGIN, '');
+    $allowOrigin = (string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_CORS_ALLOW_ORIGIN, '');
 
     if ($allowOrigin === '') {
         return;

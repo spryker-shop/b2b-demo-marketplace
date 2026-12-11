@@ -12,11 +12,11 @@ use Spryker\Glue\GlueStorefrontApiApplication\Discovery\ApiCatalogBuilder;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\ApiCatalogBuilderInterface;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\McpServerCardBuilder;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\McpServerCardBuilderInterface;
-use Spryker\Glue\GlueStorefrontApiApplication\GlueStorefrontApiApplicationConfig;
 use Spryker\Glue\GlueStorefrontApiApplication\Mcp\EventSubscriber\McpHandshakeEraRefusalSubscriber;
+use Spryker\Shared\Config\Config;
+use Spryker\Shared\GlueApplication\GlueApplicationConstants;
 use Symfony\AI\McpBundle\Http\MiddlewareFactory;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use function Symfony\Component\DependencyInjection\Loader\Configurator\expr;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\param;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
@@ -46,8 +46,9 @@ return static function (ContainerConfigurator $container): void {
         ],
     ];
 
-    $configServiceExpression = sprintf("service('%s')", addslashes(GlueStorefrontApiApplicationConfig::class));
-    $apiBaseUrl = expr(sprintf('%s.getStorefrontApiBaseUrl()', $configServiceExpression));
+    // Read when the container is built: the MCP server is served by the Glue application, on its host.
+    $apiBaseUrl = rtrim((string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_DOMAIN, ''), '/');
+    $mcpAllowedHosts = array_values(array_filter([(string)parse_url($apiBaseUrl, PHP_URL_HOST)]));
 
     $container->extension('mcp', ['servers' => $mcpServers]);
 
@@ -55,7 +56,7 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set('mcp.storefront.middleware_factory', MiddlewareFactory::class)
         ->decorate('mcp.server.storefront.middleware_factory')
-        ->args([expr(sprintf('%s.getMcpAllowedHosts()', $configServiceExpression))]);
+        ->args([$mcpAllowedHosts]);
 
     $services->set(McpHandshakeEraRefusalSubscriber::class)
         ->args([array_column(array_column($mcpServers, 'http'), 'path'), $protocolVersions])

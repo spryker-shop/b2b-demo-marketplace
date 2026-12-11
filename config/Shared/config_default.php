@@ -1105,12 +1105,8 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ AgenticCommerce ----------------------
 // ----------------------------------------------------------------------------
-$agenticCommerceIssuer = $sprykerGlueStorefrontHost ? sprintf(
-    '%s://%s%s',
-    $gluePort === 443 ? 'https' : 'http',
-    $sprykerGlueStorefrontHost,
-    in_array($gluePort, [80, 443], true) ? '' : ':' . $gluePort,
-) : '';
+// The OAuth endpoints and the MCP server are served by the Glue application.
+$agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
 $config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
