@@ -220,12 +220,6 @@ $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_PAYMENT_AUTHORIZE] = Oauth
 $config[AppCatalogGuiConstants::OAUTH_PROVIDER_NAME] = OauthDummyConfig::PROVIDER_NAME;
 $config[OauthClientConstants::OAUTH_PROVIDER_NAME_FOR_ACP] = OauthDummyConfig::PROVIDER_NAME;
 
-if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
-    $config[AgenticCommerceConstants::PRIVATE_KEY] = $config[AgenticCommerceConstants::PRIVATE_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_private.key');
-    $config[AgenticCommerceConstants::PUBLIC_KEY] = $config[AgenticCommerceConstants::PUBLIC_KEY] ?: (string)file_get_contents(APPLICATION_ROOT_DIR . '/config/Zed/dev_only_agentic_commerce_public.key');
-    $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
-}
-
 // ----------------------------------------------------------------------------
 // ------------------------------ Glue Backend API -------------------------------
 // ----------------------------------------------------------------------------
