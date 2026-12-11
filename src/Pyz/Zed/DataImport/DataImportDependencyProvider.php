@@ -44,6 +44,7 @@ use Spryker\Zed\ContentProductDataImport\Communication\Plugin\ContentProductAbst
 use Spryker\Zed\ContentProductSetDataImport\Communication\Plugin\ContentProductSetDataImportPlugin;
 use Spryker\Zed\CountryDataImport\Communication\Plugin\DataImport\CountryStoreDataImportPlugin;
 use Spryker\Zed\CurrencyDataImport\Communication\Plugin\DataImport\CurrencyStoreDataImportPlugin;
+use Spryker\Zed\DataExchange\Communication\Plugin\DataImport\ImportJobDataImportPlugin;
 use Spryker\Zed\DataImport\Communication\Plugin\DataImportEventBehaviorPlugin;
 use Spryker\Zed\DataImport\Communication\Plugin\DataImportPublisherPlugin;
 use Spryker\Zed\DataImport\DataImportDependencyProvider as SprykerDataImportDependencyProvider;
@@ -556,6 +557,7 @@ class DataImportDependencyProvider extends SprykerDataImportDependencyProvider
             new CustomerItemNumberDataImportPlugin(),
             new WorkflowDataImportPlugin(), #WorkflowFeature
             new CustomerGroupDataImportPlugin(),
+            new ImportJobDataImportPlugin(),
             new CustomerGroupCompanyDataImportPlugin(),
             new CustomerGroupCompanyBusinessUnitDataImportPlugin(),
             new CustomerGroupCustomerDataImportPlugin(),
