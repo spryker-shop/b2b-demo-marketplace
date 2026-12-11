@@ -1,6 +1,1 @@
-{{ renderCmsBlockAsTwig(
-    'availability-notification-unsubscribed--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.availability_notification_unsubscribed.title.part1' | trans }} {{ mail.availabilityNotificationSubscriptionMailData.productName }} {{ 'mail.trans.availability_notification_unsubscribed.title.part2' | trans }}  {{ 'mail.trans.availability_notification_unsubscribed.subtitle' | trans }} 

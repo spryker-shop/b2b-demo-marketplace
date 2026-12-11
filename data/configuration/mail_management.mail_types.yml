@@ -1,0 +1,305 @@
+# Mail types of the Spryker modules this project sends: who receives each mail, which entities its templates render, the shipped templates and subject, and the template blocks the builder offers for it.
+# A template block is a Twig template the shipped mail templates include; the builder offers it as a block, and the block compiles to an include of that template. Each mail type lists the template blocks its data can render, an empty list when there are none.
+# sender is an address (email and an optional name), recipients and recipient_bccs are lists of addresses; subject_translation_parameters maps glossary placeholders of the subject. Each value is a Twig expression over the mail being sent, such as '{{ mail.order.email }}'.
+# A declared mail type is sent without its mail type builder plugin: the declared templates, subject, subject parameters, sender and recipients fill what the caller left empty, and recipient_bccs are always added. Without a sender the mail gets the default sender of the Mail module.
+# The recipients and subject parameters below mirror what the shipped builder plugins set. A recurring-order mail gets its recipient from the caller, so none is declared here.
+# A mail type whose builder plugin sets a value a declaration cannot express is not declared and keeps its builder plugin: the order invoice (BCC from SalesInvoiceConfig::getOrderInvoiceBcc()) and the SSP inquiry mails (inquiry URL from SelfServicePortalConfig).
+# Modules may ship resources/mail-management/*mail_types.yml with the same structure. This project file is merged over them per mail type and template block name and per field, so it adds mail types and template blocks and overrides fields of declared ones.
+template_blocks:
+    order_details:
+        label: Order details
+        icon: fa-shopping-cart
+        html_template: '@Oms/Mail/order-details.html.twig'
+        text_template: '@Oms/Mail/order-details.text.twig'
+    order_items:
+        label: Order items
+        icon: fa-truck
+        html_template: '@Oms/Mail/order-items.html.twig'
+        text_template: '@Oms/Mail/order-items.text.twig'
+mail_types:
+    AVAILABILITY_NOTIFICATION_MAIL:
+        audience: customer
+        entity_names:
+            - AvailabilityNotificationSubscriptionMailData
+        html_template: AvailabilityNotification/mail/notification.html.twig
+        text_template: AvailabilityNotification/mail/notification.text.twig
+        subject_glossary_key: availability_notification_subscription.mail.notification.subject
+        recipients:
+            - email: '{{ mail.availabilityNotificationSubscriptionMailData.availabilityNotificationSubscription.email }}'
+        subject_translation_parameters:
+            '%name%': '{{ mail.availabilityNotificationSubscriptionMailData.productName }}'
+        template_blocks: []
+    AVAILABILITY_NOTIFICATION_SUBSCRIPTION_MAIL:
+        audience: customer
+        entity_names:
+            - AvailabilityNotificationSubscriptionMailData
+        html_template: AvailabilityNotification/mail/subscribed.html.twig
+        text_template: AvailabilityNotification/mail/subscribed.text.twig
+        subject_glossary_key: availability_notification_subscription.mail.subscribed.subject
+        recipients:
+            - email: '{{ mail.availabilityNotificationSubscriptionMailData.availabilityNotificationSubscription.email }}'
+        template_blocks: []
+    AVAILABILITY_NOTIFICATION_UNSUBSCRIBED_MAIL:
+        audience: customer
+        entity_names:
+            - AvailabilityNotificationSubscriptionMailData
+        html_template: AvailabilityNotification/mail/unsubscribed.html.twig
+        text_template: AvailabilityNotification/mail/unsubscribed.text.twig
+        subject_glossary_key: availability_notification_subscription.mail.unsubscribed.subject
+        recipients:
+            - email: '{{ mail.availabilityNotificationSubscriptionMailData.availabilityNotificationSubscription.email }}'
+        subject_translation_parameters:
+            '%name%': '{{ mail.availabilityNotificationSubscriptionMailData.productName }}'
+        template_blocks: []
+    CUSTOMER_EMAIL_CHANGE_NOTIFICATION_MAIL:
+        audience: customer
+        entity_names:
+            - Customer
+        html_template: CustomerDataChangeRequest/mail/customer_email_change_notification.html.twig
+        text_template: CustomerDataChangeRequest/mail/customer_email_change_notification.text.twig
+        subject_glossary_key: mail.customer.customer_email_change_notification.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    CUSTOMER_EMAIL_CHANGE_VERIFICATION_MAIL:
+        audience: customer
+        entity_names:
+            - Customer
+        html_template: CustomerDataChangeRequest/mail/customer_email_change_verification.html.twig
+        text_template: CustomerDataChangeRequest/mail/customer_email_change_verification.text.twig
+        subject_glossary_key: mail.customer.customer_email_change_verification.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    CUSTOMER_EMAIL_MULTI_FACTOR_AUTH_MAIL:
+        audience: customer
+        entity_names:
+            - Customer
+            - MultiFactorAuth
+        html_template: multiFactorAuth/mail/multi_factor_auth_email.html.twig
+        text_template: multiFactorAuth/mail/multi_factor_auth_email.text.twig
+        subject_glossary_key: mail.multi_factor_auth.email.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    USER_EMAIL_MULTI_FACTOR_AUTH_MAIL:
+        audience: back_office_user
+        entity_names:
+            - MultiFactorAuth
+            - User
+        html_template: multiFactorAuth/mail/multi_factor_auth_email.html.twig
+        text_template: multiFactorAuth/mail/multi_factor_auth_email.text.twig
+        subject_glossary_key: mail.multi_factor_auth.email.subject
+        recipients:
+            - email: '{{ mail.user.username }}'
+              name: '{{ mail.user.firstName }} {{ mail.user.lastName }}'
+        template_blocks: []
+    company status mail:
+        audience: customer
+        entity_names:
+            - Company
+            - Customer
+        html_template: company-mail-connector/mail/company_status.html.twig
+        text_template: company-mail-connector/mail/company_status.text.twig
+        subject_glossary_key: mail.company.status.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    company user invitation mail:
+        audience: customer
+        entity_names:
+            - Company
+            - CompanyUserInvitation
+        html_template: company-user-invitation/mail/invitation.html.twig
+        text_template: company-user-invitation/mail/invitation.text.twig
+        subject_glossary_key: mail.company.user.invitation.subject
+        recipients:
+            - email: '{{ mail.companyUserInvitation.email }}'
+              name: '{{ mail.companyUserInvitation.firstName }} {{ mail.companyUserInvitation.lastName }}'
+        template_blocks: []
+    customer registration confirmation mail:
+        audience: customer
+        entity_names:
+            - Customer
+        html_template: customer/mail/customer_registration_token.html.twig
+        text_template: customer/mail/customer_registration_token.text.twig
+        subject_glossary_key: mail.customer.registration.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    customer registration mail:
+        audience: customer
+        entity_names:
+            - Customer
+        html_template: customer/mail/customer_registration.html.twig
+        text_template: customer/mail/customer_registration.text.twig
+        subject_glossary_key: mail.customer.registration.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    customer restore password:
+        audience: customer
+        entity_names:
+            - Customer
+        html_template: customer/mail/customer_restore_password.html.twig
+        text_template: customer/mail/customer_restore_password.text.twig
+        subject_glossary_key: mail.customer.restore_password.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    customer restored password confirmation:
+        audience: customer
+        entity_names:
+            - Customer
+        html_template: customer/mail/customer_reset_password_confirmation.html.twig
+        text_template: customer/mail/customer_reset_password_confirmation.text.twig
+        subject_glossary_key: mail.customer.restore_password_confirmation.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    merchant notification of merchant relation request creation:
+        audience: merchant_user
+        entity_names:
+            - Merchant
+            - MerchantRelationRequest
+        html_template: merchantRelationRequestMerchantPortalGui/mail/merchant_notification_of_merchant_relation_request_creation.html.twig
+        text_template: merchantRelationRequestMerchantPortalGui/mail/merchant_notification_of_merchant_relation_request_creation.text.twig
+        subject_glossary_key: merchant_relation_request.mail.trans.merchant_notification.subject
+        recipients:
+            - email: '{{ mail.merchant.email }}'
+              name: '{{ mail.merchant.name }}'
+        template_blocks: []
+    merchant relation request status change:
+        audience: customer
+        entity_names:
+            - Customer
+            - MerchantRelationRequest
+        html_template: merchantRelationRequest/mail/merchant_relation_request_status_change.html.twig
+        text_template: merchantRelationRequest/mail/merchant_relation_request_status_change.text.twig
+        subject_glossary_key: merchant_relation_request.mail.merchant_relation_request_status_change.subject
+        recipients:
+            - email: '{{ mail.customer.email }}'
+              name: '{{ mail.customer.firstName }} {{ mail.customer.lastName }}'
+        template_blocks: []
+    merchant relationship delete:
+        audience: customer
+        entity_names:
+            - CompanyBusinessUnit
+            - Merchant
+        html_template: merchantRelationship/mail/merchant_relationship_delete.html.twig
+        text_template: merchantRelationship/mail/merchant_relationship_delete.text.twig
+        subject_glossary_key: merchant_relationship.mail.trans.merchant_relationship_delete.subject
+        recipients:
+            - email: '{{ mail.companyBusinessUnit.email }}'
+        template_blocks: []
+    merchant restore password:
+        audience: merchant_user
+        entity_names:
+            - Merchant
+            - User
+        html_template: merchantUserPasswordResetMail/mail/merchant_restore_password.html.twig
+        text_template: merchantUserPasswordResetMail/mail/merchant_restore_password.text.twig
+        subject_glossary_key: mail.merchant.restore_password.subject
+        recipients:
+            - email: '{{ mail.user.username }}'
+              name: '{{ mail.user.firstName }} {{ mail.user.lastName }}'
+        template_blocks: []
+    newsletter subscribed mail:
+        audience: customer
+        entity_names:
+            - NewsletterSubscriber
+        html_template: newsletter/mail/subscribed.html.twig
+        text_template: newsletter/mail/subscribed.text.twig
+        subject_glossary_key: mail.newsletter.subscribed.subject
+        recipients:
+            - email: '{{ mail.newsletterSubscriber.email }}'
+        template_blocks: []
+    newsletter unsubscribed mail:
+        audience: customer
+        entity_names:
+            - NewsletterSubscriber
+        html_template: newsletter/mail/unsubscribed.html.twig
+        text_template: newsletter/mail/unsubscribed.text.twig
+        subject_glossary_key: mail.newsletter.unsubscribed.subject
+        recipients:
+            - email: '{{ mail.newsletterSubscriber.email }}'
+        template_blocks: []
+    order confirmation mail:
+        audience: customer
+        entity_names:
+            - Order
+        html_template: oms/mail/order_confirmation.html.twig
+        text_template: oms/mail/order_confirmation.text.twig
+        subject_glossary_key: mail.order.confirmation.subject
+        recipients:
+            - email: '{{ mail.order.email }}'
+              name: '{{ mail.order.firstName }} {{ mail.order.lastName }}'
+        template_blocks:
+            - order_details
+    order shipped mail:
+        audience: customer
+        entity_names:
+            - Order
+        html_template: oms/mail/order_shipped.html.twig
+        text_template: oms/mail/order_shipped.text.twig
+        subject_glossary_key: mail.order.shipped.subject
+        recipients:
+            - email: '{{ mail.order.email }}'
+              name: '{{ mail.order.firstName }} {{ mail.order.lastName }}'
+        subject_translation_parameters:
+            '%orderReference%': '{{ mail.order.orderReference }}'
+        template_blocks:
+            - order_items
+    recurring_orders.notify_buyer_placement_failure:
+        audience: customer
+        entity_names:
+            - Customer
+            - RecurringSchedule
+        html_template: OrderExperienceManagement/Mail/notify-buyer-placement-failure.html.twig
+        text_template: OrderExperienceManagement/Mail/notify-buyer-placement-failure.text.twig
+        subject_glossary_key: recurring_orders.mail.notify_buyer_placement_failure.subject
+        subject_translation_parameters:
+            '%schedule_name%': '{{ mail.recurringSchedule.name }}'
+        template_blocks: []
+    recurring_orders.notify_buyer_upcoming_order:
+        audience: customer
+        entity_names:
+            - Customer
+            - RecurringSchedule
+        html_template: OrderExperienceManagement/Mail/notify-buyer-upcoming-order.html.twig
+        text_template: OrderExperienceManagement/Mail/notify-buyer-upcoming-order.text.twig
+        subject_glossary_key: recurring_orders.mail.notify_buyer_upcoming_order.subject
+        subject_translation_parameters:
+            '%schedule_name%': '{{ mail.recurringSchedule.name }}'
+            '%execution_date%': '{{ mail.recurringSchedule.nextTriggerDate }}'
+        template_blocks: []
+    recurring_orders.notify_buyer_validation_failed:
+        audience: customer
+        entity_names:
+            - Customer
+            - RecurringSchedule
+        html_template: OrderExperienceManagement/Mail/notify-buyer-validation-failed.html.twig
+        text_template: OrderExperienceManagement/Mail/notify-buyer-validation-failed.text.twig
+        subject_glossary_key: recurring_orders.mail.notify_buyer_validation_failed.subject
+        subject_translation_parameters:
+            '%schedule_name%': '{{ mail.recurringSchedule.name }}'
+            '%execution_date%': '{{ mail.recurringSchedule.nextTriggerDate }}'
+        template_blocks: []
+    user password restore:
+        audience: back_office_user
+        entity_names:
+            - User
+        html_template: userPasswordResetMail/mail/restore_password.html.twig
+        text_template: userPasswordResetMail/mail/restore_password.text.twig
+        subject_glossary_key: mail.auth.restore_password.subject
+        recipients:
+            - email: '{{ mail.user.username }}'
+        template_blocks: []
