@@ -10,7 +10,11 @@ declare(strict_types = 1);
 namespace Pyz\Zed\DataExchange;
 
 use Spryker\Zed\DataExchange\DataExchangeDependencyProvider as SprykerDataExchangeDependencyProvider;
-use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\ProductCsvImportSchemaPlugin;
+use Spryker\Zed\Glossary\Communication\Plugin\DataExchange\GlossaryCsvSchemaPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\DataExchange\CompanyBusinessUnitCsvSchemaPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\DataExchange\CategoryCsvSchemaPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\DataExchange\ProductCsvSchemaPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\DataExchange\SimpleProductCsvSchemaPlugin;
 
 class DataExchangeDependencyProvider extends SprykerDataExchangeDependencyProvider
 {
@@ -20,7 +24,11 @@ class DataExchangeDependencyProvider extends SprykerDataExchangeDependencyProvid
     protected function getImportSchemaPlugins(): array
     {
         return [
-            new ProductCsvImportSchemaPlugin(),
+            new ProductCsvSchemaPlugin(),
+            new SimpleProductCsvSchemaPlugin(),
+            new GlossaryCsvSchemaPlugin(),
+            new CategoryCsvSchemaPlugin(),
+            new CompanyBusinessUnitCsvSchemaPlugin(),
         ];
     }
 
@@ -30,7 +38,11 @@ class DataExchangeDependencyProvider extends SprykerDataExchangeDependencyProvid
     protected function getExportSchemaPlugins(): array
     {
         return [
-            new ProductCsvImportSchemaPlugin(),
+            new ProductCsvSchemaPlugin(),
+            new SimpleProductCsvSchemaPlugin(),
+            new GlossaryCsvSchemaPlugin(),
+            new CategoryCsvSchemaPlugin(),
+            new CompanyBusinessUnitCsvSchemaPlugin(),
         ];
     }
 }

@@ -258,7 +258,7 @@ if (!getenv('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET')) {
     ];
 }
 
-if (!getenv('SPRYKER_S3_DATA_EXCHANGE_IMPORT_BUCKET')) {
+if (!getenv('SPRYKER_S3_PEM_IMPORT_BUCKET')) {
       $config[FileSystemConstants::FILESYSTEM_SERVICE]['data-exchange-imports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
@@ -266,7 +266,7 @@ if (!getenv('SPRYKER_S3_DATA_EXCHANGE_IMPORT_BUCKET')) {
       ];
 }
 
-if (!getenv('SPRYKER_S3_DATA_EXCHANGE_EXPORT_BUCKET')) {
+if (!getenv('SPRYKER_S3_PEM_EXPORT_BUCKET')) {
       $config[FileSystemConstants::FILESYSTEM_SERVICE]['data-exchange-exports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',

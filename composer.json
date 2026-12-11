@@ -220,7 +220,7 @@
         "spryker/customer-user-connector-gui": "^2.2.3",
         "spryker/customers-rest-api": "^1.38.0",
         "spryker/dashboard-merchant-portal-gui": "^4.2.0",
-        "spryker/data-exchange": "^0.7.1",
+        "spryker/data-exchange": "^0.8.0",
         "spryker/discount-calculation-connector": "^5.4.0",
         "spryker/discount-promotions-rest-api": "^1.7.2",
         "spryker/documentation-generator-rest-api": "^1.20.2",
@@ -370,7 +370,6 @@
         "symfony/http-kernel": "^7.4.25"
     },
     "require-dev": {
-        "api-platform/doctrine-orm": "^5.0.13",
         "api-platform/hal": "^5.0.13",
         "api-platform/json-api": "^5.0.13",
         "api-platform/metadata": "^5.0.13",
@@ -385,11 +384,9 @@
         "codeception/module-phpbrowser": "^3.0.2",
         "codeception/module-rest": "^3.4.4",
         "codeception/module-webdriver": "^4.0.5",
-        "composer/package-versions-deprecated": "^1.11.99.5",
         "filp/whoops": "^2.19.4",
         "friendsofphp/proxy-manager-lts": "v1.0.18",
         "nelmio/cors-bundle": "^2.6.1",
-        "oomphinc/composer-installers-extender": "^2.0.1",
         "phpdocumentor/reflection-docblock": "^5.6.7",
         "phpstan/phpdoc-parser": "^1.33",
         "phpstan/phpstan": "2.1.39",
@@ -454,9 +451,7 @@
         "process-timeout": 900,
         "chromium-revision": 814168,
         "allow-plugins": {
-            "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "oomphinc/composer-installers-extender": true,
             "php-http/discovery": true,
             "symfony/flex": true,
             "symfony/runtime": true,
@@ -471,14 +466,6 @@
         }
     ],
     "extra": {
-        "installer-types": [
-            "spryker-test"
-        ],
-        "installer-paths": {
-            "tests/cypress-tests/": [
-                "spryker/cypress-tests"
-            ]
-        },
         "splitting": {
             "namespaces": [
                 "Spryker\\",
@@ -487,6 +474,12 @@
         }
     },
     "scripts": {
+        "post-install-cmd": [
+            "[ ! -f tools/cypress/link-cypress-tests.sh ] || bash tools/cypress/link-cypress-tests.sh"
+        ],
+        "post-update-cmd": [
+            "[ ! -f tools/cypress/link-cypress-tests.sh ] || bash tools/cypress/link-cypress-tests.sh"
+        ],
         "phpstan": [
             "php -d memory_limit=1024M vendor/bin/phpstan analyze -c phpstan.neon src/ -l 6"
         ],

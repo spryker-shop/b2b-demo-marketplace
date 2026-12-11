@@ -33,6 +33,8 @@ actions:
     source: data/import/common/common/workflow.csv
   - data_entity: glossary
     source: data/import/b2b_common/common/glossary.csv
+  - data_entity: import-job
+    source: data/import/common/common/import_job.csv
   - data_entity: tax
     source: data/import/common/common/tax.csv
   - data_entity: shipment
@@ -366,3 +368,7 @@ actions:
 
   - data_entity: sales-order
     source: data/import/b2b_common/common/sales_order.csv
+
+  # ProductExperienceManagement
+  - data_entity: customer-item-number
+    source: data/import/b2b_common/common/customer_item_number.csv

@@ -757,7 +757,7 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
     ],
     'data-exchange-imports' => [
         'sprykerAdapterClass' => IamAws3v3FilesystemBuilderPlugin::class,
-        'bucket' => getenv('SPRYKER_S3_DATA_EXCHANGE_IMPORT_BUCKET') ?: '',
+        'bucket' => getenv('SPRYKER_S3_PEM_IMPORT_BUCKET') ?: '',
         'root' => '/',
         'path' => '/',
         'version' => 'latest',
@@ -765,7 +765,7 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
     ],
     'data-exchange-exports' => [
         'sprykerAdapterClass' => IamAws3v3FilesystemBuilderPlugin::class,
-        'bucket' => getenv('SPRYKER_S3_DATA_EXCHANGE_EXPORT_BUCKET') ?: '',
+        'bucket' => getenv('SPRYKER_S3_PEM_EXPORT_BUCKET') ?: '',
         'root' => '/',
         'path' => '/',
         'version' => 'latest',

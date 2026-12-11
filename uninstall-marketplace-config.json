@@ -3,24 +3,21 @@
         "src/Pyz/Zed/Application/ApplicationDependencyProvider.php": {
             "operations": [
                 { "type": "remove_use", "class_name": "GuiTableApplicationPlugin" },
-                { "type": "remove_use", "class_name": "OauthKnpuApplicationPlugin" },
-                { "type": "remove_use", "class_name": "OauthKnpuClientRegistryApplicationPlugin" },
-                { "type": "remove_plugin", "plugin_class": "GuiTableApplicationPlugin" },
-                { "type": "remove_plugin", "plugin_class": "OauthKnpuApplicationPlugin" },
-                { "type": "remove_plugin", "plugin_class": "OauthKnpuClientRegistryApplicationPlugin" }
+                { "type": "remove_plugin", "plugin_class": "GuiTableApplicationPlugin" }
             ],
             "success_messages": [
                 "✓ ApplicationDependencyProvider cleaned from marketplace-specific plugins",
-                "✓ Removed GuiTableApplicationPlugin",
-                "✓ Removed OauthKnpuApplicationPlugin",
-                "✓ Removed OauthKnpuClientRegistryApplicationPlugin"
+                "✓ Removed GuiTableApplicationPlugin"
             ]
         },
         "src/Pyz/Zed/Acl/AclConfig.php": {
             "operations": [
                 { "type": "remove_constant", "constant_name": "RULE_TYPE_DENY" },
                 { "type": "remove_method", "method_name": "addMerchantPortalInstallerRules" },
-                { "type": "remove_method", "method_name": "getInstallerRules" },
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "$installerRules = $this->addMerchantPortalInstallerRules($installerRules);"
+                },
                 { "type": "remove_array_entry", "key": "agent-merchant@spryker.com" },
                 { "type": "remove_constant", "constant_name": "MERCHANT_PORTAL_ACCESS_DENIED_URI" },
                 { "type": "remove_constant", "constant_name": "APPLICATION_MERCHANT_PORTAL" },
@@ -30,13 +27,21 @@
                     "pattern": "\\n            \\[\\n                'bundle' => 'captcha',\\n                'controller' => 'merchant-portal-challenge',\\n                'action' => 'index',\\n                'type' => AclConstants::ALLOW,\\n            \\],",
                     "replacement": "",
                     "flags": ""
+                },
+                {
+                    "type": "regex_replace",
+                    "pattern": "\\n            \\[\\n                'bundle' => '(?:multi-factor-auth-merchant-portal|security-merchant-portal-gui|agent-security-merchant-portal-gui)',\\n                'controller' => AclConstants::VALIDATOR_WILDCARD,\\n                'action' => AclConstants::VALIDATOR_WILDCARD,\\n                'type' => AclConstants::ALLOW,\\n            \\],",
+                    "replacement": "",
+                    "flags": ""
                 }
             ],
             "success_messages": [
                 "✓ AclConfig cleaned from marketplace-specific code",
                 "✓ Removed agent-merchant@spryker.com user",
+                "✓ Removed the Merchant Portal installer rules (the Discount Manager rules stay)",
                 "✓ Removed Merchant Portal access-denied URI override",
-                "✓ Removed the Merchant Portal CAPTCHA challenge endpoint rule"
+                "✓ Removed the Merchant Portal CAPTCHA challenge endpoint rule",
+                "✓ Removed the default rules of the removed Merchant Portal bundles"
             ]
         },
         "src/Pyz/Zed/Acl/AclDependencyProvider.php": {
@@ -130,7 +135,6 @@
                 { "type": "remove_use", "class_name": "MerchantCartPreCheckPlugin" },
                 { "type": "remove_use", "class_name": "MerchantProductCartPreCheckPlugin" },
                 { "type": "remove_use", "class_name": "MerchantProductOptionCartPreCheckPlugin" },
-                { "type": "remove_use", "class_name": "CartBundleItemsPreReloadPlugin" },
                 { "type": "remove_use", "class_name": "BundledItemsProductOfferItemExpanderPlugin" },
                 { "type": "remove_plugin", "plugin_class": "ProductApprovalCartPreCheckPlugin" },
                 { "type": "remove_plugin", "plugin_class": "OrderAmendmentProductApprovalCartPreCheckPlugin" },
@@ -141,7 +145,6 @@
                 { "type": "remove_plugin", "plugin_class": "MerchantCartPreCheckPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantProductCartPreCheckPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantProductOptionCartPreCheckPlugin" },
-                { "type": "remove_plugin", "plugin_class": "CartBundleItemsPreReloadPlugin" },
                 { "type": "remove_plugin", "plugin_class": "BundledItemsProductOfferItemExpanderPlugin" }
             ],
             "success_messages": ["✓ CartDependencyProvider cleaned from marketplace-specific plugins"]
@@ -152,6 +155,15 @@
                 { "type": "remove_plugin", "plugin_class": "MerchantProductCartReorderItemHydratorPlugin" }
             ],
             "success_messages": ["✓ CartReorderDependencyProvider cleaned from marketplace-specific plugins"]
+        },
+        "src/Pyz/Zed/CartsRestApi/CartReorder/CartReorderDependencyProvider.php": {
+            "operations": [
+                { "type": "remove_use", "class_name": "MerchantProductCartReorderItemHydratorPlugin" },
+                { "type": "remove_plugin", "plugin_class": "MerchantProductCartReorderItemHydratorPlugin" }
+            ],
+            "success_messages": [
+                "✓ CartsRestApi CartReorderDependencyProvider cleaned from marketplace-specific plugins"
+            ]
         },
         "src/Pyz/Zed/Category/CategoryDependencyProvider.php": {
             "operations": [
@@ -403,47 +415,9 @@
                 { "type": "remove_use", "class_name": "MerchantUserTypeOauthScopeProviderPlugin" },
                 { "type": "remove_use", "class_name": "MerchantUserTypeOauthScopeAuthorizationCheckerPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantUserTypeOauthScopeProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "MerchantUserTypeOauthScopeAuthorizationCheckerPlugin" },
-                { "type": "remove_use", "class_name": "OauthUserResourceOwnerResolverPlugin" },
-                { "type": "remove_method", "method_name": "getOauthUserResourceOwnerResolverPlugins" }
+                { "type": "remove_plugin", "plugin_class": "MerchantUserTypeOauthScopeAuthorizationCheckerPlugin" }
             ],
-            "success_messages": [
-                "✓ OauthUserConnectorDependencyProvider cleaned from marketplace-specific and identity provider plugins"
-            ]
-        },
-        "src/Pyz/Zed/Oauth/OauthDependencyProvider.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "CustomerOauthIdentityProviderAuthenticatorPlugin" },
-                { "type": "remove_use", "class_name": "UserOauthIdentityProviderAuthenticatorPlugin" },
-                {
-                    "type": "remove_use",
-                    "class_name": "CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
-                },
-                {
-                    "type": "remove_use",
-                    "class_name": "UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
-                },
-                { "type": "remove_use", "class_name": "CustomerIdentityProviderOauthUserProviderPlugin" },
-                { "type": "remove_use", "class_name": "UserIdentityProviderOauthUserProviderPlugin" },
-                { "type": "remove_use", "class_name": "CustomerIdentityProviderOauthScopeProviderPlugin" },
-                { "type": "remove_use", "class_name": "UserIdentityProviderOauthScopeProviderPlugin" },
-                {
-                    "type": "remove_plugin",
-                    "plugin_class": "CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
-                },
-                {
-                    "type": "remove_plugin",
-                    "plugin_class": "UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin"
-                },
-                { "type": "remove_plugin", "plugin_class": "CustomerIdentityProviderOauthUserProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "UserIdentityProviderOauthUserProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "CustomerIdentityProviderOauthScopeProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "UserIdentityProviderOauthScopeProviderPlugin" },
-                { "type": "remove_method", "method_name": "getOauthIdentityProviderAuthenticatorPlugins" }
-            ],
-            "success_messages": [
-                "✓ OauthDependencyProvider cleaned from the identity provider grant, user, scope and authenticator plugins"
-            ]
+            "success_messages": ["✓ OauthUserConnectorDependencyProvider cleaned from marketplace-specific plugins"]
         },
         "src/Pyz/Zed/Oms/OmsDependencyProvider.php": {
             "operations": [
@@ -487,13 +461,18 @@
                 { "type": "remove_use", "class_name": "MerchantProfileMerchantPostCreatePlugin" },
                 { "type": "remove_use", "class_name": "MerchantProfileMerchantPostUpdatePlugin" },
                 { "type": "remove_use", "class_name": "MerchantProfileMerchantBulkExpanderPlugin" },
+                { "type": "remove_use", "class_name": "SyncMerchantUsersStatusMerchantPostUpdatePlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantAclEntitiesMerchantPostCreatePlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantCategoryMerchantBulkExpanderPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantPostCreatePlugin" },
                 { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantPostUpdatePlugin" },
-                { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantBulkExpanderPlugin" }
+                { "type": "remove_plugin", "plugin_class": "MerchantProfileMerchantBulkExpanderPlugin" },
+                { "type": "remove_method", "method_name": "getMerchantPostUpdatePlugins" }
             ],
-            "success_messages": ["✓ MerchantDependencyProvider cleaned from marketplace-specific plugins"]
+            "success_messages": [
+                "✓ MerchantDependencyProvider cleaned from marketplace-specific plugins",
+                "✓ Removed getMerchantPostUpdatePlugins method (merchant user status sync)"
+            ]
         },
         "src/Pyz/Zed/MerchantGui/MerchantGuiDependencyProvider.php": {
             "operations": [
@@ -730,17 +709,6 @@
             ],
             "success_messages": ["✓ RouterDependencyProvider cleaned from marketplace-specific plugins"]
         },
-        "src/Pyz/Zed/AuthRestApi/AuthRestApiDependencyProvider.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "KnpuCustomerIdentityProviderPlugin" },
-                { "type": "remove_use", "class_name": "KnpuCustomerIdentityProviderAuthorizationStrategyPlugin" },
-                { "type": "remove_use", "class_name": "KnpuCustomerIdentityProviderClientStrategyPlugin" },
-                { "type": "remove_method", "method_name": "getCustomerIdentityProviderPlugins" },
-                { "type": "remove_method", "method_name": "getIdentityProviderAuthorizationStrategyPlugins" },
-                { "type": "remove_method", "method_name": "getIdentityProviderClientStrategyPlugins" }
-            ],
-            "success_messages": ["✓ AuthRestApiDependencyProvider cleaned from SecurityOauthKnpu plugins"]
-        },
         "src/Pyz/Zed/RuleEngine/RuleEngineDependencyProvider.php": {
             "operations": [
                 {
@@ -836,17 +804,6 @@
             ],
             "success_messages": ["✓ SalesReturnGuiDependencyProvider cleaned from marketplace-specific plugins"]
         },
-        "src/Pyz/Zed/Customer/CustomerDependencyProvider.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "AcceptOnlyOauthCustomerAuthenticationStrategyPlugin" },
-                { "type": "remove_use", "class_name": "CreateCustomerOauthCustomerAuthenticationStrategyPlugin" },
-                { "type": "remove_use", "class_name": "KnpuOauthCustomerIdentityPersistencePlugin" },
-                { "type": "remove_use", "class_name": "KnpuOauthCustomerIdentityStrategyPlugin" },
-                { "type": "remove_method", "method_name": "getOauthCustomerAuthenticationStrategyPlugins" },
-                { "type": "remove_method", "method_name": "getOauthCustomerPostResolvePlugins" }
-            ],
-            "success_messages": ["✓ CustomerDependencyProvider cleaned from SecurityOauthKnpu plugins"]
-        },
         "src/Pyz/Zed/Security/SecurityDependencyProvider.php": {
             "operations": [
                 { "type": "remove_use", "class_name": "MultiFactorAuthenticationAgentMerchantUserSecurityPlugin" },
@@ -855,23 +812,19 @@
                 { "type": "remove_use", "class_name": "MultiFactorAuthenticationMerchantUserSecurityPlugin" },
                 { "type": "remove_use", "class_name": "ZedMerchantUserSecurityPlugin" },
                 { "type": "remove_use", "class_name": "ZedOauthMerchantPortalSecurityPlugin" },
-                { "type": "remove_use", "class_name": "ZedKnpuOauthUserSecurityPlugin" },
                 { "type": "remove_plugin", "plugin_class": "ZedAgentSecurityPlugin" },
                 { "type": "remove_plugin", "plugin_class": "AgentZedMerchantUserSecurityPlugin" },
                 { "type": "remove_plugin", "plugin_class": "ZedMerchantUserSecurityPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MultiFactorAuthenticationMerchantUserSecurityPlugin" },
                 { "type": "remove_plugin", "plugin_class": "MultiFactorAuthenticationAgentMerchantUserSecurityPlugin" },
-                { "type": "remove_plugin", "plugin_class": "ZedOauthMerchantPortalSecurityPlugin" },
-                { "type": "remove_plugin", "plugin_class": "ZedKnpuOauthUserSecurityPlugin" }
+                { "type": "remove_plugin", "plugin_class": "ZedOauthMerchantPortalSecurityPlugin" }
             ],
             "success_messages": ["✓ SecurityDependencyProvider cleaned from marketplace-specific plugins"]
         },
         "src/Pyz/Zed/SecurityGui/SecurityGuiDependencyProvider.php": {
             "operations": [
                 { "type": "remove_use", "class_name": "MerchantUserUserRoleFilterPlugin" },
-                { "type": "remove_use", "class_name": "KnpuOauthAuthenticationLinkPlugin" },
-                { "type": "remove_plugin", "plugin_class": "MerchantUserUserRoleFilterPlugin" },
-                { "type": "remove_plugin", "plugin_class": "KnpuOauthAuthenticationLinkPlugin" }
+                { "type": "remove_plugin", "plugin_class": "MerchantUserUserRoleFilterPlugin" }
             ],
             "success_messages": ["✓ SecurityGuiDependencyProvider cleaned from marketplace-specific plugins"]
         },
@@ -1032,23 +985,12 @@
                     "type": "remove_use",
                     "class_name": "MerchantShipmentCheckoutAddressStepPreGroupItemsByShipmentPlugin"
                 },
-                { "type": "remove_use", "class_name": "KnpuCustomerAuthenticationLinkPlugin" },
-                { "type": "remove_use", "class_name": "KnpuOauthCustomerClientStrategyPlugin" },
                 {
                     "type": "remove_plugin",
                     "plugin_class": "MerchantShipmentCheckoutAddressStepPreGroupItemsByShipmentPlugin"
-                },
-                { "type": "remove_method", "method_name": "getOauthCustomerClientStrategyPlugins" },
-                { "type": "remove_method", "method_name": "getCustomerAuthenticationLinkPlugins" }
+                }
             ],
             "success_messages": ["✓ Yves CustomerPageDependencyProvider cleaned from marketplace-specific plugins"]
-        },
-        "src/Pyz/Yves/Security/SecurityDependencyProvider.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "OauthCustomerSecurityPlugin" },
-                { "type": "remove_plugin", "plugin_class": "OauthCustomerSecurityPlugin" }
-            ],
-            "success_messages": ["✓ Yves SecurityDependencyProvider cleaned from SecurityOauthKnpu plugins"]
         },
         "src/Pyz/Yves/QuickOrderPage/QuickOrderPageDependencyProvider.php": {
             "operations": [
@@ -1062,9 +1004,7 @@
         "src/Pyz/Yves/Router/RouterDependencyProvider.php": {
             "operations": [
                 { "type": "remove_use", "class_name": "MerchantRegistrationRequestPageRouteProviderPlugin" },
-                { "type": "remove_use", "class_name": "SecurityOauthKnpuRouteProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "MerchantRegistrationRequestPageRouteProviderPlugin" },
-                { "type": "remove_plugin", "plugin_class": "SecurityOauthKnpuRouteProviderPlugin" }
+                { "type": "remove_plugin", "plugin_class": "MerchantRegistrationRequestPageRouteProviderPlugin" }
             ],
             "success_messages": ["✓ Yves RouterDependencyProvider cleaned from marketplace-specific plugins"]
         },
@@ -1099,10 +1039,8 @@
                     "type": "remove_plugin",
                     "plugin_class": "MerchantSalesReturnCreateFormWidgetCacheKeyGeneratorStrategyPlugin"
                 },
-                { "type": "remove_use", "class_name": "OauthKnpuApplicationPlugin" },
-                { "type": "remove_use", "class_name": "OauthAuthenticationLinksWidget" },
-                { "type": "remove_plugin", "plugin_class": "OauthAuthenticationLinksWidget" },
-                { "type": "remove_plugin", "plugin_class": "OauthKnpuApplicationPlugin" }
+                { "type": "remove_use", "class_name": "SoldByMerchantWidgetCacheKeyGeneratorStrategyPlugin" },
+                { "type": "remove_plugin", "plugin_class": "SoldByMerchantWidgetCacheKeyGeneratorStrategyPlugin" }
             ],
             "success_messages": ["✓ Yves ShopApplicationDependencyProvider cleaned from marketplace-specific widgets"]
         },
@@ -1116,9 +1054,7 @@
         "src/Pyz/Glue/GlueBackendApiApplication/GlueBackendApiApplicationDependencyProvider.php": {
             "operations": [
                 { "type": "remove_use", "class_name": "AclEntityApplicationPlugin" },
-                { "type": "remove_use", "class_name": "OauthKnpuClientRegistryApplicationPlugin" },
-                { "type": "remove_plugin", "plugin_class": "AclEntityApplicationPlugin" },
-                { "type": "remove_plugin", "plugin_class": "OauthKnpuClientRegistryApplicationPlugin" }
+                { "type": "remove_plugin", "plugin_class": "AclEntityApplicationPlugin" }
             ],
             "success_messages": [
                 "✓ Glue GlueBackendApiApplicationDependencyProvider cleaned from marketplace-specific plugins"
@@ -1169,6 +1105,12 @@
             ],
             "success_messages": [
                 "✓ Client SymfonyMessengerConfig cleaned from marketplace-specific queue configurations"
+            ]
+        },
+        "src/Pyz/Client/SymfonyScheduler/SymfonySchedulerConfig.php": {
+            "operations": [{ "type": "remove_array_entry", "key": "data-import-merchant-import" }],
+            "success_messages": [
+                "✓ Removed the data-import-merchant-import scheduler job (its console command is uninstalled)"
             ]
         },
         "src/Pyz/Client/Search/SearchDependencyProvider.php": {
@@ -1244,33 +1186,12 @@
         }
     },
     "config_files": {
-        "config/Yves/bundles.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "KnpUOAuth2ClientBundle" },
-                { "type": "remove_line_containing", "pattern": "KnpUOAuth2ClientBundle::class" }
-            ],
-            "success_messages": ["✓ Removed KnpUOAuth2ClientBundle from config/Yves/bundles.php"]
-        },
-        "config/Zed/bundles.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "KnpUOAuth2ClientBundle" },
-                { "type": "remove_line_containing", "pattern": "KnpUOAuth2ClientBundle::class" }
-            ],
-            "success_messages": ["✓ Removed KnpUOAuth2ClientBundle from config/Zed/bundles.php"]
-        },
         "config/MerchantPortal/bundles.php": {
             "operations": [
                 { "type": "remove_use", "class_name": "KnpUOAuth2ClientBundle" },
                 { "type": "remove_line_containing", "pattern": "KnpUOAuth2ClientBundle::class" }
             ],
             "success_messages": ["✓ Removed KnpUOAuth2ClientBundle from config/MerchantPortal/bundles.php"]
-        },
-        "config/GlueBackend/bundles.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "KnpUOAuth2ClientBundle" },
-                { "type": "remove_line_containing", "pattern": "KnpUOAuth2ClientBundle::class" }
-            ],
-            "success_messages": ["✓ Removed KnpUOAuth2ClientBundle from config/GlueBackend/bundles.php"]
         },
         "config/Shared/config_default.php": {
             "operations": [
@@ -1308,12 +1229,6 @@
                 },
                 { "type": "remove_line_containing", "pattern": "$merchantPortalPort = " },
                 { "type": "remove_line_containing", "pattern": "// >>> Security Blocker MerchantPortal" },
-                {
-                    "type": "regex_replace",
-                    "pattern": "\\n    \\[\\n        'bundle' => '(?:multi-factor-auth-merchant-portal|security-merchant-portal-gui|agent-security-merchant-portal-gui)',\\n        'controller' => '\\*',\\n        'action' => '\\*',\\n        'type' => 'allow',\\n    \\],",
-                    "replacement": "",
-                    "flags": ""
-                },
                 { "type": "remove_array_value", "array_value": "MarketplacePayment01" },
                 {
                     "type": "replace_string",
@@ -1323,7 +1238,7 @@
             ],
             "success_messages": [
                 "✓ Removed merchant portal configuration from config_default.php",
-                "✓ Removed Merchant Portal ACL whitelist rules, audit logger and media filesystem from config_default.php",
+                "✓ Removed Merchant Portal audit logger and media filesystem from config_default.php",
                 "✓ Removed MarketplacePayment01 from ACTIVE_PROCESSES in config_default.php",
                 "✓ Replaced StripeManualMarketplace01 with StripeManual01"
             ]
@@ -1341,9 +1256,18 @@
                     "pattern": "// -+\\n// -+ MERCHANT PORTAL -+\\n// -+\\n\\n?",
                     "replacement": "",
                     "flags": ""
+                },
+                {
+                    "type": "regex_replace",
+                    "pattern": "if \\(!getenv\\('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET'\\)\\) \\{\\n.*?\\n\\}\\n\\n",
+                    "replacement": "",
+                    "flags": "DOTALL"
                 }
             ],
-            "success_messages": ["✓ Removed merchant portal configuration from config_default-docker.dev.php"]
+            "success_messages": [
+                "✓ Removed merchant portal configuration from config_default-docker.dev.php",
+                "✓ Removed the Merchant Portal file import filesystems from config_default-docker.dev.php"
+            ]
         },
         "config/Shared/config_default-ci.php": {
             "operations": [
@@ -1364,8 +1288,14 @@
             "success_messages": ["✓ Removed merchant portal configuration from config_default-ci.php"]
         },
         "config/Shared/config_default-docker.ci.php": {
-            "operations": [{ "type": "remove_line_containing", "pattern": "'merchant-portal-media' =>" }],
-            "success_messages": ["✓ Removed merchant-portal-media filesystem from config_default-docker.ci.php"]
+            "operations": [
+                { "type": "remove_line_containing", "pattern": "'merchant-portal-media' =>" },
+                { "type": "remove_filesystem_config", "filesystem_name": "merchant-product-data-import-files" },
+                { "type": "remove_filesystem_config", "filesystem_name": "merchant-product-offer-data-import-files" }
+            ],
+            "success_messages": [
+                "✓ Removed merchant-portal-media and the Merchant Portal file import filesystems from config_default-docker.ci.php"
+            ]
         },
         "config/Shared/config_default-docker.ci.cypress.php": {
             "operations": [
@@ -1417,6 +1347,32 @@
                 }
             ],
             "success_messages": ["✓ Removed acl-entity:synchronize section from config/install/production.yml"]
+        },
+        "config/install/EU/production.dynamic-store-off.yml": {
+            "operations": [
+                {
+                    "type": "regex_replace",
+                    "pattern": "^    acl:\\n(?:[ ]{8,}.*\\n)+\\n?",
+                    "replacement": "",
+                    "flags": "MULTILINE"
+                }
+            ],
+            "success_messages": [
+                "✓ Removed acl-entity:synchronize section from config/install/EU/production.dynamic-store-off.yml"
+            ]
+        },
+        "config/install/US/production.dynamic-store-off.yml": {
+            "operations": [
+                {
+                    "type": "regex_replace",
+                    "pattern": "^    acl:\\n(?:[ ]{8,}.*\\n)+\\n?",
+                    "replacement": "",
+                    "flags": "MULTILINE"
+                }
+            ],
+            "success_messages": [
+                "✓ Removed acl-entity:synchronize section from config/install/US/production.dynamic-store-off.yml"
+            ]
         },
         "src/Pyz/Yves/ShopUi/Theme/default/components/molecules/product-item/product-item.twig": {
             "operations": [
@@ -1524,7 +1480,6 @@
         "src/Pyz/Zed/ProductApprovalGui:ProductApprovalGui",
         "tests/PyzTest/Zed/AclEntity:AclEntity",
         "public/MerchantPortal:MerchantPortal",
-        "src/Pyz/Zed/SecurityOauthUser:SecurityOauthUser",
         "src/Pyz/Zed/MerchantRelationRequestMerchantPortalGui:MerchantRelationRequestMerchantPortalGui",
         "src/Pyz/Zed/ZedUi:ZedUi",
         "src/Pyz/Yves/DummyMarketplacePayment:DummyMarketplacePayment",
@@ -1533,8 +1488,20 @@
         "tests/PyzTest/Zed/MerchantOms:MerchantOms Tests",
         "config/MerchantPortal:MerchantPortal application config",
         "config/Zed/oms/MarketplaceSubprocess:Marketplace OMS subprocesses",
-        "src/Pyz/Zed/OauthBackendApi:OauthBackendApi (SecurityOauthKnpu identity provider plugins only)",
-        "tests/PyzTest/Glue/Auth/StorefrontApi:Auth Storefront API identity provider tests"
+        "src/Orm/Zed/DataImportMerchant:DataImportMerchant ORM classes",
+        "src/Orm/Zed/MerchantCategory:MerchantCategory ORM classes",
+        "src/Orm/Zed/MerchantCommission:MerchantCommission ORM classes",
+        "src/Orm/Zed/MerchantOpeningHours:MerchantOpeningHours ORM classes",
+        "src/Orm/Zed/MerchantOpeningHoursStorage:MerchantOpeningHoursStorage ORM classes",
+        "src/Orm/Zed/MerchantProductOption:MerchantProductOption ORM classes",
+        "src/Orm/Zed/MerchantSalesOrder:MerchantSalesOrder ORM classes",
+        "src/Orm/Zed/SalesMerchantCommission:SalesMerchantCommission ORM classes",
+        "src/Orm/Zed/WeekdaySchedule:WeekdaySchedule ORM classes",
+        "config/Zed/StateMachine/Merchant:Merchant state machine (Marketplace Order Management)",
+        "tests/cypress-boilerplate/cypress/e2e/merchant-portal:Merchant Portal Cypress boilerplate specs",
+        "tests/cypress-boilerplate/cypress/fixtures/merchant-portal:Merchant Portal Cypress boilerplate fixtures",
+        "tests/cypress-boilerplate/cypress/support/page-objects/merchant-portal:Merchant Portal Cypress boilerplate page objects",
+        "tests/cypress-boilerplate/cypress/support/types/merchant-portal:Merchant Portal Cypress boilerplate types"
     ],
     "files_to_remove": [
         "config/Zed/navigation-main-merchant-portal.xml:Merchant Portal main navigation",
@@ -1542,18 +1509,8 @@
         "config/Zed/oms/MarketplacePayment01.xml:MarketplacePayment01 OMS process",
         "config/Zed/oms/DummySubprocess/DummyMerchantCommission01.xml:DummyMerchantCommission01 OMS subprocess",
         "config/Zed/oms/DummySubprocess/DummyMarketplaceMerchantCommission01.xml:DummyMarketplaceMerchantCommission01 OMS subprocess",
-        "tests/PyzTest/Glue/Auth/_support/AuthApiIntegrationTester.php:Auth Storefront API integration actor",
-        "tests/PyzTest/Glue/Auth/_support/Helper/IdentityProviderStorefrontApiHelper.php:IdentityProviderStorefrontApiHelper",
-        "tests/PyzTest/Glue/MultiFactorAuthBackend/BackendApi/Integration/IdentityProviderTokenMultiFactorAuthBackendApiTest.php:IdentityProviderTokenMultiFactorAuthBackendApiTest",
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/IdentityProviderAccessTokensBackendApiTest.php:IdentityProviderAccessTokensBackendApiTest",
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/IdentityProviderAuthorizationRequestsBackendApiTest.php:IdentityProviderAuthorizationRequestsBackendApiTest",
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/IdentityProviderOpenApiExampleReplayBackendApiTest.php:IdentityProviderOpenApiExampleReplayBackendApiTest",
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/IdentityProvidersBackendApiTest.php:IdentityProvidersBackendApiTest",
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/KnpuClientRegistryBackendApiTest.php:KnpuClientRegistryBackendApiTest",
-        "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/AbstractIdentityProviderApiHelper.php:AbstractIdentityProviderApiHelper",
-        "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/IdentityProviderBackendApiHelper.php:IdentityProviderBackendApiHelper",
-        "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/KnpuClientRegistryHelper.php:KnpuClientRegistryHelper",
-        "tests/PyzTest/Glue/OauthBackendApi/_support/Helper/SwappableKnpuClientRegistry.php:SwappableKnpuClientRegistry"
+        "data/import/common/marketplace_import_config_EU.yml:Marketplace import configuration (EU)",
+        "data/import/common/marketplace_import_config_US.yml:Marketplace import configuration (US)"
     ],
     "xml_files": {
         "config/Zed/navigation.xml": {
@@ -1597,67 +1554,15 @@
         }
     },
     "test_files": {
-        "tests/PyzTest/Glue/Auth/codeception.yml": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "\n\n    # Full-layer integration of the Storefront API identity provider sign-in. Tokens are minted by\n    # the real Oauth stack, so nothing on the token path is stubbed; only the external identity\n    # provider is replaced by a stub (IdentityProviderStorefrontApiHelper).\n    # ApiLoginHelper is deliberately NOT enabled: it replaces the OAuth client, which is the system under test.\n    StorefrontApiIntegration:\n        path: StorefrontApi/Integration\n        actor: AuthApiIntegrationTester\n        modules:\n            enabled:\n                - \\SprykerTest\\ApiPlatform\\Helper\\StorefrontApiIntegrationHelper:\n                      environmentModule: '\\PyzTest\\Shared\\Testify\\Helper\\Environment'\n                      projectNamespaces: ['Pyz']\n                      applicationPluginProvider:\n                          class: Spryker\\Glue\\GlueApplication\\GlueApplicationFactory\n                          method: getApplicationPlugins\n                - \\SprykerTest\\ApiPlatform\\Helper\\OauthKeyContentsHelper\n                - \\SprykerTest\\Client\\SecurityBlocker\\Helper\\SecurityBlockerRedisHelper\n                - \\SprykerTest\\Client\\StorageDatabase\\Helper\\SqliteStorageHelper\n                - \\SprykerTest\\Shared\\Testify\\Helper\\StorageCacheHelper\n                - \\SprykerTest\\Shared\\Customer\\Helper\\CustomerDataHelper\n                - \\SprykerTest\\Glue\\AuthRestApi\\Helper\\TokenDataHelper\n                - \\PyzTest\\Glue\\Auth\\Helper\\IdentityProviderStorefrontApiHelper\n                - \\SprykerTest\\ApiPlatform\\Helper\\ApiRequestHelper\n                - \\SprykerTest\\ApiPlatform\\Helper\\ApiPlatformHelper:\n                      mode: 'project'\n                      apiType: 'Storefront'\n                      bootOnce: true\n                      reuseApplicationContainer: true\n",
-                    "new_value": "\n"
-                }
-            ],
-            "success_messages": [
-                "✓ Removed the Storefront API identity provider suite (SecurityOauthKnpu) from the Auth codeception.yml"
-            ]
-        },
-        "tests/PyzTest/Glue/MultiFactorAuthBackend/codeception.yml": {
-            "operations": [
-                {
-                    "type": "remove_line_containing",
-                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\KnpuClientRegistryHelper"
-                },
-                {
-                    "type": "remove_line_containing",
-                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\IdentityProviderBackendApiHelper"
-                }
-            ],
-            "success_messages": [
-                "✓ Removed the SecurityOauthKnpu identity provider helpers from the MultiFactorAuthBackend codeception.yml"
-            ]
-        },
-        "tests/PyzTest/Glue/OauthBackendApi/codeception.yml": {
-            "operations": [
-                {
-                    "type": "remove_line_containing",
-                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\KnpuClientRegistryHelper"
-                },
-                {
-                    "type": "remove_line_containing",
-                    "pattern": "\\PyzTest\\Glue\\OauthBackendApi\\Helper\\IdentityProviderBackendApiHelper"
-                }
-            ],
-            "success_messages": [
-                "✓ Removed the SecurityOauthKnpu identity provider helpers from the OauthBackendApi codeception.yml"
-            ]
-        },
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/LegacyTokenContractBackendApiTest.php": {
-            "operations": [
-                {
-                    "type": "remove_method",
-                    "method_name": "testGivenTheIdentityProviderGrantWithAForgedUsernameWhenCreatingTokenThenNoTokenIsIssued"
-                },
-                { "type": "remove_constant", "constant_name": "ERROR_CODE_INVALID_REQUEST" },
-                { "type": "remove_constant", "constant_name": "GRANT_TYPE_IDENTITY_PROVIDER" }
-            ],
-            "success_messages": ["✓ Removed the identity provider grant test from LegacyTokenContractBackendApiTest"]
-        },
         "tests/PyzTest/Zed/Acl/Communication/AclConfigTest.php": {
             "operations": [
+                { "type": "remove_method", "method_name": "testGetRulesIncludesTheMerchantPortalDefaultRule" },
                 {
                     "type": "remove_method",
                     "method_name": "testGetRulesAllowsTheMerchantPortalCaptchaChallengeEndpoint"
                 }
             ],
-            "success_messages": ["✓ Removed the Merchant Portal CAPTCHA challenge endpoint rule test"]
+            "success_messages": ["✓ Removed the Merchant Portal ACL rule tests"]
         },
         "tests/PyzTest/Zed/Security/Communication/CaptchaChallengeEndpointAccessTest.php": {
             "operations": [
@@ -1832,6 +1737,31 @@
             ],
             "success_messages": ["✓ Switched OrderExperienceManagementBackendApiHelper to DummyPayment"]
         },
+        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/CreateTokenBackendApiTest.php": {
+            "operations": [
+                { "type": "remove_use", "class_name": "MerchantProfileBuilder" },
+                { "type": "remove_use", "class_name": "MerchantTransfer" },
+                {
+                    "type": "remove_method",
+                    "method_name": "testGivenMerchantUserCredentialsWhenCreatingTokenThenIssuesTokenWithMerchantUserScope"
+                }
+            ],
+            "success_messages": ["✓ Removed the merchant user token scope test from CreateTokenBackendApiTest"]
+        },
+        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/IdentityProviderAccessTokensBackendApiTest.php": {
+            "operations": [
+                { "type": "remove_constant", "constant_name": "SCOPE_MERCHANT_USER" },
+                { "type": "remove_constant", "constant_name": "URI_OWN_MERCHANT_PROFILE" },
+                { "type": "remove_constant", "constant_name": "URI_CATEGORIES" },
+                {
+                    "type": "remove_method",
+                    "method_name": "testGivenAMerchantUserWhenPostAccessTokenThenTheTokenScopesReachTheMerchantPathsOnly"
+                }
+            ],
+            "success_messages": [
+                "✓ Removed the merchant user token scope test from IdentityProviderAccessTokensBackendApiTest"
+            ]
+        },
         "tests/cypress-boilerplate/cypress/fixtures/storefront/order/static-storefront-order.json": {
             "operations": [
                 {
@@ -1858,9 +1788,29 @@
                     "type": "replace_string",
                     "old_value": "(`Spryker\\Yves\\DummyMarketplacePayment`)",
                     "new_value": "(`Pyz\\Yves\\DummyPayment`)"
+                },
+                {
+                    "type": "remove_line_containing",
+                    "pattern": "- **Merchant Portal:** Example tests for order management."
+                },
+                {
+                    "type": "replace_string",
+                    "old_value": "rather than demodata. It sits in `shared/` because specs across Glue, Backoffice and\n  Merchant Portal all place their setup order the same way.",
+                    "new_value": "rather than demodata. It sits in `shared/` because the Glue and Backoffice specs\n  place their setup order the same way."
                 }
             ],
-            "success_messages": ["✓ Updated cypress-boilerplate README payment module reference"]
+            "success_messages": [
+                "✓ Updated cypress-boilerplate README payment module reference",
+                "✓ Removed the Merchant Portal examples from the cypress-boilerplate README"
+            ]
+        },
+        "tests/cypress-boilerplate/.envs/.env.ci": {
+            "operations": [{ "type": "remove_line_containing", "pattern": "MP_URL=" }],
+            "success_messages": ["✓ Removed MP_URL from the cypress-boilerplate .env.ci"]
+        },
+        "tests/cypress-boilerplate/.envs/.env.local": {
+            "operations": [{ "type": "remove_line_containing", "pattern": "MP_URL=" }],
+            "success_messages": ["✓ Removed MP_URL from the cypress-boilerplate .env.local"]
         }
     },
     "payment_config_updates": {
@@ -2019,66 +1969,11 @@
             "operations": [
                 {
                     "type": "replace_string",
-                    "old_value": "                    {% block contentItem %}\n                        {% embed molecule('form') with {",
-                    "new_value": "                    {% block contentItem %}\n                        {% if embed.form.paymentSelection[key].vars.value == 'dummyPaymentInvoice' %}\n                            {% include atom('icon') with {\n                                modifiers: ['invoice-logo', 'payment-logo'],\n                                data: {\n                                    name: 'dummyPaymentInvoice.icon' | trans,\n                                },\n                            } only %}\n                        {% endif %}\n\n                        {% embed molecule('form') with {"
+                    "old_value": "                                <li class=\"checkout-list__item\">\n                                    {% embed molecule('form') with {",
+                    "new_value": "                                <li class=\"checkout-list__item\">\n                                    {% if toggler.vars.value == 'dummyPaymentInvoice' %}\n                                        {% include atom('icon') with {\n                                            modifiers: ['invoice-logo', 'payment-logo'],\n                                            data: {\n                                                name: 'dummyPaymentInvoice.icon' | trans,\n                                            },\n                                        } only %}\n                                    {% endif %}\n\n                                    {% embed molecule('form') with {"
                 }
             ],
             "success_messages": ["✓ Re-added dummyPaymentInvoice icon block to payment.twig"]
-        },
-        "data/import/common/common/payment_method.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,Invoice,DummyMarketplacePayment,Dummy Marketplace Payment,1",
-                    "new_value": "dummyPaymentInvoice,Invoice,DummyPayment,Dummy Payment,1\ndummyPaymentCreditCard,Credit Card,DummyPayment,Dummy Payment,1\ndummyMarketplacePaymentInvoice,Invoice,DummyMarketplacePayment,Dummy Marketplace Payment,1"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to payment_method.csv"]
-        },
-        "data/import/common/DE/payment_method_store.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,DE",
-                    "new_value": "dummyPaymentInvoice,DE\ndummyPaymentCreditCard,DE\ndummyMarketplacePaymentInvoice,DE"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to DE payment_method_store.csv"]
-        },
-        "data/import/common/AT/payment_method_store.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,AT",
-                    "new_value": "dummyPaymentInvoice,AT\ndummyPaymentCreditCard,AT\ndummyMarketplacePaymentInvoice,AT"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to AT payment_method_store.csv"]
-        },
-        "data/import/common/US/payment_method_store.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "dummyMarketplacePaymentInvoice,US",
-                    "new_value": "dummyPaymentInvoice,US\ndummyPaymentCreditCard,US\ndummyMarketplacePaymentInvoice,US"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment payment methods to US payment_method_store.csv"]
-        },
-        "data/import/common/common/glossary.csv": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "DummyMarketplacePaymentInvoice,Marketplace Invoice,en_US",
-                    "new_value": "DummyPaymentCreditCard,Credit Card,en_US\nDummyPaymentCreditCard,Kreditkarte,de_DE\npayment.dummy-payment.credit-card,Pay with the following credit card:,en_US\npayment.dummy-payment.credit-card,Mit der folgenden Kreditkarte bezahlen:,de_DE\ndummyPaymentCreditCard.card_type,Card Type,en_US\ndummyPaymentCreditCard.card_type,Kartentyp,de_DE\ndummyPaymentCreditCard.card_number,Card Number,en_US\ndummyPaymentCreditCard.card_number,Nummer,de_DE\ndummyPaymentCreditCard.name_on_card,Name on the Card,en_US\ndummyPaymentCreditCard.name_on_card,Name auf der Karte,de_DE\ndummyPaymentCreditCard.card_expires,Expiry Date,en_US\ndummyPaymentCreditCard.card_expires,Gültig bis,de_DE\ndummyPaymentCreditCard.card_security_code,CVC,en_US\ndummyPaymentCreditCard.card_security_code,CVC,de_DE\nDummyPaymentInvoice,Invoice,en_US\nDummyPaymentInvoice,Auf Rechnung,de_DE\ndummyPaymentInvoice.invoice,Pay with invoice:,en_US\ndummyPaymentInvoice.invoice,Auf Rechnung bezahlen:,de_DE\ndummyPaymentInvoice.date_of_birth,Date of Birth,en_US\ndummyPaymentInvoice.date_of_birth,Geburtsdatum,de_DE\ndummyPaymentInvoice.icon,invoice-logo,en_US\ndummyPaymentInvoice.icon,rechnung-logo,de_DE\nDummyMarketplacePaymentInvoice,Marketplace Invoice,en_US"
-                },
-                {
-                    "type": "replace_string",
-                    "old_value": "checkout.order.duplicate,Order with given reference {{reference}} already exists,en_US",
-                    "new_value": "checkout.payment.provider.DummyPayment,Dummy Payment,en_US\ncheckout.payment.provider.DummyPayment,Beispiel-Zahlungsart,de_DE\ncheckout.order.duplicate,Order with given reference {{reference}} already exists,en_US"
-                }
-            ],
-            "success_messages": ["✓ Re-added DummyPayment glossary keys to glossary.csv"]
         }
     }
 }
