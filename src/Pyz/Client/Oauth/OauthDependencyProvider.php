@@ -13,6 +13,7 @@ use Spryker\Client\Oauth\OauthDependencyProvider as SprykerOauthDependencyProvid
 use Spryker\Client\OauthCryptography\Communication\Plugin\Oauth\BearerTokenAuthorizationValidatorPlugin;
 use Spryker\Client\OauthCryptography\Communication\Plugin\Oauth\FileSystemKeyLoaderPlugin;
 use Spryker\Client\OauthCustomerValidation\Plugin\Oauth\ValidateInvalidatedCustomerAccessTokenValidatorPlugin;
+use SprykerFeature\Client\AgenticCommerce\Plugin\Oauth\AgenticCommerceTokenRejectingAccessTokenValidatorPlugin;
 
 class OauthDependencyProvider extends SprykerOauthDependencyProvider
 {
@@ -42,6 +43,7 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
     protected function getAccessTokenValidatorPlugins(): array
     {
         return [
+            new AgenticCommerceTokenRejectingAccessTokenValidatorPlugin(),
             new ValidateInvalidatedCustomerAccessTokenValidatorPlugin(),
         ];
     }

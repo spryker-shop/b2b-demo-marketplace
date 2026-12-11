@@ -32,6 +32,8 @@ use Spryker\Yves\Translator\Plugin\Application\TranslatorApplicationPlugin;
 use Spryker\Yves\Twig\Plugin\Application\TwigApplicationPlugin;
 use Spryker\Yves\Validator\Plugin\Application\ValidatorApplicationPlugin;
 use SprykerEco\Yves\PunchoutGateway\Widget\PunchoutCartWidget;
+use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceCompanyMenuItemWidget;
+use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceMenuItemWidget;
 use SprykerFeature\Yves\BuyBox\Widget\BuyBoxWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderMenuItemWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderSelectorWidget;
@@ -291,6 +293,8 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             MultiCartListWidget::class,
             MultiCartMenuItemWidget::class,
             QuoteRequestMenuItemWidget::class,
+            AgenticCommerceMenuItemWidget::class,
+            AgenticCommerceCompanyMenuItemWidget::class,
             NewsletterSubscriptionWidget::class,
             NewsletterSubscriptionSummaryWidget::class,
             PdpProductRelationWidget::class,

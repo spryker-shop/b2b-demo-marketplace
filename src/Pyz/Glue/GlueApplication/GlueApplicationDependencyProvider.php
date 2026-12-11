@@ -55,6 +55,7 @@ use Spryker\Glue\SecurityBlockerRestApi\Plugin\GlueApplication\SecurityBlockerCu
 use Spryker\Glue\Session\Plugin\Application\SessionApplicationPlugin;
 use Spryker\Glue\StoresApi\Plugin\GlueStorefrontApiApplication\StoreApplicationPlugin;
 use Spryker\Glue\WebProfiler\Plugin\Application\WebProfilerApplicationPlugin;
+use SprykerFeature\Glue\AgenticCommerce\Plugin\GlueStorefrontApiApplication\AgenticCommerceStoreApplicationPlugin;
 
 class GlueApplicationDependencyProvider extends SprykerGlueApplicationDependencyProvider
 {
@@ -209,6 +210,7 @@ class GlueApplicationDependencyProvider extends SprykerGlueApplicationDependency
             new GlueApplicationApplicationPlugin(),
             new RouterApplicationPlugin(),
             new StoreApplicationPlugin(),
+            new AgenticCommerceStoreApplicationPlugin(),
             new LocaleApplicationPlugin(),
         ];
 

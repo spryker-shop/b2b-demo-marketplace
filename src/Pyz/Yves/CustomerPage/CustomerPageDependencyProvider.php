@@ -16,6 +16,9 @@ use Spryker\Yves\MerchantShipment\Plugin\CustomerPage\MerchantShipmentCheckoutAd
 use Spryker\Yves\MultiFactorAuth\Plugin\AuthenticationHandler\Customer\CustomerMultiFactorAuthenticationHandlerPlugin;
 use Spryker\Yves\SecurityOauthKnpu\Plugin\CustomerPage\KnpuCustomerAuthenticationLinkPlugin;
 use Spryker\Yves\SecurityOauthKnpu\Plugin\CustomerPage\KnpuOauthCustomerClientStrategyPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\CustomerPage\AgenticCommerceAuthenticationTimeAfterCustomerAuthenticationSuccessPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\CustomerPage\AgenticCommerceAuthorizationCustomerRedirectStrategyPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\CustomerPage\AgenticCommerceCartHandoffCustomerRedirectStrategyPlugin;
 use SprykerFeature\Yves\ProductExperienceManagement\Plugin\CustomerPage\CustomerItemNumberOrderSearchTypeProviderPlugin;
 use SprykerFeature\Yves\PurchasingControl\Plugin\CustomerPage\CostCenterOrderSearchFormExpanderPlugin; #PurchasingControlFeature
 use SprykerFeature\Yves\PurchasingControl\Plugin\CustomerPage\CostCenterOrderSearchFormHandlerPlugin; #PurchasingControlFeature
@@ -71,6 +74,8 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
     protected function getAfterLoginCustomerRedirectPlugins(): array
     {
         return [
+            new AgenticCommerceAuthorizationCustomerRedirectStrategyPlugin(),
+            new AgenticCommerceCartHandoffCustomerRedirectStrategyPlugin(),
             new BusinessOnBehalfCompanyUserRedirectAfterLoginStrategyPlugin(), #BusinessOnBehalfFeature
             new RedirectUriCustomerRedirectStrategyPlugin(),
             new LastVisitedPageCustomerRedirectStrategyPlugin(),
@@ -85,6 +90,7 @@ class CustomerPageDependencyProvider extends SprykerShopCustomerPageDependencyPr
         return [
             new UpdateAgentTokenAfterCustomerAuthenticationSuccessPlugin(),
             new UpdateAgentSessionAfterCustomerAuthenticationSuccessPlugin(),
+            new AgenticCommerceAuthenticationTimeAfterCustomerAuthenticationSuccessPlugin(),
         ];
     }
 
