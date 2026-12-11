@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\AgenticCommerce\Persistence;
 
-use Orm\Zed\AgenticCommerce\Persistence\Base\SpyAgenticCommerceCartHandoff as BaseSpyAgenticCommerceCartHandoff;
+use SprykerFeature\Zed\AgenticCommerce\Persistence\Propel\AbstractSpyAgenticCommerceCartHandoff as BaseSpyAgenticCommerceCartHandoff;
 
 /**
  * Skeleton subclass for representing a row from the 'spy_agentic_commerce_cart_handoff' table.

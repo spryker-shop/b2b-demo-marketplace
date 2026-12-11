@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\AgenticCommerce\Persistence;
 
-use Orm\Zed\AgenticCommerce\Persistence\Base\SpyAgenticCommerceClientRedirectHostQuery as BaseSpyAgenticCommerceClientRedirectHostQuery;
+use SprykerFeature\Zed\AgenticCommerce\Persistence\Propel\AbstractSpyAgenticCommerceClientRedirectHostQuery as BaseSpyAgenticCommerceClientRedirectHostQuery;
 
 /**
  * Skeleton subclass for performing query and update operations on the 'spy_agentic_commerce_client_redirect_host' table.

@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\AgenticCommerce\Persistence;
 
-use Orm\Zed\AgenticCommerce\Persistence\Base\SpyAgenticCommerceConsentConstraintQuery as BaseSpyAgenticCommerceConsentConstraintQuery;
+use SprykerFeature\Zed\AgenticCommerce\Persistence\Propel\AbstractSpyAgenticCommerceConsentConstraintQuery as BaseSpyAgenticCommerceConsentConstraintQuery;
 
 /**
  * Skeleton subclass for performing query and update operations on the 'spy_agentic_commerce_consent_constraint' table.

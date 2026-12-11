@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\AgenticCommerce\Persistence;
 
-use Orm\Zed\AgenticCommerce\Persistence\Base\SpyAgenticCommerceCartHandoffQuery as BaseSpyAgenticCommerceCartHandoffQuery;
+use SprykerFeature\Zed\AgenticCommerce\Persistence\Propel\AbstractSpyAgenticCommerceCartHandoffQuery as BaseSpyAgenticCommerceCartHandoffQuery;
 
 /**
  * Skeleton subclass for performing query and update operations on the 'spy_agentic_commerce_cart_handoff' table.

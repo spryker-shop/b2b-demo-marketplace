@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\AgenticCommerce\Persistence;
 
-use Orm\Zed\AgenticCommerce\Persistence\Base\SpyAgenticCommerceConsentEvent as BaseSpyAgenticCommerceConsentEvent;
+use SprykerFeature\Zed\AgenticCommerce\Persistence\Propel\AbstractSpyAgenticCommerceConsentEvent as BaseSpyAgenticCommerceConsentEvent;
 
 /**
  * Skeleton subclass for representing a row from the 'spy_agentic_commerce_consent_event' table.

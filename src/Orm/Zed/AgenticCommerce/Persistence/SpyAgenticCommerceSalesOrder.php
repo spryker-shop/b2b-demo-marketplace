@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Orm\Zed\AgenticCommerce\Persistence;
 
-use Orm\Zed\AgenticCommerce\Persistence\Base\SpyAgenticCommerceSalesOrder as BaseSpyAgenticCommerceSalesOrder;
+use SprykerFeature\Zed\AgenticCommerce\Persistence\Propel\AbstractSpyAgenticCommerceSalesOrder as BaseSpyAgenticCommerceSalesOrder;
 
 /**
  * Skeleton subclass for representing a row from the 'spy_agentic_commerce_sales_order' table.
