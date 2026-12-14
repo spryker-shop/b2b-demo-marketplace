@@ -11,10 +11,10 @@ namespace PyzTest\Glue\Carts\RestApi;
 
 use Codeception\Util\HttpCode;
 use Generated\Shared\Transfer\CustomerTransfer;
-use Pyz\Glue\ProductsRestApi\ProductsRestApiConfig;
 use PyzTest\Glue\Carts\CartsApiTester;
 use PyzTest\Glue\Carts\RestApi\Fixtures\GuestCartsRestApiFixtures;
 use Spryker\Glue\CartsRestApi\CartsRestApiConfig;
+use Spryker\Glue\ProductsRestApi\ProductsRestApiConfig;
 use Spryker\Shared\Calculation\CalculationPriceMode;
 
 /**

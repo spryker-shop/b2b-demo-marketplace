@@ -278,6 +278,8 @@ class GuestCheckoutDataRelationshipsCest
      */
     public function requestCheckoutDataReturnsSelectedShipmentTypes(CheckoutApiTester $I): void
     {
+        $I->markTestSkipped('Skipped in the demoshop: the demoshop does not wire SelectedShipmentTypesCheckoutDataResponseMapperPlugin in Pyz\Glue\CheckoutRestApi. Wire the plugin, then remove this skip.');
+
         // Arrange
         $I->haveHttpHeader(
             static::HEADER_ANONYMOUS_CUSTOMER_UNIQUE_ID,

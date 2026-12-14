@@ -10,9 +10,9 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\UpSellingProducts\RestApi;
 
 use Codeception\Util\HttpCode;
-use Pyz\Glue\ProductsRestApi\ProductsRestApiConfig;
 use PyzTest\Glue\UpSellingProducts\UpSellingProductsApiTester;
 use Spryker\Glue\CartsRestApi\CartsRestApiConfig;
+use Spryker\Glue\ProductsRestApi\ProductsRestApiConfig;
 
 /**
  * Auto-generated group annotations
