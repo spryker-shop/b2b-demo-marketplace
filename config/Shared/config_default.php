@@ -885,7 +885,7 @@ $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN]
     = sprintf(
         'https://%s%s',
         $glueHost,
-        $gluePort !== 443 ? ':' . $gluePort : '',
+        in_array($gluePort, [80, 443], true) ? '' : sprintf(':%d', $gluePort),
     );
 
 if ($isTestifyConstantsClassExists) {
