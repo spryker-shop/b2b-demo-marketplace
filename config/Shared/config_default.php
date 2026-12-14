@@ -846,7 +846,7 @@ $config[ApplicationConstants::BASE_URL_YVES]
     = sprintf(
         'https://%s%s',
         $yvesHost,
-        $yvesPort !== 443 ? ':' . $yvesPort : '',
+        in_array($yvesPort, [80, 443], true) ? '' : sprintf(':%d', $yvesPort),
     );
 
 $config[ShopUiConstants::YVES_ASSETS_URL_PATTERN] = '/assets/' . (getenv('SPRYKER_BUILD_HASH') ?: 'current') . '/%theme%/';
