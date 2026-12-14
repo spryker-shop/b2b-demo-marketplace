@@ -166,7 +166,7 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
 // ------------------------------ FRONTEND ------------------------------------
 // ----------------------------------------------------------------------------
 
-    $yvesHost = getenv('SPRYKER_FE_HOST');
+    $yvesHost = getenv('SPRYKER_FE_HOST') ?: getenv('SPRYKER_YVES_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION'));
     $yvesPort = (int)(getenv('SPRYKER_FE_PORT')) ?: 80;
     $config[ApplicationConstants::BASE_URL_YVES]
         = $config[CustomerConstants::BASE_URL_YVES]
@@ -185,7 +185,7 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
 // ------------------------------ API -----------------------------------------
 // ----------------------------------------------------------------------------
 
-    $glueHost = getenv('SPRYKER_API_HOST') ?: 'localhost';
+    $glueHost = getenv('SPRYKER_API_HOST') ?: getenv('SPRYKER_GLUE_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'localhost';
     $gluePort = (int)(getenv('SPRYKER_API_PORT')) ?: 80;
     $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] = sprintf(
         'http://%s%s',
