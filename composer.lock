@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ddc6aac23f2424e8ba940306e6100608",
+    "content-hash": "37469291a518a7e7d87bfb3d07ac4b34",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -91273,16 +91273,16 @@
         },
         {
             "name": "spryker-sdk/ai-dev",
-            "version": "0.9.1",
+            "version": "dev-feature/upgrade-coverage-gate",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/ai-dev.git",
-                "reference": "8f57f436c2803d88a0f7901326f0a6ef0b639d10"
+                "reference": "07907d327a82d336f4c5d2b273212834d28fcc0d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/8f57f436c2803d88a0f7901326f0a6ef0b639d10",
-                "reference": "8f57f436c2803d88a0f7901326f0a6ef0b639d10",
+                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/07907d327a82d336f4c5d2b273212834d28fcc0d",
+                "reference": "07907d327a82d336f4c5d2b273212834d28fcc0d",
                 "shasum": ""
             },
             "require": {
@@ -91301,6 +91301,7 @@
             },
             "require-dev": {
                 "codeception/module-asserts": "^3.3",
+                "phpmd/phpmd": "^2.15.0",
                 "phpstan/phpstan": ">=1.12.29",
                 "spryker-sdk/phpstan-spryker": ">=0.5.1",
                 "spryker/code-sniffer": ">=0.17.30",
@@ -91325,9 +91326,9 @@
             "description": "AiDev module",
             "support": {
                 "issues": "https://github.com/spryker-sdk/ai-dev/issues",
-                "source": "https://github.com/spryker-sdk/ai-dev/tree/0.9.1"
+                "source": "https://github.com/spryker-sdk/ai-dev/tree/feature/upgrade-coverage-gate"
             },
-            "time": "2026-11-09T08:42:51+00:00"
+            "time": "2026-12-13T18:36:34+00:00"
         },
         {
             "name": "spryker-sdk/composer-constrainer",
@@ -92620,6 +92621,7 @@
         "spryker-feature/purchasing-control": 20,
         "spryker-feature/self-service-portal": 20,
         "spryker-feature/spryker-core": 20,
+        "spryker-sdk/ai-dev": 20,
         "spryker/architecture-sniffer": 20,
         "spryker/cypress-tests": 20
     },
@@ -92642,5 +92644,5 @@
     "platform-overrides": {
         "php": "8.3.13"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
