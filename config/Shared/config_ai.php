@@ -14,7 +14,7 @@ $config[AiFoundationConstants::AI_CONFIGURATIONS] = [
             'model' => AiFoundationConstants::CONFIGURATION_REFERENCE_PREFIX . AiCommerceConstants::CONFIGURATION_KEY_SMART_PIM_OPENAI_MODEL,
             'parameters' => [
                 'reasoning' => [
-                    'effort' => 'minimal',
+                    'effort' => 'none',
                 ],
             ],
         ],
@@ -43,7 +43,7 @@ $config[AiFoundationConstants::AI_CONFIGURATIONS] = [
             'model' => AiFoundationConstants::CONFIGURATION_REFERENCE_PREFIX . AiCommerceConstants::CONFIGURATION_KEY_QUICK_ORDER_VISUAL_ADD_TO_CART_OPENAI_MODEL,
             'parameters' => [
                 'reasoning' => [
-                    'effort' => 'minimal',
+                    'effort' => 'none',
                 ],
             ],
         ],
@@ -122,7 +122,7 @@ $config[AiFoundationConstants::AI_CONFIGURATIONS] = [
             'model' => AiFoundationConstants::CONFIGURATION_REFERENCE_PREFIX . AiCommerceConstants::CONFIGURATION_KEY_SEARCH_BY_IMAGE_OPENAI_MODEL,
             'parameters' => [
                 'reasoning' => [
-                    'effort' => 'minimal',
+                    'effort' => 'none',
                 ],
             ],
         ],
@@ -340,7 +340,7 @@ $config[AiFoundationConstants::AI_CONFIGURATIONS] = [
             'model' => AiFoundationConstants::CONFIGURATION_REFERENCE_PREFIX . AiCommerceConstants::CONFIGURATION_KEY_SMART_CMS_OPENAI_MODEL,
             'parameters' => [
                 'reasoning' => [
-                    'effort' => 'minimal',
+                    'effort' => 'none',
                 ],
             ],
         ],
