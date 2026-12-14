@@ -52,9 +52,11 @@ return static function (ContainerConfigurator $container): void {
 
     // The image build has no SPRYKER_API_HOST and no SPRYKER_CURRENT_REGION: allow the Glue host of each region of the image.
     foreach (getenv() as $environmentVariableName => $environmentVariableValue) {
-        if (str_starts_with((string)$environmentVariableName, 'SPRYKER_GLUE_HOST_')) {
-            $mcpAllowedHosts[] = explode(':', (string)$environmentVariableValue)[0];
+        if (!str_starts_with((string)$environmentVariableName, 'SPRYKER_GLUE_HOST_')) {
+            continue;
         }
+
+        $mcpAllowedHosts[] = explode(':', (string)$environmentVariableValue)[0];
     }
 
     $mcpAllowedHosts = array_values(array_unique(array_filter($mcpAllowedHosts)));
