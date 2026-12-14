@@ -164,7 +164,7 @@ use Symfony\Component\HttpFoundation\Cookie;
 // ----------------------------------------------------------------------------
 
 $sprykerBackendHost = getenv('SPRYKER_BE_HOST') ?: 'not-configured-host';
-$sprykerFrontendHost = getenv('SPRYKER_FE_HOST') ?: 'not-configured-host';
+$sprykerFrontendHost = getenv('SPRYKER_FE_HOST') ?: getenv('SPRYKER_YVES_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'not-configured-host';
 
 $config[KernelConstants::SPRYKER_ROOT] = APPLICATION_ROOT_DIR . '/vendor/spryker';
 
@@ -876,7 +876,7 @@ $config[AvailabilityNotificationConstants::REGION_TO_YVES_HOST_MAPPING]
 // ------------------------------ API -----------------------------------------
 // ----------------------------------------------------------------------------
 
-$glueHost = getenv('SPRYKER_API_HOST') ?: 'localhost';
+$glueHost = getenv('SPRYKER_API_HOST') ?: getenv('SPRYKER_GLUE_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'localhost';
 $gluePort = (int)(getenv('SPRYKER_API_PORT')) ?: 443;
 $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN]
     = sprintf(
