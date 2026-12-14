@@ -1,0 +1,9 @@
+# Public demo shop data import, run by the destructive install of an environment that opts in with
+# "-e public-shop-configuration". Switches on every Google Analytics event and keeps storefront tracking
+# waiting for the shopper's consent. The Measurement ID, the Property ID and the storefront head scripts
+# differ per environment and come from its environment variables instead, see config/install/destructive.yml.
+version: 0
+
+actions:
+    - data_entity: configuration-value
+      source: data/import/common/common/public_shop_configuration_value.csv
