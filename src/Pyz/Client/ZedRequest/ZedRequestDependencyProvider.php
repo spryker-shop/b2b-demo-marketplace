@@ -16,6 +16,8 @@ use Spryker\Client\ZedRequest\Plugin\AcceptEncodingHeaderExpanderPlugin;
 use Spryker\Client\ZedRequest\Plugin\AuthTokenHeaderExpanderPlugin;
 use Spryker\Client\ZedRequest\Plugin\RequestIdHeaderExpanderPlugin;
 use Spryker\Client\ZedRequest\ZedRequestDependencyProvider as SprykerZedRequestDependencyProvider;
+use SprykerFeature\Client\AgenticCommerce\Plugin\ZedRequest\AgenticCommerceActingCompanyUserZedRequestMetaDataProviderPlugin;
+use SprykerFeature\Client\AgenticCommerce\Plugin\ZedRequest\AgenticCommerceZedRequestMetaDataProviderPlugin;
 
 class ZedRequestDependencyProvider extends SprykerZedRequestDependencyProvider
 {
@@ -28,6 +30,8 @@ class ZedRequestDependencyProvider extends SprykerZedRequestDependencyProvider
             'currency' => new ZedRequestMetaDataProviderPlugin(),
             'store' => new StoreMetaDataProviderPlugin(),
             'locale' => new LocaleMetaDataProviderPlugin(),
+            AgenticCommerceZedRequestMetaDataProviderPlugin::META_DATA_KEY => new AgenticCommerceZedRequestMetaDataProviderPlugin(),
+            AgenticCommerceActingCompanyUserZedRequestMetaDataProviderPlugin::META_DATA_KEY => new AgenticCommerceActingCompanyUserZedRequestMetaDataProviderPlugin(),
         ];
     }
 

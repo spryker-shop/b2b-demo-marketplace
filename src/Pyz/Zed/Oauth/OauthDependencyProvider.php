@@ -47,6 +47,10 @@ use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserIdentityProvid
 use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserIdentityProviderOauthUserProviderPlugin;
 use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserOauthScopeProviderPlugin;
 use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserOauthUserProviderPlugin;
+use SprykerFeature\Zed\AgenticCommerce\Communication\Plugin\Oauth\AgenticCommerceAuthorizationCodeOauthGrantTypeBuilderPlugin;
+use SprykerFeature\Zed\AgenticCommerce\Communication\Plugin\Oauth\AgenticCommerceAuthorizationCodeOauthRequestGrantTypeConfigurationProviderPlugin;
+use SprykerFeature\Zed\AgenticCommerce\Communication\Plugin\Oauth\AgenticCommerceRefreshTokenOauthGrantTypeBuilderPlugin;
+use SprykerFeature\Zed\AgenticCommerce\Communication\Plugin\Oauth\AgenticCommerceRefreshTokenOauthRequestGrantTypeConfigurationProviderPlugin;
 
 class OauthDependencyProvider extends SprykerOauthDependencyProvider
 {
@@ -190,11 +194,24 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
     protected function getOauthRequestGrantTypeConfigurationProviderPlugins(): array
     {
         return [
+            new AgenticCommerceAuthorizationCodeOauthRequestGrantTypeConfigurationProviderPlugin(),
+            new AgenticCommerceRefreshTokenOauthRequestGrantTypeConfigurationProviderPlugin(),
             new UserPasswordOauthRequestGrantTypeConfigurationProviderPlugin(),
             new UserRefreshTokenOauthRequestGrantTypeConfigurationProviderPlugin(),
             new CustomerPasswordOauthRequestGrantTypeConfigurationProviderPlugin(),
             new CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin(),
             new UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\OauthExtension\Dependency\Plugin\OauthGrantTypeBuilderPluginInterface>
+     */
+    protected function getOauthGrantTypeBuilderPlugins(): array
+    {
+        return [
+            new AgenticCommerceAuthorizationCodeOauthGrantTypeBuilderPlugin(),
+            new AgenticCommerceRefreshTokenOauthGrantTypeBuilderPlugin(),
         ];
     }
 
