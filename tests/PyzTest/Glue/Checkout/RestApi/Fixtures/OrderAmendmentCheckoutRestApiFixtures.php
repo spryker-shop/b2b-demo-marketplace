@@ -10,7 +10,12 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\Checkout\RestApi\Fixtures;
 
 use Generated\Shared\Transfer\AddressTransfer;
+use Generated\Shared\Transfer\CompanyRoleCollectionTransfer;
+use Generated\Shared\Transfer\CompanyRoleTransfer;
+use Generated\Shared\Transfer\CompanyTransfer;
+use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
+use Generated\Shared\Transfer\PermissionCollectionTransfer;
 use Generated\Shared\Transfer\ShipmentMethodTransfer;
 use Generated\Shared\Transfer\ShipmentTypeTransfer;
 use Generated\Shared\Transfer\StoreRelationTransfer;
@@ -30,6 +35,11 @@ class OrderAmendmentCheckoutRestApiFixtures implements FixturesBuilderInterface,
      * @var string
      */
     protected const TEST_PASSWORD = 'change123';
+
+    /**
+     * @var string
+     */
+    protected const PERMISSION_KEY_PLACE_ORDER = 'PlaceOrderPermissionPlugin';
 
     protected CustomerTransfer $customerTransfer;
 
@@ -76,6 +86,7 @@ class OrderAmendmentCheckoutRestApiFixtures implements FixturesBuilderInterface,
             CustomerTransfer::NEW_PASSWORD => static::TEST_PASSWORD,
         ]);
         $this->customerTransfer = $I->confirmCustomer($customerTransfer);
+        $this->createCompanyUserWithPlaceOrderPermission($I, $this->customerTransfer);
 
         $this->productConcreteTransfers = [
             $I->haveProductWithStock(),
@@ -105,5 +116,30 @@ class OrderAmendmentCheckoutRestApiFixtures implements FixturesBuilderInterface,
         ]);
 
         return $this;
+    }
+
+    /**
+     * The demoshop wires the quote approval checkout pre-condition, which blocks a company user without the place order permission.
+     */
+    protected function createCompanyUserWithPlaceOrderPermission(CheckoutApiTester $I, CustomerTransfer $customerTransfer): void
+    {
+        $companyTransfer = $I->haveCompany([
+            CompanyTransfer::STATUS => 'approved',
+            CompanyTransfer::IS_ACTIVE => true,
+        ]);
+        $permissionCollectionTransfer = (new PermissionCollectionTransfer())->addPermission(
+            $I->getLocator()->permission()->facade()->findPermissionByKey(static::PERMISSION_KEY_PLACE_ORDER),
+        );
+        $companyRoleTransfer = $I->haveCompanyRole([
+            CompanyRoleTransfer::FK_COMPANY => $companyTransfer->getIdCompany(),
+            CompanyRoleTransfer::PERMISSION_COLLECTION => $permissionCollectionTransfer,
+        ]);
+        $companyUserTransfer = $I->haveCompanyUser([
+            CompanyUserTransfer::CUSTOMER => $customerTransfer,
+            CompanyUserTransfer::FK_COMPANY => $companyTransfer->getIdCompany(),
+            CompanyUserTransfer::COMPANY_ROLE_COLLECTION => (new CompanyRoleCollectionTransfer())->addRole($companyRoleTransfer),
+        ]);
+
+        $I->assignCompanyRolesToCompanyUser($companyUserTransfer);
     }
 }

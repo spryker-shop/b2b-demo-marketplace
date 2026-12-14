@@ -41,6 +41,11 @@ class CompanyUserOrderAmendmentCheckoutRestApiFixtures implements FixturesBuilde
      */
     protected const PERMISSION_KEY_EDIT_COMPANY_ORDERS = 'EditCompanyOrdersPermissionPlugin';
 
+    /**
+     * @var string
+     */
+    protected const PERMISSION_KEY_PLACE_ORDER = 'PlaceOrderPermissionPlugin';
+
     protected CustomerTransfer $customerTransfer;
 
     protected CustomerTransfer $customerTransferWithEditOrderPermission;
@@ -139,9 +144,16 @@ class CompanyUserOrderAmendmentCheckoutRestApiFixtures implements FixturesBuilde
         CompanyTransfer $companyTransfer,
         ?string $permissionKey = null,
     ): CompanyUserTransfer {
-        $permissionCollectionTransfer = $permissionKey ? (new PermissionCollectionTransfer())->addPermission(
-            $I->getLocator()->permission()->facade()->findPermissionByKey($permissionKey),
-        ) : new PermissionCollectionTransfer();
+        // The demoshop wires the quote approval checkout pre-condition. A company user without this permission cannot place an order.
+        $permissionCollectionTransfer = (new PermissionCollectionTransfer())->addPermission(
+            $I->getLocator()->permission()->facade()->findPermissionByKey(static::PERMISSION_KEY_PLACE_ORDER),
+        );
+
+        if ($permissionKey) {
+            $permissionCollectionTransfer->addPermission(
+                $I->getLocator()->permission()->facade()->findPermissionByKey($permissionKey),
+            );
+        }
 
         $companyRoleTransfer = $I->haveCompanyRole([
             CompanyRoleTransfer::FK_COMPANY => $companyTransfer->getIdCompany(),
