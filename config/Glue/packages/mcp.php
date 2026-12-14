@@ -48,7 +48,8 @@ return static function (ContainerConfigurator $container): void {
 
     // Read when the container is built: a changed Glue application domain needs a container rebuild.
     $apiBaseUrl = rtrim((string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_DOMAIN, ''), '/');
-    $mcpAllowedHosts = array_values(array_filter([(string)parse_url($apiBaseUrl, PHP_URL_HOST)]));
+    $internalGlueHost = (string)(getenv('SPRYKER_API_HOST') ?: getenv(sprintf('SPRYKER_GLUE_HOST_%s', (string)getenv('SPRYKER_CURRENT_REGION'))));
+    $mcpAllowedHosts = array_values(array_unique(array_filter([(string)parse_url($apiBaseUrl, PHP_URL_HOST), $internalGlueHost])));
 
     $container->extension('mcp', ['servers' => $mcpServers]);
 
