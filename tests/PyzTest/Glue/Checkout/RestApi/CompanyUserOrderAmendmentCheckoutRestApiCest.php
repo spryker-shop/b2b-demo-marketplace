@@ -46,6 +46,7 @@ class CompanyUserOrderAmendmentCheckoutRestApiCest
         // Arrange
         $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
         $I->sendPOST($I->buildCheckoutUrl(), $this->buildPayloadForCheckout($I));
+        $I->seeResponseCodeIs(HttpCode::CREATED);
         $existingOrderReference = $I->getDataFromResponseByJsonPath('$.data.attributes.orderReference');
         // Every order item needs the `amendable` flag before reorder accepts the order.
         $I->checkCondition();
