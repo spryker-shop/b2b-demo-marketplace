@@ -32,9 +32,13 @@ use Spryker\Yves\Translator\Plugin\Application\TranslatorApplicationPlugin;
 use Spryker\Yves\Twig\Plugin\Application\TwigApplicationPlugin;
 use Spryker\Yves\Validator\Plugin\Application\ValidatorApplicationPlugin;
 use SprykerEco\Yves\PunchoutGateway\Widget\PunchoutCartWidget;
+use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceCompanyMenuItemWidget;
+use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceMenuItemWidget;
 use SprykerFeature\Yves\BuyBox\Widget\BuyBoxWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderMenuItemWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderSelectorWidget;
+use SprykerFeature\Yves\ProductExperienceManagement\Widget\CustomerItemNumberBatchWidget;
+use SprykerFeature\Yves\ProductExperienceManagement\Widget\CustomerItemNumberProductWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityCartWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityPdpWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityPlpWidget;
@@ -289,6 +293,8 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             MultiCartListWidget::class,
             MultiCartMenuItemWidget::class,
             QuoteRequestMenuItemWidget::class,
+            AgenticCommerceMenuItemWidget::class,
+            AgenticCommerceCompanyMenuItemWidget::class,
             NewsletterSubscriptionWidget::class,
             NewsletterSubscriptionSummaryWidget::class,
             PdpProductRelationWidget::class,
@@ -450,6 +456,8 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             ProductAttributeVisibilityPdpWidget::class,
             ProductAttributeVisibilityPlpWidget::class,
             ProductAttributeVisibilityCartWidget::class,
+            CustomerItemNumberProductWidget::class,
+            CustomerItemNumberBatchWidget::class,
             CostCenterSelectorWidget::class, #CostCenterFeature
             PurchasingControlSummaryWidget::class, #PurchasingControlFeature
             CostCenterDetailWidget::class, #RecurringOrdersFeature

@@ -20,7 +20,7 @@ if ($isSymfonyMessengerEnabled) {
     // Symfony Scheduler owns the cron jobs, Jenkins only drives the compiled Symfony Messenger transports.
     $jobs[] = [
         'name' => 'consume-queue',
-        'command' => $logger . '$PHP_BIN vendor/bin/console symfonymessenger:consume queue-worker-start --time-limit=900',
+        'command' => $logger . '$PHP_BIN vendor/bin/console symfonymessenger:consume queue-worker-start --time-limit=1',
         'schedule' => '* * * * *',
         'enable' => true,
     ];

@@ -24,6 +24,10 @@ use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\Custome
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupViewExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyUserCustomerGroupProviderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CustomerCustomerGroupAssignmentFilterPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ManageRelationsCustomerGroupFormTabExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ProductListCustomerGroupFormExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ProductListCustomerGroupPostSavePlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ProductListCustomerGroupViewExpanderPlugin;
 
 class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProvider
 {
@@ -35,6 +39,7 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupPostSavePlugin(),
             new CompanyBusinessUnitCustomerGroupPostSavePlugin(),
+            new ProductListCustomerGroupPostSavePlugin(),
         ];
     }
 
@@ -56,6 +61,7 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupFormTabExpanderPlugin(),
             new CompanyBusinessUnitCustomerGroupFormTabExpanderPlugin(),
+            new ManageRelationsCustomerGroupFormTabExpanderPlugin(),
         ];
     }
 
@@ -67,6 +73,7 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupFormExpanderPlugin(),
             new CompanyBusinessUnitCustomerGroupFormExpanderPlugin(),
+            new ProductListCustomerGroupFormExpanderPlugin(),
         ];
     }
 
@@ -78,6 +85,7 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupViewExpanderPlugin(),
             new CompanyBusinessUnitCustomerGroupViewExpanderPlugin(),
+            new ProductListCustomerGroupViewExpanderPlugin(),
         ];
     }
 

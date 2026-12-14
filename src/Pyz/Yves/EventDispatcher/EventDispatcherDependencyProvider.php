@@ -31,6 +31,9 @@ use Spryker\Yves\Router\Plugin\EventDispatcher\StoreLocaleRedirectEventDispatche
 use Spryker\Yves\Session\Plugin\EventDispatcher\SaveSessionEventDispatcherPlugin;
 use Spryker\Yves\Session\Plugin\EventDispatcher\SessionEventDispatcherPlugin;
 use Spryker\Yves\Storage\Plugin\EventDispatcher\StorageCacheEventDispatcherPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\EventDispatcher\AgenticCommerceAuthorizeRateLimitEventDispatcherPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\EventDispatcher\AgenticCommerceFramingProtectionEventDispatcherPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\EventDispatcher\KillSwitchEventDispatcherPlugin;
 use SprykerShop\Yves\CartCodeWidget\Plugin\EventDispatcher\SecurityBlockerCartCodeEventDispatcherPlugin;
 use SprykerShop\Yves\CustomerPage\Plugin\EventDispatcher\LastVisitedPageEventDispatcherPlugin;
 use SprykerShop\Yves\ErrorPage\Plugin\EventDispatcher\ErrorPageEventDispatcherPlugin;
@@ -40,6 +43,7 @@ use SprykerShop\Yves\ShopApplication\Plugin\EventDispatcher\LastVisitCookieEvent
 use SprykerShop\Yves\ShopApplication\Plugin\EventDispatcher\ShopApplicationEventDispatcherPlugin;
 use SprykerShop\Yves\ShopApplication\Plugin\EventDispatcher\ShopApplicationExceptionEventDispatcherPlugin;
 use SprykerShop\Yves\ShopApplication\Plugin\EventDispatcher\ShopApplicationFilterControllerEventDispatcherPlugin;
+use SprykerShop\Yves\ShopUi\Plugin\EventDispatcher\MemoizedIncludeEventDispatcherPlugin;
 
 class EventDispatcherDependencyProvider extends SprykerEventDispatcherDependencyProvider
 {
@@ -78,6 +82,10 @@ class EventDispatcherDependencyProvider extends SprykerEventDispatcherDependency
             new EnvironmentInfoHeaderEventDispatcherPlugin(),
             new AnonymousIdSessionAssignEventDispatcherPlugin(),
             new LastVisitedPageEventDispatcherPlugin(),
+            new MemoizedIncludeEventDispatcherPlugin(),
+            new AgenticCommerceFramingProtectionEventDispatcherPlugin(),
+            new KillSwitchEventDispatcherPlugin(),
+            new AgenticCommerceAuthorizeRateLimitEventDispatcherPlugin(),
         ];
 
         if (class_exists(ProfilerRequestEventDispatcherPlugin::class)) {

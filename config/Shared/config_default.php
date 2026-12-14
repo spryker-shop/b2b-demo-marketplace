@@ -144,6 +144,7 @@ use SprykerEco\Shared\Algolia\AlgoliaConstants;
 use SprykerEco\Shared\PunchoutGateway\PunchoutGatewayConstants;
 use SprykerEco\Shared\Stripe\StripeConfig;
 use SprykerEco\Shared\Vertex\VertexConstants;
+use SprykerFeature\Shared\AgenticCommerce\AgenticCommerceConstants;
 use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConstants;
 use SprykerShop\Shared\AgentPage\AgentPageConstants;
 use SprykerShop\Shared\ContentNavigationWidget\ContentNavigationWidgetConstants;
@@ -503,6 +504,9 @@ $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE] = [
 $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE_BACKEND] = [
     GlueBackendSecurityAuditLoggerConfigPlugin::class,
 ];
+$config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE_STOREFRONT] = [
+    GlueSecurityAuditLoggerConfigPlugin::class,
+];
 $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_MERCHANT_PORTAL] = [
     MerchantPortalSecurityAuditLoggerConfigPlugin::class,
     AiInteractionAuditLoggerConfigPlugin::class,
@@ -536,6 +540,7 @@ $config[QueueConstants::QUEUE_WORKER_MEMORY_READ_PROCESS_TIMEOUT] = (int)getenv(
 $config[EventBehaviorConstants::EVENT_BEHAVIOR_TRIGGERING_ACTIVE] = true;
 
 $config[EventConstants::MAX_RETRY_ON_FAIL] = 2;
+$config[QueueConstants::QUEUE_WORKER_MAX_THRESHOLD_SECONDS] = 600; // 10 min
 $config[QueueConstants::QUEUE_WORKER_MAX_PROCESSES] = 5;
 $config[QueueConstants::QUEUE_WORKER_DELAY_WHEN_NOT_EMPTY_MILLISECONDS] = 500;
 $config[QueueConstants::QUEUE_PROCESS_TRIGGER_INTERVAL_MICROSECONDS] = 1001;
@@ -759,18 +764,16 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
         'version' => 'latest',
         'region' => $awsRegion,
     ],
-    'product-experience-management-imports' => [
+    'data-exchange-imports' => [
         'sprykerAdapterClass' => IamAws3v3FilesystemBuilderPlugin::class,
-        'key' => getenv('SPRYKER_S3_PEM_IMPORT_KEY') ?: '',
         'bucket' => getenv('SPRYKER_S3_PEM_IMPORT_BUCKET') ?: '',
         'root' => '',
         'path' => '/',
         'version' => 'latest',
         'region' => $awsRegion,
     ],
-    'product-experience-management-exports' => [
+    'data-exchange-exports' => [
         'sprykerAdapterClass' => IamAws3v3FilesystemBuilderPlugin::class,
-        'key' => getenv('SPRYKER_S3_PEM_EXPORT_KEY') ?: '',
         'bucket' => getenv('SPRYKER_S3_PEM_EXPORT_BUCKET') ?: '',
         'root' => '',
         'path' => '/',
@@ -1095,6 +1098,7 @@ $config[GlueJsonApiConventionConstants::GLUE_DOMAIN] = sprintf(
     $protocol,
     $sprykerGlueStorefrontHost ?: $sprykerGlueBackendHost ?: 'localhost',
 );
+$config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_BASE_URL] = $config[GlueJsonApiConventionConstants::GLUE_DOMAIN];
 
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_CORS_ALLOW_ORIGIN] = getenv('SPRYKER_GLUE_APPLICATION_CORS_ALLOW_ORIGIN') ?: '*';
 
@@ -1106,6 +1110,21 @@ if ($isTestifyConstantsClassExists) {
     );
     $config[TestifyConstants::GLUE_STOREFRONT_API_OPEN_API_SCHEMA] = APPLICATION_SOURCE_DIR . '/Generated/GlueStorefront/Specification/spryker_storefront_api.schema.yml';
 }
+
+// ----------------------------------------------------------------------------
+// ------------------------------ AgenticCommerce ----------------------
+// ----------------------------------------------------------------------------
+$agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
+$config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
+$config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+// Demo only: delegated access reuses the storefront OAuth key pair. A project creates a key pair of its own and wires AgenticCommerceStorefrontKeySeparationTokenPreIssuePlugin.
+$config[AgenticCommerceConstants::PRIVATE_KEY] = (string)$config[OauthConstants::PRIVATE_KEY_PATH];
+$config[AgenticCommerceConstants::PUBLIC_KEY] = (string)$config[OauthConstants::PUBLIC_KEY_PATH];
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = (string)getenv('SPRYKER_AGENTIC_COMMERCE_REFRESH_TOKEN_ENCRYPTION_KEY');
+$config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = false;
+$config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = false;
+$config[AgenticCommerceConstants::RATE_LIMIT_ENABLED] = true;
 
 // Configuration system
 $config[ConfigurationConstants::ENCRYPTION_KEY] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_KEY') ?: '') ?: null;

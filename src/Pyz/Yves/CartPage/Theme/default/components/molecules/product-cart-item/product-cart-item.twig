@@ -8,6 +8,7 @@
 {% define data = {
     priceModifiers: ['cart', 'block'],
     imageModifiers: ['cart'],
+    customerItemNumber: null,
 } %}
 
 {% set listItem = data.listItem %}
@@ -44,6 +45,16 @@
                             <span class="{{ config.name }}__meta-item" data-qa="cart-item-sku">
                                 {{ 'cart.item.sku' | trans }}: <span itemprop="sku">{{ listItem.sku }}</span>
                             </span>
+
+                            {% if data.customerItemNumber is not empty %}
+                                <span class="{{ config.name }}__meta-item">
+                                    {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                        data: {
+                                            customerItemNumber: data.customerItemNumber,
+                                        },
+                                    } only %}
+                                </span>
+                            {% endif %}
 
                             {% block metaSoldBy %}
                                 {% set soldByMerchant = findWidget('SoldByMerchantWidget', [listItem]) %}
@@ -288,8 +299,9 @@
                     attributes: {
                         name: 'preselectedAttributes[' ~ attributeName ~ ']',
                         disabled: not data.canEdit or isProductSalesUnit,
-                        (submitterKey): submitterValue,
+                        'data-cart-ajax-form-submitter': 'change',
                         'config-theme': 'xs',
+                        'aria-label': ('product.attribute.' ~ attributeName) | trans,
                     },
                 } only %}
             {% endblock %}

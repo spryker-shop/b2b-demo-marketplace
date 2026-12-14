@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace Pyz\Zed\DataImport;
 
 use Spryker\Zed\Configuration\ConfigurationConfig;
+use Spryker\Zed\DataExchange\DataExchangeConfig;
 use Spryker\Zed\DataImport\DataImportConfig as SprykerDataImportConfig;
 use Spryker\Zed\MerchantProductApprovalDataImport\MerchantProductApprovalDataImportConfig;
 use Spryker\Zed\ProductApprovalDataImport\ProductApprovalDataImportConfig;
@@ -259,6 +260,7 @@ class DataImportConfig extends SprykerDataImportConfig
             SelfServicePortalConfig::IMPORT_TYPE_PRODUCT_SHIPMENT_TYPE,
             ProductOfferShoppingListDataImportConfig::IMPORT_TYPE_PRODUCT_OFFER_SHOPPING_LIST_ITEM,
             ConfigurationConfig::IMPORT_TYPE_CONFIGURATION_VALUE,
+            DataExchangeConfig::IMPORT_TYPE_IMPORT_JOB,
             WorkflowConfig::IMPORT_TYPE_WORKFLOW, #WorkflowFeature
             static::IMPORT_TYPE_SALES_ORDER,
             static::IMPORT_TYPE_RECURRING_SCHEDULE,

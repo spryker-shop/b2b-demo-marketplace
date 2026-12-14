@@ -190,6 +190,9 @@ class QueueDependencyProvider extends SprykerDependencyProvider
             ProductReviewStorageConfig::PUBLISH_PRODUCT_REVIEW_STORAGE_QUEUE => new EventQueueMessageProcessorPlugin(),
             ProductExperienceManagementConfig::PUBLISH_PRODUCT_ATTRIBUTE => new EventQueueMessageProcessorPlugin(),
             ProductExperienceManagementConfig::PRODUCT_ATTRIBUTE_SYNC_STORAGE_QUEUE => new SynchronizationStorageQueueMessageProcessorPlugin(),
+            ProductExperienceManagementConfig::PUBLISH_CUSTOMER_ITEM_NUMBER => new EventQueueMessageProcessorPlugin(),
+            ProductExperienceManagementConfig::CUSTOMER_ITEM_NUMBER_SYNC_SEARCH_QUEUE => new SynchronizationSearchQueueMessageProcessorPlugin(),
+            ProductExperienceManagementConfig::CUSTOMER_ITEM_NUMBER_SYNC_STORAGE_QUEUE => new SynchronizationStorageQueueMessageProcessorPlugin(),
             ConfigurationConstants::QUEUE_NAME_SYNC_CONFIGURATION => new SynchronizationStorageQueueMessageProcessorPlugin(),
         ];
     }

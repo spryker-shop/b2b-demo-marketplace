@@ -138,6 +138,9 @@ sections:
         init-database:
             command: 'vendor/bin/console setup:init-db'
 
+        scan-mail-templates:
+            command: 'vendor/bin/console mail-management:scan'
+
         captcha-altcha-hmac-secret-generate:
             command: 'vendor/bin/console captcha-altcha:hmac-secret:generate'
 
