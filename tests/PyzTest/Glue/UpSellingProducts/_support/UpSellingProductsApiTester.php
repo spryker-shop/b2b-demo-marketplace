@@ -11,6 +11,7 @@ namespace PyzTest\Glue\UpSellingProducts;
 
 use Spryker\Glue\CartsRestApi\CartsRestApiConfig;
 use Spryker\Glue\GlueApplication\Rest\RequestConstantsInterface;
+use Spryker\Glue\ProductsRestApi\ProductsRestApiConfig;
 use Spryker\Glue\UpSellingProductsRestApi\UpSellingProductsRestApiConfig;
 use SprykerTest\Glue\Testify\Tester\ApiEndToEndTester;
 
@@ -57,6 +58,35 @@ class UpSellingProductsApiTester extends ApiEndToEndTester
                 'resourceCarts' => CartsRestApiConfig::RESOURCE_CARTS,
                 'resourceUpSellingProducts' => UpSellingProductsRestApiConfig::RELATIONSHIP_NAME_UP_SELLING_PRODUCTS,
                 'cartUuid' => $cartUuid,
+            ],
+        );
+    }
+
+    /**
+     * @param array<string> $includes
+     */
+    public function buildGuestCartUpSellingProductsUrl(string $cartUuid, array $includes = []): string
+    {
+        return $this->formatFullUrl(
+            '{resourceGuestCarts}/{cartUuid}/{resourceUpSellingProducts}' . $this->formatQueryInclude($includes),
+            [
+                'resourceGuestCarts' => CartsRestApiConfig::RESOURCE_GUEST_CARTS,
+                'resourceUpSellingProducts' => UpSellingProductsRestApiConfig::RELATIONSHIP_NAME_UP_SELLING_PRODUCTS,
+                'cartUuid' => $cartUuid,
+            ],
+        );
+    }
+
+    /**
+     * @param array<string> $includes
+     */
+    public function buildProductAbstractUrl(string $productAbstractSku, array $includes = []): string
+    {
+        return $this->formatFullUrl(
+            '{resourceAbstractProducts}/{productAbstractSku}' . $this->formatQueryInclude($includes),
+            [
+                'resourceAbstractProducts' => ProductsRestApiConfig::RESOURCE_ABSTRACT_PRODUCTS,
+                'productAbstractSku' => $productAbstractSku,
             ],
         );
     }

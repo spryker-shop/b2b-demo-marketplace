@@ -40,6 +40,11 @@ class CartsApiTester extends ApiEndToEndTester
 {
     use _generated\CartsApiTesterActions;
 
+    public function createGuestCustomerReference(): string
+    {
+        return uniqid('testReference', true);
+    }
+
     /**
      * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
      */
@@ -77,6 +82,28 @@ class CartsApiTester extends ApiEndToEndTester
         }
 
         return null;
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
+     */
+    protected function mapProductConcreteTransfersToQuoteTransferItems(array $productConcreteTransfers): array
+    {
+        $quoteTransferItems = [];
+
+        foreach ($productConcreteTransfers as $productConcreteTransfer) {
+            $quoteTransferItems[] = [
+                ItemTransfer::SKU => $productConcreteTransfer->getSku(),
+                ItemTransfer::GROUP_KEY => $productConcreteTransfer->getSku(),
+                ItemTransfer::ABSTRACT_SKU => $productConcreteTransfer->getAbstractSku(),
+                ItemTransfer::ID_PRODUCT_ABSTRACT => $productConcreteTransfer->getFkProductAbstract(),
+                ItemTransfer::UNIT_PRICE => random_int(100, 1000),
+                ItemTransfer::UNIT_GROSS_PRICE => random_int(100, 1000),
+                ItemTransfer::QUANTITY => 1,
+            ];
+        }
+
+        return $quoteTransferItems;
     }
 
     public function createCartResourceEntityTag(
@@ -187,24 +214,48 @@ class CartsApiTester extends ApiEndToEndTester
     }
 
     /**
-     * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
+     * @param array<string> $includes
      */
-    protected function mapProductConcreteTransfersToQuoteTransferItems(array $productConcreteTransfers): array
+    public function buildGuestCartsUrl(array $includes = []): string
     {
-        $quoteTransferItems = [];
+        return $this->formatFullUrl(
+            '{resourceGuestCarts}' . $this->formatQueryInclude($includes),
+            [
+                'resourceGuestCarts' => CartsRestApiConfig::RESOURCE_GUEST_CARTS,
+            ],
+        );
+    }
 
-        foreach ($productConcreteTransfers as $productConcreteTransfer) {
-            $quoteTransferItems[] = [
-                ItemTransfer::SKU => $productConcreteTransfer->getSku(),
-                ItemTransfer::GROUP_KEY => $productConcreteTransfer->getSku(),
-                ItemTransfer::ABSTRACT_SKU => $productConcreteTransfer->getAbstractSku(),
-                ItemTransfer::ID_PRODUCT_ABSTRACT => $productConcreteTransfer->getFkProductAbstract(),
-                ItemTransfer::UNIT_PRICE => random_int(100, 1000),
-                ItemTransfer::UNIT_GROSS_PRICE => random_int(100, 1000),
-                ItemTransfer::QUANTITY => 1,
-            ];
-        }
+    /**
+     * @param array<string> $includes
+     */
+    public function buildGuestCartUrl(string $guestCartUuid, array $includes = []): string
+    {
+        return $this->formatFullUrl(
+            '{resourceGuestCarts}/{guestCartUuid}' . $this->formatQueryInclude($includes),
+            [
+                'resourceGuestCarts' => CartsRestApiConfig::RESOURCE_GUEST_CARTS,
+                'guestCartUuid' => $guestCartUuid,
+            ],
+        );
+    }
 
-        return $quoteTransferItems;
+    /**
+     * @param array<string> $includes
+     */
+    public function buildGuestCartItemUrl(
+        string $guestCartUuid,
+        string $guestCartItemGroupKey,
+        array $includes = [],
+    ): string {
+        return $this->formatFullUrl(
+            '{resourceGuestCarts}/{guestCartUuid}/{resourceGuestCartItems}/{guestCartItemGroupKey}' . $this->formatQueryInclude($includes),
+            [
+                'resourceGuestCarts' => CartsRestApiConfig::RESOURCE_GUEST_CARTS,
+                'guestCartUuid' => $guestCartUuid,
+                'resourceGuestCartItems' => CartsRestApiConfig::RESOURCE_GUEST_CARTS_ITEMS,
+                'guestCartItemGroupKey' => $guestCartItemGroupKey,
+            ],
+        );
     }
 }

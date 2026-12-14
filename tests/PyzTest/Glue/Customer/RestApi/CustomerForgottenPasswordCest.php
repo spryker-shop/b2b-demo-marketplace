@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\Customer\RestApi;
 
 use Codeception\Example;
+use Codeception\Util\HttpCode;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomerForgottenPasswordAttributesTransfer;
 use Generated\Shared\Transfer\RestErrorMessageTransfer;
@@ -50,6 +51,27 @@ class CustomerForgottenPasswordCest
             ],
         );
         $I->confirmCustomer($this->customerTransfer);
+    }
+
+    public function requestPostCustomerForgottenPasswordRunsOk(CustomerApiTester $I): void
+    {
+        $I->markTestSkipped('The positive test is skipped till a Glue test bootstrap is introduced.');
+
+        $restCustomerForgottenPasswordAttributesTransfer = (new RestCustomerForgottenPasswordAttributesTransfer())
+            ->setEmail($this->customerTransfer->getEmail());
+
+        $I->sendPost(
+            $I->formatUrl(CustomersRestApiConfig::RESOURCE_FORGOTTEN_PASSWORD),
+            [
+                'data' => [
+                    'type' => CustomersRestApiConfig::RESOURCE_FORGOTTEN_PASSWORD,
+                    'attributes' => $restCustomerForgottenPasswordAttributesTransfer->modifiedToArray(true, true),
+                ],
+            ],
+        );
+
+        // Assert
+        $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
     }
 
     /**

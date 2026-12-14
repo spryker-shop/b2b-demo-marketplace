@@ -10,15 +10,20 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\Checkout;
 
 use ArrayObject;
+use Codeception\Stub;
 use DateTime;
 use Generated\Shared\DataBuilder\AddressBuilder;
 use Generated\Shared\DataBuilder\CustomerBuilder;
 use Generated\Shared\DataBuilder\ItemBuilder;
+use Generated\Shared\DataBuilder\MerchantBuilder;
+use Generated\Shared\DataBuilder\ServicePointBuilder;
 use Generated\Shared\DataBuilder\ShipmentBuilder;
 use Generated\Shared\DataBuilder\StoreRelationBuilder;
 use Generated\Shared\Transfer\AddressTransfer;
 use Generated\Shared\Transfer\CompanyUnitAddressTransfer;
+use Generated\Shared\Transfer\CountryTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
+use Generated\Shared\Transfer\EventEntityTransfer;
 use Generated\Shared\Transfer\ItemTransfer;
 use Generated\Shared\Transfer\MerchantTransfer;
 use Generated\Shared\Transfer\MoneyValueTransfer;
@@ -26,6 +31,7 @@ use Generated\Shared\Transfer\PaymentMethodTransfer;
 use Generated\Shared\Transfer\PriceProductOfferTransfer;
 use Generated\Shared\Transfer\PriceProductTransfer;
 use Generated\Shared\Transfer\ProductConcreteTransfer;
+use Generated\Shared\Transfer\ProductOfferServiceTransfer;
 use Generated\Shared\Transfer\ProductOfferStockTransfer;
 use Generated\Shared\Transfer\ProductOfferTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
@@ -35,22 +41,45 @@ use Generated\Shared\Transfer\RestCheckoutResponseTransfer;
 use Generated\Shared\Transfer\RestCustomerTransfer;
 use Generated\Shared\Transfer\RestOrderDetailsAttributesTransfer;
 use Generated\Shared\Transfer\RestPaymentTransfer;
+use Generated\Shared\Transfer\RestServicePointTransfer;
 use Generated\Shared\Transfer\RestShipmentsTransfer;
 use Generated\Shared\Transfer\RestShipmentTransfer;
+use Generated\Shared\Transfer\ServicePointAddressTransfer;
+use Generated\Shared\Transfer\ServicePointTransfer;
+use Generated\Shared\Transfer\ServiceTransfer;
+use Generated\Shared\Transfer\ServiceTypeTransfer;
 use Generated\Shared\Transfer\ShipmentMethodTransfer;
 use Generated\Shared\Transfer\ShipmentTransfer;
+use Generated\Shared\Transfer\ShipmentTypeTransfer;
 use Generated\Shared\Transfer\StockProductTransfer;
 use Generated\Shared\Transfer\StockTransfer;
 use Generated\Shared\Transfer\StoreRelationTransfer;
 use Generated\Shared\Transfer\StoreTransfer;
 use Generated\Shared\Transfer\TotalsTransfer;
+use Orm\Zed\Sales\Persistence\SpySalesOrderAddress;
+use Orm\Zed\Sales\Persistence\SpySalesOrderAddressQuery;
+use Orm\Zed\SalesOrderAmendment\Persistence\SpySalesOrderAmendment;
+use Orm\Zed\SalesOrderAmendment\Persistence\SpySalesOrderAmendmentQuery;
+use Orm\Zed\ServicePoint\Persistence\SpyServicePointQuery;
+use Orm\Zed\ServicePoint\Persistence\SpyServiceTypeQuery;
+use Orm\Zed\Shipment\Persistence\SpyShipmentMethodQuery;
+use Orm\Zed\ShipmentType\Persistence\SpyShipmentTypeQuery;
+use Orm\Zed\ShipmentTypeServicePoint\Persistence\SpyShipmentTypeServiceTypeQuery;
+use Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig;
+use Spryker\Glue\CartsRestApi\CartsRestApiConfig;
 use Spryker\Glue\CheckoutRestApi\CheckoutRestApiConfig;
 use Spryker\Glue\GlueApplication\Rest\RequestConstantsInterface;
 use Spryker\Glue\OrdersRestApi\OrdersRestApiConfig;
 use Spryker\Shared\Price\PriceConfig;
+use Spryker\Shared\ServicePointStorage\ServicePointStorageConfig;
 use Spryker\Shared\Shipment\ShipmentConfig;
 use Spryker\Zed\Cart\Business\CartFacadeInterface;
+use Spryker\Zed\CompanyMailConnector\Business\CompanyMailConnectorBusinessFactory;
+use Spryker\Zed\CompanyMailConnector\CompanyMailConnectorDependencyProvider;
+use Spryker\Zed\CompanyMailConnector\Dependency\Facade\CompanyMailConnectorToMailFacadeBridge;
 use Spryker\Zed\Customer\Business\CustomerFacadeInterface;
+use Spryker\Zed\Mail\Business\MailFacadeInterface;
+use Spryker\Zed\Payment\Business\PaymentFacadeInterface;
 use Spryker\Zed\Store\Business\StoreFacadeInterface;
 use SprykerTest\Glue\Testify\Tester\ApiEndToEndTester;
 
@@ -77,7 +106,7 @@ class CheckoutApiTester extends ApiEndToEndTester
     /**
      * @var string
      */
-    protected const REQUEST_PARAM_PAYMENT_METHOD_NAME_INVOICE = 'Invoice';
+    public const REQUEST_PARAM_PAYMENT_METHOD_NAME_INVOICE = 'Invoice';
 
     /**
      * @var string
@@ -103,6 +132,41 @@ class CheckoutApiTester extends ApiEndToEndTester
      * @var int
      */
     protected const DEFAULT_QUOTE_ITEM_QUANTITY = 10;
+
+    /**
+     * @var string
+     */
+    public const REQUEST_PARAM_PAYMENT_METHOD_NAME_CREDIT_CARD = 'Credit Card';
+
+    /**
+     * @var string
+     */
+    public const REQUEST_PARAM_PAYMENT_METHOD_NAME_FOREIGN_CREDIT_CARD = 'Foreign Credit Card';
+
+    /**
+     * @var string
+     */
+    protected const QUOTE_ITEM_OVERRIDE_DATA_PRODUCT_OFFER = 'product-offer';
+
+    /**
+     * @var string
+     */
+    protected const TEST_STORE_NAME = 'DE';
+
+    /**
+     * @var string
+     */
+    protected const SHIPMENT_TYPE_KEY_PICKUP = 'pickup';
+
+    /**
+     * @var string
+     */
+    protected const COUNTRY_ISO2_CODE = 'XX';
+
+    /**
+     * @var string
+     */
+    protected const COUNTRY_ISO3_CODE = 'XXX';
 
     public function assertCheckoutResponseResourceHasCorrectData(): void
     {
@@ -560,5 +624,485 @@ class CheckoutApiTester extends ApiEndToEndTester
         }
 
         return sprintf('?%s=%s', RequestConstantsInterface::QUERY_INCLUDE, implode(',', $includes));
+    }
+
+    public function assertSalesOrderAddressIsCorrectForItem(
+        ServicePointAddressTransfer $servicePointAddressTransfer,
+        CustomerTransfer $customerTransfer,
+        string $itemSku,
+    ): void {
+        $orderReference = $this->getDataFromResponseByJsonPath('$.data.attributes')[RestCheckoutResponseTransfer::ORDER_REFERENCE];
+
+        $salesOrderShipmentAddressEntity = $this->findSalesOrderAddressEntity($orderReference, $itemSku);
+        $this->assertNotNull($salesOrderShipmentAddressEntity);
+        $this->assertSame($servicePointAddressTransfer->getAddress1OrFail(), $salesOrderShipmentAddressEntity->getAddress1());
+        $this->assertSame($servicePointAddressTransfer->getAddress2OrFail(), $salesOrderShipmentAddressEntity->getAddress2());
+        $this->assertSame($servicePointAddressTransfer->getZipCodeOrFail(), $salesOrderShipmentAddressEntity->getZipCode());
+        $this->assertSame($servicePointAddressTransfer->getCountryOrFail()->getIdCountryOrFail(), $salesOrderShipmentAddressEntity->getFkCountry());
+        $this->assertSame($servicePointAddressTransfer->getCityOrFail(), $salesOrderShipmentAddressEntity->getCity());
+        $this->assertSame($customerTransfer->getFirstNameOrFail(), $salesOrderShipmentAddressEntity->getFirstName());
+        $this->assertSame($customerTransfer->getLastNameOrFail(), $salesOrderShipmentAddressEntity->getLastName());
+        $this->assertSame($customerTransfer->getSalutationOrFail(), $salesOrderShipmentAddressEntity->getSalutation());
+    }
+
+    public function buildCartReorderUrl(): string
+    {
+        return $this->formatUrl('{cartReorderResource}', [
+            'cartReorderResource' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
+        ]);
+    }
+
+    public function buildAddCartItemUrl(string $cartUuid): string
+    {
+        return $this->formatUrl(
+            '{resourceCarts}/{cartUuid}/{resourceCartItems}',
+            [
+                'resourceCarts' => CartsRestApiConfig::RESOURCE_CARTS,
+                'cartUuid' => $cartUuid,
+                'resourceCartItems' => CartsRestApiConfig::RESOURCE_CART_ITEMS,
+            ],
+        );
+    }
+
+    public function ensureSalesOrderAmendmentTableIsEmpty(): void
+    {
+        $this->ensureDatabaseTableIsEmpty($this->getSalesOrderAmendmentQuery());
+    }
+
+    public function ensureServicePointTableIsEmpty(): void
+    {
+        $this->ensureDatabaseTableIsEmpty($this->getServicePointQuery());
+    }
+
+    public function findSalesOrderAmendmentEntity(string $orderReference): ?SpySalesOrderAmendment
+    {
+        return $this->getSalesOrderAmendmentQuery()
+            ->filterByOriginalOrderReference($orderReference)
+            ->findOne();
+    }
+
+    public function getPaymentFacade(): PaymentFacadeInterface
+    {
+        return $this->getLocator()
+            ->payment()
+            ->facade();
+    }
+
+    /**
+     * @param list<string> $itemGroupKeys
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function getServicePointsRequestPayload(string $idServicePoint, array $itemGroupKeys): array
+    {
+        return [
+            [
+                RestServicePointTransfer::ID_SERVICE_POINT => $idServicePoint,
+                RestServicePointTransfer::ITEMS => $itemGroupKeys,
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getQuoteProductOfferItemOverrideData(
+        ProductOfferTransfer $productOfferTransfer,
+        ShipmentMethodTransfer $shipmentMethodTransfer,
+        int $quantity = self::DEFAULT_QUOTE_ITEM_QUANTITY,
+    ): array {
+        return [
+            static::QUOTE_ITEM_OVERRIDE_DATA_PRODUCT_OFFER => $productOfferTransfer,
+            static::QUOTE_ITEM_OVERRIDE_DATA_SHIPMENT => [
+                ShipmentTransfer::METHOD => $shipmentMethodTransfer,
+            ],
+            static::QUOTE_ITEM_OVERRIDE_DATA_QUANTITY => $quantity,
+        ];
+    }
+
+    public function createGuestCustomerReference(): string
+    {
+        return uniqid('testReference', true);
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
+     * @param array<string, mixed> $overrideShipment
+     */
+    public function havePersistentQuoteWithItems(
+        CustomerTransfer $customerTransfer,
+        array $productConcreteTransfers,
+        array $overrideShipment = [],
+    ): QuoteTransfer {
+        $shipmentTransfer = (new ShipmentBuilder($overrideShipment))
+            ->withMethod()
+            ->withShippingAddress();
+
+        return $this->havePersistentQuote([
+            QuoteTransfer::CUSTOMER => $customerTransfer,
+            QuoteTransfer::TOTALS => (new TotalsTransfer())
+                ->setSubtotal(random_int(1000, 10000))
+                ->setPriceToPay(random_int(1000, 10000)),
+            QuoteTransfer::ITEMS => $this->mapProductConcreteTransfersToQuoteTransferItems($productConcreteTransfers),
+            QuoteTransfer::STORE => [StoreTransfer::NAME => 'DE'],
+            QuoteTransfer::PRICE_MODE => PriceConfig::PRICE_MODE_GROSS,
+            QuoteTransfer::BILLING_ADDRESS => (new AddressBuilder())->build(),
+            QuoteTransfer::SHIPMENT => $shipmentTransfer,
+        ]);
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ProductOfferTransfer> $productOfferTransfers
+     * @param array<string, mixed> $overrideShipment
+     */
+    public function havePersistentQuoteWithProductOfferItems(
+        CustomerTransfer $customerTransfer,
+        array $productOfferTransfers,
+        array $overrideShipment = [],
+    ): QuoteTransfer {
+        $shipmentTransfer = (new ShipmentBuilder($overrideShipment))
+            ->withMethod()
+            ->withShippingAddress()
+            ->build();
+
+        return $this->havePersistentQuote([
+            QuoteTransfer::CUSTOMER => $customerTransfer,
+            QuoteTransfer::TOTALS => (new TotalsTransfer())
+                ->setSubtotal(random_int(1000, 10000))
+                ->setPriceToPay(random_int(1000, 10000)),
+            QuoteTransfer::ITEMS => $this->mapProductOfferTransfersToQuoteTransferItems($productOfferTransfers),
+            QuoteTransfer::STORE => [StoreTransfer::NAME => static::TEST_STORE_NAME],
+            QuoteTransfer::PRICE_MODE => PriceConfig::PRICE_MODE_GROSS,
+            QuoteTransfer::BILLING_ADDRESS => (new AddressBuilder())->build(),
+            QuoteTransfer::SHIPMENT => $shipmentTransfer,
+        ]);
+    }
+
+    /**
+     * @param array<string, mixed> $overrideItemsData
+     */
+    public function havePersistentQuoteWithProductOfferItemsAndItemLevelShipment(
+        CustomerTransfer $customerTransfer,
+        array $overrideItemsData,
+        string $priceMode = PriceConfig::PRICE_MODE_GROSS,
+    ): QuoteTransfer {
+        return $this->havePersistentQuote([
+            QuoteTransfer::CUSTOMER => $customerTransfer,
+            QuoteTransfer::TOTALS => (new TotalsTransfer())
+                ->setSubtotal(random_int(1000, 10000))
+                ->setPriceToPay(random_int(1000, 10000)),
+            QuoteTransfer::ITEMS => $this->mapProductOfferTransfersToQuoteTransferItemsWithItemLevelShipment($overrideItemsData),
+            QuoteTransfer::STORE => [StoreTransfer::NAME => static::TEST_STORE_NAME],
+            QuoteTransfer::PRICE_MODE => $priceMode,
+            QuoteTransfer::BILLING_ADDRESS => (new AddressBuilder())->build(),
+        ]);
+    }
+
+    public function havePersistentQuoteWithItemAndItemServicePoint(CustomerTransfer $customerTransfer): QuoteTransfer
+    {
+        $productConcreteTransfer = $this->haveProductWithStock();
+        $storeTransfer = $this->haveStore([StoreTransfer::NAME => static::TEST_STORE_NAME]);
+        $quoteItemData = $this->createItemTransferWithServicePoint($productConcreteTransfer, $storeTransfer)->toArray();
+
+        return $this->havePersistentQuote([
+            QuoteTransfer::CUSTOMER => $customerTransfer,
+            QuoteTransfer::TOTALS => (new TotalsTransfer())
+                ->setSubtotal(random_int(1000, 10000))
+                ->setPriceToPay(random_int(1000, 10000)),
+            QuoteTransfer::ITEMS => [$quoteItemData],
+            QuoteTransfer::STORE => $storeTransfer->toArray(),
+            QuoteTransfer::PRICE_MODE => PriceConfig::PRICE_MODE_GROSS,
+        ]);
+    }
+
+    /**
+     * @param array<string, mixed> $override
+     */
+    public function haveProductOfferWithShipmentTypeAndServiceRelations(
+        ProductConcreteTransfer $productConcreteTransfer,
+        ServiceTransfer $serviceTransfer,
+        ShipmentTypeTransfer $shipmentTypeTransfer,
+        array $override = [],
+    ): ProductOfferTransfer {
+        $productOfferTransfer = $this->haveProductOfferWithStock($productConcreteTransfer, $override);
+        $this->haveProductOfferService([
+            ProductOfferServiceTransfer::ID_PRODUCT_OFFER => $productOfferTransfer->getIdProductOffer(),
+            ProductOfferServiceTransfer::ID_SERVICE => $serviceTransfer->getIdServiceOrFail(),
+        ]);
+        $this->haveProductOfferShipmentType($productOfferTransfer, $shipmentTypeTransfer);
+
+        return $productOfferTransfer;
+    }
+
+    /**
+     * @param array<string, mixed> $override
+     */
+    public function haveProductOfferWithStock(ProductConcreteTransfer $productConcreteTransfer, array $override = []): ProductOfferTransfer
+    {
+        $override[ProductOfferTransfer::CONCRETE_SKU] = $productConcreteTransfer->getSkuOrFail();
+        $override[ProductOfferTransfer::ID_PRODUCT_CONCRETE] = $productConcreteTransfer->getIdProductConcreteOrFail();
+        $override[ProductOfferTransfer::ID_PRODUCT_ABSTRACT] = $productConcreteTransfer->getFkProductAbstractOrFail();
+
+        $productOfferTransfer = $this->haveProductOffer($override);
+        $this->haveProductOfferStock([
+            ProductOfferStockTransfer::ID_PRODUCT_OFFER => $productOfferTransfer->getIdProductOfferOrFail(),
+            ProductOfferStockTransfer::QUANTITY => $override[ProductOfferStockTransfer::QUANTITY] ?? 0,
+            ProductOfferStockTransfer::IS_NEVER_OUT_OF_STOCK => $override[ProductOfferStockTransfer::IS_NEVER_OUT_OF_STOCK] ?? true,
+            ProductOfferStockTransfer::STOCK => $override[ProductOfferStockTransfer::STOCK] ?? null,
+        ]);
+
+        return $productOfferTransfer;
+    }
+
+    public function havePickableShipmentType(StoreTransfer $storeTransfer): ShipmentTypeTransfer
+    {
+        $shipmentTypeEntity = SpyShipmentTypeQuery::create()
+            ->filterByKey(static::SHIPMENT_TYPE_KEY_PICKUP)
+            ->findOne();
+
+        if ($shipmentTypeEntity !== null) {
+            return (new ShipmentTypeTransfer())->fromArray($shipmentTypeEntity->toArray());
+        }
+
+        return $this->haveShipmentType([
+            ShipmentTypeTransfer::IS_ACTIVE => true,
+            ShipmentTypeTransfer::KEY => static::SHIPMENT_TYPE_KEY_PICKUP,
+            ShipmentTypeTransfer::STORE_RELATION => (new StoreRelationTransfer())->addStores($storeTransfer),
+        ]);
+    }
+
+    /**
+     * @param array<string, mixed> $seedData
+     */
+    public function havePickableService(ShipmentTypeTransfer $shipmentTypeTransfer, array $seedData = []): ServiceTransfer
+    {
+        $shipmentServiceTypeEntity = $this->getSpyShipmentTypeServiceTypeQuery()
+            ->filterByFkShipmentType($shipmentTypeTransfer->getIdShipmentTypeOrFail())
+            ->findOne();
+        if ($shipmentServiceTypeEntity !== null) {
+            $serviceTypeEntity = $this->getServiceTypeQuery()
+                ->findOneByIdServiceType($shipmentServiceTypeEntity->getFkServiceType());
+            $serviceTypeTransfer = (new ServiceTypeTransfer())->fromArray($serviceTypeEntity->toArray(), true);
+            $seedData[ServiceTransfer::SERVICE_TYPE] = $serviceTypeTransfer->toArray();
+        }
+
+        $serviceTransfer = $this->haveService($seedData);
+        $this->haveShipmentTypeServiceTypeRelation($shipmentTypeTransfer, $serviceTransfer->getServiceTypeOrFail());
+
+        return $serviceTransfer;
+    }
+
+    public function addShipmentTypeToShipmentMethod(
+        ShipmentMethodTransfer $shipmentMethodTransfer,
+        ShipmentTypeTransfer $shipmentTypeTransfer,
+    ): void {
+        /** @var \Orm\Zed\Shipment\Persistence\SpyShipmentMethod $shipmentMethodEntity */
+        $shipmentMethodEntity = (SpyShipmentMethodQuery::create())
+            ->findOneByIdShipmentMethod($shipmentMethodTransfer->getIdShipmentMethodOrFail());
+
+        $shipmentMethodEntity->setFkShipmentType($shipmentTypeTransfer->getIdShipmentTypeOrFail());
+        $shipmentMethodEntity->save();
+    }
+
+    public function haveServicePointWithoutAddress(StoreTransfer $storeTransfer): ServicePointTransfer
+    {
+        $servicePointBuilder = (new ServicePointBuilder([
+            ServicePointTransfer::IS_ACTIVE => true,
+        ]))
+            ->withStoreRelation([
+                StoreRelationTransfer::STORES =>
+                    [
+                        $storeTransfer->toArray(),
+                    ],
+            ])
+            ->build();
+
+        return $this->haveServicePoint($servicePointBuilder->toArray());
+    }
+
+    public function haveServicePointWithAddress(StoreTransfer $storeTransfer): ServicePointTransfer
+    {
+        $countryTransfer = $this->haveCountryTransfer([
+            CountryTransfer::ISO2_CODE => static::COUNTRY_ISO2_CODE,
+            CountryTransfer::ISO3_CODE => static::COUNTRY_ISO3_CODE,
+        ]);
+        $servicePointTransfer = $this->haveServicePoint([
+            ServicePointTransfer::IS_ACTIVE => true,
+            ServicePointTransfer::STORE_RELATION => (new StoreRelationTransfer())->addStores($storeTransfer),
+        ]);
+        $servicePointAddressTransfer = $this->haveServicePointAddress([
+            ServicePointAddressTransfer::SERVICE_POINT => $servicePointTransfer,
+            ServicePointAddressTransfer::COUNTRY => $countryTransfer,
+        ]);
+
+        $this->publishServicePointToStorage($servicePointTransfer);
+
+        return $servicePointTransfer->setAddress($servicePointAddressTransfer->setServicePoint(null));
+    }
+
+    public function publishServicePointToStorage(ServicePointTransfer $servicePointTransfer): void
+    {
+        $this->getLocator()->servicePointStorage()->facade()->writeServicePointStorageCollectionByServicePointEvents([
+            (new EventEntityTransfer())->setId($servicePointTransfer->getIdServicePointOrFail()),
+        ]);
+        $this->getLocator()->synchronization()->facade()->flushSynchronizationMessagesFromBuffer();
+        $this->getLocator()->queue()->facade()->startTask(ServicePointStorageConfig::QUEUE_NAME_SYNC_STORAGE_SERVICE_POINT);
+    }
+
+    public function haveMerchantWithStoreRelation(StoreTransfer $storeTransfer): MerchantTransfer
+    {
+        $merchantTransfer = (new MerchantBuilder([
+            MerchantTransfer::STATUS => static::MERCHANT_STATUS_APPROVED,
+            MerchantTransfer::IS_ACTIVE => true,
+            MerchantTransfer::STORE_RELATION => (new StoreRelationTransfer())
+                ->addIdStores($storeTransfer->getIdStoreOrFail())
+                ->addStores($storeTransfer),
+        ]))->withMerchantProfile()->build();
+
+        return $this->haveMerchant($merchantTransfer->toArray(true, true));
+    }
+
+    public function haveCompanyMailConnectorToMailDependency(): void
+    {
+        $companyMailConnectorToMailFacadeBridge = new CompanyMailConnectorToMailFacadeBridge(
+            Stub::makeEmpty(MailFacadeInterface::class),
+        );
+
+        $this->setDependency(
+            CompanyMailConnectorDependencyProvider::FACADE_MAIL,
+            $companyMailConnectorToMailFacadeBridge,
+            CompanyMailConnectorBusinessFactory::class,
+        );
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
+     */
+    protected function mapProductConcreteTransfersToQuoteTransferItems(array $productConcreteTransfers): array
+    {
+        $quoteTransferItems = [];
+
+        foreach ($productConcreteTransfers as $productConcreteTransfer) {
+            $quoteTransferItems[] = (new ItemBuilder([
+                ItemTransfer::SKU => $productConcreteTransfer->getSku(),
+                ItemTransfer::GROUP_KEY => $productConcreteTransfer->getSku(),
+                ItemTransfer::ABSTRACT_SKU => $productConcreteTransfer->getAbstractSku(),
+                ItemTransfer::ID_PRODUCT_ABSTRACT => $productConcreteTransfer->getFkProductAbstract(),
+                ItemTransfer::QUANTITY => static::DEFAULT_QUOTE_ITEM_QUANTITY,
+            ]))->build()
+                ->modifiedToArray();
+        }
+
+        return $quoteTransferItems;
+    }
+
+    /**
+     * @param array<\Generated\Shared\Transfer\ProductOfferTransfer> $productOfferTransfers
+     */
+    protected function mapProductOfferTransfersToQuoteTransferItems(array $productOfferTransfers): array
+    {
+        $quoteTransferItems = [];
+
+        foreach ($productOfferTransfers as $productOfferTransfer) {
+            $quoteTransferItems[] = (new ItemBuilder([
+                ItemTransfer::SKU => $productOfferTransfer->getConcreteSkuOrFail(),
+                ItemTransfer::GROUP_KEY => $productOfferTransfer->getConcreteSkuOrFail(),
+                ItemTransfer::ID_PRODUCT_ABSTRACT => $productOfferTransfer->getIdProductAbstractOrFail(),
+                ItemTransfer::PRODUCT_OFFER_REFERENCE => $productOfferTransfer->getProductOfferReferenceOrFail(),
+                ItemTransfer::MERCHANT_REFERENCE => $productOfferTransfer->getMerchantReference(),
+                ItemTransfer::QUANTITY => static::DEFAULT_QUOTE_ITEM_QUANTITY,
+            ]))->build()->modifiedToArray();
+        }
+
+        return $quoteTransferItems;
+    }
+
+    /**
+     * @param array<string, mixed> $overrideItemsData
+     *
+     * @return array<string, mixed>
+     */
+    protected function mapProductOfferTransfersToQuoteTransferItemsWithItemLevelShipment(array $overrideItemsData): array
+    {
+        $itemTransfersData = [];
+        foreach ($overrideItemsData as $overrideItemData) {
+            $overrideShipment = $this->getOverrideShipmentDataFromOverrideItemData($overrideItemData);
+            $productOfferTransfer = $overrideItemData[static::QUOTE_ITEM_OVERRIDE_DATA_PRODUCT_OFFER];
+
+            $itemTransfersData[] = (new ItemBuilder([
+                ItemTransfer::SKU => $productOfferTransfer->getConcreteSkuOrFail(),
+                ItemTransfer::GROUP_KEY => $productOfferTransfer->getConcreteSkuOrFail(),
+                ItemTransfer::ID_PRODUCT_ABSTRACT => $productOfferTransfer->getIdProductAbstractOrFail(),
+                ItemTransfer::PRODUCT_OFFER_REFERENCE => $productOfferTransfer->getProductOfferReferenceOrFail(),
+                ItemTransfer::MERCHANT_REFERENCE => $productOfferTransfer->getMerchantReference(),
+                ItemTransfer::QUANTITY => $this->getQuoteItemQuantityFromOverrideItemData($overrideItemData),
+            ]))->withShipment((new ShipmentBuilder($overrideShipment))
+                ->withMethod()
+                ->withShippingAddress())
+                ->build()
+                ->modifiedToArray();
+        }
+
+        return $itemTransfersData;
+    }
+
+    protected function createItemTransferWithServicePoint(
+        ProductConcreteTransfer $productConcreteTransfer,
+        StoreTransfer $storeTransfer,
+    ): ItemTransfer {
+        $servicePointTransfer = $this->haveServicePointWithAddress($storeTransfer);
+
+        return (new ItemBuilder([
+            ItemTransfer::SKU => $productConcreteTransfer->getSku(),
+            ItemTransfer::GROUP_KEY => $productConcreteTransfer->getSku(),
+            ItemTransfer::ABSTRACT_SKU => $productConcreteTransfer->getAbstractSku(),
+            ItemTransfer::ID_PRODUCT_ABSTRACT => $productConcreteTransfer->getFkProductAbstract(),
+            ItemTransfer::QUANTITY => 1,
+            ItemTransfer::SERVICE_POINT => $servicePointTransfer->toArray(),
+        ]))->build();
+    }
+
+    protected function findSalesOrderAddressEntity(string $orderReference, string $itemSku): ?SpySalesOrderAddress
+    {
+        return $this->getSpySalesOrderAddressQuery()
+            ->useSpySalesShipmentQuery()
+                ->useOrderQuery()
+                    ->filterByOrderReference($orderReference)
+                ->endUse()
+                ->useSpySalesOrderItemQuery()
+                    ->filterBySku($itemSku)
+                ->endUse()
+            ->endUse()
+            ->findOne();
+    }
+
+    protected function getShipmentTypeQuery(): SpyShipmentTypeQuery
+    {
+        return SpyShipmentTypeQuery::create();
+    }
+
+    protected function getSpySalesOrderAddressQuery(): SpySalesOrderAddressQuery
+    {
+        return SpySalesOrderAddressQuery::create();
+    }
+
+    protected function getSpyShipmentTypeServiceTypeQuery(): SpyShipmentTypeServiceTypeQuery
+    {
+        return SpyShipmentTypeServiceTypeQuery::create();
+    }
+
+    protected function getServiceTypeQuery(): SpyServiceTypeQuery
+    {
+        return SpyServiceTypeQuery::create();
+    }
+
+    protected function getServicePointQuery(): SpyServicePointQuery
+    {
+        return SpyServicePointQuery::create();
+    }
+
+    protected function getSalesOrderAmendmentQuery(): SpySalesOrderAmendmentQuery
+    {
+        return SpySalesOrderAmendmentQuery::create();
     }
 }

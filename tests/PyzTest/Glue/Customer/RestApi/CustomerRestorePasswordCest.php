@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\Customer\RestApi;
 
 use Codeception\Example;
+use Codeception\Util\HttpCode;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomerRestorePasswordAttributesTransfer;
 use Generated\Shared\Transfer\RestErrorMessageTransfer;
@@ -50,6 +51,35 @@ class CustomerRestorePasswordCest
             ],
         );
         $I->confirmCustomer($this->customerTransfer);
+    }
+
+    public function requestPatchCustomerRestorePasswordUpdatesCustomerPassword(CustomerApiTester $I): void
+    {
+        $I->markTestSkipped('The positive test is skipped till a Glue test bootstrap is introduced.');
+
+        $restCustomerRestorePasswordAttributesTransfer = (new RestCustomerRestorePasswordAttributesTransfer())
+            ->setPassword('qwertyuI1!')
+            ->setConfirmPassword('qwertyuI1!')
+            ->setRestorePasswordKey($this->customerTransfer->getRestorePasswordKey());
+
+        $I->sendPatch(
+            $I->formatUrl(
+                '{resourceCustomerPasswordRestore}/1',
+                [
+                    'resourceCustomerPasswordRestore' => CustomersRestApiConfig::RESOURCE_CUSTOMER_RESTORE_PASSWORD,
+                ],
+            ),
+            [
+                'data' => [
+                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMER_RESTORE_PASSWORD,
+                    'id' => '1',
+                    'attributes' => $restCustomerRestorePasswordAttributesTransfer->modifiedToArray(true, true),
+                ],
+            ],
+        );
+
+        // Assert
+        $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
     }
 
     /**

@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\Customer\RestApi;
 
 use Codeception\Example;
+use Codeception\Util\HttpCode;
 use Generated\Shared\DataBuilder\RestCustomersAttributesBuilder;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomersAttributesTransfer;
@@ -40,6 +41,55 @@ class CustomerRegistrationCest
         $fixtures = $i->loadFixtures(CustomerRestApiFixtures::class);
 
         $this->fixtures = $fixtures;
+    }
+
+    public function requestPostCustomerRegistersANewCustomer(CustomerApiTester $I): void
+    {
+        $I->markTestSkipped('The test is valid and should be re-enabled after GLUE-11142 is fixed.');
+
+        /** @var \Generated\Shared\Transfer\RestCustomersAttributesTransfer $restCustomersAttributesTransfer */
+        $restCustomersAttributesTransfer = (new RestCustomersAttributesBuilder([
+            RestCustomersAttributesTransfer::PASSWORD => 'change123',
+            RestCustomersAttributesTransfer::CONFIRM_PASSWORD => 'change123',
+            RestCustomersAttributesTransfer::ACCEPTED_TERMS => true,
+        ]))->build();
+
+        $I->sendPOST(
+            CustomersRestApiConfig::RESOURCE_CUSTOMERS,
+            [
+                'data' => [
+                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
+                    'attributes' => $restCustomersAttributesTransfer->toArray(true, true),
+                ],
+            ],
+        );
+
+        // Assert
+        $I->seeResponseCodeIs(HttpCode::CREATED);
+        $I->seeResponseIsJson();
+
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
+
+        $I->seeSingleResourceHasSelfLink(
+            $I->formatFullUrl(
+                '{resourceCustomers}/{customerReference}',
+                [
+                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
+                    'customerReference' => $I->getDataFromResponseByJsonPath('$.data')['id'],
+                ],
+            ),
+        );
+
+        $I->amSure(sprintf('Returned resource is of type %s', CustomersRestApiConfig::RESOURCE_CUSTOMERS))
+            ->whenI()
+            ->seeResponseDataContainsSingleResourceOfType(CustomersRestApiConfig::RESOURCE_CUSTOMERS);
+
+        $I->amSure('Returned resource correct attributes')
+            ->whenI()
+            ->assertRegisteredCustomersAttributes(
+                $restCustomersAttributesTransfer,
+                $I->getDataFromResponseByJsonPath('$.data.attributes'),
+            );
     }
 
     public function requestPostCustomerFailsOnExistingEmailUsage(CustomerApiTester $I): void
