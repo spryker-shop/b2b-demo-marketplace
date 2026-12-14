@@ -79,6 +79,7 @@ class OrderAmendmentCheckoutRestApiFixtures implements FixturesBuilderInterface,
     {
         $I->truncateSalesOrderThresholds();
         $I->ensureSalesOrderAmendmentTableIsEmpty();
+        $I->haveCompanyMailConnectorToMailDependency();
 
         $customerTransfer = $I->haveCustomer([
             CustomerTransfer::USERNAME => static::TEST_USERNAME,
