@@ -1,13 +1,68 @@
 {% extends molecule('product-cart-items-list', 'SprykerShop:CartPage') %}
 
 {% block body %}
+    {% set customerItemNumberWidget = findWidget('CustomerItemNumberBatchWidget', [data.cartItems]) %}
+    {% set customerItemNumbers = customerItemNumberWidget ? customerItemNumberWidget.customerItemNumbers : [] %}
+    {% set ajaxTriggerAttribute = 'data-cart-ajax-form-submitter' %}
+    {% set rowMemoSubjects = {} %}
+    {% for cartItem in data.cartItems %}
+        {% set rowMemoSubjects = rowMemoSubjects | merge({
+            ('row-' ~ cartItem.groupKey): [
+                {
+                    sku: cartItem.sku,
+                    groupKey: cartItem.groupKey,
+                    quantity: cartItem.quantity,
+                    maxQuantity: cartItem.maxQuantity,
+                    name: cartItem.name,
+                    url: cartItem.url,
+                    image: cartItem.images | first,
+                    id: cartItem.id,
+                    idProductAbstract: cartItem.idProductAbstract,
+                    abstractSku: cartItem.abstractSku,
+                    abstractName: cartItem.abstractName,
+                    brand: cartItem.brand,
+                    unitPrice: cartItem.unitPrice,
+                    originalPrice: cartItem.prices.ORIGINAL ?? null,
+                    sumSubtotalAggregation: cartItem.sumSubtotalAggregation,
+                    productOptions: cartItem.productOptions | map(option => [option.idProductOptionValue, option.groupName, option.value, option.unitPrice]),
+                    amount: cartItem.amount,
+                    amountSalesUnit: cartItem.amountSalesUnit,
+                    quantitySalesUnit: cartItem.quantitySalesUnit,
+                    merchantReference: cartItem.merchantReference,
+                    isNeverOutOfStock: cartItem.isNeverOutOfStock,
+                    stockQuantity: cartItem.stockQuantity,
+                    productConfigurationInstance: cartItem.productConfigurationInstance,
+                    servicePointName: cartItem.servicePoint.name | default(null),
+                    scheduledAt: cartItem.metadata.scheduledAt | default(null),
+                    sspAssetReference: cartItem.sspAsset.reference | default(null),
+                    sspAssetName: cartItem.sspAsset.name | default(null),
+                    cartNote: cartItem.cartNote,
+                    selectedVariantAttributes: cartItem.selectedVariantAttributes,
+                    categoryPath: cartItem.categoryPath,
+                    bundledItems: cartItem.bundleItemIdentifier | default ? data.cart.items
+                        | filter(item => item.relatedBundleItemIdentifier and item.relatedBundleItemIdentifier in (data.cart.bundleItems | filter(bundleItem => bundleItem.sku == cartItem.sku) | map(bundleItem => bundleItem.bundleItemIdentifier)))
+                        | map(item => [item.sku, item.name, item.quantity]) : null,
+                },
+                data.cart.idQuote | default(null),
+                data.cart.priceMode | default(null),
+                data.cart.currency.code | default(null),
+                data.isQuoteEditable,
+                data.attributes[cartItem.sku] | default([]),
+                data.isReadOnly,
+                customerItemNumbers[cartItem.id] | default(null),
+            ],
+        }) %}
+    {% endfor %}
+
     {% widget 'ListCartItemsByShipmentTypeWidget' args [data.cartItems] with {
         embed: {
             cart: data.cart,
             cartItems: data.cartItems,
-            isQuoteEditable: data.isQuoteEditable,
+            isQuoteEditable: data.isQuoteEditable and not data.isReadOnly,
             attributes: data.attributes,
-            ajaxTriggerAttribute: data.ajaxTriggerAttribute,
+            ajaxTriggerAttribute: ajaxTriggerAttribute,
+            customerItemNumbers: customerItemNumbers,
+            rowMemoSubjects: rowMemoSubjects,
         },
     } only %}
         {% block cartItem %}
@@ -22,12 +77,18 @@
                         hasAdditionalTitle: cartItem.cartNote | default(false),
                         currencyIsoCode: embed.cart.currency.code | default(null),
                         ajaxTriggerAttribute: embed.ajaxTriggerAttribute,
+                        customerItemNumber: embed.customerItemNumbers[cartItem.id] | default(null),
+                    },
+                    fragment: {
+                        memo: [embed.rowMemoSubjects['row-' ~ cartItem.groupKey] ?? cartItem],
+                        lazy: true,
                     },
                 } only %}
             {% endif %}
         {% endblock %}
     {% nowidget %}
-    {% for cartItem in data.cartItems %}
+        {% set isQuoteEditable = data.isQuoteEditable and not data.isReadOnly %}
+        {% for cartItem in data.cartItems %}
             {% block cartItem %}
                 {% if not cartItem.configuredBundleItem | default %}
                     {% include molecule('product-cart-item', 'CartPage') with {
@@ -35,11 +96,16 @@
                             list: data.cart,
                             listItem: cartItem,
                             attributes: data.attributes[cartItem.sku] | default([]),
-                            canEdit: data.isQuoteEditable and can('ChangeCartItemPermissionPlugin', data.cart.idQuote),
-                            canRemove: data.isQuoteEditable and can('RemoveCartItemPermissionPlugin'),
+                            canEdit: isQuoteEditable and can('ChangeCartItemPermissionPlugin', data.cart.idQuote),
+                            canRemove: isQuoteEditable and can('RemoveCartItemPermissionPlugin'),
                             hasAdditionalTitle: cartItem.cartNote | default(false),
                             currencyIsoCode: data.cart.currency.code | default(null),
-                            ajaxTriggerAttribute: data.ajaxTriggerAttribute,
+                            ajaxTriggerAttribute: ajaxTriggerAttribute,
+                            customerItemNumber: customerItemNumbers[cartItem.id] | default(null),
+                        },
+                        fragment: {
+                            memo: [rowMemoSubjects['row-' ~ cartItem.groupKey] ?? cartItem],
+                            lazy: true,
                         },
                     } only %}
                 {% endif %}

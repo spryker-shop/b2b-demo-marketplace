@@ -22,6 +22,9 @@ sections:
         propel-migrate:
             command: 'vendor/bin/console propel:migrate -vvv --no-ansi'
 
+        scan-mail-templates:
+            command: 'vendor/bin/console mail-management:scan -vvv --no-ansi'
+
         propel-migration-cleanup:
             command: 'vendor/bin/console propel:migration:delete -vvv --no-ansi'
 

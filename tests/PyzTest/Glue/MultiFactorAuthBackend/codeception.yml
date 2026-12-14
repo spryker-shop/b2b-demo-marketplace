@@ -23,6 +23,8 @@ suites:
                 - \SprykerTest\Shared\User\Helper\UserDataHelper
                 - \PyzTest\Glue\MultiFactorAuthBackend\Helper\MultiFactorAuthBackendApiHelper
                 - \SprykerTest\ApiPlatform\Helper\BackendApiLoginHelper
+                - \PyzTest\Glue\OauthBackendApi\Helper\KnpuClientRegistryHelper
+                - \PyzTest\Glue\OauthBackendApi\Helper\IdentityProviderBackendApiHelper
                 - \SprykerTest\ApiPlatform\Helper\ApiPlatformHelper:
                       mode: 'project'
                       apiType: 'Backend'

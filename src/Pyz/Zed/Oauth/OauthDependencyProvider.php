@@ -13,17 +13,23 @@ use Spryker\Glue\GlueBackendApiApplication\Plugin\Oauth\BackendScopeCollectorPlu
 use Spryker\Glue\GlueBackendApiApplication\Plugin\Oauth\BackendScopeFinderPlugin;
 use Spryker\Glue\GlueStorefrontApiApplication\Plugin\Oauth\StorefrontScopeCollectorPlugin;
 use Spryker\Glue\GlueStorefrontApiApplication\Plugin\Oauth\StorefrontScopeFinderPlugin;
+use Spryker\Zed\AuthRestApi\Communication\Plugin\Oauth\CustomerOauthIdentityProviderAuthenticatorPlugin;
+use Spryker\Zed\Oauth\Communication\Plugin\Oauth\CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\Oauth\Communication\Plugin\Oauth\CustomerPasswordOauthRequestGrantTypeConfigurationProviderPlugin;
+use Spryker\Zed\Oauth\Communication\Plugin\Oauth\UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\Oauth\Communication\Plugin\Oauth\UserPasswordOauthRequestGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\Oauth\Communication\Plugin\Oauth\UserRefreshTokenOauthRequestGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\Oauth\OauthDependencyProvider as SprykerOauthDependencyProvider;
 use Spryker\Zed\OauthAgentConnector\Communication\Plugin\Oauth\AgentCredentialsOauthGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\OauthAgentConnector\Communication\Plugin\Oauth\AgentOauthScopeProviderPlugin;
 use Spryker\Zed\OauthAgentConnector\Communication\Plugin\Oauth\AgentOauthUserProviderPlugin;
+use Spryker\Zed\OauthBackendApi\Communication\Plugin\Oauth\UserOauthIdentityProviderAuthenticatorPlugin;
 use Spryker\Zed\OauthCompanyUser\Communication\Plugin\Oauth\CompanyUserAccessTokenOauthGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\OauthCompanyUser\Communication\Plugin\Oauth\CompanyUserOauthScopeProviderPlugin;
 use Spryker\Zed\OauthCompanyUser\Communication\Plugin\Oauth\CompanyUserOauthUserProviderPlugin;
 use Spryker\Zed\OauthCompanyUser\Communication\Plugin\Oauth\IdCompanyUserOauthGrantTypeConfigurationProviderPlugin;
+use Spryker\Zed\OauthCustomerConnector\Communication\Plugin\Oauth\CustomerIdentityProviderOauthScopeProviderPlugin;
+use Spryker\Zed\OauthCustomerConnector\Communication\Plugin\Oauth\CustomerIdentityProviderOauthUserProviderPlugin;
 use Spryker\Zed\OauthCustomerConnector\Communication\Plugin\Oauth\CustomerImpersonationOauthGrantTypeConfigurationProviderPlugin;
 use Spryker\Zed\OauthCustomerConnector\Communication\Plugin\Oauth\CustomerImpersonationOauthScopeProviderPlugin;
 use Spryker\Zed\OauthCustomerConnector\Communication\Plugin\Oauth\CustomerImpersonationOauthUserProviderPlugin;
@@ -37,6 +43,8 @@ use Spryker\Zed\OauthRevoke\Communication\Plugin\Oauth\OauthRefreshTokenReaderPl
 use Spryker\Zed\OauthRevoke\Communication\Plugin\Oauth\OauthRefreshTokenRevokerPlugin;
 use Spryker\Zed\OauthRevoke\Communication\Plugin\Oauth\OauthRefreshTokensReaderPlugin;
 use Spryker\Zed\OauthRevoke\Communication\Plugin\Oauth\OauthRefreshTokensRevokerPlugin;
+use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserIdentityProviderOauthScopeProviderPlugin;
+use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserIdentityProviderOauthUserProviderPlugin;
 use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserOauthScopeProviderPlugin;
 use Spryker\Zed\OauthUserConnector\Communication\Plugin\Oauth\UserOauthUserProviderPlugin;
 
@@ -52,6 +60,7 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
             new CompanyUserOauthUserProviderPlugin(),
             new AgentOauthUserProviderPlugin(),
             new CustomerImpersonationOauthUserProviderPlugin(),
+            new CustomerIdentityProviderOauthUserProviderPlugin(),
         ];
     }
 
@@ -62,6 +71,7 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
     {
         return [
             new UserOauthUserProviderPlugin(),
+            new UserIdentityProviderOauthUserProviderPlugin(),
         ];
     }
 
@@ -76,6 +86,8 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
             new AgentOauthScopeProviderPlugin(),
             new CustomerImpersonationOauthScopeProviderPlugin(),
             new UserOauthScopeProviderPlugin(),
+            new CustomerIdentityProviderOauthScopeProviderPlugin(),
+            new UserIdentityProviderOauthScopeProviderPlugin(),
         ];
     }
 
@@ -181,6 +193,8 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
             new UserPasswordOauthRequestGrantTypeConfigurationProviderPlugin(),
             new UserRefreshTokenOauthRequestGrantTypeConfigurationProviderPlugin(),
             new CustomerPasswordOauthRequestGrantTypeConfigurationProviderPlugin(),
+            new CustomerIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin(),
+            new UserIdentityProviderOauthRequestGrantTypeConfigurationProviderPlugin(),
         ];
     }
 
@@ -207,6 +221,17 @@ class OauthDependencyProvider extends SprykerOauthDependencyProvider
         return [
             new BackendScopeFinderPlugin(),
             new StorefrontScopeFinderPlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\OauthExtension\Dependency\Plugin\OauthIdentityProviderAuthenticatorPluginInterface>
+     */
+    protected function getOauthIdentityProviderAuthenticatorPlugins(): array
+    {
+        return [
+            new CustomerOauthIdentityProviderAuthenticatorPlugin(),
+            new UserOauthIdentityProviderAuthenticatorPlugin(),
         ];
     }
 }

@@ -7,17 +7,19 @@
 
 declare(strict_types = 1);
 
-namespace Orm\Zed\ProductExperienceManagement\Persistence;
+namespace Orm\Zed\MailManagement\Persistence;
 
-use SprykerFeature\Zed\ProductExperienceManagement\Persistence\Propel\AbstractSpyImportJobRun;
+use Spryker\Zed\MailManagement\Persistence\Propel\AbstractSpyMailTemplateDesign as BaseSpyMailTemplateDesign;
 
 /**
- * Skeleton subclass for representing a row from the 'spy_import_job_run' table.
+ * Skeleton subclass for representing a row from the 'spy_mail_template_design' table.
+ *
+ *
  *
  * You should add additional methods to this class to meet the
  * application requirements. This class will only be generated as
  * long as it does not already exist in the output directory.
  */
-class SpyImportJobRun extends AbstractSpyImportJobRun
+class SpyMailTemplateDesign extends BaseSpyMailTemplateDesign
 {
 }
