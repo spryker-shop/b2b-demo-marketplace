@@ -168,6 +168,13 @@ class CheckoutApiTester extends ApiEndToEndTester
      */
     protected const COUNTRY_ISO3_CODE = 'XXX';
 
+    /**
+     * @uses \Spryker\Zed\Merchant\MerchantConfig::STATUS_APPROVED
+     *
+     * @var string
+     */
+    protected const MERCHANT_STATUS_APPROVED = 'approved';
+
     public function assertCheckoutResponseResourceHasCorrectData(): void
     {
         $this->amSure('The returned resource id should be null')
