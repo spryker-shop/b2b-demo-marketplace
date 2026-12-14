@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a73e2353b5d2943f082b7f72ea82d968",
+    "content-hash": "02542d46fd1e8cd55e4608a6d5837b2b",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -680,6 +680,92 @@
             },
             "time": "2026-12-07T10:08:31+00:00",
             "published-time": "2026-12-11T11:47:27+00:00"
+        },
+        {
+            "name": "api-platform/mcp",
+            "version": "v5.0.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/api-platform/mcp.git",
+                "reference": "299b2f357cf1d4d18cbe8f6cecb9fc51e43fd73f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/api-platform/mcp/zipball/299b2f357cf1d4d18cbe8f6cecb9fc51e43fd73f",
+                "reference": "299b2f357cf1d4d18cbe8f6cecb9fc51e43fd73f",
+                "shasum": ""
+            },
+            "require": {
+                "api-platform/json-schema": "^5.0",
+                "api-platform/metadata": "^5.0",
+                "api-platform/state": "^5.0",
+                "mcp/sdk": "^0.9",
+                "php": ">=8.2",
+                "psr/log": "^1.0 || ^2.0 || ^3.0",
+                "symfony/http-foundation": "^7.4 || ^8.0",
+                "symfony/object-mapper": "^7.4.4 || ^8.0.4",
+                "symfony/polyfill-php85": "^1.32",
+                "symfony/serializer": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.5 || ^12.2 || ^13.0",
+                "symfony/expression-language": "^7.4 || ^8.0"
+            },
+            "suggest": {
+                "symfony/expression-language": "To use the operation-level \"security\" expressions."
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/api-platform/api-platform",
+                    "name": "api-platform/api-platform"
+                },
+                "symfony": {
+                    "require": "^7.4 || ^8.0"
+                },
+                "branch-alias": {
+                    "dev-main": "5.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ApiPlatform\\Mcp\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kévin Dunglas",
+                    "email": "kevin@dunglas.fr",
+                    "homepage": "https://dunglas.fr"
+                },
+                {
+                    "name": "Antoine Bluchet",
+                    "email": "soyuka@gmail.com",
+                    "homepage": "https://soyuka.me"
+                },
+                {
+                    "name": "API Platform Community",
+                    "homepage": "https://api-platform.com/community/contributors"
+                }
+            ],
+            "description": "Model Context Protocol (MCP) integration for API Platform",
+            "homepage": "https://api-platform.com",
+            "keywords": [
+                "Model Context Protocol",
+                "api",
+                "mcp",
+                "rest"
+            ],
+            "support": {
+                "issues": "https://github.com/api-platform/mcp/issues",
+                "source": "https://github.com/api-platform/mcp/tree/v5.0.14"
+            },
+            "time": "2026-12-11T10:35:46+00:00",
+            "published-time": "2026-12-11T11:47:39+00:00"
         },
         {
             "name": "api-platform/metadata",
@@ -9430,6 +9516,149 @@
             },
             "time": "2026-10-27T16:37:53+00:00",
             "published-time": "2026-10-27T16:38:03+00:00"
+        },
+        {
+            "name": "spryker-feature/agentic-commerce",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spryker-feature/agentic-commerce.git",
+                "reference": "2ff4c0316ceaad7103439e89fb0e5471eabdd75f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker-feature/agentic-commerce/zipball/2ff4c0316ceaad7103439e89fb0e5471eabdd75f",
+                "reference": "2ff4c0316ceaad7103439e89fb0e5471eabdd75f",
+                "shasum": ""
+            },
+            "require": {
+                "lcobucci/clock": "^3.0.0",
+                "lcobucci/jwt": "^4.3.0 || ^5.6.2",
+                "php": ">=8.3",
+                "psr/http-client": "^1.0.0",
+                "psr/http-message": "^1.0.0 || ^2.0.0",
+                "spryker-shop/customer-page": "^2.0.0",
+                "spryker-shop/customer-page-extension": "^1.2.0",
+                "spryker-shop/shop-application": "^1.1.0",
+                "spryker-shop/shop-ui": "^1.3.0 || ^2.0.0",
+                "spryker/application": "^3.0.0",
+                "spryker/application-extension": "^1.0.0",
+                "spryker/category": "^5.10.0",
+                "spryker/company-role": "^1.0.0",
+                "spryker/company-unit-address": "^1.0.0",
+                "spryker/company-user": "^2.13.0",
+                "spryker/currency": "^4.0.0",
+                "spryker/customer": "^7.85.0",
+                "spryker/error-handler": "^2.1.0",
+                "spryker/event-dispatcher-extension": "^1.0.0",
+                "spryker/glossary": "^3.0.0",
+                "spryker/glossary-storage": "^1.0.0",
+                "spryker/guzzle": "^2.4.1",
+                "spryker/kernel": "^3.52.0",
+                "spryker/log": "^3.0.0",
+                "spryker/money": "^2.0.0",
+                "spryker/multi-cart": "^1.7.0",
+                "spryker/oauth": "^2.18.0",
+                "spryker/oauth-code-flow": "^0.3.0",
+                "spryker/oauth-company-user": "^2.0.0",
+                "spryker/oauth-extension": "^1.11.0",
+                "spryker/oms": "^11.0.0",
+                "spryker/permission": "^1.0.0",
+                "spryker/permission-extension": "^1.0.0",
+                "spryker/product-category": "^4.13.0",
+                "spryker/propel-orm": "^1.0.0",
+                "spryker/quote": "^2.5.0",
+                "spryker/quote-approval": "^1.5.0",
+                "spryker/ramsey-uuid": "^2.0.0",
+                "spryker/redis": "^2.13.0",
+                "spryker/sales": "^11.0.0",
+                "spryker/security-blocker": "^1.3.0",
+                "spryker/security-blocker-extension": "^1.0.0",
+                "spryker/session": "^4.0.0",
+                "spryker/store": "^1.19.0",
+                "spryker/symfony": "^3.21.0",
+                "spryker/transfer": "^3.27.0",
+                "spryker/user": "^3.0.0",
+                "spryker/util-encoding": "^2.0.0",
+                "spryker/uuid-behavior": "^1.0.0",
+                "spryker/zed-request": "^3.0.0",
+                "spryker/zed-request-extension": "^1.1.0",
+                "symfony/security-bundle": "^6.2.0 || ^7.0.0"
+            },
+            "conflict": {
+                "spryker/api-platform": "<1.60.0"
+            },
+            "require-dev": {
+                "nelmio/cors-bundle": "*",
+                "spryker-shop/company-page": "*",
+                "spryker/api-platform": "*",
+                "spryker/code-sniffer": "*",
+                "spryker/company": "*",
+                "spryker/company-business-unit": "*",
+                "spryker/config": "*",
+                "spryker/container": "*",
+                "spryker/country": "*",
+                "spryker/discount": "*",
+                "spryker/entity-tag": "*",
+                "spryker/event-dispatcher": "*",
+                "spryker/glue-application": "*",
+                "spryker/glue-storefront-api-application": "*",
+                "spryker/locale": "*",
+                "spryker/mail": "*",
+                "spryker/oauth-api": "*",
+                "spryker/oauth-cryptography": "*",
+                "spryker/oauth-permission": "*",
+                "spryker/payment": "*",
+                "spryker/price": "*",
+                "spryker/price-product": "*",
+                "spryker/product": "*",
+                "spryker/propel": "*",
+                "spryker/quote-checkout-connector": "*",
+                "spryker/router": "*",
+                "spryker/search": "*",
+                "spryker/shipment": "*",
+                "spryker/stock": "*",
+                "spryker/storage-database": "*",
+                "spryker/testify": "*",
+                "spryker/twig": "*"
+            },
+            "suggest": {
+                "spryker-shop/company-page": "Required to render the company connected apps page in the company account layout and its entry in the company account navigation.",
+                "spryker/api-platform": "Required to expose the OAuth and principal Storefront API resources; without it the resources are never discovered.",
+                "spryker/event-dispatcher": "Use this module when using plugins that need EventDispatcher dependencies.",
+                "spryker/merchant": "Required by the merchant allowlist constraint plugins, which a marketplace wires to limit delegated orders to listed merchants.",
+                "spryker/router": "Use this module when using plugins that need Router dependencies."
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SprykerFeature\\": "src/SprykerFeature/",
+                    "SprykerFeatureTest\\Zed\\AgenticCommerce\\Helper\\": "tests/SprykerFeatureTest/Zed/AgenticCommerce/_support/Helper/",
+                    "SprykerFeatureTest\\Zed\\AgenticCommerce\\Plugin\\": "tests/SprykerFeatureTest/Zed/AgenticCommerce/_support/Plugin/",
+                    "SprykerFeatureTest\\Glue\\AgenticCommerce\\Helper\\": "tests/SprykerFeatureTest/Glue/AgenticCommerce/_support/Helper/",
+                    "SprykerFeatureTest\\Yves\\AgenticCommerce\\Helper\\": "tests/SprykerFeatureTest/Yves/AgenticCommerce/_support/Helper/",
+                    "SprykerFeatureTest\\Client\\AgenticCommerce\\Helper\\": "tests/SprykerFeatureTest/Client/AgenticCommerce/_support/Helper/",
+                    "SprykerFeatureTest\\Shared\\AgenticCommerce\\Helper\\": "tests/SprykerFeatureTest/Shared/AgenticCommerce/_support/Helper/",
+                    "SprykerFeatureTest\\Service\\AgenticCommerce\\Helper\\": "tests/SprykerFeatureTest/Service/AgenticCommerce/_support/Helper/",
+                    "SprykerFeatureTest\\Glue\\AgenticCommerce\\StorefrontApi\\Helper\\": "tests/SprykerFeatureTest/Glue/AgenticCommerce/StorefrontApi/_support/Helper/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "AgenticCommerce module",
+            "support": {
+                "source": "https://github.com/spryker-feature/agentic-commerce/tree/master"
+            },
+            "time": "2026-12-11T16:21:46+00:00",
+            "published-time": "2026-12-11T16:26:17+00:00"
         },
         {
             "name": "spryker-feature/ai-commerce",
@@ -52478,6 +52707,56 @@
             "published-time": "2022-04-26T13:01:37+00:00"
         },
         {
+            "name": "spryker/oauth-code-flow",
+            "version": "0.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spryker/oauth-code-flow.git",
+                "reference": "4e568e99d49933199d9b96ec79c164a7d2826063"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker/oauth-code-flow/zipball/4e568e99d49933199d9b96ec79c164a7d2826063",
+                "reference": "4e568e99d49933199d9b96ec79c164a7d2826063",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "psr/http-message": "^1.0.0 || ^2.0.0",
+                "spryker/kernel": "^3.30.0",
+                "spryker/oauth": "^2.7.0",
+                "spryker/oauth-extension": "^1.7.0",
+                "spryker/transfer": "^3.27.0"
+            },
+            "require-dev": {
+                "spryker/code-sniffer": "*",
+                "spryker/propel": "*",
+                "spryker/testify": "*"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Spryker\\": "src/Spryker/",
+                    "SprykerTest\\Zed\\OauthCodeFlow\\Helper\\": "tests/SprykerTest/Zed/OauthCodeFlow/_support/Helper/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "OauthCodeFlow module",
+            "support": {
+                "source": "https://github.com/spryker/oauth-code-flow/tree/0.3.0"
+            },
+            "time": "2026-11-10T13:44:44+00:00",
+            "published-time": "2026-11-10T13:52:47+00:00"
+        },
+        {
             "name": "spryker/oauth-company-user",
             "version": "2.4.0",
             "source": {
@@ -84075,6 +84354,97 @@
             "published-time": "2026-12-10T12:10:35+00:00"
         },
         {
+            "name": "symfony/mcp-bundle",
+            "version": "v0.15.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/mcp-bundle.git",
+                "reference": "0ab9d115aea774c93b8629c4a0ccc6751b8326f8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/mcp-bundle/zipball/0ab9d115aea774c93b8629c4a0ccc6751b8326f8",
+                "reference": "0ab9d115aea774c93b8629c4a0ccc6751b8326f8",
+                "shasum": ""
+            },
+            "require": {
+                "mcp/sdk": "^0.9",
+                "php-http/discovery": "^1.20",
+                "symfony/config": "^7.3|^8.0",
+                "symfony/console": "^7.3|^8.0",
+                "symfony/dependency-injection": "^7.3|^8.0",
+                "symfony/finder": "^7.3|^8.0",
+                "symfony/framework-bundle": "^7.3|^8.0",
+                "symfony/http-foundation": "^7.3|^8.0",
+                "symfony/http-kernel": "^7.3|^8.0",
+                "symfony/psr-http-message-bridge": "^7.3|^8.0",
+                "symfony/routing": "^7.3|^8.0",
+                "symfony/service-contracts": "^2.5|^3"
+            },
+            "require-dev": {
+                "nyholm/psr7": "^1.8",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^11.5.53",
+                "symfony/monolog-bundle": "^3.10 || ^4.0",
+                "symfony/twig-bundle": "^7.3|^8.0"
+            },
+            "suggest": {
+                "symfony/lock": "Required for a session lock with any store but \"file\"."
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/ai",
+                    "name": "symfony/ai"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\AI\\McpBundle\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Christopher Hertel",
+                    "email": "mail@christopher-hertel.de"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony integration bundle for Model Context Protocol (via official mcp/sdk)",
+            "support": {
+                "source": "https://github.com/symfony/mcp-bundle/tree/v0.15.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-10-22T23:42:24+00:00",
+            "published-time": "2026-10-23T07:55:31+00:00"
+        },
+        {
             "name": "symfony/messenger",
             "version": "v7.4.26",
             "source": {
@@ -84424,6 +84794,80 @@
             ],
             "time": "2026-04-02T18:23:01+00:00",
             "published-time": "2026-04-02T18:23:52+00:00"
+        },
+        {
+            "name": "symfony/object-mapper",
+            "version": "v7.4.26",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/object-mapper.git",
+                "reference": "59f9235748edc69b4baeefc1932e7cba9a497682"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/object-mapper/zipball/59f9235748edc69b4baeefc1932e7cba9a497682",
+                "reference": "59f9235748edc69b4baeefc1932e7cba9a497682",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "psr/container": "^2.0"
+            },
+            "conflict": {
+                "symfony/property-access": "<7.2"
+            },
+            "require-dev": {
+                "symfony/property-access": "^7.2|^8.0",
+                "symfony/var-exporter": "^7.2|^8.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\ObjectMapper\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Provides a way to map an object to another object",
+            "homepage": "https://symfony.com",
+            "support": {
+                "source": "https://github.com/symfony/object-mapper/tree/v7.4.26"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-12-10T06:50:46+00:00",
+            "published-time": "2026-12-10T12:09:07+00:00"
         },
         {
             "name": "symfony/options-resolver",
@@ -85818,6 +86262,95 @@
             ],
             "time": "2026-12-09T07:21:26+00:00",
             "published-time": "2026-12-10T12:09:51+00:00"
+        },
+        {
+            "name": "symfony/psr-http-message-bridge",
+            "version": "v7.4.26",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/psr-http-message-bridge.git",
+                "reference": "b0e18ecdcb42943975e28b16b2551c4342652f6d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/b0e18ecdcb42943975e28b16b2551c4342652f6d",
+                "reference": "b0e18ecdcb42943975e28b16b2551c4342652f6d",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "psr/http-message": "^1.0|^2.0",
+                "symfony/http-foundation": "^6.4|^7.0|^8.0"
+            },
+            "conflict": {
+                "php-http/discovery": "<1.15",
+                "symfony/http-kernel": "<6.4"
+            },
+            "require-dev": {
+                "nyholm/psr7": "^1.1",
+                "php-http/discovery": "^1.15",
+                "psr/log": "^1.1.4|^2|^3",
+                "symfony/browser-kit": "^6.4|^7.0|^8.0",
+                "symfony/config": "^6.4|^7.0|^8.0",
+                "symfony/event-dispatcher": "^6.4|^7.0|^8.0",
+                "symfony/framework-bundle": "^6.4.13|^7.1.6|^8.0",
+                "symfony/http-kernel": "^6.4.13|^7.1.6|^8.0",
+                "symfony/runtime": "^6.4.13|^7.1.6|^8.0"
+            },
+            "type": "symfony-bridge",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Bridge\\PsrHttpMessage\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "PSR HTTP message bridge",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "http",
+                "http-message",
+                "psr-17",
+                "psr-7"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v7.4.26"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-11-28T15:55:11+00:00",
+            "published-time": "2026-12-10T12:09:21+00:00"
         },
         {
             "name": "symfony/routing",
@@ -93809,6 +94342,12 @@
             "alias_normalized": "202612.0"
         },
         {
+            "package": "spryker-feature/agentic-commerce",
+            "version": "9999999-dev",
+            "alias": "202612.0",
+            "alias_normalized": "202612.0"
+        },
+        {
             "package": "spryker-feature/ai-commerce",
             "version": "9999999-dev",
             "alias": "202612.0",
@@ -94479,6 +95018,7 @@
     "stability-flags": {
         "spryker-feature/acl": 20,
         "spryker-feature/agent-assist": 20,
+        "spryker-feature/agentic-commerce": 20,
         "spryker-feature/ai-commerce": 20,
         "spryker-feature/alternative-products": 20,
         "spryker-feature/analytics": 20,
