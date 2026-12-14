@@ -115,8 +115,6 @@ class GuestCheckoutRestApiCest
      */
     public function requestWithOneItemInQuoteAndInvoicePayment(CheckoutApiTester $I): void
     {
-        $I->markTestSkipped('Skipped in the demoshop: the demoshop has only the DummyMarketplacePayment Invoice method, and checkout with it returns "Checkout payment is not valid" for a guest customer. Re-enable when guest checkout supports a demoshop payment method.');
-
         // Arrange
         $customerTransfer = $this->fixtures->getGuestCustomerTransfer();
         $I->haveHttpHeader(
@@ -166,7 +164,7 @@ class GuestCheckoutRestApiCest
      */
     public function requestWithOneItemInQuoteAndCreditCardPayment(CheckoutApiTester $I): void
     {
-        $I->markTestSkipped('Skipped in the demoshop: the demoshop has only the DummyMarketplacePayment Invoice method, and checkout with it returns "Checkout payment is not valid" for a guest customer. Re-enable when guest checkout supports a demoshop payment method.');
+        $I->markTestSkipped('Skipped in the demoshop: the demoshop has no Credit Card payment method.');
 
         // Arrange
         $customerTransfer = $this->fixtures->getGuestCustomerTransfer();

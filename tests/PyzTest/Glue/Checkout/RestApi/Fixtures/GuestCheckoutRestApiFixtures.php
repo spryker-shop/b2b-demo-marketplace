@@ -92,7 +92,7 @@ class GuestCheckoutRestApiFixtures implements FixturesBuilderInterface, Fixtures
         $I->truncateSalesOrderThresholds();
 
         $this->guestCustomerReference = $I->createGuestCustomerReference();
-        $this->productConcreteTransfer = $I->haveProductWithStock();
+        $this->productConcreteTransfer = $I->haveProductWithMerchantOfferAndStock();
         $this->guestCustomerTransfer = $I->createCustomerTransfer([
             CustomerTransfer::CUSTOMER_REFERENCE => static::ANONYMOUS_PREFIX . $this->guestCustomerReference,
         ]);
@@ -117,6 +117,12 @@ class GuestCheckoutRestApiFixtures implements FixturesBuilderInterface, Fixtures
             ],
         );
         $I->addShipmentTypeToShipmentMethod($this->shipmentMethodTransfer, $shipmentTypeTransfer);
+
+        foreach ([$this->productConcreteTransfer] as $productConcreteTransfer) {
+            foreach ($productConcreteTransfer->getOffers() as $productOfferTransfer) {
+                $I->haveProductOfferShipmentType($productOfferTransfer, $shipmentTypeTransfer);
+            }
+        }
 
         return $this;
     }

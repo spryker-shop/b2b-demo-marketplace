@@ -389,6 +389,22 @@ class CheckoutApiTester extends ApiEndToEndTester
         ]);
     }
 
+    /**
+     * The demoshop sells through merchants, so the marketplace payment method is available only for items that have a merchant offer.
+     */
+    public function haveProductWithMerchantOfferAndStock(): ProductConcreteTransfer
+    {
+        $merchantTransfer = $this->haveMerchantWithStoreRelation($this->getStoreFacade()->getCurrentStore());
+        $productConcreteTransfer = $this->haveFullProduct();
+        $this->haveProductInStockForStore($this->getStoreFacade()->getCurrentStore(), [
+            StockProductTransfer::SKU => $productConcreteTransfer->getSku(),
+            StockProductTransfer::IS_NEVER_OUT_OF_STOCK => 1,
+        ]);
+        $productConcreteTransfer->addOffer($this->createProductOfferWithStock($merchantTransfer, $productConcreteTransfer));
+
+        return $productConcreteTransfer;
+    }
+
     public function haveProductWithStock(): ProductConcreteTransfer
     {
         $productConcreteTransfer = $this->haveFullProduct();

@@ -71,6 +71,7 @@ class OrderAmendmentCheckoutRestApiCest
                 'type' => CartsRestApiConfig::RESOURCE_CART_ITEMS,
                 'attributes' => [
                     'sku' => $this->fixtures->getProductConcreteTransfers()[1]->getSku(),
+                    'productOfferReference' => $this->fixtures->getProductConcreteTransfers()[1]->getOffers()->getIterator()->current()->getProductOfferReferenceOrFail(),
                     'quantity' => 1,
                 ],
             ],

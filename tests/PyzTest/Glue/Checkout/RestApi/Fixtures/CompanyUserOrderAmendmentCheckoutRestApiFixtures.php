@@ -109,8 +109,8 @@ class CompanyUserOrderAmendmentCheckoutRestApiFixtures implements FixturesBuilde
         $this->createCompanyUser($I, $this->customerTransfer, $companyTransfer);
 
         $this->productConcreteTransfers = [
-            $I->haveProductWithStock(),
-            $I->haveProductWithStock(),
+            $I->haveProductWithMerchantOfferAndStock(),
+            $I->haveProductWithMerchantOfferAndStock(),
         ];
 
         $shipmentTypeTransfer = $I->haveShipmentType([
@@ -129,6 +129,12 @@ class CompanyUserOrderAmendmentCheckoutRestApiFixtures implements FixturesBuilde
             ],
         );
         $I->addShipmentTypeToShipmentMethod($this->shipmentMethodTransfer, $shipmentTypeTransfer);
+
+        foreach ($this->productConcreteTransfers as $productConcreteTransfer) {
+            foreach ($productConcreteTransfer->getOffers() as $productOfferTransfer) {
+                $I->haveProductOfferShipmentType($productOfferTransfer, $shipmentTypeTransfer);
+            }
+        }
 
         $this->customerAddress = $I->haveCustomerAddress([
             AddressTransfer::FK_CUSTOMER => $this->customerTransfer->getIdCustomer(),
