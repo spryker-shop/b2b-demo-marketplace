@@ -12,6 +12,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:export
                 integrations:google_analytics:tracking:measurement_id
@@ -78,6 +79,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:restore
                 integrations:google_analytics:tracking:measurement_id
@@ -98,6 +100,7 @@ sections:
                 -vvv --no-ansi
 
         configuration-import-environment:
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:import-environment
                 integrations:google_analytics:connection:service_account_credentials_json=GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON
