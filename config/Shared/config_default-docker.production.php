@@ -103,44 +103,20 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
         = $config[ApplicationConstants::YVES_SSL_ENABLED]
         = false;
 
-// ----------------------------------------------------------------------------
-// ------------------------------ BACKOFFICE ----------------------------------
-// ----------------------------------------------------------------------------
+    // config_default.php builds every base URL with https from the SPRYKER_*_HOST and SPRYKER_*_PORT variables; without SSL only the scheme and the default port change.
+    $toHttpUrl = static fn (string $url): string => (string)preg_replace(['#^https://#', '#:80$#'], ['http://', ''], $url);
+    $httpUrlKeys = [
+        ApplicationConstants::BASE_URL_ZED,
+        ApplicationConstants::BASE_URL_YVES,
+        CustomerConstants::BASE_URL_YVES,
+        ProductManagementConstants::BASE_URL_YVES,
+        NewsletterConstants::BASE_URL_YVES,
+        GlueApplicationConstants::GLUE_APPLICATION_DOMAIN,
+    ];
 
-    $backofficePort = (int)(getenv('SPRYKER_BE_PORT')) ?: 80;
-    $config[ApplicationConstants::BASE_URL_ZED] = sprintf(
-        'http://%s%s',
-        getenv('SPRYKER_BE_HOST'),
-        $backofficePort !== 80 ? ':' . $backofficePort : '',
-    );
-
-// ----------------------------------------------------------------------------
-// ------------------------------ FRONTEND ------------------------------------
-// ----------------------------------------------------------------------------
-
-    $yvesHost = getenv('SPRYKER_FE_HOST');
-    $yvesPort = (int)(getenv('SPRYKER_FE_PORT')) ?: 80;
-    $config[ApplicationConstants::BASE_URL_YVES]
-        = $config[CustomerConstants::BASE_URL_YVES]
-        = $config[ProductManagementConstants::BASE_URL_YVES]
-        = $config[NewsletterConstants::BASE_URL_YVES]
-        = sprintf(
-            'http://%s%s',
-            $yvesHost,
-            $yvesPort !== 80 ? ':' . $yvesPort : '',
-        );
-
-// ----------------------------------------------------------------------------
-// ------------------------------ API -----------------------------------------
-// ----------------------------------------------------------------------------
-
-    $glueHost = getenv('SPRYKER_API_HOST') ?: 'localhost';
-    $gluePort = (int)(getenv('SPRYKER_API_PORT')) ?: 80;
-    $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] = sprintf(
-        'http://%s%s',
-        $glueHost,
-        $gluePort !== 80 ? ':' . $gluePort : '',
-    );
+    foreach ($httpUrlKeys as $httpUrlKey) {
+        $config[$httpUrlKey] = $toHttpUrl($config[$httpUrlKey]);
+    }
 
     if (class_exists(TestifyConstants::class, true)) {
         $config[TestifyConstants::GLUE_APPLICATION_DOMAIN] = $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN];
