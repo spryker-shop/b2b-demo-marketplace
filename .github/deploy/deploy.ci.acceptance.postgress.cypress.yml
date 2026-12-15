@@ -117,6 +117,7 @@ groups:
 services:
     database:
         engine: postgres
+        version: '17'
         root:
             username: 'root'
             password: 'secret'
@@ -155,7 +156,3 @@ docker:
         native:
             platforms:
                 - linux
-
-    compose:
-        yamls:
-            - tests/cypress-tests/docker-compose.cypress.yml

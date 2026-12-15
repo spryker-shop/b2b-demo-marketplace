@@ -49,6 +49,16 @@
             color: var(--text-tertiary);
         }
 
+        &__customer-item-number {
+            @include typography(label-sm);
+            color: var(--text-tertiary);
+
+            small {
+                font: inherit;
+                color: inherit;
+            }
+        }
+
         &__price-block {
             color: var(--text-primary);
         }

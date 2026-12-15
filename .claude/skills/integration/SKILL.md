@@ -86,7 +86,17 @@ If the user says they are **not** on an updated master branch, stop and ask them
 
 ## Step 2 — Create the Integration Branch
 
-Determine the branch prefix based on the integration type:
+> **MANDATORY — the branch name rule applies before the first push.** Every push of this
+> integration goes to a branch named `{prefix}{ticket-number-lowercase}-{short-description}`
+> (prefix from the table below). Do not push to any other branch name — not a generic session
+> branch (`claude/*`), not a personal branch, not `master`. If the environment gives you a
+> different default branch, create the correctly named branch and push only there. If you
+> cannot push to the correctly named branch, stop before the push and ask the user — do not
+> push to a fallback branch and rename later (a rename means a new PR, and approvals and CI
+> runs on the old PR are lost).
+
+Determine the branch prefix based on the integration type (read the JIRA issue type; a Story or
+Task is a regular integration):
 
 | Type | Prefix |
 |------|--------|
@@ -467,8 +477,6 @@ ORDER BY TABLE_NAME;
 
 - `vendor/bin/spryker-ci spryker-ci --current` for the static + touched-module gate.
 - The tests that actually cover the change — name them, with file and line.
-- `Robot / API` and `Robot / API B2B` are **pull-request-only** on the marketplaces. A green
-  master proves nothing about them.
 - **Never adjust a test expectation to match new output.** A changed assert is a changed
   contract; if the values moved, the package moved wrongly and that is a new ticket.
 
@@ -515,6 +523,7 @@ Once the user confirms, stage and commit all changes:
 ```bash
 git add .
 git commit -m "{TICKET-NUMBER} Integrate package updates and project changes from suite PR {PR-number}"
+git rev-parse --abbrev-ref HEAD   # must match {prefix}{ticket}-{short-description} — else STOP
 git push origin {branch-name}
 ```
 
@@ -567,8 +576,6 @@ gh pr create --draft --base master --title "{TICKET-NUMBER} {Sentence-case summa
 - `run-compatibility-ci` runs compatibility tests (PHP 8.3 / PostgreSQL / Debian / Prefer Lowest / Dynamic Store OFF):
     - Codeception / Acceptance & API
     - Codeception / Functional Tests
-    - Robot / API
-    - Robot / UI
     - Cypress / UI
 EOF
 )"
@@ -644,7 +651,7 @@ directly to `require` rather than being resolved through a feature package.
 - [ ] All required info gathered
 - [ ] On updated master branch
 - [ ] No existing PR/branch already carries this ticket (else this is a rebase, not a new PR)
-- [ ] Branch created via `brancho`, or with the correct prefix and naming
+- [ ] Branch created via `brancho`, or with the correct prefix and naming — **mandatory before the first push** (no `claude/*` or other fallback branch)
 - [ ] All spryker packages resolved to feature packages (or added directly for exceptions)
 - [ ] Existing caret constraints checked **before** editing `composer.json`
 - [ ] Any `dev-master as {tag}` flip approved by the user, with its dry-run delta shown

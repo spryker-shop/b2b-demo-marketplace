@@ -5,6 +5,32 @@ env:
 command-timeout: 7200
 
 sections:
+    configuration-export:
+        configuration-export:
+            # Off by default. An environment opts in with "-e configuration-restore" in its destructive
+            # install hook; only there do Back Office values survive the deployment.
+            excluded: true
+            groups:
+                - configuration-restore
+            command: >-
+                vendor/bin/console configuration:export
+                integrations:google_analytics:tracking:measurement_id
+                integrations:google_analytics:connection:property_id
+                integrations:google_analytics:product_events:view_item_event_enabled
+                integrations:google_analytics:product_events:view_item_list_event_enabled
+                integrations:google_analytics:product_events:select_item_event_enabled
+                integrations:google_analytics:product_events:search_event_enabled
+                integrations:google_analytics:cart_events:add_to_cart_event_enabled
+                integrations:google_analytics:cart_events:remove_from_cart_event_enabled
+                integrations:google_analytics:cart_events:view_cart_event_enabled
+                integrations:google_analytics:customer_list_events:add_to_wishlist_event_enabled
+                integrations:google_analytics:checkout_events:begin_checkout_event_enabled
+                integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
+                integrations:google_analytics:checkout_events:add_payment_info_event_enabled
+                integrations:google_analytics:checkout_events:purchase_event_enabled
+                theme:storefront:custom_scripts:yves_head_scripts
+                -vvv --no-ansi
+
     scheduler-clean:
         scheduler-clean:
             command: 'vendor/bin/console scheduler:clean -vvv --no-ansi'
@@ -41,17 +67,38 @@ sections:
         init-database:
             command: 'vendor/bin/console setup:init-db -vvv --no-ansi'
 
+        scan-mail-templates:
+            command: 'vendor/bin/console mail-management:scan -vvv --no-ansi'
+
     configuration:
         configuration-sync:
             command: 'vendor/bin/console configuration:sync -vvv --no-ansi'
 
-        configuration-import-environment:
-            # Off by default. A public demo shop opts in with "-e public-shop-configuration" in its destructive
-            # install hook: the values that differ per environment come from its environment variables, and a
-            # variable the environment does not set is skipped.
+        configuration-restore:
             excluded: true
             groups:
+                - configuration-restore
                 - public-shop-configuration
+            command: >-
+                vendor/bin/console configuration:restore
+                integrations:google_analytics:tracking:measurement_id
+                integrations:google_analytics:connection:property_id
+                integrations:google_analytics:product_events:view_item_event_enabled
+                integrations:google_analytics:product_events:view_item_list_event_enabled
+                integrations:google_analytics:product_events:select_item_event_enabled
+                integrations:google_analytics:product_events:search_event_enabled
+                integrations:google_analytics:cart_events:add_to_cart_event_enabled
+                integrations:google_analytics:cart_events:remove_from_cart_event_enabled
+                integrations:google_analytics:cart_events:view_cart_event_enabled
+                integrations:google_analytics:customer_list_events:add_to_wishlist_event_enabled
+                integrations:google_analytics:checkout_events:begin_checkout_event_enabled
+                integrations:google_analytics:checkout_events:add_shipping_info_event_enabled
+                integrations:google_analytics:checkout_events:add_payment_info_event_enabled
+                integrations:google_analytics:checkout_events:purchase_event_enabled
+                theme:storefront:custom_scripts:yves_head_scripts
+                -vvv --no-ansi
+
+        configuration-import-environment:
             command: >-
                 vendor/bin/console configuration:import-environment
                 integrations:google_analytics:tracking:measurement_id=GOOGLE_ANALYTICS_MEASUREMENT_ID
@@ -67,6 +114,9 @@ sections:
             groups:
                 - public-shop-configuration
             command: 'vendor/bin/console data:import --config=data/import/production/public_shop_configuration.yml -vvv --no-ansi'
+
+        captcha-altcha-hmac-secret-generate:
+            command: 'vendor/bin/console captcha-altcha:hmac-secret:generate -vvv --no-ansi'
 
     setup-queue:
         queue-setup:

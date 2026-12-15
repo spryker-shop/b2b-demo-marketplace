@@ -146,7 +146,14 @@
                     <tr>
                         <td class="text-center">{{ linenumber }}</td>
                         <td class="text-center">{{ item.quantity | executeFilterIfExists('formatInt', app.locale) }}</td>
-                        <td>{{ item.name }}</td>
+                        <td>
+                            {{ item.name }}
+                            <div class="text-small">{{ 'order_invoice.invoice_template.table.sku' | trans }} {{ item.sku }}</div>
+                            {% include '@ProductExperienceManagement/Partials/order-item-customer-item-number.twig' ignore missing with {
+                                orderItem: item,
+                                cssClass: 'text-small',
+                            } only %}
+                        </td>
                         <td class="text-center">{{ item.taxRate | number_format }}%</td>
                         <td class="text-center">{{ item.sumPrice | money(true, order.currencyIsoCode) }}</td>
                     </tr>
@@ -161,7 +168,14 @@
                         <tr>
                             <td class="text-center">{{ linenumber }}</td>
                             <td class="text-center">{{ productBundle.quantity | executeFilterIfExists('formatInt', app.locale) }}</td>
-                            <td>{{ productBundle.name }}</td>
+                            <td>
+                                {{ productBundle.name }}
+                                <div class="text-small">{{ 'order_invoice.invoice_template.table.sku' | trans }} {{ productBundle.sku }}</div>
+                                {% include '@ProductExperienceManagement/Partials/order-item-customer-item-number.twig' ignore missing with {
+                                    orderItem: productBundle,
+                                    cssClass: 'text-small',
+                                } only %}
+                            </td>
                             <td class="text-center">{{ productBundle.taxRate | number_format }}%</td>
                             <td class="text-center">{{ productBundle.sumPrice | money(true, order.currencyIsoCode) }}</td>
                         </tr>
@@ -171,7 +185,14 @@
                                 <tr>
                                     <td></td>
                                     <td class="text-center">{{ bundleditem.quantity | executeFilterIfExists('formatInt', app.locale) }}</td>
-                                    <td>{{ bundleditem.name }}</td>
+                                    <td>
+                                        {{ bundleditem.name }}
+                                        <div class="text-small">{{ 'order_invoice.invoice_template.table.sku' | trans }} {{ bundleditem.sku }}</div>
+                                        {% include '@ProductExperienceManagement/Partials/order-item-customer-item-number.twig' ignore missing with {
+                                            orderItem: bundleditem,
+                                            cssClass: 'text-small',
+                                        } only %}
+                                    </td>
                                     <td class="text-center">{{ bundleditem.taxRate | number_format }}%</td>
                                     <td class="text-center">{{ bundleditem.sumPrice | money(true, order.currencyIsoCode) }}</td>
                                 </tr>
@@ -188,11 +209,6 @@
                 <td>{{ 'order_invoice.invoice_template.table.subtotal' | trans }}</td>
                 <td class="text-center">{{ order.totals.subtotal | money(true, order.currencyIsoCode) }}</td>
             </tr>
-            <tr class="background-gray">
-                <td colspan="3"></td>
-                <td>{{ 'order_invoice.invoice_template.table.discount' | trans }}</td>
-                <td class="text-center">{{ (0 - order.totals.discountTotal) | money(true, order.currencyIsoCode) }}</td>
-            </tr>
 
             {% for expense in order.expenses %}
                 {# @var expense \Generated\Shared\Transfer\ExpenseTransfer #}
@@ -206,6 +222,12 @@
                     <td class="text-center">{{ expense.sumPrice | money(true, order.currencyIsoCode) }}</td>
                 </tr>
             {% endfor %}
+
+            <tr class="background-gray">
+                <td colspan="3"></td>
+                <td>{{ 'order_invoice.invoice_template.table.discount' | trans }}</td>
+                <td class="text-center">{{ (0 - order.totals.discountTotal) | money(true, order.currencyIsoCode) }}</td>
+            </tr>
 
             {% for rate, tax in taxes %}
                 <tr>

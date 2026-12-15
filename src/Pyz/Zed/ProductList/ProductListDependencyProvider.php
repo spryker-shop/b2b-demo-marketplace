@@ -10,10 +10,13 @@ declare(strict_types = 1);
 namespace Pyz\Zed\ProductList;
 
 use Spryker\Zed\ConfigurableBundle\Communication\Plugin\ProductList\ConfigurableBundleTemplateSlotProductListDeletePreCheckPlugin;
+use Spryker\Zed\MerchantRelationshipProductList\Communication\Plugin\ProductList\MerchantRelationshipCustomerProductListCollectionExpanderPlugin;
 use Spryker\Zed\MerchantRelationshipProductList\Communication\Plugin\ProductList\MerchantRelationshipProductListDeletePreCheckPlugin;
 use Spryker\Zed\ProductBundleProductListConnector\Communication\Plugin\ProductList\ProductBundleProductListPreCreatePlugin;
 use Spryker\Zed\ProductBundleProductListConnector\Communication\Plugin\ProductList\ProductBundleProductListPreUpdatePlugin;
 use Spryker\Zed\ProductList\ProductListDependencyProvider as SprykerProductListDependencyProvider;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\ProductList\CustomerGroupCustomerProductListCollectionExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\ProductList\CustomerGroupProductListDeletePreCheckPlugin;
 
 class ProductListDependencyProvider extends SprykerProductListDependencyProvider
 {
@@ -45,6 +48,18 @@ class ProductListDependencyProvider extends SprykerProductListDependencyProvider
         return [
             new ConfigurableBundleTemplateSlotProductListDeletePreCheckPlugin(),
             new MerchantRelationshipProductListDeletePreCheckPlugin(),
+            new CustomerGroupProductListDeletePreCheckPlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\ProductListExtension\Dependency\Plugin\CustomerProductListCollectionExpanderPluginInterface>
+     */
+    protected function getCustomerProductListCollectionExpanderPlugins(): array
+    {
+        return [
+            new MerchantRelationshipCustomerProductListCollectionExpanderPlugin(),
+            new CustomerGroupCustomerProductListCollectionExpanderPlugin(),
         ];
     }
 }

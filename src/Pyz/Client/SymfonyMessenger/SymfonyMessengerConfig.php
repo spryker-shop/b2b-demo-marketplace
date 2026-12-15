@@ -120,7 +120,9 @@ class SymfonyMessengerConfig extends SprykerSymfonyMessengerConfig
             PriceProductStorageConfig::PUBLISH_PRICE_PRODUCT_CONCRETE,
             ProductImageStorageConfig::PUBLISH_PRODUCT_ABSTRACT_IMAGE,
             ProductImageStorageConfig::PUBLISH_PRODUCT_CONCRETE_IMAGE,
-            ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE,
+            ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE => [
+                PublisherConfig::PUBLISH_ROUTING_KEY_RETRY => ProductPageSearchConfig::PUBLISH_PRODUCT_ABSTRACT_PAGE_RETRY,
+            ],
             ProductPageSearchConfig::PUBLISH_PRODUCT_CONCRETE_PAGE,
             ProductStorageConfig::PUBLISH_PRODUCT_ABSTRACT,
             ProductStorageConfig::PUBLISH_PRODUCT_CONCRETE,
@@ -155,6 +157,7 @@ class SymfonyMessengerConfig extends SprykerSymfonyMessengerConfig
             ProductPackagingUnitStorageConfig::PUBLISH_PRODUCT_PACKAGING_UNIT_QUEUE,
             ProductReviewStorageConfig::PUBLISH_PRODUCT_REVIEW_STORAGE_QUEUE,
             ProductExperienceManagementConfig::PUBLISH_PRODUCT_ATTRIBUTE,
+            ProductExperienceManagementConfig::PUBLISH_CUSTOMER_ITEM_NUMBER,
         ];
     }
 
@@ -208,6 +211,8 @@ class SymfonyMessengerConfig extends SprykerSymfonyMessengerConfig
             SelfServicePortalConfig::QUEUE_NAME_SYNC_STORAGE_SSP_ASSET,
             SelfServicePortalConfig::QUEUE_NAME_SYNC_SEARCH_SSP_ASSET,
             ProductExperienceManagementConfig::PRODUCT_ATTRIBUTE_SYNC_STORAGE_QUEUE,
+            ProductExperienceManagementConfig::CUSTOMER_ITEM_NUMBER_SYNC_SEARCH_QUEUE,
+            ProductExperienceManagementConfig::CUSTOMER_ITEM_NUMBER_SYNC_STORAGE_QUEUE,
             ConfigurationConstants::QUEUE_NAME_SYNC_CONFIGURATION,
         ];
     }
