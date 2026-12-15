@@ -743,11 +743,6 @@ class CheckoutApiTester extends ApiEndToEndTester
         ];
     }
 
-    public function createGuestCustomerReference(): string
-    {
-        return uniqid('testReference', true);
-    }
-
     /**
      * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
      * @param array<string, mixed> $overrideShipment

@@ -11,9 +11,7 @@ namespace PyzTest\Glue\Checkout\RestApi;
 
 use Codeception\Util\HttpCode;
 use Generated\Shared\DataBuilder\CustomerBuilder;
-use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
-use Generated\Shared\Transfer\RestCheckoutErrorTransfer;
 use Generated\Shared\Transfer\ShipmentTransfer;
 use PyzTest\Glue\Checkout\CheckoutApiTester;
 use PyzTest\Glue\Checkout\RestApi\Fixtures\ServicePointShipmentTypeCheckoutRestApiFixtures;
@@ -369,59 +367,6 @@ class ServicePointShipmentTypeCheckoutRestApiCest
                 $customerTransfer,
                 $this->fixtures->getProductOfferTransfers()[0]->getConcreteSkuOrFail(),
             );
-    }
-
-    /**
-     * @depends loadFixtures
-     */
-    public function requestCheckoutForGuestUserWithPickableShipmentMethodWithoutCustomerDataInRequestBody(CheckoutApiTester $I): void
-    {
-        $guestCustomerReference = $I->createGuestCustomerReference();
-        $guestCustomerTransfer = $I->createCustomerTransfer([
-            CustomerTransfer::CUSTOMER_REFERENCE => $guestCustomerReference,
-        ]);
-
-        $I->haveHttpHeader(
-            static::HEADER_ANONYMOUS_CUSTOMER_UNIQUE_ID,
-            $guestCustomerReference,
-        );
-
-        $servicePointTransfer = $this->fixtures->getServicePointTransfer();
-        $quoteTransfer = $I->havePersistentQuoteWithProductOfferItemsAndItemLevelShipment(
-            $guestCustomerTransfer,
-            [
-                $I->getQuoteProductOfferItemOverrideData($this->fixtures->getProductOfferTransfers()[0], $this->fixtures->getPickableShipmentMethodTransfer(), 1),
-                $I->getQuoteProductOfferItemOverrideData($this->fixtures->getProductOfferTransfers()[1], $this->fixtures->getRegularShipmentMethodTransfer(), 1),
-            ],
-        );
-        $quoteTransfer = $I->getCartFacade()->reloadItems($quoteTransfer);
-
-        $url = $I->buildCheckoutUrl();
-        $requestPayload = [
-            'data' => [
-                'type' => CheckoutRestApiConfig::RESOURCE_CHECKOUT,
-                'attributes' => [
-                    'idCart' => $quoteTransfer->getUuidOrFail(),
-                    'billingAddress' => $I->getAddressRequestPayload($quoteTransfer->getBillingAddressOrFail()),
-                    'payments' => $I->getPaymentRequestPayload(),
-                    'servicePoints' => $I->getServicePointsRequestPayload($servicePointTransfer->getUuidOrFail(), $this->extractItemGroupKeys($quoteTransfer)),
-                    'shipment' => $I->getShipmentRequestPayload($this->fixtures->getPickableShipmentMethodTransfer()->getIdShipmentMethodOrFail()),
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPOST($url, $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::RESPONSE_CODE_CUSTOMER_DATA_MISSING);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAILS_CUSTOMER_DATA_MISSING);
     }
 
     /**

@@ -24,11 +24,6 @@ use Spryker\Zed\Store\Business\StoreFacadeInterface;
 
 trait CartsRestApiFixturesTrait
 {
-    protected function createGuestCustomerReference(): string
-    {
-        return uniqid('testReference', true);
-    }
-
     protected function createEmptyQuote(CartsApiTester $I, string $customerReference): QuoteTransfer
     {
         return $I->havePersistentQuote([

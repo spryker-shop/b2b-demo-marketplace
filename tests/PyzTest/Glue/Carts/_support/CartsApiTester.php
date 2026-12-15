@@ -40,11 +40,6 @@ class CartsApiTester extends ApiEndToEndTester
 {
     use _generated\CartsApiTesterActions;
 
-    public function createGuestCustomerReference(): string
-    {
-        return uniqid('testReference', true);
-    }
-
     /**
      * @param array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers
      */
