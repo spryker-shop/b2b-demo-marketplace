@@ -14,16 +14,6 @@ use Spryker\Zed\Transfer\TransferConfig as SprykerTransferConfig;
 class TransferConfig extends SprykerTransferConfig
 {
     /**
-     * @return array<string>
-     */
-    public function getEntitiesSourceDirectories(): array
-    {
-        return [
-            APPLICATION_SOURCE_DIR . '/Orm/Propel/*/Schema/',
-        ];
-    }
-
-    /**
      * We use strict name validation for core internal usage and enable this by default for all
      * new projects.
      */
