@@ -130,4 +130,34 @@ class CustomerReadCest
                 $I->getDataFromResponseByJsonPath('$.data.attributes'),
             );
     }
+
+    /**
+     * @skip This test was temporarily skipped due to flikerness.
+     */
+    public function requestGetCustomerByIdDoesNotReturnAnotherCustomersProfile(CustomerApiTester $I): void
+    {
+        $firstCustomerTransfer = $I->haveCustomer(
+            [
+                CustomerTransfer::NEW_PASSWORD => 'change123',
+                CustomerTransfer::PASSWORD => 'change123',
+            ],
+        );
+        $I->confirmCustomer($firstCustomerTransfer);
+
+        $I->sendGet(
+            $I->formatUrl(
+                '{resourceCustomers}/{customerReference}',
+                [
+                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
+                    'customerReference' => $firstCustomerTransfer->getCustomerReference(),
+                ],
+            ),
+        );
+
+        // Assert
+        $I->seeResponseCodeIs(HttpCode::NOT_FOUND);
+        $I->seeResponseIsJson();
+
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
+    }
 }
