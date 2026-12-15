@@ -111,7 +111,6 @@ $config[EventConstants::LOGGER_ACTIVE] = true;
 $config[OauthCustomerConnectorConstants::OAUTH_CLIENT_IDENTIFIER] = 'frontend';
 $config[OauthCustomerConnectorConstants::OAUTH_CLIENT_SECRET] = 'abc123';
 
-$config[MailConstants::MAILCATCHER_GUI] = sprintf('http://%s:1080', getenv('SPRYKER_ZED_HOST'));
 /* End Backend */
 
 /* Yves */
