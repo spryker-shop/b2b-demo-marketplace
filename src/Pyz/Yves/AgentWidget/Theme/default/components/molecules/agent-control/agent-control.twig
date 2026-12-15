@@ -182,10 +182,9 @@
 
 {% block switchCustomerContent %}
     <div class="spacing-x">
-        <p>
+        <p {{ qa('agent-control-switch-customer-message') }}>
             {{ 'agent.control_bar.switch_customer_confirm_body' | trans({
                 '%currentName%': customerFullName | e('html'),
-            }) | replace({
                 '%newName%': '<strong class="js-' ~ config.name ~ '__switch-customer-new-name"></strong>',
             }) | raw }}
         </p>
