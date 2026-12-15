@@ -13,7 +13,7 @@ $config[AiFoundationConstants::AI_CONFIGURATIONS] = [
             'model' => AiFoundationConstants::CONFIGURATION_REFERENCE_PREFIX . AiCommerceConstants::CONFIGURATION_KEY_SMART_PIM_OPENAI_MODEL,
             'parameters' => [
                 'reasoning' => [
-                    'effort' => 'minimal',
+                    'effort' => 'none',
                 ],
             ],
         ],
