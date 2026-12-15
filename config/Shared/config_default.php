@@ -199,9 +199,6 @@ $config[RouterConstants::IS_STORE_ROUTING_ENABLED]
     = $config[SecurityBlockerPageConstants::IS_STORE_ROUTING_ENABLED]
     = $config[LocaleConstants::IS_STORE_ROUTING_ENABLED] = true;
 
-// The default pattern also matches /agentic-commerce/*, so the cart hand-off and the connected apps pages need an agent login.
-$config[AgentPageConstants::AGENT_FIREWALL_REGEX] = '\/agent(?!ic-commerce\/)(.+)?\/(?!login$).+';
-
 // >>> DEV TOOLS
 
 $config[ConsoleConstants::ENABLE_DEVELOPMENT_CONSOLE_COMMANDS] = (bool)getenv('DEVELOPMENT_CONSOLE_COMMANDS');
