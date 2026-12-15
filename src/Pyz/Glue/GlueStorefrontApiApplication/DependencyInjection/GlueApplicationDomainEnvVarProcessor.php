@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Copyright © 2016-present Spryker Systems GmbH. All rights reserved.
- * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ * This file is part of the Spryker Commerce OS.
+ * For full license information, please view the LICENSE file that was distributed with this source code.
  */
 
 declare(strict_types = 1);
@@ -21,6 +21,9 @@ class GlueApplicationDomainEnvVarProcessor implements EnvVarProcessorInterface
 {
     public const string PREFIX = 'glue_application_domain';
 
+    /**
+     * @phpcsSuppress SlevomatCodingStandard.Functions.UnusedParameter.UnusedParameter
+     */
     public function getEnv(string $prefix, string $name, Closure $getEnv): string
     {
         return rtrim((string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_DOMAIN, ''), '/');
