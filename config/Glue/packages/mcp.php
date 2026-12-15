@@ -8,13 +8,10 @@
 declare(strict_types = 1);
 
 use Mcp\Schema\Enum\ProtocolVersion;
-use Spryker\Glue\GlueStorefrontApiApplication\Discovery\ApiCatalogBuilder;
+use Pyz\Glue\GlueStorefrontApiApplication\Mcp\McpRuntimeServiceFactory;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\ApiCatalogBuilderInterface;
-use Spryker\Glue\GlueStorefrontApiApplication\Discovery\McpServerCardBuilder;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\McpServerCardBuilderInterface;
 use Spryker\Glue\GlueStorefrontApiApplication\Mcp\EventSubscriber\McpHandshakeEraRefusalSubscriber;
-use Spryker\Shared\Config\Config;
-use Spryker\Shared\GlueApplication\GlueApplicationConstants;
 use Symfony\AI\McpBundle\Http\MiddlewareFactory;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\param;
@@ -46,26 +43,26 @@ return static function (ContainerConfigurator $container): void {
         ],
     ];
 
-    // Read when the container is built: a changed Glue application domain needs a container rebuild.
-    $apiBaseUrl = rtrim((string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_DOMAIN, ''), '/');
-    $internalGlueHost = (string)getenv('SPRYKER_API_HOST');
-    $mcpAllowedHosts = array_values(array_unique(array_filter([(string)parse_url($apiBaseUrl, PHP_URL_HOST), $internalGlueHost])));
-
     $container->extension('mcp', ['servers' => $mcpServers]);
 
     $services = $container->services();
 
+    // The services below read the Glue host when they are created, so an image built without the runtime hosts still serves them.
+    $services->set(McpRuntimeServiceFactory::class)
+        ->args([$mcpServers]);
+
     $services->set('mcp.storefront.middleware_factory', MiddlewareFactory::class)
         ->decorate('mcp.server.storefront.middleware_factory')
-        ->args([$mcpAllowedHosts]);
+        ->factory([service(McpRuntimeServiceFactory::class), 'createMiddlewareFactory']);
 
     $services->set(McpHandshakeEraRefusalSubscriber::class)
         ->args([array_column(array_column($mcpServers, 'http'), 'path'), $protocolVersions])
         ->tag('kernel.event_subscriber');
 
-    $services->set(McpServerCardBuilderInterface::class, McpServerCardBuilder::class)
-        ->args([$mcpServers, $apiBaseUrl]);
+    $services->set(McpServerCardBuilderInterface::class)
+        ->factory([service(McpRuntimeServiceFactory::class), 'createMcpServerCardBuilder']);
 
-    $services->set(ApiCatalogBuilderInterface::class, ApiCatalogBuilder::class)
-        ->args([service(McpServerCardBuilderInterface::class), $apiBaseUrl, param('api_platform.enable_docs')]);
+    $services->set(ApiCatalogBuilderInterface::class)
+        ->factory([service(McpRuntimeServiceFactory::class), 'createApiCatalogBuilder'])
+        ->args([service(McpServerCardBuilderInterface::class), param('api_platform.enable_docs')]);
 };
