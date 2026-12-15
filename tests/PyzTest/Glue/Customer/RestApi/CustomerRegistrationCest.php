@@ -45,12 +45,10 @@ class CustomerRegistrationCest
 
     public function requestPostCustomerRegistersANewCustomer(CustomerApiTester $I): void
     {
-        $I->markTestSkipped('The test is valid and should be re-enabled after GLUE-11142 is fixed.');
-
         /** @var \Generated\Shared\Transfer\RestCustomersAttributesTransfer $restCustomersAttributesTransfer */
         $restCustomersAttributesTransfer = (new RestCustomersAttributesBuilder([
-            RestCustomersAttributesTransfer::PASSWORD => 'change123',
-            RestCustomersAttributesTransfer::CONFIRM_PASSWORD => 'change123',
+            RestCustomersAttributesTransfer::PASSWORD => 'qwertyuI1!23',
+            RestCustomersAttributesTransfer::CONFIRM_PASSWORD => 'qwertyuI1!23',
             RestCustomersAttributesTransfer::ACCEPTED_TERMS => true,
         ]))->build();
 
