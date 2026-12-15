@@ -22,6 +22,12 @@
                         SKU: {{ data.product.abstract_sku }}
                     </span>
                 {% endif %}
+
+                {% include molecule('customer-item-number-suggestion-product', 'ProductExperienceManagement') ignore missing with {
+                    data: {
+                        customerItemNumber: data.product.customer_item_number | default(null),
+                    },
+                } only %}
             </span>
 
             {% if can('SeePricePermissionPlugin') and data.price is not empty %}

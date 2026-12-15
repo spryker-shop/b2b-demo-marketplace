@@ -70,14 +70,16 @@
                         {% if is_granted('ROLE_USER') %}
                             <div class="{{ config.name }}__actions-pills">
                                 <div class="{{ config.name }}__cart-pill-wrap">
-                                    {% widget 'MiniCartWidget' args [data.cartQuantity] with {
-                                        config: config,
-                                        data: {
-                                            isAjaxMode: data.isAjaxMode,
-                                            view: 'header',
-                                        },
-                                    } only %}
-                                    {% endwidget %}
+                                    <div data-out-of-band-target="mini-cart-header">
+                                        {% widget 'MiniCartWidget' args [data.cartQuantity] with {
+                                            config: config,
+                                            data: {
+                                                isAjaxMode: data.isAjaxMode,
+                                                view: 'header',
+                                            },
+                                        } only %}
+                                        {% endwidget %}
+                                    </div>
 
                                     <button type="button"
                                         class="{{ config.name }}__cart-pill-overlay js-page-layout-main__side-drawer-trigger"

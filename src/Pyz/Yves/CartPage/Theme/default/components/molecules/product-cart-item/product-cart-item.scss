@@ -166,6 +166,11 @@ $cart-item-image-width: 76;
             white-space: nowrap;
         }
 
+        &__meta-item small {
+            font: inherit;
+            color: inherit;
+        }
+
         &__meta-item:first-child::after {
             @include helper-dot-separator;
             margin-left: var(--scale-6);

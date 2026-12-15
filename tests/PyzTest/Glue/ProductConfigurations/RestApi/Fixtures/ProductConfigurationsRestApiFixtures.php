@@ -20,6 +20,7 @@ use Generated\Shared\Transfer\ProductConfigurationInstanceTransfer;
 use Generated\Shared\Transfer\ProductConfigurationTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
 use Generated\Shared\Transfer\SaveOrderTransfer;
+use Generated\Shared\Transfer\StockProductTransfer;
 use PyzTest\Glue\ProductConfigurations\ProductConfigurationsApiTester;
 use SprykerTest\Shared\Testify\Fixtures\FixturesBuilderInterface;
 use SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface;
@@ -157,6 +158,13 @@ class ProductConfigurationsRestApiFixtures implements FixturesBuilderInterface, 
     protected function createProductConcrete(ProductConfigurationsApiTester $I): void
     {
         $this->productConcreteTransfer = $I->haveFullProduct();
+        $I->haveProductInStockForStore(
+            $I->getLocator()->store()->facade()->getStoreByName(static::STORE_NAME_DE),
+            [
+                StockProductTransfer::SKU => $this->productConcreteTransfer->getSkuOrFail(),
+                StockProductTransfer::IS_NEVER_OUT_OF_STOCK => true,
+            ],
+        );
         $I->havePriceProduct([
             PriceProductTransfer::SKU_PRODUCT_ABSTRACT => $this->productConcreteTransfer->getAbstractSku(),
             PriceProductTransfer::SKU_PRODUCT => $this->productConcreteTransfer->getSku(),

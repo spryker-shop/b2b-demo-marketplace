@@ -1,0 +1,6 @@
+reference,type,name,description,definition,configuration
+products-csv-import,products-csv-import,Products CSV Import,Full product import: one row per abstract and one per concrete product.,,"{""prices"":{""price_format"":"".""}}"
+simple-product-csv-import,simple-product-csv-import,Simple Product CSV Import,One row per simple product (an abstract with a single concrete).,,"{""prices"":{""price_format"":"".""}}"
+glossary-csv-import,glossary-csv-import,Glossary CSV Import,One row per glossary key with one translation column per locale.,,
+category-csv-import,category-csv-import,Category CSV Import,One row per category: parents before children; names and images per locale.,,
+company-business-unit-csv-import,company-business-unit-csv-import,Company Business Unit CSV Import,One row per business unit with its company and addresses: parents before children.,,

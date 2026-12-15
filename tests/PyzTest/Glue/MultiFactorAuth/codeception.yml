@@ -34,6 +34,7 @@ suites:
                 - \PyzTest\Shared\Store\Helper\StoreDependencyHelper
                 - \SprykerTest\Glue\AuthRestApi\Helper\AuthRestApiHelper
                 - \SprykerTest\Shared\Customer\Helper\CustomerDataHelper
+                - \SprykerTest\Shared\MultiFactorAuth\Helper\MultiFactorAuthDataHelper
             config:
                 \SprykerTest\Glue\Testify\Helper\GlueRest:
                     depends: PhpBrowser
@@ -62,6 +63,7 @@ suites:
                 - \PyzTest\Shared\Store\Helper\StoreDependencyHelper
                 - \SprykerTest\Shared\User\Helper\UserDataHelper
                 - \SprykerTest\Shared\Customer\Helper\CustomerDataHelper
+                - \SprykerTest\Shared\MultiFactorAuth\Helper\MultiFactorAuthDataHelper
                 - \SprykerTest\Shared\Store\Helper\StoreDataHelper
             config:
                 \SprykerTest\Glue\Testify\Helper\GlueBackendApiJsonApiHelper:
@@ -91,6 +93,7 @@ suites:
                 - \PyzTest\Shared\Store\Helper\StoreDependencyHelper
                 - \SprykerTest\Shared\User\Helper\UserDataHelper
                 - \SprykerTest\Shared\Customer\Helper\CustomerDataHelper
+                - \SprykerTest\Shared\MultiFactorAuth\Helper\MultiFactorAuthDataHelper
                 - \SprykerTest\Shared\Store\Helper\StoreDataHelper
             config:
                 \SprykerTest\Glue\Testify\Helper\GlueStorefrontApiJsonApiHelper:

@@ -83,6 +83,9 @@ sections:
         init-database:
             command: 'vendor/bin/console setup:init-db'
 
+        scan-mail-templates:
+            command: 'vendor/bin/console mail-management:scan'
+
         import-eu-region-demodata:
             command: 'vendor/bin/console data:import --config=data/import/local/full_EU.yml -v'
 

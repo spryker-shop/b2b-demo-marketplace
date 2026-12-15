@@ -40,3 +40,32 @@ suites:
                     part: Json
                 \SprykerTest\Shared\Testify\Helper\DataCleanupHelper:
                     cleanup: false
+
+    # Full-layer integration of the Storefront API identity provider sign-in. Tokens are minted by
+    # the real Oauth stack, so nothing on the token path is stubbed; only the external identity
+    # provider is replaced by a stub (IdentityProviderStorefrontApiHelper).
+    # ApiLoginHelper is deliberately NOT enabled: it replaces the OAuth client, which is the system under test.
+    StorefrontApiIntegration:
+        path: StorefrontApi/Integration
+        actor: AuthApiIntegrationTester
+        modules:
+            enabled:
+                - \SprykerTest\ApiPlatform\Helper\StorefrontApiIntegrationHelper:
+                      environmentModule: '\PyzTest\Shared\Testify\Helper\Environment'
+                      projectNamespaces: ['Pyz']
+                      applicationPluginProvider:
+                          class: Spryker\Glue\GlueApplication\GlueApplicationFactory
+                          method: getApplicationPlugins
+                - \SprykerTest\ApiPlatform\Helper\OauthKeyContentsHelper
+                - \SprykerTest\Client\SecurityBlocker\Helper\SecurityBlockerRedisHelper
+                - \SprykerTest\Client\StorageDatabase\Helper\SqliteStorageHelper
+                - \SprykerTest\Shared\Testify\Helper\StorageCacheHelper
+                - \SprykerTest\Shared\Customer\Helper\CustomerDataHelper
+                - \SprykerTest\Glue\AuthRestApi\Helper\TokenDataHelper
+                - \PyzTest\Glue\Auth\Helper\IdentityProviderStorefrontApiHelper
+                - \SprykerTest\ApiPlatform\Helper\ApiRequestHelper
+                - \SprykerTest\ApiPlatform\Helper\ApiPlatformHelper:
+                      mode: 'project'
+                      apiType: 'Storefront'
+                      bootOnce: true
+                      reuseApplicationContainer: true
