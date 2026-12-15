@@ -78,7 +78,6 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
-                - public-shop-configuration
             command: >-
                 vendor/bin/console configuration:restore
                 integrations:google_analytics:tracking:measurement_id
@@ -99,6 +98,10 @@ sections:
                 -vvv --no-ansi
 
         configuration-import-environment:
+            excluded: true
+            groups:
+                - configuration-restore
+                - public-shop-configuration
             command: >-
                 vendor/bin/console configuration:import-environment
                 integrations:google_analytics:tracking:measurement_id=GOOGLE_ANALYTICS_MEASUREMENT_ID
