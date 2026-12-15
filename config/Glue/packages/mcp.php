@@ -8,15 +8,15 @@
 declare(strict_types = 1);
 
 use Mcp\Schema\Enum\ProtocolVersion;
+use Spryker\Glue\GlueApplication\GlueApplicationConfig;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\ApiCatalogBuilder;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\ApiCatalogBuilderInterface;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\McpServerCardBuilder;
 use Spryker\Glue\GlueStorefrontApiApplication\Discovery\McpServerCardBuilderInterface;
 use Spryker\Glue\GlueStorefrontApiApplication\Mcp\EventSubscriber\McpHandshakeEraRefusalSubscriber;
-use Spryker\Shared\Config\Config;
-use Spryker\Shared\GlueApplication\GlueApplicationConstants;
 use Symfony\AI\McpBundle\Http\MiddlewareFactory;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use function Symfony\Component\DependencyInjection\Loader\Configurator\expr;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\param;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
@@ -46,14 +46,18 @@ return static function (ContainerConfigurator $container): void {
         ],
     ];
 
-    // Read when the container is built: a changed Glue application domain needs a container rebuild.
-    $apiBaseUrl = rtrim((string)Config::get(GlueApplicationConstants::GLUE_APPLICATION_DOMAIN, ''), '/');
-    $internalGlueHost = (string)(getenv('SPRYKER_API_HOST') ?: getenv(sprintf('SPRYKER_GLUE_HOST_%s', (string)getenv('SPRYKER_CURRENT_REGION'))));
-    $mcpAllowedHosts = array_values(array_unique(array_filter([(string)parse_url($apiBaseUrl, PHP_URL_HOST), $internalGlueHost])));
+    // Resolved when a service is created, not when the container is compiled: the image build does not know the hosts.
+    // nginx passes the Glue host of the requested vhost as SPRYKER_API_HOST, so every Host header that reaches /mcp is that host.
+    $apiBaseUrl = expr("service('mcp.glue_application_config').getGlueDomainName()");
+    $mcpAllowedHosts = ['%env(default:mcp.default_glue_host:SPRYKER_API_HOST)%'];
 
     $container->extension('mcp', ['servers' => $mcpServers]);
 
+    $container->parameters()->set('mcp.default_glue_host', 'localhost');
+
     $services = $container->services();
+
+    $services->set('mcp.glue_application_config', GlueApplicationConfig::class);
 
     $services->set('mcp.storefront.middleware_factory', MiddlewareFactory::class)
         ->decorate('mcp.server.storefront.middleware_factory')
