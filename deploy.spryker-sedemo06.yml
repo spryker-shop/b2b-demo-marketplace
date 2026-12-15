@@ -100,33 +100,28 @@ regions:
                 username: spryker
                 password: secret
             broker:
-                namespace: eu-docker
+                namespace: eu-docker-sedemo06
             key_value_store:
                 namespace: 1
             search:
-                namespace: eu_search
+                namespace: eu_search_sedemo06
 
 groups:
     EU:
         region: EU
         applications:
-            mportal:
-                application: merchant-portal
-                endpoints:
-                    mp.demo-06.se.demo-spryker.com:
-                        entry-point: MerchantPortal
-                        region: EU
-                        <<: *frontend-auth
-                        primal: true
-                        services:
-                            session:
-                                namespace: 2
             yves:
                 application: yves
                 endpoints:
                     www.demo-06.se.demo-spryker.com:
                         region: EU
                         <<: *frontend-auth
+                        services:
+                            session:
+                                namespace: 2
+                    glue.demo-06.se.demo-spryker.com:
+                        cors-allow-origin: '*'
+                        region: EU
                         services:
                             session:
                                 namespace: 3
@@ -144,39 +139,29 @@ groups:
                         services:
                             session:
                                 namespace: 4
-                http:
-                    max-request-body-size: 100M
-            backgw:
-                application: backend-gateway
-                endpoints:
+                    mp.demo-06.se.demo-spryker.com:
+                        entry-point: MerchantPortal
+                        region: EU
+                        <<: *frontend-auth
+                        primal: true
+                        services:
+                            session:
+                                namespace: 2
                     backend-gateway.demo-06.se.demo-spryker.com:
                         region: EU
                         primal: true
                         services:
                             session:
                                 namespace: 5
-            glue:
-                application: glue
-                endpoints:
-                    glue.demo-06.se.demo-spryker.com:
-                        cors-allow-origin: '*'
-                        region: EU
-                        services:
-                            session:
-                                namespace: 6
-            gluebackend:
-                application: glue-backend
-                limits:
-                    request-terminate-timeout: 5m
-                http:
-                    timeout: 5m
-                endpoints:
                     glue-backend.demo-06.se.demo-spryker.com:
                         region: EU
                         cors-allow-origin: '*'
                         services:
                             session:
                                 namespace: 7
+                http:
+                    max-request-body-size: 100M
+
 services:
     database:
         engine: mysql
@@ -189,7 +174,7 @@ services:
                 protocol: tcp
     broker:
         engine: rabbitmq
-        version: '4.1'
+        version: '4.2'
         api:
             username: 'spryker'
             password: 'secret'
@@ -206,14 +191,14 @@ services:
                 protocol: tcp
     search:
         engine: opensearch
-        version: '1.3'
+        version: '3.5'
         endpoints:
             localhost:9200:
                 protocol: tcp
     scheduler:
         engine: jenkins
-        version: '2.516.3'
-        csrf-protection-enabled: true
+        version: '2.580.1'
+        csrf-protection-enabled: false
         endpoints:
             scheduler.demo-06.se.demo-spryker.com:
     mail_catcher:
