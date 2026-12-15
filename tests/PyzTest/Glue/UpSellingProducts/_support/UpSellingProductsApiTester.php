@@ -65,21 +65,6 @@ class UpSellingProductsApiTester extends ApiEndToEndTester
     /**
      * @param array<string> $includes
      */
-    public function buildGuestCartUpSellingProductsUrl(string $cartUuid, array $includes = []): string
-    {
-        return $this->formatFullUrl(
-            '{resourceGuestCarts}/{cartUuid}/{resourceUpSellingProducts}' . $this->formatQueryInclude($includes),
-            [
-                'resourceGuestCarts' => CartsRestApiConfig::RESOURCE_GUEST_CARTS,
-                'resourceUpSellingProducts' => UpSellingProductsRestApiConfig::RELATIONSHIP_NAME_UP_SELLING_PRODUCTS,
-                'cartUuid' => $cartUuid,
-            ],
-        );
-    }
-
-    /**
-     * @param array<string> $includes
-     */
     public function buildProductAbstractUrl(string $productAbstractSku, array $includes = []): string
     {
         return $this->formatFullUrl(
