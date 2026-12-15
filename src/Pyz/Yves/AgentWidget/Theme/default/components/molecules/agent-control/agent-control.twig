@@ -184,7 +184,7 @@
     <div class="spacing-x">
         <p>
             {{ 'agent.control_bar.switch_customer_confirm_body' | trans({
-                '%currentName%': customerFullName,
+                '%currentName%': customerFullName | e('html'),
             }) | replace({
                 '%newName%': '<strong class="js-' ~ config.name ~ '__switch-customer-new-name"></strong>',
             }) | raw }}
