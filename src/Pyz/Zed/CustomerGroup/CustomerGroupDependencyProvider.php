@@ -10,14 +10,24 @@ declare(strict_types = 1);
 namespace Pyz\Zed\CustomerGroup;
 
 use Spryker\Zed\CustomerGroup\CustomerGroupDependencyProvider as SprykerCustomerGroupDependencyProvider;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupAssignmentFilterPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupFormExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupFormTabExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupPostSavePlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupQueryExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyBusinessUnitCustomerGroupViewExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupAssignmentFilterPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupFormExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupFormTabExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupPostSavePlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupQueryExpanderPlugin;
 use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyCustomerGroupViewExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CompanyUserCustomerGroupProviderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\CustomerCustomerGroupAssignmentFilterPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ManageRelationsCustomerGroupFormTabExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ProductListCustomerGroupFormExpanderPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ProductListCustomerGroupPostSavePlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\CustomerGroup\ProductListCustomerGroupViewExpanderPlugin;
 
 class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProvider
 {
@@ -29,6 +39,17 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupPostSavePlugin(),
             new CompanyBusinessUnitCustomerGroupPostSavePlugin(),
+            new ProductListCustomerGroupPostSavePlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\CustomerGroupExtension\Dependency\Plugin\CustomerGroupProviderPluginInterface>
+     */
+    protected function getCustomerGroupProviderPlugins(): array
+    {
+        return [
+            new CompanyUserCustomerGroupProviderPlugin(),
         ];
     }
 
@@ -40,6 +61,7 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupFormTabExpanderPlugin(),
             new CompanyBusinessUnitCustomerGroupFormTabExpanderPlugin(),
+            new ManageRelationsCustomerGroupFormTabExpanderPlugin(),
         ];
     }
 
@@ -51,6 +73,7 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupFormExpanderPlugin(),
             new CompanyBusinessUnitCustomerGroupFormExpanderPlugin(),
+            new ProductListCustomerGroupFormExpanderPlugin(),
         ];
     }
 
@@ -62,6 +85,30 @@ class CustomerGroupDependencyProvider extends SprykerCustomerGroupDependencyProv
         return [
             new CompanyCustomerGroupViewExpanderPlugin(),
             new CompanyBusinessUnitCustomerGroupViewExpanderPlugin(),
+            new ProductListCustomerGroupViewExpanderPlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\CustomerGroupExtension\Dependency\Plugin\CustomerGroupAssignmentFilterPluginInterface>
+     */
+    protected function getCustomerGroupAssignmentFilterPlugins(): array
+    {
+        return [
+            new CustomerCustomerGroupAssignmentFilterPlugin(),
+            new CompanyCustomerGroupAssignmentFilterPlugin(),
+            new CompanyBusinessUnitCustomerGroupAssignmentFilterPlugin(),
+        ];
+    }
+
+    /**
+     * @return list<\Spryker\Zed\CustomerGroupExtension\Dependency\Plugin\CustomerGroupQueryExpanderPluginInterface>
+     */
+    protected function getCustomerGroupQueryExpanderPlugins(): array
+    {
+        return [
+            new CompanyCustomerGroupQueryExpanderPlugin(),
+            new CompanyBusinessUnitCustomerGroupQueryExpanderPlugin(),
         ];
     }
 }

@@ -41,6 +41,11 @@ class MultiFactorAuthStorefrontApiCest
 
     protected ?MultiFactorAuthStorefrontApiFixtures $fixtures = null;
 
+    public function _before(MultiFactorAuthStorefrontApiTester $I): void
+    {
+        $I->cleanUpCodeSendLimitCounters();
+    }
+
     public function loadFixtures(MultiFactorAuthStorefrontApiTester $I): void
     {
         /** @var \PyzTest\Glue\MultiFactorAuth\StorefrontApi\Fixtures\MultiFactorAuthStorefrontApiFixtures $fixtures */
@@ -223,6 +228,41 @@ class MultiFactorAuthStorefrontApiCest
         $this->verifyMultiFactorAuth($I);
 
         $this->deactivateMultiFactorAuth($I);
+    }
+
+    public function requestTriggerMultiFactorAuthCodeWhenCodeSendLimitIsReached(MultiFactorAuthStorefrontApiTester $I): void
+    {
+        // Arrange
+        $I->authorizeCustomerToStorefrontApi($this->fixtures->getCustomerTransfer());
+        $this->activateMultiFactorAuth($I);
+        $this->verifyMultiFactorAuth($I);
+        $I->haveReachedCustomerCodeSendLimit($this->fixtures->getCustomerTransfer());
+
+        // Act
+        $requestPayload = $this->fixtures->createRequestPayload(MultiFactorAuthConfig::RESOURCE_MULTI_FACTOR_AUTH_TRIGGER);
+        $I->sendJsonApiPost($this->fixtures->generateUrl(MultiFactorAuthConfig::RESOURCE_MULTI_FACTOR_AUTH_TRIGGER), $requestPayload);
+
+        // Assert
+        $I->seeJsonApiResponseCodeIs(HttpCode::TOO_MANY_REQUESTS);
+        $I->seeResponseContainsJson(['code' => MultiFactorAuthConfig::RESPONSE_SENDING_CODE_LIMIT_REACHED]);
+
+        $I->cleanUpCustomerMultiFactorAuth();
+    }
+
+    public function requestActivateMultiFactorAuthTypeWhenCodeSendLimitIsReached(MultiFactorAuthStorefrontApiTester $I): void
+    {
+        // Arrange
+        $I->authorizeCustomerToStorefrontApi($this->fixtures->getCustomerTransfer());
+        $I->haveReachedCustomerCodeSendLimit($this->fixtures->getCustomerTransfer());
+
+        // Act
+        $this->activateMultiFactorAuth($I);
+
+        // Assert
+        $I->seeJsonApiResponseCodeIs(HttpCode::TOO_MANY_REQUESTS);
+        $I->seeResponseContainsJson(['code' => MultiFactorAuthConfig::RESPONSE_SENDING_CODE_LIMIT_REACHED]);
+
+        $I->cleanUpCustomerMultiFactorAuth();
     }
 
     protected function activateMultiFactorAuth(MultiFactorAuthStorefrontApiTester $I): void

@@ -15,16 +15,16 @@ use Spryker\Client\Catalog\Plugin\ConfigTransferBuilder\CategoryFacetConfigTrans
 use Spryker\Client\Catalog\Plugin\ConfigTransferBuilder\DescendingNameSortConfigTransferBuilderPlugin;
 use Spryker\Client\Catalog\Plugin\Elasticsearch\Query\ProductCatalogSearchQueryPlugin;
 use Spryker\Client\Catalog\Plugin\Elasticsearch\QueryExpander\PaginatedProductConcreteCatalogSearchQueryExpanderPlugin;
-use Spryker\Client\Catalog\Plugin\Elasticsearch\ResultFormatter\ProductConcreteCatalogSearchResultFormatterPlugin;
-use Spryker\Client\Catalog\Plugin\Elasticsearch\ResultFormatter\RawCatalogSearchResultFormatterPlugin;
+use Spryker\Client\Catalog\Plugin\SearchElasticsearch\ResultFormatter\ProductConcreteCatalogSearchResultFormatterPlugin;
+use Spryker\Client\Catalog\Plugin\SearchElasticsearch\ResultFormatter\RawCatalogSearchResultFormatterPlugin;
 use Spryker\Client\CatalogPriceProductConnector\Plugin\Catalog\QueryExpander\ProductPriceSearchHttpQueryExpanderPlugin;
 use Spryker\Client\CatalogPriceProductConnector\Plugin\Catalog\ResultFormatter\CurrencyAwareCatalogSearchHttpResultFormatterPlugin;
 use Spryker\Client\CatalogPriceProductConnector\Plugin\ConfigTransferBuilder\AscendingPriceSortConfigTransferBuilderPlugin;
 use Spryker\Client\CatalogPriceProductConnector\Plugin\ConfigTransferBuilder\DescendingPriceSortConfigTransferBuilderPlugin;
 use Spryker\Client\CatalogPriceProductConnector\Plugin\ConfigTransferBuilder\PriceFacetConfigTransferBuilderPlugin;
-use Spryker\Client\CatalogPriceProductConnector\Plugin\CurrencyAwareCatalogSearchResultFormatterPlugin;
-use Spryker\Client\CatalogPriceProductConnector\Plugin\CurrencyAwareSuggestionByTypeResultFormatter;
 use Spryker\Client\CatalogPriceProductConnector\Plugin\ProductPriceQueryExpanderPlugin;
+use Spryker\Client\CatalogPriceProductConnector\Plugin\SearchElasticsearch\ResultFormatter\CurrencyAwareCatalogSearchResultFormatterPlugin;
+use Spryker\Client\CatalogPriceProductConnector\Plugin\SearchElasticsearch\ResultFormatter\CurrencyAwareSuggestionByTypeResultFormatterPlugin;
 use Spryker\Client\CategoryStorage\Plugin\Catalog\ResultFormatter\CategorySuggestionsSearchHttpResultFormatterPlugin;
 use Spryker\Client\CategoryStorage\Plugin\Catalog\ResultFormatter\CategoryTreeFilterSearchHttpResultFormatterPlugin;
 use Spryker\Client\CategoryStorage\Plugin\Elasticsearch\ResultFormatter\CategoryTreeFilterPageSearchResultFormatterPlugin;
@@ -73,6 +73,12 @@ use Spryker\Shared\SearchHttp\SearchHttpConfig;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaProductConcreteSearchQueryPlugin;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaSearchQueryPlugin;
 use SprykerEco\Client\Algolia\Plugin\Search\AlgoliaSuggestionSearchQueryPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Catalog\CustomerItemNumberProductConcreteStorageSearchPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberCompletionResultFormatterPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberProductConcreteCatalogSearchResultFormatterPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberSearchQueryExpanderPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberSpellingSuggestionResultFormatterPlugin;
+use SprykerFeature\Client\ProductExperienceManagement\Plugin\Search\CustomerItemNumberSuggestionByTypeResultFormatterPlugin;
 use SprykerFeature\Client\SelfServicePortal\Plugin\Catalog\ProductClassFacetConfigTransferBuilderPlugin;
 use SprykerFeature\Client\SelfServicePortal\Plugin\Catalog\SspAssetQueryExpanderPlugin;
 
@@ -137,6 +143,12 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
              * FacetQueryExpanderPlugin needs to be after other query expanders which filters down the results.
              */
             new FacetQueryExpanderPlugin(),
+
+            /*
+             * CustomerItemNumberSearchQueryExpanderPlugin only boosts the full-text query and does not filter,
+             * so it does not conflict with the facet expander above. It is registered last as its API contract requires.
+             */
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
     }
 
@@ -154,7 +166,9 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new CurrencyAwareCatalogSearchResultFormatterPlugin(
                 new RawCatalogSearchResultFormatterPlugin(),
             ),
-            new SpellingSuggestionResultFormatterPlugin(),
+            new CustomerItemNumberSpellingSuggestionResultFormatterPlugin(
+                new SpellingSuggestionResultFormatterPlugin(),
+            ),
             new CategoryTreeFilterPageSearchResultFormatterPlugin(),
         ];
     }
@@ -173,6 +187,7 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new IsActiveInDateRangeQueryExpanderPlugin(),
             new CustomerCatalogProductListQueryExpanderPlugin(),
             new MerchantReferenceQueryExpanderPlugin(),
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
     }
 
@@ -186,9 +201,13 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
         $suggestionByTypeResultFormatterPlugin = new SuggestionByTypeResultFormatterPlugin();
 
         return [
-            new CompletionResultFormatterPlugin(),
-            new CurrencyAwareSuggestionByTypeResultFormatter(
-                $suggestionByTypeResultFormatterPlugin,
+            new CustomerItemNumberCompletionResultFormatterPlugin(
+                new CompletionResultFormatterPlugin(),
+            ),
+            new CustomerItemNumberSuggestionByTypeResultFormatterPlugin(
+                new CurrencyAwareSuggestionByTypeResultFormatterPlugin(
+                    $suggestionByTypeResultFormatterPlugin,
+                ),
             ),
         ];
     }
@@ -216,7 +235,9 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
     protected function getProductConcreteCatalogSearchResultFormatterPlugins(): array
     {
         return [
-            new ProductConcreteCatalogSearchResultFormatterPlugin(),
+            new CustomerItemNumberProductConcreteCatalogSearchResultFormatterPlugin(
+                new ProductConcreteCatalogSearchResultFormatterPlugin(),
+            ),
         ];
     }
 
@@ -232,6 +253,7 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
             new ProductListSearchProductListQueryExpanderPlugin(),
             new MerchantReferenceQueryExpanderPlugin(),
             new MerchantProductReferenceQueryExpanderPlugin(),
+            new CustomerItemNumberSearchQueryExpanderPlugin(),
         ];
     }
 
@@ -389,7 +411,9 @@ class CatalogDependencyProvider extends SprykerCatalogDependencyProvider
     protected function getProductConcreteStorageSearchPlugins(): array
     {
         return [
-            new ProductConcreteStorageSearchPlugin(),
+            new CustomerItemNumberProductConcreteStorageSearchPlugin(
+                new ProductConcreteStorageSearchPlugin(),
+            ),
         ];
     }
 

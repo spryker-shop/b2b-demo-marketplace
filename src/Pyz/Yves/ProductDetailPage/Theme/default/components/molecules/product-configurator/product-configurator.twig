@@ -52,6 +52,10 @@
                     {% widget 'ProductAvailabilityWidget' args [data.product] only %}{% endwidget %}
                 {% endif %}
             </div>
+
+            <div class="{{ config.name }}__customer-item-number">
+                {% widget 'CustomerItemNumberProductWidget' args [data.product] only %}{% endwidget %}
+            </div>
         </div>
 
         {% if can('SeePricePermissionPlugin') %}

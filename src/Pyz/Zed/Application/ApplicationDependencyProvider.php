@@ -30,6 +30,7 @@ use Spryker\Zed\Router\Communication\Plugin\Application\BackofficeRouterApplicat
 use Spryker\Zed\Router\Communication\Plugin\Application\RouterApplicationPlugin;
 use Spryker\Zed\Security\Communication\Plugin\Application\ZedSecurityApplicationPlugin;
 use Spryker\Zed\SecurityOauthKnpu\Communication\Plugin\Application\OauthKnpuApplicationPlugin;
+use Spryker\Zed\SecurityOauthKnpu\Communication\Plugin\Application\OauthKnpuClientRegistryApplicationPlugin;
 use Spryker\Zed\Session\Communication\Plugin\Application\MockArraySessionApplicationPlugin;
 use Spryker\Zed\Session\Communication\Plugin\Application\SessionApplicationPlugin;
 use Spryker\Zed\Store\Communication\Plugin\Application\BackofficeStoreApplicationPlugin;
@@ -41,6 +42,7 @@ use Spryker\Zed\UtilNumber\Communication\Plugin\Application\NumberFormatterAppli
 use Spryker\Zed\Validator\Communication\Plugin\Application\ValidatorApplicationPlugin;
 use Spryker\Zed\WebProfiler\Communication\Plugin\Application\WebProfilerApplicationPlugin;
 use Spryker\Zed\ZedRequest\Communication\Plugin\Application\RequestBackendGatewayApplicationPlugin;
+use SprykerFeature\Zed\AgenticCommerce\Communication\Plugin\Application\AgenticCommerceBackendGatewayApplicationPlugin;
 
 class ApplicationDependencyProvider extends SprykerApplicationDependencyProvider
 {
@@ -120,6 +122,7 @@ class ApplicationDependencyProvider extends SprykerApplicationDependencyProvider
             new StoreBackendGatewayApplicationPlugin(),
             new LocaleBackendGatewayApplicationPlugin(),
             new CurrencyBackendGatewayApplicationPlugin(),
+            new AgenticCommerceBackendGatewayApplicationPlugin(),
             new MockArraySessionApplicationPlugin(),
             new TranslatorApplicationPlugin(),
             new TwigGatewayApplicationPlugin(),
@@ -127,6 +130,7 @@ class ApplicationDependencyProvider extends SprykerApplicationDependencyProvider
             new BackendGatewayRouterApplicationPlugin(),
             new HttpApplicationPlugin(),
             new ConfigurationApplicationPlugin(),
+            new OauthKnpuClientRegistryApplicationPlugin(),
         ];
 
         if (class_exists(WebProfilerApplicationPlugin::class)) {

@@ -32,6 +32,7 @@ use Spryker\Glue\StoresBackendApi\Plugin\GlueBackendApiApplication\StoreApplicat
 use Spryker\Glue\TestifyBackendApi\Plugin\GlueBackendApiApplication\DynamicFixturesBackendResourcePlugin;
 use Spryker\Glue\WebProfiler\Plugin\Application\WebProfilerApplicationPlugin;
 use Spryker\Zed\Propel\Communication\Plugin\Application\PropelApplicationPlugin;
+use Spryker\Zed\SecurityOauthKnpu\Communication\Plugin\Application\OauthKnpuClientRegistryApplicationPlugin;
 use Spryker\Zed\Twig\Communication\Plugin\Application\TwigApplicationPlugin;
 use SprykerFeature\Glue\SelfServicePortal\Plugin\GlueBackendApiApplication\SspAssetsBackendResourcePlugin;
 
@@ -52,6 +53,7 @@ class GlueBackendApiApplicationDependencyProvider extends SprykerGlueBackendApiA
             new LocaleApplicationPlugin(),
             new TwigApplicationPlugin(),
             new AclEntityApplicationPlugin(),
+            new OauthKnpuClientRegistryApplicationPlugin(),
         ];
 
         if (class_exists(WebProfilerApplicationPlugin::class)) {

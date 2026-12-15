@@ -20,6 +20,7 @@ use Spryker\Shared\FileSystem\FileSystemConstants;
 use Spryker\Shared\Flysystem\FlysystemConstants;
 use Spryker\Shared\GlueApplication\GlueApplicationConstants;
 use Spryker\Shared\GlueBackendApiApplication\GlueBackendApiApplicationConstants;
+use Spryker\Shared\GlueJsonApiConvention\GlueJsonApiConventionConstants;
 use Spryker\Shared\GlueStorefrontApiApplication\GlueStorefrontApiApplicationConstants;
 use Spryker\Shared\Kernel\KernelConstants;
 use Spryker\Shared\Log\LogConstants;
@@ -42,6 +43,7 @@ use Spryker\Shared\Testify\TestifyConstants;
 use Spryker\Shared\WebProfiler\WebProfilerConstants;
 use Spryker\Shared\ZedRequest\ZedRequestConstants;
 use Spryker\Zed\OauthDummy\OauthDummyConfig;
+use SprykerFeature\Shared\AgenticCommerce\AgenticCommerceConstants;
 use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConstants;
 use SprykerShop\Shared\CalculationPage\CalculationPageConstants;
 use SprykerShop\Shared\ContentNavigationWidget\ContentNavigationWidgetConstants;
@@ -73,6 +75,7 @@ $config[ApplicationConstants::ENABLE_APPLICATION_DEBUG]
 $config[PropelConstants::PROPEL_DEBUG] = $debug;
 $config[CalculationPageConstants::ENABLE_CART_DEBUG] = $debug;
 $config[ErrorPageConstants::ENABLE_ERROR_404_STACK_TRACE] = $debug;
+$config[ShopUiConstants::IS_MEMOIZED_INCLUDE_DEBUG_HEADER_ENABLED] = $debug;
 $config[GlueApplicationConstants::GLUE_APPLICATION_REST_DEBUG] = $debug;
 $config[GlueApplicationConstants::ENABLE_APPLICATION_DEBUG]
     = $config[GlueBackendApiApplicationConstants::ENABLE_APPLICATION_DEBUG]
@@ -195,6 +198,14 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
     if ($isTestifyConstantsClassExists) {
         $config[TestifyConstants::GLUE_APPLICATION_DOMAIN] = $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN];
     }
+
+    $glueStorefrontPort = (int)(getenv('SPRYKER_GLUE_STOREFRONT_PORT')) ?: 80;
+    $config[GlueJsonApiConventionConstants::GLUE_DOMAIN] = sprintf(
+        'http://%s%s',
+        getenv('SPRYKER_GLUE_STOREFRONT_HOST') ?: $glueHost,
+        $glueStorefrontPort !== 80 ? ':' . $glueStorefrontPort : '',
+    );
+    $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_BASE_URL] = $config[GlueJsonApiConventionConstants::GLUE_DOMAIN];
 }
 
 // ----------------------------------------------------------------------------
@@ -232,7 +243,7 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ Glue Storefront API -------------------------------
 // ----------------------------------------------------------------------------
-$sprykerGlueStorefrontHost = getenv('SPRYKER_GLUE_STOREFRONT_HOST');
+$sprykerGlueStorefrontHost = getenv('SPRYKER_GLUE_STOREFRONT_HOST') ?: getenv('SPRYKER_GLUE_STOREFRONT_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION'));
 $sprykerGlueStorefrontPort = (int)(getenv('SPRYKER_GLUE_STOREFRONT_PORT')) ?: 80;
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_HOST] = $sprykerGlueStorefrontHost;
 
@@ -242,6 +253,19 @@ if ($isTestifyConstantsClassExists) {
         $sprykerGlueStorefrontHost,
         $sprykerGlueStorefrontPort !== 80 ? ':' . $sprykerGlueStorefrontPort : '',
     );
+}
+
+// ----------------------------------------------------------------------------
+// ------------------------------ AgenticCommerce ----------------------
+// ----------------------------------------------------------------------------
+$agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
+$config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
+$config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
+    $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
+    $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;
+    $config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = true;
 }
 
 // >>> FILESYSTEM
@@ -260,18 +284,18 @@ if (!getenv('SPRYKER_S3_MERCHANT_PRODUCT_DATA_IMPORT_FILES_BUCKET')) {
 }
 
 if (!getenv('SPRYKER_S3_PEM_IMPORT_BUCKET')) {
-      $config[FileSystemConstants::FILESYSTEM_SERVICE]['product-experience-management-imports'] = [
+      $config[FileSystemConstants::FILESYSTEM_SERVICE]['data-exchange-imports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
-        'path' => '/data/pim-imports',
+        'path' => '/data/data-exchange-imports',
       ];
 }
 
 if (!getenv('SPRYKER_S3_PEM_EXPORT_BUCKET')) {
-      $config[FileSystemConstants::FILESYSTEM_SERVICE]['product-experience-management-exports'] = [
+      $config[FileSystemConstants::FILESYSTEM_SERVICE]['data-exchange-exports'] = [
         'sprykerAdapterClass' => LocalFilesystemBuilderPlugin::class,
         'root' => '/data',
-        'path' => '/data/pim-exports',
+        'path' => '/data/data-exchange-exports',
       ];
 }
 

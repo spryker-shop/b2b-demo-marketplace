@@ -14,23 +14,31 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     # Nothing downstream needs the checkout token; every repo cloned or
                     # composer-installed in this job is public.
                     persist-credentials: false
 
-            -   uses: ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f # v3
+            -   uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
                 with:
                     composer-options: "-q --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
 
             # Turns the checkout into the B2B shop: removes the marketplace npm scripts and the
             # marketplace composer packages, and edits the project files that use them.
+            # Every "⚠" line is configuration drift (an operation that matched nothing, a file that is
+            # gone, see UNINSTALL_MAINTENANCE_GUIDE.md), so the job fails on it instead of handing a
+            # partial uninstall to the b2b jobs. The log stays outside the checkout, so the patch skips it.
             -   name: Uninstall marketplace
                 run: |
+                    set -o pipefail
                     chmod +x uninstall-marketplace-modules.sh uninstall-frontend-marketplace.sh
-                    ./uninstall-frontend-marketplace.sh
-                    ./uninstall-marketplace-modules.sh
+                    ./uninstall-frontend-marketplace.sh 2>&1 | tee "$RUNNER_TEMP/uninstall.log"
+                    ./uninstall-marketplace-modules.sh 2>&1 | tee -a "$RUNNER_TEMP/uninstall.log"
+                    if grep -n '⚠' "$RUNNER_TEMP/uninstall.log"; then
+                        echo "::error::The marketplace uninstall reported configuration drift (the ⚠ lines above). Update uninstall-marketplace-config.json, see UNINSTALL_MAINTENANCE_GUIDE.md."
+                        exit 1
+                    fi
 
             -   name: Save the b2b changes
                 run: |
@@ -41,7 +49,7 @@ jobs:
                     git reset -q
 
             -   name: Upload the b2b changes
-                uses: actions/upload-artifact@v6
+                uses: actions/upload-artifact@v7
                 with:
                     name: b2b-uninstall
                     path: ${{ runner.temp }}/b2b-uninstall.patch
