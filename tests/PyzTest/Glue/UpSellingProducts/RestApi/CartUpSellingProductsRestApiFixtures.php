@@ -30,7 +30,6 @@ use SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface;
  * @group RestApi
  * @group CartsUpSellingProductsRestApiFixtures
  * Add your own group annotations below this line
- * @group EndToEnd
  */
 class CartUpSellingProductsRestApiFixtures implements FixturesBuilderInterface, FixturesContainerInterface
 {
@@ -44,15 +43,29 @@ class CartUpSellingProductsRestApiFixtures implements FixturesBuilderInterface, 
      */
     protected const TEST_PASSWORD = 'change123';
 
-    protected ProductConcreteTransfer $productConcreteTransfer;
+    /**
+     * @var \Generated\Shared\Transfer\ProductConcreteTransfer
+     */
+    protected $productConcreteTransfer;
 
-    protected ProductConcreteTransfer $upSellingProductConcreteTransfer;
+    /**
+     * @var \Generated\Shared\Transfer\ProductConcreteTransfer
+     */
+    protected $upSellingProductConcreteTransfer;
 
-    protected QuoteTransfer $quoteTransfer;
+    /**
+     * @var \Generated\Shared\Transfer\QuoteTransfer
+     */
+    protected $quoteTransfer;
 
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
+    }
+
+    public function getUpSellingProductConcreteTransfer(): ProductConcreteTransfer
+    {
+        return $this->upSellingProductConcreteTransfer;
     }
 
     public function getQuoteTransfer(): QuoteTransfer
