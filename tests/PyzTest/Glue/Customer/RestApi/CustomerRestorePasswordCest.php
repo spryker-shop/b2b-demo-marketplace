@@ -55,11 +55,9 @@ class CustomerRestorePasswordCest
 
     public function requestPatchCustomerRestorePasswordUpdatesCustomerPassword(CustomerApiTester $I): void
     {
-        $I->markTestSkipped('The positive test is skipped till a Glue test bootstrap is introduced.');
-
         $restCustomerRestorePasswordAttributesTransfer = (new RestCustomerRestorePasswordAttributesTransfer())
-            ->setPassword('qwertyuI1!')
-            ->setConfirmPassword('qwertyuI1!')
+            ->setPassword('qwertyuI1!23')
+            ->setConfirmPassword('qwertyuI1!23')
             ->setRestorePasswordKey($this->customerTransfer->getRestorePasswordKey());
 
         $I->sendPatch(
