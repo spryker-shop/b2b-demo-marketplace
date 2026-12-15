@@ -273,6 +273,10 @@ if ($agenticCommerceYvesHost) {
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
 $config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYvesBaseUrl . '/connect/authorize';
+// The cart hand-off link is built from the Yves base URL. Applications other than Yves do not get SPRYKER_FE_HOST.
+if ($agenticCommerceYvesHost && !getenv('SPRYKER_FE_HOST')) {
+    $config[ApplicationConstants::BASE_URL_YVES] = $agenticCommerceYvesBaseUrl;
+}
 if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
     $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
     $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;

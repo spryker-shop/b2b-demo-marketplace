@@ -1122,6 +1122,10 @@ if ($agenticCommerceYvesHost) {
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
 $config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYvesBaseUrl . '/connect/authorize';
+// The cart hand-off link is built from the Yves base URL. Applications other than Yves do not get SPRYKER_FE_HOST.
+if ($agenticCommerceYvesHost && !getenv('SPRYKER_FE_HOST')) {
+    $config[ApplicationConstants::BASE_URL_YVES] = $agenticCommerceYvesBaseUrl;
+}
 // Demo only: delegated access reuses the storefront OAuth key pair. A project creates a key pair of its own and wires AgenticCommerceStorefrontKeySeparationTokenPreIssuePlugin.
 $config[AgenticCommerceConstants::PRIVATE_KEY] = (string)$config[OauthConstants::PRIVATE_KEY_PATH];
 $config[AgenticCommerceConstants::PUBLIC_KEY] = (string)$config[OauthConstants::PUBLIC_KEY_PATH];
