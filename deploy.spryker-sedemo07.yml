@@ -113,54 +113,57 @@ groups:
             yves:
                 application: yves
                 endpoints:
+                    demo-water-treatment-configurator.demo-07.se.demo-spryker.com:
+                        entry-point: WaterTreatmentConfigurator
                     www.demo-07.se.demo-spryker.com:
-                        region: EU
                         <<: *frontend-auth
+                        region: EU
+                        entry-point: Yves
                         services:
                             session:
                                 namespace: 2
                     glue.demo-07.se.demo-spryker.com:
+                        entry-point: Glue
                         cors-allow-origin: '*'
                         region: EU
                         services:
                             session:
                                 namespace: 3
-                    demo-water-treatment-configurator.demo-07.se.demo-spryker.com:
-                        entry-point: WaterTreatmentConfigurator
                 http:
                     max-request-body-size: 100M
             boffice:
                 application: backoffice
                 endpoints:
                     backoffice.demo-07.se.demo-spryker.com:
-                        region: EU
                         <<: *frontend-auth
-                        primal: true
+                        entry-point: Backoffice
+                        region: EU
                         services:
                             session:
                                 namespace: 4
                     mp.demo-07.se.demo-spryker.com:
-                        entry-point: MerchantPortal
-                        region: EU
                         <<: *frontend-auth
-                        primal: true
-                        services:
-                            session:
-                                namespace: 2
-                    backend-gateway.demo-07.se.demo-spryker.com:
                         region: EU
-                        primal: true
+                        entry-point: MerchantPortal
                         services:
                             session:
                                 namespace: 5
+                    backend-gateway.demo-07.se.demo-spryker.com:
+                        region: EU
+                        entry-point: BackendGateway
+                        services:
+                            session:
+                                namespace: 6
                     glue-backend.demo-07.se.demo-spryker.com:
                         region: EU
+                        entry-point: GlueBackend
                         cors-allow-origin: '*'
                         services:
                             session:
                                 namespace: 7
                 http:
                     max-request-body-size: 100M
+                    timeout: 5m
 
 services:
     database:
