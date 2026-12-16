@@ -1126,10 +1126,10 @@ $config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYves
 if ($agenticCommerceYvesHost && !getenv('SPRYKER_FE_HOST')) {
     $config[ApplicationConstants::BASE_URL_YVES] = $agenticCommerceYvesBaseUrl;
 }
-// Demo only: delegated access reuses the storefront OAuth key pair. A project creates a key pair of its own and wires AgenticCommerceStorefrontKeySeparationTokenPreIssuePlugin.
+// Demo only: delegated access reuses the storefront OAuth key pair and, without a key of its own, the storefront OAuth encryption key. A project creates keys of its own.
 $config[AgenticCommerceConstants::PRIVATE_KEY] = (string)$config[OauthConstants::PRIVATE_KEY_PATH];
 $config[AgenticCommerceConstants::PUBLIC_KEY] = (string)$config[OauthConstants::PUBLIC_KEY_PATH];
-$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = (string)getenv('SPRYKER_AGENTIC_COMMERCE_REFRESH_TOKEN_ENCRYPTION_KEY');
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = getenv('SPRYKER_AGENTIC_COMMERCE_REFRESH_TOKEN_ENCRYPTION_KEY') ?: (string)$config[OauthConstants::ENCRYPTION_KEY];
 $agenticCommerceClientRegistrationEnabled = filter_var(getenv('SPRYKER_AGENTIC_COMMERCE_CLIENT_REGISTRATION_ENABLED'), FILTER_VALIDATE_BOOLEAN);
 $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = $agenticCommerceClientRegistrationEnabled;
 $config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = $agenticCommerceClientRegistrationEnabled;

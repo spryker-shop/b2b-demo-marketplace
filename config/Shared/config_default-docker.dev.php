@@ -278,7 +278,6 @@ if ($agenticCommerceYvesHost && !getenv('SPRYKER_FE_HOST')) {
     $config[ApplicationConstants::BASE_URL_YVES] = $agenticCommerceYvesBaseUrl;
 }
 if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
-    $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
     $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;
     $config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = true;
 }
