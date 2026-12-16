@@ -12,6 +12,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:export
                 integrations:google_analytics:tracking:measurement_id
@@ -78,6 +79,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:restore
                 integrations:google_analytics:tracking:measurement_id
@@ -98,10 +100,27 @@ sections:
                 -vvv --no-ansi
 
         configuration-import-environment:
+            excluded: true
+            groups:
+                - configuration-restore
+                - public-shop-configuration
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:import-environment
+                integrations:google_analytics:tracking:measurement_id=GOOGLE_ANALYTICS_MEASUREMENT_ID
+                integrations:google_analytics:connection:property_id=GOOGLE_ANALYTICS_PROPERTY_ID
                 integrations:google_analytics:connection:service_account_credentials_json=GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON
+                theme:storefront:custom_scripts:yves_head_scripts=STOREFRONT_HEAD_SCRIPTS
                 -vvv --no-ansi
+
+        configuration-import-public-shop:
+            # Off by default. A public demo shop opts in with "-e public-shop-configuration" in its destructive
+            # install hook: it switches on every Google Analytics event and tracking only after shopper consent.
+            excluded: true
+            groups:
+                - public-shop-configuration
+            breakOnFailure: false
+            command: 'vendor/bin/console data:import --config=data/import/production/public_shop_configuration.yml -vvv --no-ansi'
 
         captcha-altcha-hmac-secret-generate:
             command: 'vendor/bin/console captcha-altcha:hmac-secret:generate -vvv --no-ansi'
