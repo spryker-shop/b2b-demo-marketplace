@@ -88,6 +88,9 @@
                                  {% widget 'MerchantRelationshipMenuItemWidget' args [data.activePage] only %}{% endwidget %}
                                  {% widget 'MerchantRelationRequestMenuItemWidget' args [data.activePage] only %}{% endwidget %}
                                  {% widget 'CostCenterMenuItemWidget' args [data.activePage] only %}{% endwidget %}
+                                 {% if widgetGlobalExists('AgenticCommerceCompanyMenuItemWidget') %}
+                                     {% widget 'AgenticCommerceCompanyMenuItemWidget' args [data.activePage] only %}{% endwidget %}
+                                 {% endif %}
                             {% endblock %}
                         {% endembed %}
                     {% endblock %}
