@@ -12,6 +12,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:export
                 integrations:google_analytics:tracking:measurement_id
@@ -78,6 +79,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:restore
                 integrations:google_analytics:tracking:measurement_id
@@ -102,6 +104,7 @@ sections:
             groups:
                 - configuration-restore
                 - public-shop-configuration
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:import-environment
                 integrations:google_analytics:tracking:measurement_id=GOOGLE_ANALYTICS_MEASUREMENT_ID
@@ -116,6 +119,7 @@ sections:
             excluded: true
             groups:
                 - public-shop-configuration
+            breakOnFailure: false
             command: 'vendor/bin/console data:import --config=data/import/production/public_shop_configuration.yml -vvv --no-ansi'
 
         captcha-altcha-hmac-secret-generate:
