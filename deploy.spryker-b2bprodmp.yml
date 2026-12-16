@@ -40,10 +40,8 @@ image:
         SPRYKER_PUSH_NOTIFICATION_WEB_PUSH_PHP_VAPID_PRIVATE_KEY: 'UK6DywwjKITPpRHBSY9TLPIXm6BPrHX40sseIoXT9c8'
         SPRYKER_PUSH_NOTIFICATION_WEB_PUSH_PHP_VAPID_SUBJECT: 'https://spryker.com'
         SPRYKER_DYNAMIC_STORE_MODE: true
-        # Public demo shop settings, imported by "configuration:import-environment" in the destructive install.
         GOOGLE_ANALYTICS_MEASUREMENT_ID: "G-QHVT83H00W"
         GOOGLE_ANALYTICS_PROPERTY_ID: "541317911"
-        # One line without single quotes: the docker SDK writes it into a single-quoted Dockerfile ENV instruction.
         STOREFRONT_HEAD_SCRIPTS: >-
             <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/143327235.js"></script>
             <script>
