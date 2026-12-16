@@ -40,6 +40,25 @@ image:
         SPRYKER_PUSH_NOTIFICATION_WEB_PUSH_PHP_VAPID_PRIVATE_KEY: 'UK6DywwjKITPpRHBSY9TLPIXm6BPrHX40sseIoXT9c8'
         SPRYKER_PUSH_NOTIFICATION_WEB_PUSH_PHP_VAPID_SUBJECT: 'https://spryker.com'
         SPRYKER_DYNAMIC_STORE_MODE: true
+        GOOGLE_ANALYTICS_MEASUREMENT_ID: "G-QHVT83H00W"
+        GOOGLE_ANALYTICS_PROPERTY_ID: "541317911"
+        STOREFRONT_HEAD_SCRIPTS: >-
+            <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/143327235.js"></script>
+            <script>
+            window._hsp = window._hsp || [];
+            window._hsp.push(["addPrivacyConsentListener", function (consent) {
+            var purposeByHubSpotCategory = { analytics: "statistics", advertisement: "marketing", functionality: "preferences" };
+            var grantedPurposes = [];
+            Object.keys(purposeByHubSpotCategory).forEach(function (category) {
+            var isGranted = consent.categories ? consent.categories[category] === true : consent.allowed === true;
+            if (isGranted) {
+            grantedPurposes.push(purposeByHubSpotCategory[category]);
+            }
+            });
+            document.cookie = "trackingConsent=" + grantedPurposes.join(",") + "; path=/; max-age=31536000; SameSite=Lax";
+            document.dispatchEvent(new Event("traceable-events-consent-change"));
+            }]);
+            </script>
     php:
         ini:
             "opcache.revalidate_freq": 0
