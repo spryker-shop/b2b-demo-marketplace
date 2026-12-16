@@ -166,7 +166,7 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
 // ------------------------------ FRONTEND ------------------------------------
 // ----------------------------------------------------------------------------
 
-    $yvesHost = getenv('SPRYKER_FE_HOST') ?: getenv('SPRYKER_YVES_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION'));
+    $yvesHost = getenv('SPRYKER_FE_HOST');
     $yvesPort = (int)(getenv('SPRYKER_FE_PORT')) ?: 80;
     $config[ApplicationConstants::BASE_URL_YVES]
         = $config[CustomerConstants::BASE_URL_YVES]
@@ -185,7 +185,7 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
 // ------------------------------ API -----------------------------------------
 // ----------------------------------------------------------------------------
 
-    $glueHost = getenv('SPRYKER_API_HOST') ?: getenv('SPRYKER_GLUE_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'localhost';
+    $glueHost = getenv('SPRYKER_API_HOST') ?: 'localhost';
     $gluePort = (int)(getenv('SPRYKER_API_PORT')) ?: 80;
     $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] = sprintf(
         'http://%s%s',
@@ -256,10 +256,23 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ AgenticCommerce ----------------------
 // ----------------------------------------------------------------------------
+// Every application must use the same Glue and Yves address, but nginx passes each host only to its own application.
+// SPRYKER_GLUE_HOST_<region> and SPRYKER_YVES_HOST_<region> from the deploy file's image environment are set in every container.
+$agenticCommerceRegion = (string)getenv('SPRYKER_CURRENT_REGION');
+$agenticCommerceGlueHost = getenv('SPRYKER_GLUE_HOST_' . $agenticCommerceRegion);
+$agenticCommerceYvesHost = getenv('SPRYKER_YVES_HOST_' . $agenticCommerceRegion);
+$agenticCommerceHostPattern = '#^(https?://)[^/:]*#';
 $agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
+if ($agenticCommerceGlueHost) {
+    $agenticCommerceIssuer = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceGlueHost, $agenticCommerceIssuer);
+}
+$agenticCommerceYvesBaseUrl = (string)$config[ApplicationConstants::BASE_URL_YVES];
+if ($agenticCommerceYvesHost) {
+    $agenticCommerceYvesBaseUrl = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceYvesHost, $agenticCommerceYvesBaseUrl);
+}
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
-$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYvesBaseUrl . '/connect/authorize';
 if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
     $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
     $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;

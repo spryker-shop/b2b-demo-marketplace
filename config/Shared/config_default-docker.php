@@ -131,7 +131,7 @@ $config[MailConstants::MAILCATCHER_GUI] = sprintf('http://%s:1080', $config[Appl
 /* End Backend */
 
 /* Yves */
-$config[ApplicationConstants::HOST_YVES] = getenv('SPRYKER_FE_HOST') ?: getenv('SPRYKER_YVES_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION'));
+$config[ApplicationConstants::HOST_YVES] = getenv('SPRYKER_FE_HOST');
 $config[SessionConstants::YVES_SESSION_COOKIE_DOMAIN] = $config[ApplicationConstants::HOST_YVES];
 $config[ApplicationConstants::YVES_TRUSTED_HOSTS]
     = $config[HttpConstants::YVES_TRUSTED_HOSTS]
@@ -173,7 +173,7 @@ $config[ApplicationConstants::BASE_URL_SSL_STATIC_MEDIA] = $config[ApplicationCo
 
 /* Glue */
 $protocol = getenv('SPRYKER_SSL_ENABLE') ? 'https' : 'http';
-$glueHost = getenv('SPRYKER_API_HOST') ?: getenv('SPRYKER_GLUE_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'localhost';
+$glueHost = getenv('SPRYKER_API_HOST') ?: 'localhost';
 $gluePort = (int)(getenv('SPRYKER_API_PORT') ?: 80);
 $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] = sprintf(
     '%s://%s%s',

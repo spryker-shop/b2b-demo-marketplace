@@ -164,7 +164,7 @@ use Symfony\Component\HttpFoundation\Cookie;
 // ----------------------------------------------------------------------------
 
 $sprykerBackendHost = getenv('SPRYKER_BE_HOST') ?: 'not-configured-host';
-$sprykerFrontendHost = getenv('SPRYKER_FE_HOST') ?: getenv('SPRYKER_YVES_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'not-configured-host';
+$sprykerFrontendHost = getenv('SPRYKER_FE_HOST') ?: 'not-configured-host';
 
 $config[KernelConstants::SPRYKER_ROOT] = APPLICATION_ROOT_DIR . '/vendor/spryker';
 
@@ -879,7 +879,7 @@ $config[AvailabilityNotificationConstants::REGION_TO_YVES_HOST_MAPPING]
 // ------------------------------ API -----------------------------------------
 // ----------------------------------------------------------------------------
 
-$glueHost = getenv('SPRYKER_API_HOST') ?: getenv('SPRYKER_GLUE_HOST_' . (string)getenv('SPRYKER_CURRENT_REGION')) ?: 'localhost';
+$glueHost = getenv('SPRYKER_API_HOST') ?: 'localhost';
 $gluePort = (int)(getenv('SPRYKER_API_PORT')) ?: 443;
 $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN]
     = sprintf(
@@ -1117,10 +1117,23 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ AgenticCommerce ----------------------
 // ----------------------------------------------------------------------------
+// Every application must use the same Glue and Yves address, but nginx passes each host only to its own application.
+// SPRYKER_GLUE_HOST_<region> and SPRYKER_YVES_HOST_<region> from the deploy file's image environment are set in every container.
+$agenticCommerceRegion = (string)getenv('SPRYKER_CURRENT_REGION');
+$agenticCommerceGlueHost = getenv('SPRYKER_GLUE_HOST_' . $agenticCommerceRegion);
+$agenticCommerceYvesHost = getenv('SPRYKER_YVES_HOST_' . $agenticCommerceRegion);
+$agenticCommerceHostPattern = '#^(https?://)[^/:]*#';
 $agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
+if ($agenticCommerceGlueHost) {
+    $agenticCommerceIssuer = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceGlueHost, $agenticCommerceIssuer);
+}
+$agenticCommerceYvesBaseUrl = (string)$config[ApplicationConstants::BASE_URL_YVES];
+if ($agenticCommerceYvesHost) {
+    $agenticCommerceYvesBaseUrl = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceYvesHost, $agenticCommerceYvesBaseUrl);
+}
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
-$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYvesBaseUrl . '/connect/authorize';
 // Demo only: delegated access reuses the storefront OAuth key pair. A project creates a key pair of its own and wires AgenticCommerceStorefrontKeySeparationTokenPreIssuePlugin.
 $config[AgenticCommerceConstants::PRIVATE_KEY] = (string)$config[OauthConstants::PRIVATE_KEY_PATH];
 $config[AgenticCommerceConstants::PUBLIC_KEY] = (string)$config[OauthConstants::PUBLIC_KEY_PATH];
