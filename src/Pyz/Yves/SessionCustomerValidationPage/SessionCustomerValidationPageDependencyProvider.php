@@ -14,18 +14,12 @@ use Spryker\Yves\SessionRedis\Plugin\SessionCustomerValidationPage\RedisCustomer
 use Spryker\Yves\SessionRedis\Plugin\SessionCustomerValidationPage\RedisCustomerSessionValidatorPlugin;
 use SprykerShop\Yves\SessionCustomerValidationPage\SessionCustomerValidationPageDependencyProvider as SprykerSessionCustomerValidationPageDependencyProvider;
 use SprykerShop\Yves\SessionCustomerValidationPageExtension\Dependency\Plugin\CustomerSessionSaverPluginInterface;
-use SprykerShop\Yves\SessionCustomerValidationPageExtension\Dependency\Plugin\CustomerSessionValidatorPluginInterface;
 
 class SessionCustomerValidationPageDependencyProvider extends SprykerSessionCustomerValidationPageDependencyProvider
 {
     protected function getCustomerSessionSaverPlugin(): CustomerSessionSaverPluginInterface
     {
         return new RedisCustomerSessionSaverPlugin();
-    }
-
-    protected function getCustomerSessionValidatorPlugin(): CustomerSessionValidatorPluginInterface
-    {
-        return new RedisCustomerSessionValidatorPlugin();
     }
 
     /**
