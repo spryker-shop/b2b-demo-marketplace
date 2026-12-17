@@ -12,6 +12,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:export
                 integrations:google_analytics:tracking:measurement_id
@@ -70,6 +71,10 @@ sections:
         scan-mail-templates:
             command: 'vendor/bin/console mail-management:scan -vvv --no-ansi'
 
+    setup-queue:
+        queue-setup:
+            command: 'vendor/bin/console queue:setup'
+
     configuration:
         configuration-sync:
             command: 'vendor/bin/console configuration:sync -vvv --no-ansi'
@@ -78,6 +83,7 @@ sections:
             excluded: true
             groups:
                 - configuration-restore
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:restore
                 integrations:google_analytics:tracking:measurement_id
@@ -100,6 +106,7 @@ sections:
         # The OpenAI key comes from the environment variable OPEN_AI_API_TOKEN (Spryker Cloud environment variables).
         # A variable that is not set is skipped. The Bedrock key is set manually in the Back Office.
         configuration-import-environment:
+            breakOnFailure: false
             command: >-
                 vendor/bin/console configuration:import-environment
                 integrations:google_analytics:connection:service_account_credentials_json=GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON
@@ -108,10 +115,6 @@ sections:
 
         captcha-altcha-hmac-secret-generate:
             command: 'vendor/bin/console captcha-altcha:hmac-secret:generate -vvv --no-ansi'
-
-    setup-queue:
-        queue-setup:
-            command: 'vendor/bin/console queue:setup'
 
     setup-minimal-data:
         import-demodata:

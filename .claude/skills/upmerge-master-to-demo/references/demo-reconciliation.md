@@ -152,6 +152,51 @@ done
 
 For each dropped registration: if intentionally retired, leave it; otherwise **restore it into a `src/Demo` provider extending the `Pyz` one** (per the namespace ground rule above), not back into `Pyz`. Default autonomously to restoring.
 
+## Step 6h — Keep env-branch-only settings that master removed (configuration restore)
+
+Some settings exist only for the SE demo and production environments. Master removes them on purpose; `master-demo` must keep them. The merge can remove them **without a conflict**, so check them on every upmerge.
+
+**Configuration restore (CC-42184, master PR #1653).** After a destructive deploy, the demo environments export the Back Office configuration and restore it. Master removed it on 2026-12-17. On `master-demo` keep:
+
+| File | Must keep |
+|---|---|
+| `config/install/destructive.yml` | the `configuration-export` section and the `configuration-restore` step (group `configuration-restore`) |
+| `deploy.spryker-icp.yml` | `-e configuration-restore` in `SPRYKER_HOOK_DESTRUCTIVE_INSTALL` (master removes it **silently**) |
+| `deploy.spryker-scos.yml` | `-e configuration-restore` (keep until the team decides otherwise) |
+| `deploy.spryker-{icpplus,sedemo02,sedemo06,sedemo07,sedemo15}.yml` | `-e configuration-restore` (demo-only files, master cannot touch them; check anyway) |
+
+Check (each line must print a number greater than 0):
+
+```bash
+grep -c "configuration:restore" config/install/destructive.yml
+grep -c "configuration:export"  config/install/destructive.yml
+for f in deploy.spryker-{icp,scos,icpplus,sedemo02,sedemo06,sedemo07,sedemo15}.yml; do echo "$f $(grep -c 'configuration-restore' $f)"; done
+```
+
+Fix when a check prints 0:
+- Conflict in `destructive.yml`: keep the `master-demo` side for the `configuration-export` / `configuration-restore` blocks (`git checkout --ours config/install/destructive.yml` when master changed nothing else in that file in this merge — confirm with `git log master-demo..master -- config/install/destructive.yml`).
+- Deploy hooks: reverse master's hook change, for example `git diff 054e0456f^ 054e0456f -- deploy.spryker-icp.yml deploy.spryker-scos.yml | git apply -R`, or `git cherry-pick 145e36320a` when nothing else touched those lines.
+- Do **not** rely on merging `bugfix/restore-config-restore-for-env-branches`: #1653 was squash-merged, so that branch's removal and revert cancel out and the merge restores nothing.
+
+Log: `[upmerge 6h/12] DONE  configuration restore kept (destructive.yml export+restore, 7 deploy hooks)`.
+
+Add the next env-branch-only setting to this table when master removes one.
+
+## Step 6i — Read the "Upmerge notice" of the merged master PRs
+
+Master PR authors write upmerge instructions into the PR description (heading `Upmerge notice (master-demo, …)`). The merge cannot see them. List the PRs in the merged range and read every notice:
+
+```bash
+for n in $(git log --first-parent --format=%s master-demo..master | grep -oE '#[0-9]+' | tr -d '#' | sort -u); do
+  gh pr view "$n" --repo spryker-shop/b2b-demo-marketplace --json number,title,body \
+    --jq 'select(.body | test("(?i)upmerge notice|master-demo")) | "#\(.number) \(.title)"'
+done
+```
+
+For each hit, open the PR, apply what it says for `master-demo`, and run its check commands. Record each notice and the result in the PR body under Reconciliation notes. A notice that asks for something outside `master-demo` (for example `master-deploy`) is not part of this upmerge: report it in the final report.
+
+Log: `[upmerge 6i/12] DONE  upmerge notices: #1653 applied` (or `none in range`).
+
 ## The invariant
 
 For every demo feature, its config block (Step 6e) AND its provider wiring (Step 6g) are **both present or both absent**. A half state in either direction is the bug:

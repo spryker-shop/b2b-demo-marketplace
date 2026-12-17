@@ -118,4 +118,32 @@ class UrlsRestApiCest
             ->whenI()
             ->seeResponseDataContainsResourceCollectionOfTypeWithSizeOf(UrlsRestApiConfig::RESOURCE_URL_RESOLVER, 1);
     }
+
+    /**
+     * @skip This test was temporarily skipped due to flikerness.
+     *
+     * @depends loadFixtures
+     */
+    public function requestExistingCategoryUrl(UrlsRestApiTester $I): void
+    {
+        //act
+        $I->sendGET(
+            $I->formatUrl(
+                '{resource}?url={url}',
+                [
+                    'resource' => UrlsRestApiConfig::RESOURCE_URL_RESOLVER,
+                    'url' => $this->fixtures->getCategoryUrlTransfer()->getUrl(),
+                ],
+            ),
+        );
+
+        //assert
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseIsJson();
+        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema
+
+        $I->amSure('Returned resource collection consists of 1 item of type url-resolver')
+            ->whenI()
+            ->seeResponseDataContainsResourceCollectionOfTypeWithSizeOf(UrlsRestApiConfig::RESOURCE_URL_RESOLVER, 1);
+    }
 }

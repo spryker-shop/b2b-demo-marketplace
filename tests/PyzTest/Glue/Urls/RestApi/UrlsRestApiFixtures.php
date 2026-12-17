@@ -12,7 +12,10 @@ namespace PyzTest\Glue\Urls\RestApi;
 use Generated\Shared\Transfer\ProductAbstractTransfer;
 use Generated\Shared\Transfer\ProductConcreteTransfer;
 use Generated\Shared\Transfer\ProductUrlTransfer;
+use Generated\Shared\Transfer\UrlTransfer;
 use PyzTest\Glue\Urls\UrlsRestApiTester;
+use Spryker\Zed\Locale\Business\LocaleFacade;
+use Spryker\Zed\Url\Business\UrlFacade;
 use SprykerTest\Shared\Testify\Fixtures\FixturesBuilderInterface;
 use SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface;
 
@@ -33,6 +36,8 @@ class UrlsRestApiFixtures implements FixturesBuilderInterface, FixturesContainer
 
     protected ProductUrlTransfer $productUrlTransfer;
 
+    protected UrlTransfer $categoryUrlTransfer;
+
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
@@ -43,10 +48,16 @@ class UrlsRestApiFixtures implements FixturesBuilderInterface, FixturesContainer
         return $this->productUrlTransfer;
     }
 
+    public function getCategoryUrlTransfer(): UrlTransfer
+    {
+        return $this->categoryUrlTransfer;
+    }
+
     public function buildFixtures(UrlsRestApiTester $I): FixturesContainerInterface
     {
         $this->createProductConcrete($I);
         $this->createProductUrl($I);
+        $this->createCategoryUrl($I);
 
         return $this;
     }
@@ -62,5 +73,23 @@ class UrlsRestApiFixtures implements FixturesBuilderInterface, FixturesContainer
             ->setIdProductAbstract($this->productConcreteTransfer->getFkProductAbstract());
 
         $this->productUrlTransfer = $I->getProductFacade()->getProductUrl($productAbstractTransfer);
+    }
+
+    protected function createCategoryUrl(UrlsRestApiTester $I): void
+    {
+        $categoryTransfer = $I->haveLocalizedCategory();
+
+        $storeTransfer = $I->getLocator()->store()->facade()->getCurrentStore();
+
+        $I->haveCategoryStoreRelation(
+            $categoryTransfer->getIdCategory(),
+            $storeTransfer->getIdStore(),
+        );
+
+        $this->categoryUrlTransfer = (new UrlFacade())
+            ->getResourceUrlByCategoryNodeIdAndLocale(
+                $categoryTransfer->getCategoryNode()->getIdCategoryNode(),
+                (new LocaleFacade())->getCurrentLocale(),
+            );
     }
 }

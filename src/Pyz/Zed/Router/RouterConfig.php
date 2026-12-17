@@ -14,6 +14,11 @@ use Spryker\Zed\Router\RouterConfig as SprykerRouterConfig;
 class RouterConfig extends SprykerRouterConfig
 {
     /**
+     * @var bool
+     */
+    protected const IS_ROUTING_CACHE_ENABLED = true;
+
+    /**
      * @return array<string>
      */
     public function getControllerDirectories(): array
@@ -24,10 +29,5 @@ class RouterConfig extends SprykerRouterConfig
         $controllerDirectories[] = sprintf('%s/spryker-eco/*/src/*/Zed/*/Communication/Controller/', APPLICATION_VENDOR_DIR);
 
         return array_filter($controllerDirectories, 'glob');
-    }
-
-    public function isRoutingCacheEnabled(): bool
-    {
-        return true;
     }
 }
