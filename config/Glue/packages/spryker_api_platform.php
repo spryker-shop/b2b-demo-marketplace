@@ -29,5 +29,7 @@ return static function (SprykerApiPlatformConfig $sprykerApiPlatform): void {
         'vendor/spryker/customer/resources/api/',
         'vendor/spryker/store/resources/api/',
         'vendor/spryker/authentication/resources/api/',
+        // Guest carts are not part of the demoshop.
+        '/resources/api/storefront/guest-',
     ]);
 };
