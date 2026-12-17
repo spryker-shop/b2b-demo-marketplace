@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e2d3540036fa9715f82623b1833e5100",
+    "content-hash": "2c1790e2a34768e06d74e5ea70a399f1",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -3825,69 +3825,6 @@
             "published-time": "2024-11-04T03:22:09+00:00"
         },
         {
-            "name": "inspector-apm/inspector-php",
-            "version": "3.19.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/inspector-apm/inspector-php.git",
-                "reference": "27d5133dd47e96dabc6fa4f80e7328e5d74848a7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/inspector-apm/inspector-php/zipball/27d5133dd47e96dabc6fa4f80e7328e5d74848a7",
-                "reference": "27d5133dd47e96dabc6fa4f80e7328e5d74848a7",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.1"
-            },
-            "require-dev": {
-                "ext-curl": "*",
-                "friendsofphp/php-cs-fixer": "^3.75",
-                "neuron-core/neuron-ai": "^4.0",
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^9.0",
-                "rector/rector": "^2.2",
-                "tomasvotruba/type-coverage": "^2.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-main": "3.17.x-dev",
-                    "dev-develop": "3.17.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Inspector\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Valerio Barbera",
-                    "email": "valerio@inspector.dev"
-                }
-            ],
-            "description": "Inspector monitoring for PHP applications.",
-            "keywords": [
-                "inspector",
-                "monitoring",
-                "observability",
-                "php",
-                "telemetry"
-            ],
-            "support": {
-                "issues": "https://github.com/inspector-apm/inspector-php/issues",
-                "source": "https://github.com/inspector-apm/inspector-php/tree/3.19.1"
-            },
-            "time": "2026-09-30T10:34:47+00:00",
-            "published-time": "2026-09-30T10:52:33+00:00"
-        },
-        {
             "name": "jms/metadata",
             "version": "2.9.0",
             "source": {
@@ -6114,48 +6051,82 @@
         },
         {
             "name": "neuron-core/neuron-ai",
-            "version": "3.17.2",
+            "version": "4.1.35",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neuron-core/neuron-ai.git",
-                "reference": "3d46ba80472d6c59b6e6d60730ed146e76590e34"
+                "reference": "4df0a2af41e0dee9a249b24999eec642e4b8a607"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/3d46ba80472d6c59b6e6d60730ed146e76590e34",
-                "reference": "3d46ba80472d6c59b6e6d60730ed146e76590e34",
+                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/4df0a2af41e0dee9a249b24999eec642e4b8a607",
+                "reference": "4df0a2af41e0dee9a249b24999eec642e4b8a607",
                 "shasum": ""
             },
             "require": {
-                "guzzlehttp/guzzle": "^7.0 || ^8.0",
-                "inspector-apm/inspector-php": "^3.18",
+                "ext-curl": "*",
                 "php": "^8.1",
-                "psr/http-message": "^1.0|^2.0"
+                "psr/event-dispatcher": "^1.0"
             },
             "require-dev": {
                 "amphp/amp": "^3.1.1",
                 "amphp/http-client": "^5.3",
                 "aws/aws-sdk-php": "^3.209",
-                "elasticsearch/elasticsearch": "^8.0|^9.0",
+                "elasticsearch/elasticsearch": "^8.19|^9.0",
+                "ext-bcmath": "*",
+                "ext-calendar": "*",
+                "ext-igbinary": "*",
+                "ext-mongodb": "*",
                 "ext-pdo": "*",
+                "ext-pdo_pgsql": "*",
+                "ext-redis": "*",
+                "ext-sodium": "*",
                 "friendsofphp/php-cs-fixer": "^3.75",
                 "google/auth": "^1.49",
+                "guzzlehttp/guzzle": "^7.0|^8.0",
                 "html2text/html2text": "^4.3",
-                "illuminate/database": "^10.0|^11.0|^12.0",
+                "illuminate/database": "^10.21|^11.0|^12.0",
+                "iq-stream/iq-stream-php": "^1.1",
                 "laudis/neo4j-php-client": "^3.4",
+                "mongodb/mongodb": "^2.3",
                 "opensearch-project/opensearch-php": "^2.5",
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^10.0",
+                "psr/http-message": "^1.0|^2.0",
+                "psr/log": "^1.0|^2.0|^3.0",
+                "pusher/pusher-php-server": "^7.2.4",
                 "rector/rector": "^2.0",
                 "spatie/fork": "^1.2",
+                "symfony/mercure": "^0.7|^0.8",
+                "symfony/process": "^5.4|^6.0|^7.0|^8.0",
                 "tomasvotruba/type-coverage": "^2.0",
-                "typesense/typesense-php": "^5.0",
+                "typesense/typesense-php": "^5.0.2",
                 "vlucas/phpdotenv": "^5.6"
+            },
+            "suggest": {
+                "ext-bcmath": "Exact integer tools in the Calculator toolkit (factorial, combinations, gcd, mod_pow, primes).",
+                "ext-calendar": "Month lengths in the Calendar toolkit's get_days_in_month tool.",
+                "ext-igbinary": "Smaller/faster durable-step serialization via IgbinarySerializer.",
+                "ext-redis": "Redis workflow persistence via RedisPersistence and Pub/Sub streaming via RedisChannel and RedisChannelReader.",
+                "ext-sodium": "End-to-end encryption for Pusher streaming channels.",
+                "iq-stream/iq-stream-php": "IQ-Stream streaming server channel via IQStreamChannel (^1.1).",
+                "psr/log": "Logging observability events through LogListener.",
+                "pusher/pusher-php-server": "Pusher-compatible streaming channels, including encrypted channels (requires >=7.2.4 for HTTP timeout propagation).",
+                "spatie/fork": "Parallel evaluation runs via the --concurrency option (requires ext-pcntl and ext-posix).",
+                "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0).",
+                "symfony/process": "PDF text extraction in PdfReader, which runs the pdftotext binary."
             },
             "bin": [
                 "bin/neuron"
             ],
             "type": "library",
+            "extra": {
+                "ai-mate": {
+                    "skills": [
+                        "skills"
+                    ]
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "NeuronAI\\": "src/"
@@ -6168,13 +6139,13 @@
             "authors": [
                 {
                     "name": "Valerio Barbera",
-                    "email": "valerio@inspector.dev"
+                    "email": "valerio@neuron-ai.dev"
                 }
             ],
-            "description": "The PHP Agentic Framework.",
+            "description": "A unified layer for building AI-native applications in PHP.",
             "support": {
                 "issues": "https://github.com/neuron-core/neuron-ai/issues",
-                "source": "https://github.com/neuron-core/neuron-ai/tree/3.17.2"
+                "source": "https://github.com/neuron-core/neuron-ai/tree/4.1.35"
             },
             "funding": [
                 {
@@ -6182,8 +6153,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-08T07:18:33+00:00",
-            "published-time": "2026-10-08T07:26:54+00:00"
+            "time": "2026-12-15T17:18:59+00:00",
+            "published-time": "2026-12-15T17:19:46+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -9726,16 +9697,16 @@
         },
         {
             "name": "spryker-feature/ai-commerce",
-            "version": "202612.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/ai-commerce.git",
-                "reference": "c33493e2cd2f958c2cba8dd983923caead4fc166"
+                "reference": "980527919c218f4d22cf12f088e9678b67003cb8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/ai-commerce/zipball/c33493e2cd2f958c2cba8dd983923caead4fc166",
-                "reference": "c33493e2cd2f958c2cba8dd983923caead4fc166",
+                "url": "https://api.github.com/repos/spryker-feature/ai-commerce/zipball/980527919c218f4d22cf12f088e9678b67003cb8",
+                "reference": "980527919c218f4d22cf12f088e9678b67003cb8",
                 "shasum": ""
             },
             "require": {
@@ -9743,7 +9714,7 @@
                 "php": ">=8.3",
                 "spryker-shop/quick-order-page-extension": "^1.3.0",
                 "spryker-shop/shop-ui": "^2.7.0",
-                "spryker/ai-foundation": "^0.10.0",
+                "spryker/ai-foundation": "^0.11.0",
                 "spryker/ai-foundation-extension": "^1.0.0",
                 "spryker/application": "^3.46.0",
                 "spryker/availability-storage": "^2.2.0",
@@ -9829,6 +9800,7 @@
                 "spryker/product-category": "When using category suggestions in product management.",
                 "spryker/router": "When using StorefrontAssistantRouteProviderPlugin or SearchByImageRouteProviderPlugin"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -9848,10 +9820,9 @@
             ],
             "description": "AiCommerce module",
             "support": {
-                "source": "https://github.com/spryker-feature/ai-commerce/tree/202612.0"
+                "source": "https://github.com/spryker-feature/ai-commerce/tree/master"
             },
-            "time": "2026-12-07T12:57:58+00:00",
-            "published-time": "2026-12-14T16:01:53+00:00"
+            "time": "2026-12-16T15:54:32+00:00"
         },
         {
             "name": "spryker-feature/alternative-products",
@@ -23322,16 +23293,16 @@
         },
         {
             "name": "spryker-shop/session-customer-validation-page",
-            "version": "1.4.2",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/session-customer-validation-page.git",
-                "reference": "fe3b36cd000515047c635b9df170b069eb5ef9ca"
+                "reference": "a569180ee7ea890f80e63121be55db4156b0b6af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/session-customer-validation-page/zipball/fe3b36cd000515047c635b9df170b069eb5ef9ca",
-                "reference": "fe3b36cd000515047c635b9df170b069eb5ef9ca",
+                "url": "https://api.github.com/repos/spryker-shop/session-customer-validation-page/zipball/a569180ee7ea890f80e63121be55db4156b0b6af",
+                "reference": "a569180ee7ea890f80e63121be55db4156b0b6af",
                 "shasum": ""
             },
             "require": {
@@ -23372,10 +23343,10 @@
             ],
             "description": "SessionCustomerValidationPage module",
             "support": {
-                "source": "https://github.com/spryker-shop/session-customer-validation-page/tree/1.4.2"
+                "source": "https://github.com/spryker-shop/session-customer-validation-page/tree/1.5.0"
             },
-            "time": "2026-10-26T09:11:27+00:00",
-            "published-time": "2026-10-26T12:48:13+00:00"
+            "time": "2026-12-16T12:17:39+00:00",
+            "published-time": "2026-12-16T13:09:09+00:00"
         },
         {
             "name": "spryker-shop/session-customer-validation-page-extension",
@@ -25698,24 +25669,25 @@
         },
         {
             "name": "spryker/ai-foundation",
-            "version": "0.10.0",
+            "version": "0.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/ai-foundation.git",
-                "reference": "3cb9a3e009b8acf6d5282117e150e98601cb2484"
+                "reference": "85c0305fbc7b4b866acbccc929d7176fe0202ff8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/ai-foundation/zipball/3cb9a3e009b8acf6d5282117e150e98601cb2484",
-                "reference": "3cb9a3e009b8acf6d5282117e150e98601cb2484",
+                "url": "https://api.github.com/repos/spryker/ai-foundation/zipball/85c0305fbc7b4b866acbccc929d7176fe0202ff8",
+                "reference": "85c0305fbc7b4b866acbccc929d7176fe0202ff8",
                 "shasum": ""
             },
             "require": {
                 "aws/aws-sdk-php": "^3.380",
-                "neuron-core/neuron-ai": "^3.17.0",
+                "neuron-core/neuron-ai": "^4.1.34",
                 "php": ">=8.3",
                 "spryker/ai-foundation-extension": "^1.0.0",
                 "spryker/gui": "^5.14.0",
+                "spryker/guzzle": "^2.4.1",
                 "spryker/kernel": "^3.30.0",
                 "spryker/log": "^3.0.0",
                 "spryker/log-extension": "^1.0.0",
@@ -25729,7 +25701,6 @@
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
-                "spryker/guzzle": "*",
                 "spryker/propel": "*",
                 "spryker/testify": "*"
             },
@@ -25750,10 +25721,10 @@
             ],
             "description": "AiFoundation module",
             "support": {
-                "source": "https://github.com/spryker/ai-foundation/tree/0.10.0"
+                "source": "https://github.com/spryker/ai-foundation/tree/0.11.0"
             },
-            "time": "2026-11-13T10:54:24+00:00",
-            "published-time": "2026-11-13T11:20:42+00:00"
+            "time": "2026-12-16T12:17:39+00:00",
+            "published-time": "2026-12-16T13:07:11+00:00"
         },
         {
             "name": "spryker/ai-foundation-extension",
@@ -94222,11 +94193,18 @@
             "version": "9999999-dev",
             "alias": "202612.0",
             "alias_normalized": "202612.0"
+        },
+        {
+            "package": "spryker-feature/ai-commerce",
+            "version": "9999999-dev",
+            "alias": "202612.0",
+            "alias_normalized": "202612.0"
         }
     ],
     "minimum-stability": "dev",
     "stability-flags": {
         "spryker-feature/agentic-commerce": 20,
+        "spryker-feature/ai-commerce": 20,
         "spryker/cypress-tests": 20
     },
     "prefer-stable": true,

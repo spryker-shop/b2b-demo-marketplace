@@ -136,8 +136,6 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
         = $config[CustomerPageConstants::YVES_IS_SSL_ENABLED]
         = $config[SecurityGuiConstants::ZED_IS_SSL_ENABLED]
         = $config[SecurityMerchantPortalGuiConstants::ZED_IS_SSL_ENABLED]
-        = $config[ApplicationConstants::ZED_SSL_ENABLED]
-        = $config[ApplicationConstants::YVES_SSL_ENABLED]
         = false;
 
 // ----------------------------------------------------------------------------
