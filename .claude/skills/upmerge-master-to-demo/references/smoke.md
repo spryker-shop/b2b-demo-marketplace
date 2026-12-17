@@ -156,6 +156,8 @@ ENV_IS_SSP_ENABLED=true STALL_MINUTES=15 sh $W <scratchpad>/cydemo-full.log -- n
 
 Run this as one background job (`run_in_background`) as soon as the Step 7 runtime smoke ends, and keep working on Steps 8–10 meanwhile. When the local `chrome` is newer than the Cypress pin supports (the `* is not a valid URL` crash below, or a session VM rule), call the same specs through `npx cypress run --spec "cypress/e2e/demo/**/*.ts" --env grepTags="…" --headless --browser electron` instead of the npm script.
 
+**Run both tiers on a DB with the master-demo demo data.** A DB that came from a `master` snapshot (for example a prepared session VM) has no cost prices and an old configuration cache. `cost-price.cy.ts` then fails 3 cases locally (`expected '-' to match /\d/`) while CI passes them (real case, CC-42192). Before the tiers, and only with the user's consent because it deletes the local shop data: `docker/sdk clean-data`, `docker/sdk up --data`, then `console configuration:sync` and import the AI provider keys again (on a session VM: `configuration:import-environment` with the mappings from `CCR_CONFIG_IMPORT`; elsewhere set them in Back Office AI Configuration). Check: `SELECT COUNT(*) FROM spy_price_product_store WHERE cost_price IS NOT NULL` must be > 0.
+
 Read the result from the summary table at the end of each log (`grep -E "│ +[✔✖]|All specs passed|failed \(" <log>`). For the full tier, a `@demo-full` case that is still **pending** means no provider token is configured (see the tier notes below); report it as NOT-COVERED, not as passed.
 
 ### Stuck runs — detect, do not wait
