@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "83358540b899c43a158e4077354db3da",
+    "content-hash": "e2d3540036fa9715f82623b1833e5100",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -9583,16 +9583,16 @@
         },
         {
             "name": "spryker-feature/agentic-commerce",
-            "version": "0.15.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/agentic-commerce.git",
-                "reference": "1a2558873c61a67d97fc0725372d45bc1de14bbe"
+                "reference": "ea2ac2c9fb63d18f364d2aa3dd8b500356de3de4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/agentic-commerce/zipball/1a2558873c61a67d97fc0725372d45bc1de14bbe",
-                "reference": "1a2558873c61a67d97fc0725372d45bc1de14bbe",
+                "url": "https://api.github.com/repos/spryker-feature/agentic-commerce/zipball/ea2ac2c9fb63d18f364d2aa3dd8b500356de3de4",
+                "reference": "ea2ac2c9fb63d18f364d2aa3dd8b500356de3de4",
                 "shasum": ""
             },
             "require": {
@@ -9693,6 +9693,7 @@
                 "spryker/merchant": "Required by the merchant allowlist constraint plugins, which a marketplace wires to limit delegated orders to listed merchants.",
                 "spryker/router": "Use this module when using plugins that need Router dependencies."
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -9718,10 +9719,10 @@
             ],
             "description": "AgenticCommerce module",
             "support": {
-                "source": "https://github.com/spryker-feature/agentic-commerce/tree/0.15.0"
+                "source": "https://github.com/spryker-feature/agentic-commerce/tree/master"
             },
-            "time": "2026-12-16T13:49:02+00:00",
-            "published-time": "2026-12-16T13:54:46+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:34:23+00:00"
         },
         {
             "name": "spryker-feature/ai-commerce",
@@ -94215,9 +94216,17 @@
             "published-time": "2025-12-08T11:19:39+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "spryker-feature/agentic-commerce",
+            "version": "9999999-dev",
+            "alias": "202612.0",
+            "alias_normalized": "202612.0"
+        }
+    ],
     "minimum-stability": "dev",
     "stability-flags": {
+        "spryker-feature/agentic-commerce": 20,
         "spryker/cypress-tests": 20
     },
     "prefer-stable": true,
