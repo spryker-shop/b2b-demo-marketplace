@@ -8,11 +8,18 @@ $cpuMs           = isset($_GET['cpu'])            ? max(0, (int) $_GET['cpu'])  
 $remoteTimeoutMs = isset($_GET['remote_timeout']) ? max(0, (int) $_GET['remote_timeout']) : 0;
 $ioKb            = isset($_GET['io'])             ? max(0, (int) $_GET['io'])             : 0;
 $memAlloc        = isset($_GET['mem_alloc'])      ? (string) $_GET['mem_alloc']           : 'fast';
+$cpuMode         = isset($_GET['cpu_mode'])       ? (string) $_GET['cpu_mode']            : 'clock';
 
 if (!in_array($memAlloc, ['fast', 'slow'], true)) {
     http_response_code(400);
     header('Content-Type: application/json');
     echo json_encode(['status' => 'error', 'error' => 'mem_alloc must be fast or slow']);
+    exit;
+}
+if (!in_array($cpuMode, ['clock', 'time'], true)) {
+    http_response_code(400);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'error' => 'cpu_mode must be clock or time']);
     exit;
 }
 
@@ -50,12 +57,32 @@ if ($memMb > 0) {
     }
 }
 
-// 2. CPU — spinloop burns CPU for the requested duration
-if ($cpuMs > 0) {
+// 2. CPU — spinloop
+//    clock (default): spins until cpu ms of wall-clock time have passed. On a CPU-starved node the
+//    worker gets less CPU in that time, so the request does less work and still ends on time.
+//    time: spins until the worker has used cpu ms of CPU time (user + system, getrusage), so a
+//    CPU-starved node makes the request longer, as a real request's fixed work would. This is what
+//    PHP-FPM's access log %C (cpu_pct) measures; the zurrose replay (tests/elasticity) uses it.
+if ($cpuMs > 0 && $cpuMode === 'time') {
+    $cpuUntil = cpuTimeUs() + $cpuMs * 1000;
+    do {
+        for ($i = 0; $i < 2000; $i++) {
+            sqrt(mt_rand());
+        }
+    } while (cpuTimeUs() < $cpuUntil);
+} elseif ($cpuMs > 0) {
     $cpuUntil = microtime(true) + ($cpuMs / 1000.0);
     while (microtime(true) < $cpuUntil) {
         sqrt(mt_rand());
     }
+}
+
+/** CPU time this worker has used so far (user + system), in microseconds. */
+function cpuTimeUs(): int
+{
+    $r = getrusage();
+    return ($r['ru_utime.tv_sec'] + $r['ru_stime.tv_sec']) * 1_000_000
+        + $r['ru_utime.tv_usec'] + $r['ru_stime.tv_usec'];
 }
 
 // 3. Remote hang — connects to a black-hole address that accepts TCP but never sends data.
@@ -160,6 +187,7 @@ echo json_encode([
         'mem_mb'            => $memMb,
         'mem_alloc'         => $memAlloc,
         'cpu_ms'            => $cpuMs,
+        'cpu_mode'          => $cpuMode,
         'remote_timeout_ms' => $remoteTimeoutMs,
         'io_kb'             => $ioKb,
     ],
