@@ -20,9 +20,9 @@ class UserDependencyProvider extends PyzUserDependencyProvider
      */
     protected function getUserExpanderPlugins(): array
     {
-        return [
+        return array_merge(parent::getUserExpanderPlugins(), [
             new QuicksightUserExpanderPlugin(),
-        ];
+        ]);
     }
 
     /**
@@ -30,8 +30,8 @@ class UserDependencyProvider extends PyzUserDependencyProvider
      */
     protected function getUserPostUpdatePlugins(): array
     {
-        return [
+        return array_merge(parent::getUserPostUpdatePlugins(), [
             new DeleteQuicksightUserPostUpdatePlugin(),
-        ];
+        ]);
     }
 }
