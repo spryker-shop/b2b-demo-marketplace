@@ -136,8 +136,6 @@ if (!getenv('SPRYKER_SSL_ENABLE')) {
         = $config[CustomerPageConstants::YVES_IS_SSL_ENABLED]
         = $config[SecurityGuiConstants::ZED_IS_SSL_ENABLED]
         = $config[SecurityMerchantPortalGuiConstants::ZED_IS_SSL_ENABLED]
-        = $config[ApplicationConstants::ZED_SSL_ENABLED]
-        = $config[ApplicationConstants::YVES_SSL_ENABLED]
         = false;
 
 // ----------------------------------------------------------------------------
@@ -256,12 +254,28 @@ if ($isTestifyConstantsClassExists) {
 // ----------------------------------------------------------------------------
 // ------------------------------ AgenticCommerce ----------------------
 // ----------------------------------------------------------------------------
+// Every application must use the same Glue and Yves address, but nginx passes each host only to its own application.
+// SPRYKER_GLUE_HOST_<region> and SPRYKER_YVES_HOST_<region> from the deploy file's image environment are set in every container.
+$agenticCommerceRegion = (string)getenv('SPRYKER_CURRENT_REGION');
+$agenticCommerceGlueHost = getenv('SPRYKER_GLUE_HOST_' . $agenticCommerceRegion);
+$agenticCommerceYvesHost = getenv('SPRYKER_YVES_HOST_' . $agenticCommerceRegion);
+$agenticCommerceHostPattern = '#^(https?://)[^/:]*#';
 $agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
+if ($agenticCommerceGlueHost) {
+    $agenticCommerceIssuer = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceGlueHost, $agenticCommerceIssuer);
+}
+$agenticCommerceYvesBaseUrl = (string)$config[ApplicationConstants::BASE_URL_YVES];
+if ($agenticCommerceYvesHost) {
+    $agenticCommerceYvesBaseUrl = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceYvesHost, $agenticCommerceYvesBaseUrl);
+}
 $config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
 $config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
-$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $config[ApplicationConstants::BASE_URL_YVES] . '/connect/authorize';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYvesBaseUrl . '/connect/authorize';
+// The cart hand-off link is built from the Yves base URL. Applications other than Yves do not get SPRYKER_FE_HOST.
+if ($agenticCommerceYvesHost && !getenv('SPRYKER_FE_HOST')) {
+    $config[ApplicationConstants::BASE_URL_YVES] = $agenticCommerceYvesBaseUrl;
+}
 if (getenv('SPRYKER_AGENTIC_COMMERCE_DEV_ENVIRONMENT')) {
-    $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = $config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] ?: 'pwLEsrK3KLVow4Lo9wT72cRyjMZmWGPJTZhxH3rB/R0=';
     $config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = true;
     $config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = true;
 }
