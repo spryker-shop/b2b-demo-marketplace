@@ -137,14 +137,26 @@ Log: `[upmerge 7a/12] DONE  FE scan: <N> Yves + <M> BO pages checked, <fixed X /
 
 `cypress/e2e/demo/` is the automated coverage for demo-only features (QuickSight and the other AI Commerce features) — exactly what an upmerge breaks via dropped demo config/wiring. Two tiers, both run on every upmerge:
 
-Always run both tiers through the **stall watchdog** (see "Stuck runs" below). Never run a bare `npm run cy:demo` in the background without it:
+Always run both tiers through the **stall watchdog** (see "Stuck runs" below). Never run a bare `npm run cy:demo` in the background without it.
+
+**Start `cy:demo:full` right after `cy:demo`, in the same background command.** Do not wait for a separate decision, and do not hand the full tier to CI: CI runs only `cy:demo` (job `Cypress / UI Demo`) and reports every `@demo-full` case as **pending** (38 pending on CC-42192), so a green CI demo job says nothing about the real-provider cases. The full tier is the only place they run. Chain the two tiers with `;` (not `&&`) so the full tier also runs when the smoke tier fails, and you get both results in one pass:
 
 ```bash
-cd tests/cypress-tests
-W=../../.claude/skills/cypress-e2e-test/run-with-stall-watchdog.sh
-ENV_IS_SSP_ENABLED=true STALL_MINUTES=10 sh $W <scratchpad>/cydemo.log -- npm run cy:demo           # smoke tier: @demo-smoke only (script sets ENV_REPOSITORY_ID=b2b-mp itself)
-ENV_IS_SSP_ENABLED=true STALL_MINUTES=15 sh $W <scratchpad>/cydemo-full.log -- npm run cy:demo:full # full tier: @demo-smoke ∪ @demo-full, real AI provider (script sets ENV_REPOSITORY_ID=b2b-mp + DEMO_AI_PROVIDER_ENABLED=1 itself)
+ROOT=$(git rev-parse --show-toplevel)                      # absolute paths: tests/cypress-tests is a symlink into vendor/, so ../../ breaks
+W=$ROOT/.claude/skills/cypress-e2e-test/run-with-stall-watchdog.sh
+cd $ROOT/tests/cypress-tests
+[ -d node_modules ] || npm ci --no-audit --no-fund         # first run in a fresh env
+[ -f .env ] || cp .env.dynamic-store.example .env          # same .env as CI
+# clear the stale configuration row that hangs 00-ai-configuration (see "Stuck runs")
+docker/sdk cli "mariadb -h database -u spryker -psecret -D eu-docker -e \"DELETE FROM spy_configuration_value WHERE setting_key='ai_commerce:backoffice_assistant:ai_vendor:openai_model'\""   # from $ROOT
+ENV_IS_SSP_ENABLED=true STALL_MINUTES=10 sh $W <scratchpad>/cydemo.log -- npm run cy:demo ; \
+ENV_IS_SSP_ENABLED=true STALL_MINUTES=15 sh $W <scratchpad>/cydemo-full.log -- npm run cy:demo:full
+# smoke tier: @demo-smoke only; full tier: @demo-smoke ∪ @demo-full with the real AI provider (the scripts set ENV_REPOSITORY_ID=b2b-mp, the full one also DEMO_AI_PROVIDER_ENABLED=1)
 ```
+
+Run this as one background job (`run_in_background`) as soon as the Step 7 runtime smoke ends, and keep working on Steps 8–10 meanwhile. When the local `chrome` is newer than the Cypress pin supports (the `* is not a valid URL` crash below, or a session VM rule), call the same specs through `npx cypress run --spec "cypress/e2e/demo/**/*.ts" --env grepTags="…" --headless --browser electron` instead of the npm script.
+
+Read the result from the summary table at the end of each log (`grep -E "│ +[✔✖]|All specs passed|failed \(" <log>`). For the full tier, a `@demo-full` case that is still **pending** means no provider token is configured (see the tier notes below); report it as NOT-COVERED, not as passed.
 
 ### Stuck runs — detect, do not wait
 
