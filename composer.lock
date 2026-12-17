@@ -4795,29 +4795,34 @@
         },
         {
             "name": "league/event",
-            "version": "2.3.0",
+            "version": "3.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/event.git",
-                "reference": "062ebb450efbe9a09bc2478e89b7c933875b0935"
+                "reference": "ec38ff7ea10cad7d99a79ac937fbcffb9334c210"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/event/zipball/062ebb450efbe9a09bc2478e89b7c933875b0935",
-                "reference": "062ebb450efbe9a09bc2478e89b7c933875b0935",
+                "url": "https://api.github.com/repos/thephpleague/event/zipball/ec38ff7ea10cad7d99a79ac937fbcffb9334c210",
+                "reference": "ec38ff7ea10cad7d99a79ac937fbcffb9334c210",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.1.0"
+                "php": ">=7.2.0",
+                "psr/event-dispatcher": "^1.0"
+            },
+            "provide": {
+                "psr/event-dispatcher-implementation": "1.0"
             },
             "require-dev": {
-                "henrikbjorn/phpspec-code-coverage": "~1.0.1",
-                "phpspec/phpspec": "^2.2"
+                "friendsofphp/php-cs-fixer": "^2.16",
+                "phpstan/phpstan": "^0.12.45",
+                "phpunit/phpunit": "^8.5"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "2.2-dev"
+                    "dev-master": "3.0-dev"
                 }
             },
             "autoload": {
@@ -4843,10 +4848,10 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/event/issues",
-                "source": "https://github.com/thephpleague/event/tree/2.3.0"
+                "source": "https://github.com/thephpleague/event/tree/3.0.3"
             },
-            "time": "2025-03-14T19:51:10+00:00",
-            "published-time": "2025-03-14T19:52:28+00:00"
+            "time": "2024-09-04T16:06:53+00:00",
+            "published-time": "2024-09-04T20:43:40+00:00"
         },
         {
             "name": "league/flysystem",
@@ -5219,38 +5224,47 @@
         },
         {
             "name": "league/oauth2-server",
-            "version": "8.5.5",
+            "version": "9.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/oauth2-server.git",
-                "reference": "cc8778350f905667e796b3c2364a9d3bd7a73518"
+                "reference": "afdb62ecc19bb13a855223465953ed4017a2d078"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/oauth2-server/zipball/cc8778350f905667e796b3c2364a9d3bd7a73518",
-                "reference": "cc8778350f905667e796b3c2364a9d3bd7a73518",
+                "url": "https://api.github.com/repos/thephpleague/oauth2-server/zipball/afdb62ecc19bb13a855223465953ed4017a2d078",
+                "reference": "afdb62ecc19bb13a855223465953ed4017a2d078",
                 "shasum": ""
             },
             "require": {
-                "defuse/php-encryption": "^2.3",
+                "defuse/php-encryption": "^2.4",
+                "ext-json": "*",
                 "ext-openssl": "*",
-                "lcobucci/clock": "^2.2 || ^3.0",
-                "lcobucci/jwt": "^4.3 || ^5.0",
-                "league/event": "^2.2",
-                "league/uri": "^6.7 || ^7.0",
-                "php": "^8.0",
-                "psr/http-message": "^1.0.1 || ^2.0"
+                "lcobucci/jwt": "^5.6 || ^5.7",
+                "league/event": "^3.0",
+                "league/uri": "^7.8",
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
+                "psr/clock": "^1.0",
+                "psr/http-message": "^2.0",
+                "psr/http-server-middleware": "^1.0"
             },
             "replace": {
                 "league/oauth2server": "*",
                 "lncd/oauth2": "*"
             },
             "require-dev": {
-                "laminas/laminas-diactoros": "^3.0.0",
-                "phpstan/phpstan": "^0.12.57",
-                "phpstan/phpstan-phpunit": "^0.12.16",
-                "phpunit/phpunit": "^9.6.6",
-                "roave/security-advisories": "dev-master"
+                "laminas/laminas-diactoros": "^3.8 || ^3.10",
+                "paragonie/random_compat": "^9.99.100",
+                "php-parallel-lint/php-parallel-lint": "^1.4",
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.1.38",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0.12",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^11.5.50",
+                "roave/security-advisories": "dev-master",
+                "slevomat/coding-standard": "^8.27.1",
+                "squizlabs/php_codesniffer": "^4.0"
             },
             "type": "library",
             "autoload": {
@@ -5295,7 +5309,7 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/oauth2-server/issues",
-                "source": "https://github.com/thephpleague/oauth2-server/tree/8.5.5"
+                "source": "https://github.com/thephpleague/oauth2-server/tree/9.5.0"
             },
             "funding": [
                 {
@@ -5303,8 +5317,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-12-20T23:06:10+00:00",
-            "published-time": "2024-12-20T23:07:07+00:00"
+            "time": "2026-11-20T19:37:37+00:00",
+            "published-time": "2026-11-20T19:40:29+00:00"
         },
         {
             "name": "league/uri",
@@ -5730,41 +5744,44 @@
         },
         {
             "name": "moneyphp/money",
-            "version": "v3.3.3",
+            "version": "v4.10.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/moneyphp/money.git",
-                "reference": "0dc40e3791c67e8793e3aa13fead8cf4661ec9cd"
+                "reference": "bb4fb84b5c1183e9c9a1c801d8d90ba7104e7e7a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/moneyphp/money/zipball/0dc40e3791c67e8793e3aa13fead8cf4661ec9cd",
-                "reference": "0dc40e3791c67e8793e3aa13fead8cf4661ec9cd",
+                "url": "https://api.github.com/repos/moneyphp/money/zipball/bb4fb84b5c1183e9c9a1c801d8d90ba7104e7e7a",
+                "reference": "bb4fb84b5c1183e9c9a1c801d8d90ba7104e7e7a",
                 "shasum": ""
             },
             "require": {
-                "ext-json": "*",
-                "php": ">=5.6"
+                "ext-bcmath": "*",
+                "ext-filter": "*",
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
             },
             "require-dev": {
-                "cache/taggable-cache": "^0.4.0",
-                "doctrine/instantiator": "^1.0.5",
-                "ext-bcmath": "*",
+                "cache/taggable-cache": "^1.1.0",
+                "doctrine/coding-standard": "^14.0",
+                "doctrine/instantiator": "^1.5.0 || ^2.0",
                 "ext-gmp": "*",
                 "ext-intl": "*",
-                "florianv/exchanger": "^1.0",
-                "florianv/swap": "^3.0",
-                "friends-of-phpspec/phpspec-code-coverage": "^3.1.1 || ^4.3",
-                "moneyphp/iso-currencies": "^3.2.1",
-                "php-http/message": "^1.4",
-                "php-http/mock-client": "^1.0.0",
-                "phpspec/phpspec": "^3.4.3",
-                "phpunit/phpunit": "^5.7.27 || ^6.5.14 || ^7.5.18 || ^8.5",
-                "psr/cache": "^1.0",
-                "symfony/phpunit-bridge": "^4"
+                "florianv/exchanger": "^2.8.1",
+                "florianv/swap": "^4.3.0",
+                "moneyphp/crypto-currencies": "^1.1.0",
+                "moneyphp/iso-currencies": "^3.4",
+                "php-http/message": "^1.16.0",
+                "php-http/mock-client": "^1.6.0",
+                "phpbench/phpbench": "^1.2.5",
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.3.7",
+                "phpstan/phpstan-phpunit": "^2.1.2",
+                "phpunit/phpunit": "^10.5.9",
+                "psr/cache": "^1.0.1 || ^2.0 || ^3.0",
+                "ticketswap/phpstan-error-formatter": "^1.1"
             },
             "suggest": {
-                "ext-bcmath": "Calculate without integer limits",
                 "ext-gmp": "Calculate without integer limits",
                 "ext-intl": "Format Money objects with intl",
                 "florianv/exchanger": "Exchange rates library for PHP",
@@ -5810,10 +5827,10 @@
             ],
             "support": {
                 "issues": "https://github.com/moneyphp/money/issues",
-                "source": "https://github.com/moneyphp/money/tree/v3.3.3"
+                "source": "https://github.com/moneyphp/money/tree/v4.10.1"
             },
-            "time": "2022-09-21T07:43:36+00:00",
-            "published-time": "2022-09-21T07:45:53+00:00"
+            "time": "2026-12-16T21:02:13+00:00",
+            "published-time": "2026-12-16T21:02:54+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -51205,20 +51222,20 @@
         },
         {
             "name": "spryker/money",
-            "version": "2.17.0",
+            "version": "2.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/money.git",
-                "reference": "66050f9fb9e53ce818b1b1e59ec62f37dca10133"
+                "reference": "27cc4be63a51ea60520217d004ab80b3be147200"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/money/zipball/66050f9fb9e53ce818b1b1e59ec62f37dca10133",
-                "reference": "66050f9fb9e53ce818b1b1e59ec62f37dca10133",
+                "url": "https://api.github.com/repos/spryker/money/zipball/27cc4be63a51ea60520217d004ab80b3be147200",
+                "reference": "27cc4be63a51ea60520217d004ab80b3be147200",
                 "shasum": ""
             },
             "require": {
-                "moneyphp/money": "^3.0.0",
+                "moneyphp/money": "^3.1.0 || ^4.0.0",
                 "php": ">=8.3",
                 "spryker/currency": "^3.2.0 || ^4.0.0",
                 "spryker/kernel": "^3.30.0",
@@ -51261,10 +51278,10 @@
             ],
             "description": "Money module",
             "support": {
-                "source": "https://github.com/spryker/money/tree/2.17.0"
+                "source": "https://github.com/spryker/money/tree/2.18.0"
             },
-            "time": "2026-03-24T16:25:57+00:00",
-            "published-time": "2026-03-24T17:18:29+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:05+00:00"
         },
         {
             "name": "spryker/money-gui",
@@ -52198,20 +52215,20 @@
         },
         {
             "name": "spryker/oauth",
-            "version": "2.20.0",
+            "version": "2.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth.git",
-                "reference": "39343ff70230e51c0aa6f64ca2a0e8416daaa0d4"
+                "reference": "9266c889e624819bfc5f795eab372fad68ddb66a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth/zipball/39343ff70230e51c0aa6f64ca2a0e8416daaa0d4",
-                "reference": "39343ff70230e51c0aa6f64ca2a0e8416daaa0d4",
+                "url": "https://api.github.com/repos/spryker/oauth/zipball/9266c889e624819bfc5f795eab372fad68ddb66a",
+                "reference": "9266c889e624819bfc5f795eab372fad68ddb66a",
                 "shasum": ""
             },
             "require": {
-                "league/oauth2-server": "^8.4.0",
+                "league/oauth2-server": "^8.5.5 || ^9.5.0",
                 "php": ">=8.3",
                 "psr/http-message": "^1.0.0 || ^2.0.0",
                 "spryker/config": "^3.0.0",
@@ -52259,23 +52276,23 @@
             ],
             "description": "Oauth module",
             "support": {
-                "source": "https://github.com/spryker/oauth/tree/2.20.0"
+                "source": "https://github.com/spryker/oauth/tree/2.21.0"
             },
-            "time": "2026-12-09T11:07:51+00:00",
-            "published-time": "2026-12-09T11:12:42+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:09+00:00"
         },
         {
             "name": "spryker/oauth-agent-connector",
-            "version": "1.3.0",
+            "version": "1.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-agent-connector.git",
-                "reference": "d2a5ead8a004da248d29fb66873e3d11ab9f2e64"
+                "reference": "7ac9b665529cb44beeb68c87e3c3a0823945753a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-agent-connector/zipball/d2a5ead8a004da248d29fb66873e3d11ab9f2e64",
-                "reference": "d2a5ead8a004da248d29fb66873e3d11ab9f2e64",
+                "url": "https://api.github.com/repos/spryker/oauth-agent-connector/zipball/7ac9b665529cb44beeb68c87e3c3a0823945753a",
+                "reference": "7ac9b665529cb44beeb68c87e3c3a0823945753a",
                 "shasum": ""
             },
             "require": {
@@ -52315,10 +52332,10 @@
             ],
             "description": "OauthAgentConnector module",
             "support": {
-                "source": "https://github.com/spryker/oauth-agent-connector/tree/1.3.0"
+                "source": "https://github.com/spryker/oauth-agent-connector/tree/1.3.1"
             },
-            "time": "2026-10-30T16:42:32+00:00",
-            "published-time": "2026-10-30T17:25:17+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:14+00:00"
         },
         {
             "name": "spryker/oauth-api",
@@ -52633,16 +52650,16 @@
         },
         {
             "name": "spryker/oauth-code-flow",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-code-flow.git",
-                "reference": "4e568e99d49933199d9b96ec79c164a7d2826063"
+                "reference": "19259973f9b7308ae5d673b3886a97960c1e2eea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-code-flow/zipball/4e568e99d49933199d9b96ec79c164a7d2826063",
-                "reference": "4e568e99d49933199d9b96ec79c164a7d2826063",
+                "url": "https://api.github.com/repos/spryker/oauth-code-flow/zipball/19259973f9b7308ae5d673b3886a97960c1e2eea",
+                "reference": "19259973f9b7308ae5d673b3886a97960c1e2eea",
                 "shasum": ""
             },
             "require": {
@@ -52676,23 +52693,23 @@
             ],
             "description": "OauthCodeFlow module",
             "support": {
-                "source": "https://github.com/spryker/oauth-code-flow/tree/0.3.0"
+                "source": "https://github.com/spryker/oauth-code-flow/tree/0.3.1"
             },
-            "time": "2026-11-10T13:44:44+00:00",
-            "published-time": "2026-11-10T13:52:47+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:18+00:00"
         },
         {
             "name": "spryker/oauth-company-user",
-            "version": "2.4.0",
+            "version": "2.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-company-user.git",
-                "reference": "508dad2fc5a302f7e4aba9ee0aa6a9a117870fd1"
+                "reference": "3b24ea8373cb9c6b292a08c20e03b77c512db69d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-company-user/zipball/508dad2fc5a302f7e4aba9ee0aa6a9a117870fd1",
-                "reference": "508dad2fc5a302f7e4aba9ee0aa6a9a117870fd1",
+                "url": "https://api.github.com/repos/spryker/oauth-company-user/zipball/3b24ea8373cb9c6b292a08c20e03b77c512db69d",
+                "reference": "3b24ea8373cb9c6b292a08c20e03b77c512db69d",
                 "shasum": ""
             },
             "require": {
@@ -52738,10 +52755,10 @@
             ],
             "description": "OauthCompanyUser module",
             "support": {
-                "source": "https://github.com/spryker/oauth-company-user/tree/2.4.0"
+                "source": "https://github.com/spryker/oauth-company-user/tree/2.5.0"
             },
-            "time": "2026-12-03T09:48:26+00:00",
-            "published-time": "2026-12-03T09:52:34+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:23+00:00"
         },
         {
             "name": "spryker/oauth-company-user-extension",
@@ -52836,16 +52853,16 @@
         },
         {
             "name": "spryker/oauth-customer-connector",
-            "version": "1.10.0",
+            "version": "1.10.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-customer-connector.git",
-                "reference": "617d52955040d2182ae2cdf33ab6d00d94a9d82c"
+                "reference": "e612e56423cf5713b68248b59140e2719499675b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-customer-connector/zipball/617d52955040d2182ae2cdf33ab6d00d94a9d82c",
-                "reference": "617d52955040d2182ae2cdf33ab6d00d94a9d82c",
+                "url": "https://api.github.com/repos/spryker/oauth-customer-connector/zipball/e612e56423cf5713b68248b59140e2719499675b",
+                "reference": "e612e56423cf5713b68248b59140e2719499675b",
                 "shasum": ""
             },
             "require": {
@@ -52888,10 +52905,10 @@
             ],
             "description": "OauthCustomerConnector module",
             "support": {
-                "source": "https://github.com/spryker/oauth-customer-connector/tree/1.10.0"
+                "source": "https://github.com/spryker/oauth-customer-connector/tree/1.10.1"
             },
-            "time": "2026-12-08T16:55:28+00:00",
-            "published-time": "2026-12-08T17:05:21+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:24+00:00"
         },
         {
             "name": "spryker/oauth-customer-connector-extension",
@@ -53392,16 +53409,16 @@
         },
         {
             "name": "spryker/oauth-warehouse",
-            "version": "1.3.0",
+            "version": "1.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/oauth-warehouse.git",
-                "reference": "c68c833262c2570c65efb9f9700bebb54b31cd3d"
+                "reference": "02c1b314df5a5e81d3e28e99345210b45286c13c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/oauth-warehouse/zipball/c68c833262c2570c65efb9f9700bebb54b31cd3d",
-                "reference": "c68c833262c2570c65efb9f9700bebb54b31cd3d",
+                "url": "https://api.github.com/repos/spryker/oauth-warehouse/zipball/02c1b314df5a5e81d3e28e99345210b45286c13c",
+                "reference": "02c1b314df5a5e81d3e28e99345210b45286c13c",
                 "shasum": ""
             },
             "require": {
@@ -53441,10 +53458,10 @@
             ],
             "description": "OauthWarehouse module",
             "support": {
-                "source": "https://github.com/spryker/oauth-warehouse/tree/1.3.0"
+                "source": "https://github.com/spryker/oauth-warehouse/tree/1.3.1"
             },
-            "time": "2026-10-30T16:42:32+00:00",
-            "published-time": "2026-10-30T17:25:31+00:00"
+            "time": "2026-12-16T14:28:32+00:00",
+            "published-time": "2026-12-16T14:35:26+00:00"
         },
         {
             "name": "spryker/oms",
