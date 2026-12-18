@@ -102,7 +102,13 @@
             {% for asset in data.assetData %}
                 <li class="list__item">
                     <div><strong>{{ asset.title | trans  ~ ': ' }}</strong></div>
-                    {{ asset.value | raw }}
+                    {% block assetValue %}
+                        {% if asset.block | default %}
+                            {{ asset.block | raw }}
+                        {% else %}
+                            {{ asset.value }}
+                        {% endif %}
+                    {% endblock %}
                 </li>
             {% endfor %}
         </ul>
