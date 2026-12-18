@@ -9718,12 +9718,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/ai-commerce.git",
-                "reference": "980527919c218f4d22cf12f088e9678b67003cb8"
+                "reference": "6134d4edc5b77c849a371fc413b766e0681f40c8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/ai-commerce/zipball/980527919c218f4d22cf12f088e9678b67003cb8",
-                "reference": "980527919c218f4d22cf12f088e9678b67003cb8",
+                "url": "https://api.github.com/repos/spryker-feature/ai-commerce/zipball/6134d4edc5b77c849a371fc413b766e0681f40c8",
+                "reference": "6134d4edc5b77c849a371fc413b766e0681f40c8",
                 "shasum": ""
             },
             "require": {
@@ -9731,7 +9731,7 @@
                 "php": ">=8.3",
                 "spryker-shop/quick-order-page-extension": "^1.3.0",
                 "spryker-shop/shop-ui": "^2.7.0",
-                "spryker/ai-foundation": "^0.11.0",
+                "spryker/ai-foundation": "^0.12.0",
                 "spryker/ai-foundation-extension": "^1.0.0",
                 "spryker/application": "^3.46.0",
                 "spryker/availability-storage": "^2.2.0",
@@ -9839,7 +9839,7 @@
             "support": {
                 "source": "https://github.com/spryker-feature/ai-commerce/tree/master"
             },
-            "time": "2026-12-16T15:54:32+00:00"
+            "time": "2026-12-18T12:14:20+00:00"
         },
         {
             "name": "spryker-feature/alternative-products",
@@ -25686,16 +25686,16 @@
         },
         {
             "name": "spryker/ai-foundation",
-            "version": "0.11.0",
+            "version": "0.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/ai-foundation.git",
-                "reference": "85c0305fbc7b4b866acbccc929d7176fe0202ff8"
+                "reference": "6c3f3a7ded45ef261ad28629c1633438e096b0e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/ai-foundation/zipball/85c0305fbc7b4b866acbccc929d7176fe0202ff8",
-                "reference": "85c0305fbc7b4b866acbccc929d7176fe0202ff8",
+                "url": "https://api.github.com/repos/spryker/ai-foundation/zipball/6c3f3a7ded45ef261ad28629c1633438e096b0e0",
+                "reference": "6c3f3a7ded45ef261ad28629c1633438e096b0e0",
                 "shasum": ""
             },
             "require": {
@@ -25729,7 +25729,8 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Spryker\\": "src/Spryker/"
+                    "Spryker\\": "src/Spryker/",
+                    "SprykerTest\\Zed\\AiFoundation\\Helper\\": "tests/SprykerTest/Zed/AiFoundation/_support/Helper/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -25738,10 +25739,9 @@
             ],
             "description": "AiFoundation module",
             "support": {
-                "source": "https://github.com/spryker/ai-foundation/tree/0.11.0"
+                "source": "https://github.com/spryker/ai-foundation/tree/0.12.0"
             },
-            "time": "2026-12-16T12:17:39+00:00",
-            "published-time": "2026-12-16T13:07:11+00:00"
+            "time": "2026-12-18T12:14:20+00:00"
         },
         {
             "name": "spryker/ai-foundation-extension",
