@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\ProductExperienceManagement\BackendApi\Integration;
 
 use PyzTest\Glue\ProductExperienceManagement\AbstractProductExperienceManagementBackendApiTestCase;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Validation on `POST /products`.
@@ -40,6 +41,8 @@ use PyzTest\Glue\ProductExperienceManagement\AbstractProductExperienceManagement
 class CreateProductValidationBackendApiTest extends AbstractProductExperienceManagementBackendApiTestCase
 {
     protected const string UNKNOWN_ABSTRACT_SKU = 'pxm-unknown-abstract-sku';
+
+    protected const string TYPE_NUMERIC_MESSAGE = 'This value should be of type numeric.';
 
     /**
      * @dataProvider constraintViolationDataProvider
@@ -113,6 +116,57 @@ class CreateProductValidationBackendApiTest extends AbstractProductExperienceMan
             'valid urls with a malformed uuid still name only the uuid' => [
                 [self::ATTRIBUTE_IMAGE_SETS => [array_merge(['uuid' => 'not-a-uuid', 'localeName' => 'en_US'], ['images' => [$validUrls]])]],
                 'imageSets.0.uuid',
+            ],
+        ];
+    }
+
+    /**
+     * A nested field is reported without its `prices.0` / `stocks.0` / `productBundle.0` prefix, as every leaf whose value cannot be assigned to the generated property.
+     *
+     * @dataProvider nonNumericValueDataProvider
+     *
+     * @param array<string, mixed> $override
+     */
+    public function testGivenANonNumericValueForANumericAttributeWhenCreateProductThenOnlyTheTypeViolationAnswers(array $override, string $expectedDetail): void
+    {
+        // Arrange
+        $this->tester->actingAsUser();
+        $attributes = array_merge([static::ATTRIBUTE_SKU => $this->tester->generateSku('pxm-invalid-')], $override);
+
+        // Act
+        $response = $this->tester->handleApiRequest(
+            'POST',
+            $this->tester->getProductCollectionUrl(),
+            $this->tester->buildProductRequestBody($attributes),
+        );
+
+        // Assert
+        $this->assertSame(Response::HTTP_UNPROCESSABLE_ENTITY, $response->getStatusCode());
+        $this->assertValidationErrorCode($response);
+        $this->assertSame([$expectedDetail], $this->getErrorDetails($response));
+    }
+
+    /**
+     * @return array<string, array{0: array<string, mixed>, 1: string}>
+     */
+    public static function nonNumericValueDataProvider(): array
+    {
+        return [
+            'non-numeric net amount' => [
+                [self::ATTRIBUTE_PRICES => [['netAmount' => 'abc']]],
+                'netAmount => ' . self::TYPE_NUMERIC_MESSAGE,
+            ],
+            'non-numeric gross amount' => [
+                [self::ATTRIBUTE_PRICES => [['grossAmount' => 'abc']]],
+                'grossAmount => ' . self::TYPE_NUMERIC_MESSAGE,
+            ],
+            'non-numeric stock quantity' => [
+                [self::ATTRIBUTE_STOCKS => [['stockName' => 'any', 'quantity' => 'abc']]],
+                'quantity => ' . self::TYPE_NUMERIC_MESSAGE,
+            ],
+            'non-numeric bundle quantity' => [
+                [self::ATTRIBUTE_PRODUCT_BUNDLE => [['sku' => 'any', 'quantity' => 'abc']]],
+                'quantity => ' . self::TYPE_NUMERIC_MESSAGE,
             ],
         ];
     }

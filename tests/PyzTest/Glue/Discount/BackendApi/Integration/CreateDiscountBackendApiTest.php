@@ -45,11 +45,6 @@ class CreateDiscountBackendApiTest extends AbstractDiscountBackendApiTestCase
      */
     protected const string FIELD_CUSTOMER_GROUP = 'customer-group';
 
-    /**
-     * @uses \Spryker\Glue\Discount\DiscountConfig::RESPONSE_DETAILS_ERROR
-     */
-    protected const string DETAIL_SEPARATOR = ' => ';
-
     protected const string PLACEHOLDER_DELIMITER = '%';
 
     /**
@@ -424,6 +419,83 @@ class CreateDiscountBackendApiTest extends AbstractDiscountBackendApiTestCase
             ],
             'given a promotion sku list that is not an array, when the discount is created, then the framework validation code answers' => [
                 ['promotion' => ['abstractSkus' => self::UNKNOWN_RULE_FIELD, 'quantity' => 1]],
+            ],
+        ];
+    }
+
+    /**
+     * @dataProvider provideMalformedEndDates
+     */
+    public function testReportsOnlyTheDatetimeViolationForAMalformedEndDate(string $malformedDate): void
+    {
+        // Arrange
+        $this->tester->actingAsUser();
+        $this->tester->haveStoresForDiscounts();
+
+        // Act
+        $response = $this->handleApiRequest(
+            static::METHOD_POST,
+            $this->tester->getDiscountCollectionUrl(),
+            $this->tester->buildDiscountRequestBody($this->tester->buildValidDiscountAttributes([static::ATTRIBUTE_VALID_TO => $malformedDate])),
+        );
+
+        // Assert
+        $this->assertRespondsWithErrorCode($response, Response::HTTP_UNPROCESSABLE_ENTITY, static::RESPONSE_CODE_FRAMEWORK_VALIDATION);
+        $this->assertSame(
+            [static::ATTRIBUTE_VALID_TO . static::DETAIL_SEPARATOR . static::INVALID_DATETIME_MESSAGE],
+            $this->getErrorDetails($response),
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public function provideMalformedEndDates(): array
+    {
+        return [
+            'given a numeric end date, when the discount is created, then only the datetime violation answers' => [static::NUMERIC_DATE],
+            'given a text end date, when the discount is created, then only the datetime violation answers' => ['not-a-date'],
+        ];
+    }
+
+    /**
+     * A field of a fixed amount is reported without its `fixedAmounts.0` prefix, as every leaf whose value cannot be assigned to the generated property.
+     *
+     * @dataProvider provideNonNumericFixedAmounts
+     *
+     * @param array<string, mixed> $fixedAmount
+     */
+    public function testReportsOnlyTheTypeViolationForANonNumericFixedAmount(array $fixedAmount, string $expectedDetail): void
+    {
+        // Arrange
+        $this->tester->actingAsUser();
+        $this->tester->haveStoresForDiscounts();
+
+        // Act
+        $response = $this->handleApiRequest(
+            static::METHOD_POST,
+            $this->tester->getDiscountCollectionUrl(),
+            $this->tester->buildDiscountRequestBody($this->tester->buildValidFixedAmountDiscountAttributes([DiscountConfig::ATTRIBUTE_FIXED_AMOUNTS => [$fixedAmount]])),
+        );
+
+        // Assert
+        $this->assertRespondsWithErrorCode($response, Response::HTTP_UNPROCESSABLE_ENTITY, static::RESPONSE_CODE_FRAMEWORK_VALIDATION);
+        $this->assertSame([$expectedDetail], $this->getErrorDetails($response));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, string}>
+     */
+    public function provideNonNumericFixedAmounts(): array
+    {
+        return [
+            'given a text net amount, when the discount is created, then only the type violation answers' => [
+                ['currencyIsoCode' => 'EUR', 'netAmount' => 'abc', 'grossAmount' => 595],
+                'netAmount' . static::DETAIL_SEPARATOR . static::TYPE_NUMERIC_MESSAGE,
+            ],
+            'given a text gross amount, when the discount is created, then only the type violation answers' => [
+                ['currencyIsoCode' => 'EUR', 'netAmount' => 500, 'grossAmount' => 'abc'],
+                'grossAmount' . static::DETAIL_SEPARATOR . static::TYPE_NUMERIC_MESSAGE,
             ],
         ];
     }
