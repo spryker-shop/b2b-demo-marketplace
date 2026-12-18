@@ -134,7 +134,7 @@ class CreateProductValidationBackendApiTest extends AbstractProductExperienceMan
         $attributes = array_merge([static::ATTRIBUTE_SKU => $this->tester->generateSku('pxm-invalid-')], $override);
 
         // Act
-        $response = $this->tester->handleApiRequest(
+        $response = $this->handleApiRequest(
             'POST',
             $this->tester->getProductCollectionUrl(),
             $this->tester->buildProductRequestBody($attributes),
