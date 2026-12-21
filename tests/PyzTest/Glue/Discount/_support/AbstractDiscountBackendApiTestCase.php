@@ -70,6 +70,23 @@ abstract class AbstractDiscountBackendApiTestCase extends BackendApiTestCase
 
     protected const string METHOD_DELETE = 'DELETE';
 
+    /**
+     * @uses \Spryker\Glue\Discount\DiscountConfig::RESPONSE_DETAILS_ERROR
+     */
+    protected const string DETAIL_SEPARATOR = ' => ';
+
+    protected const string ATTRIBUTE_VALID_FROM = 'validFrom';
+
+    protected const string ATTRIBUTE_VALID_TO = 'validTo';
+
+    protected const string NUMERIC_DATE = '20260101';
+
+    protected const string INVALID_DATETIME_MESSAGE = 'This value is not a valid datetime.';
+
+    protected const string TYPE_NUMERIC_MESSAGE = 'This value should be of type numeric.';
+
+    protected const string TYPE_INTEGER_MESSAGE = 'This value should be of type integer.';
+
     protected DiscountBackendApiIntegrationTester $tester;
 
     /**

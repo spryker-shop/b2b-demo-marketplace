@@ -574,6 +574,41 @@ class UpdateDiscountBackendApiTest extends AbstractDiscountBackendApiTestCase
     }
 
     /**
+     * @dataProvider provideMalformedDatePatches
+     */
+    public function testReportsOnlyTheDatetimeViolationForAMalformedDateOnPatch(string $attribute): void
+    {
+        // Arrange
+        $this->tester->actingAsUser();
+        $uuid = $this->haveDiscountViaApi();
+
+        // Act
+        $response = $this->handleApiRequest(
+            static::METHOD_PATCH,
+            $this->tester->getDiscountUrl($uuid),
+            $this->tester->buildDiscountRequestBody([$attribute => static::NUMERIC_DATE], $uuid),
+        );
+
+        // Assert
+        $this->assertRespondsWithErrorCode($response, Response::HTTP_UNPROCESSABLE_ENTITY, static::RESPONSE_CODE_FRAMEWORK_VALIDATION);
+        $this->assertSame(
+            [$attribute . static::DETAIL_SEPARATOR . static::INVALID_DATETIME_MESSAGE],
+            $this->getErrorDetails($response),
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public function provideMalformedDatePatches(): array
+    {
+        return [
+            'given a numeric start date, when the discount is patched, then only the datetime violation answers' => [static::ATTRIBUTE_VALID_FROM],
+            'given a numeric end date, when the discount is patched, then only the datetime violation answers' => [static::ATTRIBUTE_VALID_TO],
+        ];
+    }
+
+    /**
      * @dataProvider provideMoneyAmountClearingPatches
      *
      * @param array<string, mixed> $attributes
