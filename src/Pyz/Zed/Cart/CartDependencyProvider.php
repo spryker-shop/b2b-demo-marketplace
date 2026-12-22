@@ -193,6 +193,7 @@ class CartDependencyProvider extends SprykerCartDependencyProvider
             new ProductConfigurationGroupKeyItemExpanderPlugin(),
             new MerchantShipmentItemExpanderPlugin(),
             new GroupKeyWithCartIdentifierItemExpanderPlugin(),
+            new SspShipmentTypeItemExpanderPlugin(),
             new RemoveQuotePaymentCartItemExpanderPlugin(),
             new AvailabilityItemExpanderPlugin(),
         ];

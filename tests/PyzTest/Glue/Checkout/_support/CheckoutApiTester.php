@@ -156,7 +156,7 @@ class CheckoutApiTester extends ApiEndToEndTester
     /**
      * @var string
      */
-    protected const SHIPMENT_TYPE_KEY_PICKUP = 'pickup';
+    protected const SHIPMENT_TYPE_KEY_IN_CENTER_SERVICE = 'in-center-service';
 
     /**
      * @var string
@@ -875,7 +875,7 @@ class CheckoutApiTester extends ApiEndToEndTester
     public function havePickableShipmentType(StoreTransfer $storeTransfer): ShipmentTypeTransfer
     {
         $shipmentTypeEntity = SpyShipmentTypeQuery::create()
-            ->filterByKey(static::SHIPMENT_TYPE_KEY_PICKUP)
+            ->filterByKey(static::SHIPMENT_TYPE_KEY_IN_CENTER_SERVICE)
             ->findOne();
 
         if ($shipmentTypeEntity !== null) {
@@ -884,7 +884,7 @@ class CheckoutApiTester extends ApiEndToEndTester
 
         return $this->haveShipmentType([
             ShipmentTypeTransfer::IS_ACTIVE => true,
-            ShipmentTypeTransfer::KEY => static::SHIPMENT_TYPE_KEY_PICKUP,
+            ShipmentTypeTransfer::KEY => static::SHIPMENT_TYPE_KEY_IN_CENTER_SERVICE,
             ShipmentTypeTransfer::STORE_RELATION => (new StoreRelationTransfer())->addStores($storeTransfer),
         ]);
     }
