@@ -10,6 +10,9 @@ declare(strict_types = 1);
 namespace Pyz\Zed\Event;
 
 use Pyz\Zed\ExampleWorkflow\Communication\Plugin\Event\Subscriber\StateMachineCompanyEventSubscriber;
+use Pyz\Zed\ExampleWorkflow\Communication\Plugin\Event\Subscriber\StateMachineMerchantEventSubscriberPlugin;
+use Pyz\Zed\ExampleWorkflow\Communication\Plugin\Event\Subscriber\StateMachineMerchantProductEventSubscriberPlugin;
+use Pyz\Zed\ExampleWorkflow\Communication\Plugin\Event\Subscriber\StateMachineMerchantRelationshipEventSubscriberPlugin;
 use Spryker\Zed\AvailabilityNotification\Communication\Plugin\Event\Subscriber\AvailabilityNotificationSubscriber;
 use Spryker\Zed\AvailabilityStorage\Communication\Plugin\Event\Subscriber\AvailabilityStorageEventSubscriber;
 use Spryker\Zed\CategoryImageStorage\Communication\Plugin\Event\Subscriber\CategoryImageStorageEventSubscriber;
@@ -31,7 +34,6 @@ use Spryker\Zed\Event\Dependency\EventSubscriberCollectionInterface;
 use Spryker\Zed\Event\EventDependencyProvider as SprykerEventDependencyProvider;
 use Spryker\Zed\FileManagerStorage\Communication\Plugin\Event\Subscriber\FileManagerStorageSubscriber;
 use Spryker\Zed\MerchantProductOfferSearch\Communication\Plugin\Event\Subscriber\MerchantProductOfferSearchEventSubscriber;
-use Spryker\Zed\MerchantProductOfferSearch\Communication\Plugin\Event\Subscriber\MerchantSearchEventSubscriber;
 use Spryker\Zed\NavigationStorage\Communication\Plugin\Event\Subscriber\NavigationStorageEventSubscriber;
 use Spryker\Zed\PriceProductMerchantRelationshipStorage\Communication\Plugin\Event\Subscriber\PriceProductMerchantRelationshipStorageEventSubscriber;
 use Spryker\Zed\PriceProductOfferStorage\Communication\Plugin\Event\Subscriber\PriceProductOfferStorageEventSubscriber;
@@ -130,14 +132,18 @@ class EventDependencyProvider extends SprykerEventDependencyProvider
         $eventSubscriberCollection->add(new ProductConcretePageSearchProductAbstractEventSubscriber());
         $eventSubscriberCollection->add(new ProductConcretePageSearchProductEventSubscriber());
         $eventSubscriberCollection->add(new ProductConcretePageSearchProductLocalizedAttributesEventSubscriber());
-        $eventSubscriberCollection->add(new MerchantSearchEventSubscriber());
         $eventSubscriberCollection->add(new MerchantProductOfferSearchEventSubscriber());
 
         $eventSubscriberCollection->add(new PublisherSubscriber());
 
         /* Custom Events */
         $eventSubscriberCollection->add(new PostUpdateStockRelationsEventSubscriber());
-        $eventSubscriberCollection->add(new StateMachineCompanyEventSubscriber()); #Workflow feature
+
+        /* Workflow Events */
+        $eventSubscriberCollection->add(new StateMachineCompanyEventSubscriber());
+        $eventSubscriberCollection->add(new StateMachineMerchantEventSubscriberPlugin());
+        $eventSubscriberCollection->add(new StateMachineMerchantRelationshipEventSubscriberPlugin());
+        $eventSubscriberCollection->add(new StateMachineMerchantProductEventSubscriberPlugin());
 
         return $eventSubscriberCollection;
     }

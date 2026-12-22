@@ -11,6 +11,7 @@ namespace Pyz\Yves\Router;
 
 use Pyz\Yves\ExampleProductSalePage\Plugin\Router\ExampleProductSaleRouteProviderPlugin;
 use Pyz\Yves\MultiCartPage\Plugin\Router\MultiCartPageRouteProviderPlugin;
+use Spryker\Yves\Captcha\Plugin\Router\CaptchaRouteProviderPlugin;
 use Spryker\Yves\CustomerDataChangeRequest\Plugin\Router\CustomerDataChangeRequestRouteProviderPlugin;
 use Spryker\Yves\HealthCheck\Plugin\Router\HealthCheckRouteProviderPlugin;
 use Spryker\Yves\MultiFactorAuth\Plugin\Router\Agent\MultiFactorAuthAgentRouteProviderPlugin;
@@ -23,11 +24,14 @@ use Spryker\Yves\Router\Plugin\Router\YvesRouterPlugin;
 use Spryker\Yves\Router\Plugin\RouterEnhancer\LanguagePrefixRouterEnhancerPlugin;
 use Spryker\Yves\Router\Plugin\RouterEnhancer\StorePrefixRouterEnhancerPlugin;
 use Spryker\Yves\Router\RouterDependencyProvider as SprykerRouterDependencyProvider;
+use Spryker\Yves\SalesInvoice\Plugin\Router\SalesInvoiceRouteProviderPlugin;
 use Spryker\Yves\SecurityOauthKnpu\Plugin\Router\SecurityOauthKnpuRouteProviderPlugin;
 use Spryker\Yves\Sitemap\Plugin\Router\SitemapRouteProviderPlugin;
 use SprykerEco\Yves\PunchoutGateway\Plugin\Router\PunchoutGatewayRouteProviderPlugin;
 use SprykerEco\Yves\Stripe\Plugin\Router\StripeRouteProviderPlugin;
+use SprykerFeature\Yves\AgenticCommerce\Plugin\Router\AgenticCommerceRouteProviderPlugin;
 use SprykerFeature\Yves\OrderExperienceManagement\Plugin\Router\RecurringOrderRouteProviderPlugin;
+use SprykerFeature\Yves\ProductExperienceManagement\Plugin\Router\CustomerItemNumberRouteProviderPlugin;
 use SprykerFeature\Yves\PurchasingControl\Plugin\Router\BudgetRouteProviderPlugin;
 use SprykerFeature\Yves\PurchasingControl\Plugin\Router\CostCenterRouteProviderPlugin;
 use SprykerFeature\Yves\SelfServicePortal\Plugin\Router\SelfServicePortalPageRouteProviderPlugin;
@@ -127,6 +131,7 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
             new NewsletterPageRouteProviderPlugin(),
             new CartPageRouteProviderPlugin(),
             new HealthCheckRouteProviderPlugin(),
+            new CaptchaRouteProviderPlugin(),
             new NewsletterWidgetRouteProviderPlugin(),
             new CatalogPageRouteProviderPlugin(),
             new CalculationPageRouteProviderPlugin(),
@@ -141,6 +146,7 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
             new CartCodeWidgetRouteProviderPlugin(),
             new CartNoteWidgetRouteProviderPlugin(), #CartNoteFeature
             new QuickOrderPageRouteProviderPlugin(),
+            new CustomerItemNumberRouteProviderPlugin(),
             new CompanyPageRouteProviderPlugin(),
             new MultiCartPageRouteProviderPlugin(), #MultiCartFeature
             new SharedCartPageRouteProviderPlugin(), #SharedCartFeature
@@ -186,7 +192,9 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
             new OrderCustomReferenceWidgetAsyncRouteProviderPlugin(),
             new ShoppingListWidgetAsyncRouteProviderPlugin(),
             new PaymentAppWidgetRouteProviderPlugin(),
+            new AgenticCommerceRouteProviderPlugin(),
             new CustomerDataChangeRequestRouteProviderPlugin(),
+            new SalesInvoiceRouteProviderPlugin(),
             new MultiFactorAuthCustomerRouteProviderPlugin(),
             new MultiFactorAuthAgentRouteProviderPlugin(),
             new SitemapRouteProviderPlugin(),

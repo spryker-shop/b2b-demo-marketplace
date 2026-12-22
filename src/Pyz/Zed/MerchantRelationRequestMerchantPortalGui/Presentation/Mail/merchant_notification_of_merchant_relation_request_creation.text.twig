@@ -1,6 +1,1 @@
-{{ renderCmsBlockAsTwig(
-    'merchant_notification_of_merchant_relation_request_creation--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.common.hello_for_first_name' | trans }} {{ mail.merchant.name }} {{ 'merchant_relation_request.mail.trans.merchant_notification.title' | trans }}   {{ 'merchant_relation_request.mail.trans.merchant_notification.button' | trans }} ({{ mail.merchantRelationRequestTableLink }}) 

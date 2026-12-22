@@ -79,6 +79,10 @@
     {% if widgetGlobalExists('SetMultiFactorAuthMenuItemWidget') %}
         {% widget 'SetMultiFactorAuthMenuItemWidget' args [data.activePage] only %}{% endwidget %}
     {% endif %}
+
+    {% if widgetGlobalExists('AgenticCommerceMenuItemWidget') %}
+        {% widget 'AgenticCommerceMenuItemWidget' args [data.activePage] only %}{% endwidget %}
+    {% endif %}
 {% endblock %}
 {% block body %}
     {% if

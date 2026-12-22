@@ -54,4 +54,22 @@ class CategoriesRestApiCest
             ->whenI()
             ->seeSingleResourceHasAttribute('url');
     }
+
+    /**
+     * @depends loadFixtures
+     *
+     * @param mixed $scenario
+     */
+    public function requestCategoryTreeHasUrlAttribute(CategoriesRestApiTester $I, $scenario): void
+    {
+        $scenario->skip('Refactoring require.');
+
+        //act
+        $I->sendGET($I->formatUrl('category-trees'));
+
+        //assert
+        $I->amSure('Returned resource contains `url` attribute')
+            ->whenI()
+            ->seeResourceCollectionHasAttribute('categoryNodesStorage[*].url');
+    }
 }
