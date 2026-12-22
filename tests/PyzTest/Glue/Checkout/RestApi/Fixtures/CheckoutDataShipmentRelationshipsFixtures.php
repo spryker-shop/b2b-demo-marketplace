@@ -12,6 +12,9 @@ namespace PyzTest\Glue\Checkout\RestApi\Fixtures;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
 use Generated\Shared\Transfer\ShipmentMethodTransfer;
+use Generated\Shared\Transfer\ShipmentTypeTransfer;
+use Generated\Shared\Transfer\StoreRelationTransfer;
+use Generated\Shared\Transfer\StoreTransfer;
 use PyzTest\Glue\Checkout\CheckoutApiTester;
 use SprykerTest\Shared\Shipment\Helper\ShipmentMethodDataHelper;
 use SprykerTest\Shared\Testify\Fixtures\FixturesBuilderInterface;
@@ -26,7 +29,6 @@ use SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface;
  * @group RestApi
  * @group CheckoutDataShipmentRelationshipsFixtures
  * Add your own group annotations below this line
- * @group EndToEnd
  */
 class CheckoutDataShipmentRelationshipsFixtures implements FixturesBuilderInterface, FixturesContainerInterface
 {
@@ -46,6 +48,8 @@ class CheckoutDataShipmentRelationshipsFixtures implements FixturesBuilderInterf
 
     protected ShipmentMethodTransfer $shipmentMethodTransfer;
 
+    protected ShipmentTypeTransfer $shipmentTypeTransfer;
+
     public function getQuoteTransfer(): QuoteTransfer
     {
         return $this->quoteTransfer;
@@ -59,6 +63,11 @@ class CheckoutDataShipmentRelationshipsFixtures implements FixturesBuilderInterf
     public function getShipmentMethodTransfer(): ShipmentMethodTransfer
     {
         return $this->shipmentMethodTransfer;
+    }
+
+    public function getShipmentTypeTransfer(): ShipmentTypeTransfer
+    {
+        return $this->shipmentTypeTransfer;
     }
 
     public function buildFixtures(CheckoutApiTester $I): FixturesContainerInterface
@@ -83,6 +92,16 @@ class CheckoutDataShipmentRelationshipsFixtures implements FixturesBuilderInterf
             [
                 $I->getStoreFacade()->getCurrentStore()->getIdStore(),
             ],
+        );
+
+        $this->shipmentTypeTransfer = $I->haveShipmentType([
+            ShipmentTypeTransfer::IS_ACTIVE => true,
+            ShipmentTypeTransfer::STORE_RELATION => (new StoreRelationTransfer())
+                ->addStores($I->haveStore([StoreTransfer::NAME => 'DE'])),
+        ]);
+        $I->haveShipmentMethodShipmentTypeRelation(
+            $this->shipmentMethodTransfer->getIdShipmentMethodOrFail(),
+            $this->shipmentTypeTransfer->getIdShipmentTypeOrFail(),
         );
 
         $this->quoteTransfer = $I->havePersistentQuoteWithItemsAndItemLevelShipment(

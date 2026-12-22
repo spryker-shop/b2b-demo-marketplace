@@ -13,8 +13,18 @@ use Spryker\Zed\Cms\CmsConfig as SprykerCmsConfig;
 
 class CmsConfig extends SprykerCmsConfig
 {
+    /**
+     * @var string
+     */
+    protected const YVES_THEME_NAME = 'default';
+
     public function appendPrefixToCmsPageUrl(): bool
     {
         return true;
+    }
+
+    protected function getThemeName(): string
+    {
+        return static::YVES_THEME_NAME;
     }
 }

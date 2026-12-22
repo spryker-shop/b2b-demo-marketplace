@@ -82,4 +82,37 @@ class CustomerApiTester extends ApiEndToEndTester
             $restCustomersAttributesTransfer->getSalutation(),
         );
     }
+
+    public function assertRegisteredCustomersAttributes(
+        RestCustomersAttributesTransfer $expectedRestCustomersAttributesTransfer,
+        array $restCustomersAttributesTransferData,
+    ): void {
+        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
+            ->fromArray($restCustomersAttributesTransferData, true);
+
+        $this->assertSame(
+            $expectedRestCustomersAttributesTransfer->getEmail(),
+            $restCustomersAttributesTransfer->getEmail(),
+        );
+        $this->assertSame(
+            $expectedRestCustomersAttributesTransfer->getFirstName(),
+            $restCustomersAttributesTransfer->getFirstName(),
+        );
+        $this->assertSame(
+            $expectedRestCustomersAttributesTransfer->getLastName(),
+            $restCustomersAttributesTransfer->getLastName(),
+        );
+        $this->assertSame(
+            $expectedRestCustomersAttributesTransfer->getDateOfBirth(),
+            $restCustomersAttributesTransfer->getDateOfBirth(),
+        );
+        $this->assertSame(
+            $expectedRestCustomersAttributesTransfer->getGender(),
+            $restCustomersAttributesTransfer->getGender(),
+        );
+        $this->assertSame(
+            $expectedRestCustomersAttributesTransfer->getSalutation(),
+            $restCustomersAttributesTransfer->getSalutation(),
+        );
+    }
 }

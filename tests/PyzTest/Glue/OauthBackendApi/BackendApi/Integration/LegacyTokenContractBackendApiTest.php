@@ -35,6 +35,13 @@ class LegacyTokenContractBackendApiTest extends BackendApiTestCase
 
     protected const string ERROR_CODE_INVALID_GRANT = 'invalid_grant';
 
+    protected const string ERROR_CODE_INVALID_REQUEST = 'invalid_request';
+
+    /**
+     * @uses \Spryker\Zed\OauthBackendApi\OauthBackendApiConfig::GRANT_TYPE_IDENTITY_PROVIDER
+     */
+    protected const string GRANT_TYPE_IDENTITY_PROVIDER = 'identity_provider';
+
     protected OauthBackendApiBackendApiIntegrationTester $tester;
 
     public function testGivenRobotStyleJsonTextUnderFormContentTypeWhenCreatingTokenThenAnswersFlatBody(): void
@@ -123,5 +130,21 @@ class LegacyTokenContractBackendApiTest extends BackendApiTestCase
         // Assert
         $this->assertSame(Response::HTTP_CREATED, $response->getStatusCode(), (string)$response->getContent());
         $this->assertNotEmpty(json_decode((string)$response->getContent(), true)['data']['attributes']['accessToken']);
+    }
+
+    public function testGivenTheIdentityProviderGrantWithAForgedUsernameWhenCreatingTokenThenNoTokenIsIssued(): void
+    {
+        // Arrange
+        $userTransfer = $this->tester->haveUser([UserTransfer::PASSWORD => static::PASSWORD]);
+        $body = http_build_query(['grant_type' => static::GRANT_TYPE_IDENTITY_PROVIDER, 'username' => $userTransfer->getUsernameOrFail()]);
+
+        // Act
+        $response = $this->handleApiRequest('POST', static::URL_TOKEN, $body, ['Content-Type' => static::CONTENT_TYPE_FORM]);
+
+        // Assert
+        $this->assertSame(Response::HTTP_BAD_REQUEST, $response->getStatusCode(), (string)$response->getContent());
+        $decoded = json_decode((string)$response->getContent(), true);
+        $this->assertSame(static::ERROR_CODE_INVALID_REQUEST, $decoded[0]['code']);
+        $this->assertStringNotContainsString('access_token', (string)$response->getContent());
     }
 }

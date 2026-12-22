@@ -39,13 +39,13 @@ use Spryker\Glue\Log\Plugin\Log\GlueSecurityAuditLoggerConfigPlugin;
 use Spryker\Service\FlysystemAws3v3FileSystem\Plugin\Flysystem\Aws3v3FilesystemBuilderPlugin;
 use Spryker\Service\FlysystemAws3v3FileSystem\Plugin\Flysystem\IamAws3v3FilesystemBuilderPlugin;
 use Spryker\Service\FlysystemLocalFileSystem\Plugin\Flysystem\LocalFilesystemBuilderPlugin;
-use Spryker\Shared\Acl\AclConstants;
 use Spryker\Shared\Agent\AgentConstants;
 use Spryker\Shared\AgentSecurityBlockerMerchantPortal\AgentSecurityBlockerMerchantPortalConstants;
 use Spryker\Shared\AppCatalogGui\AppCatalogGuiConstants;
 use Spryker\Shared\Application\ApplicationConstants;
 use Spryker\Shared\Application\Log\Config\SprykerLoggerConfig;
 use Spryker\Shared\AvailabilityNotification\AvailabilityNotificationConstants;
+use Spryker\Shared\Captcha\CaptchaConstants;
 use Spryker\Shared\CartsRestApi\CartsRestApiConstants;
 use Spryker\Shared\Category\CategoryConstants;
 use Spryker\Shared\Cms\CmsConstants;
@@ -142,6 +142,7 @@ use Spryker\Zed\Propel\PropelConfig;
 use SprykerEco\Shared\PunchoutGateway\PunchoutGatewayConstants;
 use SprykerEco\Shared\Stripe\StripeConfig;
 use SprykerEco\Shared\Vertex\VertexConstants;
+use SprykerFeature\Shared\AgenticCommerce\AgenticCommerceConstants;
 use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConstants;
 use SprykerShop\Shared\AgentPage\AgentPageConstants;
 use SprykerShop\Shared\ContentNavigationWidget\ContentNavigationWidgetConstants;
@@ -196,7 +197,7 @@ $config[RouterConstants::IS_STORE_ROUTING_ENABLED]
     = $config[CustomerPageConstants::IS_STORE_ROUTING_ENABLED]
     = $config[AgentPageConstants::IS_STORE_ROUTING_ENABLED]
     = $config[SecurityBlockerPageConstants::IS_STORE_ROUTING_ENABLED]
-    = $config[LocaleConstants::IS_STORE_ROUTING_ENABLED] = (bool)getenv('SPRYKER_DYNAMIC_STORE_MODE');
+    = $config[LocaleConstants::IS_STORE_ROUTING_ENABLED] = true;
 
 // >>> DEV TOOLS
 
@@ -316,94 +317,7 @@ $config[SecuritySystemUserConstants::AUTH_DEFAULT_CREDENTIALS] = [
 
 $config[HttpConstants::URI_SIGNER_SECRET_KEY] = getenv('SPRYKER_URI_SIGNER_SECRET_KEY') ?: null;
 
-// ACL: Special rules for specific users
-$config[AclConstants::ACL_DEFAULT_CREDENTIALS] = [
-    'yves_system' => [
-        'rules' => [
-            [
-                'bundle' => '*',
-                'controller' => 'gateway',
-                'action' => '*',
-                'type' => 'allow',
-            ],
-        ],
-    ],
-];
-
 // >> BACKOFFICE
-
-// ACL: Allow or disallow of urls for Zed Admin GUI for ALL users
-$config[AclConstants::ACL_DEFAULT_RULES] = [
-    [
-        'bundle' => 'security-gui',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'multi-factor-auth',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'multi-factor-auth-merchant-portal',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'acl',
-        'controller' => 'index',
-        'action' => 'denied',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'health-check',
-        'controller' => 'index',
-        'action' => 'index',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'api',
-        'controller' => 'rest',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'security-merchant-portal-gui',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'agent-security-merchant-portal-gui',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => '_profiler',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-    [
-        'bundle' => 'security-oauth-knpu',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-];
-// ACL: Allow or disallow of urls for Zed Admin GUI
-$config[AclConstants::ACL_USER_RULE_WHITELIST] = [
-    [
-        'bundle' => 'application',
-        'controller' => '*',
-        'action' => '*',
-        'type' => 'allow',
-    ],
-];
 
 // ----------------------------------------------------------------------------
 // ------------------------------ SERVICES ------------------------------------
@@ -443,7 +357,7 @@ $config[RedisConstants::REDIS_SSL_CA_FILE_PATH] = getenv('SPRYKER_REDIS_SSL_CA_F
 $config[RedisConstants::REDIS_KEY_PREFIX] = getenv('SPRYKER_KEY_VALUE_PREFIX') ?: '';
 
 $keyValueRegionNamespaces = json_decode(getenv('SPRYKER_KEY_VALUE_STORE_CONNECTIONS') ?: '[]', true);
-$namespaceKey = (bool)getenv('SPRYKER_DYNAMIC_STORE_MODE') ? getenv('SPRYKER_CURRENT_REGION') : getenv('APPLICATION_STORE');
+$namespaceKey = getenv('SPRYKER_CURRENT_REGION');
 $config[StorageConstants::STORAGE_KV_SOURCE] = getenv('SPRYKER_KEY_VALUE_STORE_ENGINE') ? strtolower(getenv('SPRYKER_KEY_VALUE_STORE_ENGINE')) : 'redis';
 $config[StorageRedisConstants::STORAGE_REDIS_PERSISTENT_CONNECTION] = true;
 $config[StorageRedisConstants::STORAGE_REDIS_SCHEME] = getenv('SPRYKER_KEY_VALUE_STORE_PROTOCOL') ?: 'tcp';
@@ -531,6 +445,15 @@ $config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCKING_TTL] = 600;
 $config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCK_FOR] = 300;
 $config[SecurityBlockerConstants::SECURITY_BLOCKER_BLOCKING_NUMBER_OF_ATTEMPTS] = 10;
 
+// >>> CAPTCHA (login forms, ALTCHA proof-of-work)
+$config[CaptchaConstants::REDIS_PERSISTENT_CONNECTION] = true;
+$config[CaptchaConstants::REDIS_SCHEME] = getenv('SPRYKER_KEY_VALUE_STORE_PROTOCOL') ?: 'tcp';
+$config[CaptchaConstants::REDIS_HOST] = getenv('SPRYKER_KEY_VALUE_STORE_HOST');
+$config[CaptchaConstants::REDIS_PORT] = getenv('SPRYKER_KEY_VALUE_STORE_PORT');
+$config[CaptchaConstants::REDIS_USER] = getenv('SPRYKER_KEY_VALUE_USERNAME');
+$config[CaptchaConstants::REDIS_PASSWORD] = getenv('SPRYKER_KEY_VALUE_STORE_PASSWORD');
+$config[CaptchaConstants::REDIS_DATABASE] = 7;
+
 // >>> Security Blocker Storefront Agent
 $config[SecurityBlockerStorefrontAgentConstants::AGENT_BLOCK_FOR_SECONDS] = 360;
 $config[SecurityBlockerStorefrontAgentConstants::AGENT_BLOCKING_TTL] = 900;
@@ -574,6 +497,9 @@ $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE] = [
 $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE_BACKEND] = [
     GlueBackendSecurityAuditLoggerConfigPlugin::class,
 ];
+$config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_GLUE_STOREFRONT] = [
+    GlueSecurityAuditLoggerConfigPlugin::class,
+];
 $config[LogConstants::AUDIT_LOGGER_CONFIG_PLUGINS_MERCHANT_PORTAL] = [
     MerchantPortalSecurityAuditLoggerConfigPlugin::class,
 ];
@@ -606,6 +532,7 @@ $config[QueueConstants::QUEUE_WORKER_MEMORY_READ_PROCESS_TIMEOUT] = (int)getenv(
 $config[EventBehaviorConstants::EVENT_BEHAVIOR_TRIGGERING_ACTIVE] = true;
 
 $config[EventConstants::MAX_RETRY_ON_FAIL] = 2;
+$config[QueueConstants::QUEUE_WORKER_MAX_THRESHOLD_SECONDS] = 600; // 10 min
 $config[QueueConstants::QUEUE_WORKER_MAX_PROCESSES] = 5;
 $config[QueueConstants::QUEUE_WORKER_DELAY_WHEN_NOT_EMPTY_MILLISECONDS] = 500;
 $config[QueueConstants::QUEUE_PROCESS_TRIGGER_INTERVAL_MICROSECONDS] = 1001;
@@ -648,9 +575,6 @@ $defaultKey = reset($connectionKeys);
 if (getenv('SPRYKER_CURRENT_REGION')) {
     $defaultKey = getenv('SPRYKER_CURRENT_REGION');
 }
-if (getenv('APPLICATION_STORE') && (bool)getenv('SPRYKER_DYNAMIC_STORE_MODE') === false) {
-    $defaultKey = getenv('APPLICATION_STORE');
-}
 foreach ($rabbitConnections as $key => $connection) {
     $config[RabbitMqEnv::RABBITMQ_CONNECTIONS][$key] = $defaultConnection;
     $config[RabbitMqEnv::RABBITMQ_CONNECTIONS][$key][RabbitMqEnv::RABBITMQ_CONNECTION_NAME] = $key . '-connection';
@@ -671,6 +595,13 @@ foreach ($rabbitConnections as $key => $connection) {
     $config[SymfonyMessengerConstants::QUEUE_AMQP_VIRTUAL_HOST] = $config[RabbitMqEnv::RABBITMQ_CONNECTIONS][$key][RabbitMqEnv::RABBITMQ_VIRTUAL_HOST];
     $config[SymfonyMessengerConstants::QUEUE_AMQP_PROTOCOL] = getenv('SPRYKER_BROKER_PROTOCOL') ?: null;
     $config[SymfonyMessengerConstants::QUEUE_AMQP_SSL_CA_CERT_PATH] = getenv('SPRYKER_SSL_CA_CERT') ?: null;
+
+    // Symfony Scheduler connection for jobs queue
+    $config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_AMQP_HOST] = $config[SymfonyMessengerConstants::QUEUE_AMQP_HOST];
+    $config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_AMQP_PORT] = $config[SymfonyMessengerConstants::QUEUE_AMQP_PORT];
+    $config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_AMQP_USERNAME] = $config[SymfonyMessengerConstants::QUEUE_AMQP_USERNAME];
+    $config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_AMQP_PASSWORD] = $config[SymfonyMessengerConstants::QUEUE_AMQP_PASSWORD];
+    $config[SymfonySchedulerConstants::SYMFONY_SCHEDULER_AMQP_VIRTUAL_HOST] = $config[SymfonyMessengerConstants::QUEUE_AMQP_VIRTUAL_HOST];
 }
 
 // >>> SYNCHRONIZATION
@@ -825,21 +756,17 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
         'version' => 'latest',
         'region' => $awsRegion,
     ],
-    'product-experience-management-imports' => [
+    'data-exchange-imports' => [
         'sprykerAdapterClass' => IamAws3v3FilesystemBuilderPlugin::class,
-        'key' => getenv('SPRYKER_S3_PEM_IMPORT_KEY') ?: '',
         'bucket' => getenv('SPRYKER_S3_PEM_IMPORT_BUCKET') ?: '',
-        'secret' => getenv('SPRYKER_S3_PEM_IMPORT_SECRET') ?: '',
         'root' => '/',
         'path' => '/',
         'version' => 'latest',
         'region' => $awsRegion,
     ],
-    'product-experience-management-exports' => [
+    'data-exchange-exports' => [
         'sprykerAdapterClass' => IamAws3v3FilesystemBuilderPlugin::class,
-        'key' => getenv('SPRYKER_S3_PEM_EXPORT_KEY') ?: '',
         'bucket' => getenv('SPRYKER_S3_PEM_EXPORT_BUCKET') ?: '',
-        'secret' => getenv('SPRYKER_S3_PEM_EXPORT_SECRET') ?: '',
         'root' => '/',
         'path' => '/',
         'version' => 'latest',
@@ -916,7 +843,7 @@ $config[ApplicationConstants::BASE_URL_YVES]
     = sprintf(
         'https://%s%s',
         $yvesHost,
-        $yvesPort !== 443 ? ':' . $yvesPort : '',
+        in_array($yvesPort, [80, 443], true) ? '' : sprintf(':%d', $yvesPort),
     );
 
 $config[ShopUiConstants::YVES_ASSETS_URL_PATTERN] = '/assets/' . (getenv('SPRYKER_BUILD_HASH') ?: 'current') . '/%theme%/';
@@ -947,7 +874,7 @@ $config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN]
     = sprintf(
         'https://%s%s',
         $glueHost,
-        $gluePort !== 443 ? ':' . $gluePort : '',
+        in_array($gluePort, [80, 443], true) ? '' : sprintf(':%d', $gluePort),
     );
 
 if ($isTestifyConstantsClassExists) {
@@ -1162,6 +1089,7 @@ $config[GlueJsonApiConventionConstants::GLUE_DOMAIN] = sprintf(
     $protocol,
     $sprykerGlueStorefrontHost ?: $sprykerGlueBackendHost ?: 'localhost',
 );
+$config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_BASE_URL] = $config[GlueJsonApiConventionConstants::GLUE_DOMAIN];
 
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_CORS_ALLOW_ORIGIN] = getenv('SPRYKER_GLUE_APPLICATION_CORS_ALLOW_ORIGIN') ?: '*';
 
@@ -1173,6 +1101,40 @@ if ($isTestifyConstantsClassExists) {
     );
     $config[TestifyConstants::GLUE_STOREFRONT_API_OPEN_API_SCHEMA] = APPLICATION_SOURCE_DIR . '/Generated/GlueStorefront/Specification/spryker_storefront_api.schema.yml';
 }
+
+// ----------------------------------------------------------------------------
+// ------------------------------ AgenticCommerce ----------------------
+// ----------------------------------------------------------------------------
+// Every application must use the same Glue and Yves address, but nginx passes each host only to its own application.
+// SPRYKER_GLUE_HOST_<region> and SPRYKER_YVES_HOST_<region> from the deploy file's image environment are set in every container.
+$agenticCommerceRegion = (string)getenv('SPRYKER_CURRENT_REGION');
+$agenticCommerceGlueHost = getenv('SPRYKER_GLUE_HOST_' . $agenticCommerceRegion);
+$agenticCommerceYvesHost = getenv('SPRYKER_YVES_HOST_' . $agenticCommerceRegion);
+$agenticCommerceHostPattern = '#^(https?://)[^/:]*#';
+$agenticCommerceIssuer = rtrim((string)($config[GlueApplicationConstants::GLUE_APPLICATION_DOMAIN] ?? ''), '/');
+if ($agenticCommerceGlueHost) {
+    $agenticCommerceIssuer = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceGlueHost, $agenticCommerceIssuer);
+}
+$agenticCommerceYvesBaseUrl = (string)$config[ApplicationConstants::BASE_URL_YVES];
+if ($agenticCommerceYvesHost) {
+    $agenticCommerceYvesBaseUrl = (string)preg_replace($agenticCommerceHostPattern, '${1}' . $agenticCommerceYvesHost, $agenticCommerceYvesBaseUrl);
+}
+$config[AgenticCommerceConstants::ISSUER] = $agenticCommerceIssuer;
+$config[AgenticCommerceConstants::MCP_RESOURCE_URI] = $agenticCommerceIssuer !== '' ? $agenticCommerceIssuer . '/mcp' : '';
+$config[AgenticCommerceConstants::AUTHORIZATION_ENDPOINT] = $agenticCommerceYvesBaseUrl . '/connect/authorize';
+// The cart hand-off link is built from the Yves base URL. Applications other than Yves do not get SPRYKER_FE_HOST.
+if ($agenticCommerceYvesHost && !getenv('SPRYKER_FE_HOST')) {
+    $config[ApplicationConstants::BASE_URL_YVES] = $agenticCommerceYvesBaseUrl;
+}
+// Demo only: delegated access reuses the storefront OAuth key pair and, without a key of its own, the storefront OAuth encryption key. A project creates keys of its own.
+$config[AgenticCommerceConstants::PRIVATE_KEY] = (string)$config[OauthConstants::PRIVATE_KEY_PATH];
+$config[AgenticCommerceConstants::PUBLIC_KEY] = (string)$config[OauthConstants::PUBLIC_KEY_PATH];
+$config[AgenticCommerceConstants::REFRESH_TOKEN_ENCRYPTION_KEY] = getenv('SPRYKER_AGENTIC_COMMERCE_REFRESH_TOKEN_ENCRYPTION_KEY') ?: (string)$config[OauthConstants::ENCRYPTION_KEY];
+$agenticCommerceClientRegistrationEnabled = filter_var(getenv('SPRYKER_AGENTIC_COMMERCE_CLIENT_REGISTRATION_ENABLED'), FILTER_VALIDATE_BOOLEAN);
+$config[AgenticCommerceConstants::CLIENT_ID_METADATA_DOCUMENT_ENABLED] = $agenticCommerceClientRegistrationEnabled;
+$config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_ENABLED] = $agenticCommerceClientRegistrationEnabled;
+$config[AgenticCommerceConstants::DYNAMIC_CLIENT_REGISTRATION_REDIRECT_HOST_ALLOWLIST] = $agenticCommerceClientRegistrationEnabled ? ['claude.ai', '127.0.0.1', 'localhost'] : [];
+$config[AgenticCommerceConstants::RATE_LIMIT_ENABLED] = true;
 
 // Configuration system
 $config[ConfigurationConstants::ENCRYPTION_KEY] = hex2bin(getenv('SPRYKER_CONFIGURATION_ENCRYPTION_KEY') ?: '') ?: null;
@@ -1198,6 +1160,6 @@ $config[PunchoutGatewayConstants::ENABLE_LOGGING] = getenv('PUNCHOUT_GATEWAY_ENA
 
 $config[ProductPageSearchConstants::PRODUCT_CONCRETE_SEARCH_IN_STORAGE_ENABLED] = true;
 
-$config[ShopUiConstants::IS_QA_ATTRIBUTES_ENABLED] = false;
+$config[ShopUiConstants::IS_QA_ATTRIBUTES_ENABLED] = (bool)getenv('IS_QA_ATTRIBUTES_ENABLED') ?? false;
 
 require 'config_ai.php';

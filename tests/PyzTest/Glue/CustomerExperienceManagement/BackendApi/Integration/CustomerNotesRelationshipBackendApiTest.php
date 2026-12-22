@@ -11,7 +11,7 @@ namespace PyzTest\Glue\CustomerExperienceManagement\BackendApi\Integration;
 
 use Generated\Shared\Transfer\CustomerTransfer;
 use PyzTest\Glue\CustomerExperienceManagement\AbstractCustomerExperienceManagementBackendApiTestCase;
-use PyzTest\Glue\CustomerExperienceManagement\Helper\CustomerExperienceManagementBackendApiHelper;
+use SprykerFeatureTest\Glue\CustomerExperienceManagement\Helper\CustomerExperienceManagementBackendApiHelper;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -86,7 +86,7 @@ class CustomerNotesRelationshipBackendApiTest extends AbstractCustomerExperience
 
         $firstIncluded = (array)($this->decodeJsonApi($response)[static::JSON_API_KEY_INCLUDED][0] ?? []);
         $this->assertSame(
-            CustomerExperienceManagementBackendApiHelper::RESOURCE_NOTES,
+            CustomerExperienceManagementBackendApiHelper::RESOURCE_TYPE_NOTES,
             $firstIncluded[static::JSON_API_KEY_TYPE] ?? null,
         );
         $this->assertSame(

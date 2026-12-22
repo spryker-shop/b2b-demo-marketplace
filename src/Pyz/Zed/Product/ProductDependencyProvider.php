@@ -44,6 +44,7 @@ use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductCategoryAbst
 use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductCategoryProductAbstractAfterUpdatePlugin;
 use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductCategoryProductAbstractPostCreatePlugin;
 use Spryker\Zed\ProductCategory\Communication\Plugin\Product\ProductConcreteCategoriesExpanderPlugin;
+use Spryker\Zed\ProductConfigurationGui\Communication\Plugin\Product\ProductConfigurationProductConcretePostUpdatePlugin;
 use Spryker\Zed\ProductDiscontinued\Communication\Plugin\SaveDiscontinuedNotesProductConcretePluginUpdate;
 use Spryker\Zed\ProductDiscontinuedProductBundleConnector\Communication\Plugin\Product\DiscontinuedProductConcreteAfterCreatePlugin;
 use Spryker\Zed\ProductDiscontinuedProductBundleConnector\Communication\Plugin\Product\DiscontinuedProductConcreteAfterUpdatePlugin;
@@ -103,14 +104,6 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
             new ProductAttachmentProductAbstractPostCreatePlugin(),
             new ProductCategoryProductAbstractPostCreatePlugin(),
         ];
-    }
-
-    /**
-     * @return array<\Spryker\Zed\Product\Dependency\Plugin\ProductAbstractPluginCreateInterface>
-     */
-    protected function getProductAbstractBeforeCreatePlugins(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
-    {
-        return [];
     }
 
     /**
@@ -181,6 +174,7 @@ class ProductDependencyProvider extends SprykerProductDependencyProvider
             new ProductBundleDeactivatorProductConcreteAfterUpdatePlugin(),
             new ShipmentTypeProductConcretePostUpdatePlugin(),
             new ProductClassProductConcreteAfterUpdatePlugin(),
+            new ProductConfigurationProductConcretePostUpdatePlugin(),
         ];
     }
 

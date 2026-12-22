@@ -96,6 +96,7 @@ groups:
 services:
     database:
         engine: postgres
+        version: '17'
         root:
             username: 'root'
             password: 'secret'
@@ -133,4 +134,6 @@ docker:
         region: EU
 
     mount:
-        baked:
+        native:
+            platforms:
+                - linux

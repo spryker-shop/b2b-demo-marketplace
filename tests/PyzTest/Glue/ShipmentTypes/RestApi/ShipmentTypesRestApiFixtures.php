@@ -1,0 +1,92 @@
+<?php
+
+/**
+ * This file is part of the Spryker Commerce OS.
+ * For full license information, please view the LICENSE file that was distributed with this source code.
+ */
+
+declare(strict_types = 1);
+
+namespace PyzTest\Glue\ShipmentTypes\RestApi;
+
+use Generated\Shared\Transfer\ServiceTypeTransfer;
+use Generated\Shared\Transfer\ShipmentTypeTransfer;
+use Generated\Shared\Transfer\StoreRelationTransfer;
+use Generated\Shared\Transfer\StoreTransfer;
+use PyzTest\Glue\ShipmentTypes\ShipmentTypesApiTester;
+use SprykerTest\Shared\Testify\Fixtures\FixturesBuilderInterface;
+use SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface;
+
+/**
+ * Auto-generated group annotations
+ *
+ * @group PyzTest
+ * @group Glue
+ * @group ShipmentTypes
+ * @group RestApi
+ * @group ShipmentTypesRestApiCest
+ * Add your own group annotations below this line
+ */
+class ShipmentTypesRestApiFixtures implements FixturesBuilderInterface, FixturesContainerInterface
+{
+    /**
+     * @var list<\Generated\Shared\Transfer\ShipmentTypeTransfer>
+     */
+    protected array $shipmentTypes = [];
+
+    protected ServiceTypeTransfer $serviceTypeTransfer;
+
+    public function buildFixtures(ShipmentTypesApiTester $I): FixturesContainerInterface
+    {
+        $this->shipmentTypes = [
+            $this->createActiveShipmentType($I, ['DE']),
+            $this->createActiveShipmentType($I, ['DE']),
+        ];
+        $this->serviceTypeTransfer = $this->createServiceType($I);
+        $this->createShipmentTypeServiceTypeRelation($I);
+
+        return $this;
+    }
+
+    /**
+     * @return list<\Generated\Shared\Transfer\ShipmentTypeTransfer>
+     */
+    public function getShipmentTypes(): array
+    {
+        return $this->shipmentTypes;
+    }
+
+    public function getServiceTypeTransfer(): ServiceTypeTransfer
+    {
+        return $this->serviceTypeTransfer;
+    }
+
+    /**
+     * @param list<string> $storeNames
+     */
+    protected function createActiveShipmentType(ShipmentTypesApiTester $I, array $storeNames = []): ShipmentTypeTransfer
+    {
+        $storeRelationTransfer = (new StoreRelationTransfer());
+        foreach ($storeNames as $storeName) {
+            $storeRelationTransfer->addStores($I->haveStore([StoreTransfer::NAME => $storeName]));
+        }
+
+        return $I->haveShipmentType([
+            ShipmentTypeTransfer::IS_ACTIVE => true,
+            ShipmentTypeTransfer::STORE_RELATION => $storeRelationTransfer,
+        ]);
+    }
+
+    protected function createServiceType(ShipmentTypesApiTester $I): ServiceTypeTransfer
+    {
+        return $I->haveServiceType();
+    }
+
+    protected function createShipmentTypeServiceTypeRelation(ShipmentTypesApiTester $I): void
+    {
+        $I->haveShipmentTypeServiceTypeRelation(
+            $this->shipmentTypes[0],
+            $this->serviceTypeTransfer,
+        );
+    }
+}

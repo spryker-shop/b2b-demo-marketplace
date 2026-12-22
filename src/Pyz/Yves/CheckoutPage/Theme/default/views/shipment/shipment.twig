@@ -32,6 +32,12 @@
     } only %}
         {% block fieldset %}
             {% set shipmentGroupCollectionForm = data.form.shipmentGroups | default %}
+            {% set shipmentCartItems = [] %}
+            {% for shipmentGroupForm in shipmentGroupCollectionForm %}
+                {% set shipmentCartItems = shipmentCartItems | merge(shipmentGroupForm.vars.data.cartItems) %}
+            {% endfor %}
+            {% set customerItemNumberWidget = findWidget('CustomerItemNumberBatchWidget', [shipmentCartItems]) %}
+            {% set customerItemNumbers = customerItemNumberWidget ? customerItemNumberWidget.customerItemNumbers : [] %}
 
             <div class="grid">
                 {% for shipmentGroupForm in shipmentGroupCollectionForm %}
@@ -60,6 +66,7 @@
                                     },
                                     embed: {
                                         bundleItems: item.bundleItems | default([]),
+                                        customerItemNumber: customerItemNumbers[cartItem.id] | default(null),
                                     },
                                 } only %}
                                     {% block image %}
@@ -76,6 +83,14 @@
 
                                     {% block title %}
                                         <h3 class="{{ config.name }}__title title title--h6 spacing spacing--reset">{{ data.listItem.name }}</h3>
+
+                                        <div class="{{ config.name }}__customer-item-number">
+                                            {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                                data: {
+                                                    customerItemNumber: embed.customerItemNumber,
+                                                },
+                                            } only %}
+                                        </div>
                                     {% endblock %}
 
                                     {% block productConfiguration %}

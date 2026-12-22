@@ -16,6 +16,7 @@ use Spryker\Glue\ProductDiscontinuedRestApi\Plugin\ProductDiscontinuedConcretePr
 use Spryker\Glue\ProductReviewsRestApi\Plugin\ProductsRestApi\ProductReviewsAbstractProductsResourceExpanderPlugin;
 use Spryker\Glue\ProductReviewsRestApi\Plugin\ProductsRestApi\ProductReviewsConcreteProductsResourceExpanderPlugin;
 use Spryker\Glue\ProductsRestApi\ProductsRestApiDependencyProvider as SprykerProductsRestApiDependencyProvider;
+use SprykerFeature\Glue\ProductExperienceManagement\Plugin\ProductsRestApi\CustomerItemNumberConcreteProductsResourceBulkExpanderPlugin;
 
 class ProductsRestApiDependencyProvider extends SprykerProductsRestApiDependencyProvider
 {
@@ -29,6 +30,16 @@ class ProductsRestApiDependencyProvider extends SprykerProductsRestApiDependency
             new ProductReviewsConcreteProductsResourceExpanderPlugin(),
             new ProductConfigurationConcreteProductsResourceExpanderPlugin(),
             new MultiSelectAttributeConcreteProductsResourceExpanderPlugin(), // remove if the project is accept product attribute values as array of strings
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Glue\ProductsRestApiExtension\Dependency\Plugin\ConcreteProductsResourceBulkExpanderPluginInterface>
+     */
+    protected function getConcreteProductsResourceBulkExpanderPlugins(): array
+    {
+        return [
+            new CustomerItemNumberConcreteProductsResourceBulkExpanderPlugin(),
         ];
     }
 

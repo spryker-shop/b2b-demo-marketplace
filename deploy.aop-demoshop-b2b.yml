@@ -54,6 +54,7 @@ image:
         SPRYKER_YVES_HOST_DE: www.de.aop-b2b.demo-spryker.com
         SPRYKER_DYNAMIC_STORE_MODE: true
         SPRYKER_CURRENT_REGION: "EU"
+        IS_QA_ATTRIBUTES_ENABLED: true
 
         #AOP
         SPRYKER_TENANT_IDENTIFIER: "AOP_Demo_B2B-DE"
@@ -189,8 +190,10 @@ services:
                 protocol: tcp
     session:
         engine: redis
+        version: '6.2'
     key_value_store:
         engine: redis
+        version: '6.2'
         endpoints:
             localhost:16379:
                 protocol: tcp
@@ -202,7 +205,7 @@ services:
                 protocol: tcp
     scheduler:
         engine: jenkins
-        version: '2.568.1'
+        version: '2.580.1'
         csrf-protection-enabled: true
         endpoints:
             scheduler.aop-b2b.demo-spryker.com:

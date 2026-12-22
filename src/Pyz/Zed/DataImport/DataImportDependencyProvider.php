@@ -44,6 +44,7 @@ use Spryker\Zed\ContentProductDataImport\Communication\Plugin\ContentProductAbst
 use Spryker\Zed\ContentProductSetDataImport\Communication\Plugin\ContentProductSetDataImportPlugin;
 use Spryker\Zed\CountryDataImport\Communication\Plugin\DataImport\CountryStoreDataImportPlugin;
 use Spryker\Zed\CurrencyDataImport\Communication\Plugin\DataImport\CurrencyStoreDataImportPlugin;
+use Spryker\Zed\DataExchange\Communication\Plugin\DataImport\ImportJobDataImportPlugin;
 use Spryker\Zed\DataImport\Communication\Plugin\DataImportEventBehaviorPlugin;
 use Spryker\Zed\DataImport\Communication\Plugin\DataImportPublisherPlugin;
 use Spryker\Zed\DataImport\DataImportDependencyProvider as SprykerDataImportDependencyProvider;
@@ -132,7 +133,14 @@ use Spryker\Zed\StockDataImport\Communication\Plugin\StockDataImportPlugin;
 use Spryker\Zed\StockDataImport\Communication\Plugin\StockStoreDataImportPlugin;
 use Spryker\Zed\StoreContextDataImport\Communication\Plugin\DataImport\StoreContextDataImportPlugin;
 use Spryker\Zed\StoreDataImport\Communication\Plugin\DataImport\StoreDataImportPlugin;
-use Spryker\Zed\Workflow\Communication\Plugin\DataImport\WorkflowDataImportPlugin; #WorkflowFeature
+use Spryker\Zed\Workflow\Communication\Plugin\DataImport\WorkflowDataImportPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\DataImport\CustomerGroupCompanyBusinessUnitDataImportPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\DataImport\CustomerGroupCompanyDataImportPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\DataImport\CustomerGroupCustomerDataImportPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\DataImport\CustomerGroupDataImportPlugin;
+use SprykerFeature\Zed\CustomerExperienceManagement\Communication\Plugin\DataImport\CustomerGroupProductListDataImportPlugin;
+#WorkflowFeature
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\DataImport\CustomerItemNumberDataImportPlugin;
 use SprykerFeature\Zed\PurchasingControl\Communication\Plugin\DataImport\BudgetDataImportPlugin; #PurchasingControlFeature
 use SprykerFeature\Zed\PurchasingControl\Communication\Plugin\DataImport\CostCenterDataImportPlugin; #PurchasingControlFeature
 use SprykerFeature\Zed\PurchasingControl\Communication\Plugin\DataImport\CostCenterToCompanyBusinessUnitDataImportPlugin; #PurchasingControlFeature
@@ -546,7 +554,14 @@ class DataImportDependencyProvider extends SprykerDataImportDependencyProvider
             new CostCenterDataImportPlugin(), #PurchasingControlFeature
             new BudgetDataImportPlugin(), #PurchasingControlFeature
             new CostCenterToCompanyBusinessUnitDataImportPlugin(), #PurchasingControlFeature
+            new CustomerItemNumberDataImportPlugin(),
             new WorkflowDataImportPlugin(), #WorkflowFeature
+            new CustomerGroupDataImportPlugin(),
+            new ImportJobDataImportPlugin(),
+            new CustomerGroupCompanyDataImportPlugin(),
+            new CustomerGroupCompanyBusinessUnitDataImportPlugin(),
+            new CustomerGroupCustomerDataImportPlugin(),
+            new CustomerGroupProductListDataImportPlugin(),
         ];
     }
 
