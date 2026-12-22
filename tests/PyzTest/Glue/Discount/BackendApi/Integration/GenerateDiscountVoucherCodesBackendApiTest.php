@@ -201,6 +201,29 @@ class GenerateDiscountVoucherCodesBackendApiTest extends AbstractDiscountBackend
         ];
     }
 
+    public function testReportsOnlyTheTypeViolationForANonNumericMaximumNumberOfUses(): void
+    {
+        // Arrange
+        $this->tester->actingAsUser();
+        $discountUuid = $this->haveVoucherDiscountViaApi();
+
+        // Act
+        $response = $this->handleApiRequest(
+            static::METHOD_POST,
+            $this->tester->getDiscountVoucherCodesGenerateUrl($discountUuid),
+            $this->tester->buildDiscountVoucherCodesGenerateRequestBody(
+                $this->tester->buildValidVoucherCodesGenerateAttributes(['maxNumberOfUses' => 'abc']),
+            ),
+        );
+
+        // Assert
+        $this->assertRespondsWithErrorCode($response, Response::HTTP_UNPROCESSABLE_ENTITY, static::RESPONSE_CODE_FRAMEWORK_VALIDATION);
+        $this->assertSame(
+            ['maxNumberOfUses' . static::DETAIL_SEPARATOR . static::TYPE_INTEGER_MESSAGE],
+            $this->getErrorDetails($response),
+        );
+    }
+
     public function testReportsTheGenerationFailureWhenEveryRequestedCodeCollides(): void
     {
         // Arrange
