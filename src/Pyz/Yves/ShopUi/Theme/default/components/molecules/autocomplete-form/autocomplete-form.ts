@@ -15,6 +15,9 @@ export default class AutocompleteForm extends Component {
     protected cleanButton: HTMLButtonElement;
     protected eventShowOverlay: CustomEvent<OverlayEventDetail>;
     protected eventHideOverlay: CustomEvent<OverlayEventDetail>;
+    protected selectModeItems: HTMLElement[] = [];
+    protected activeSelectModeItem: HTMLElement | null = null;
+    protected activeItemClassName = 'is-active';
 
     protected init(): void {
         this.ajaxProvider = <AjaxProvider>this.getElementsByClassName(`${this.jsName}__provider`)[0];
@@ -41,6 +44,11 @@ export default class AutocompleteForm extends Component {
             this.cleanButton.addEventListener('click', () => this.onCleanButtonClick());
         }
 
+        if (this.isSelectMode) {
+            this.inputElement.addEventListener('input', () => this.setActiveSelectModeItem(null));
+            this.inputElement.addEventListener('keydown', (event: KeyboardEvent) => this.onSelectModeKeyDown(event));
+        }
+
         this.mapOverlayEvents();
     }
 
@@ -55,6 +63,12 @@ export default class AutocompleteForm extends Component {
 
     protected onFocus(): void {
         this.toggleOverlay(true);
+
+        if (this.isSelectMode && !this.selectModeItems.length) {
+            this.loadSuggestions();
+
+            return;
+        }
 
         if (this.inputValue.length >= this.minLetters) {
             this.showSuggestions();
@@ -109,6 +123,57 @@ export default class AutocompleteForm extends Component {
         items.forEach((item: HTMLElement) => {
             item.addEventListener('click', (event: Event) => this.onItemClick(event));
         });
+
+        if (this.isSelectMode) {
+            this.selectModeItems = <HTMLElement[]>items;
+            this.setActiveSelectModeItem(this.selectModeItems[0] ?? null);
+        }
+    }
+
+    protected onSelectModeKeyDown(event: KeyboardEvent): void {
+        switch (event.key) {
+            case 'ArrowDown':
+                event.preventDefault();
+                this.moveActiveSelectModeItem(1);
+                break;
+            case 'ArrowUp':
+                event.preventDefault();
+                this.moveActiveSelectModeItem(-1);
+                break;
+            case 'Enter':
+                event.preventDefault();
+                this.chooseActiveSelectModeItem();
+                break;
+        }
+    }
+
+    protected moveActiveSelectModeItem(step: number): void {
+        const count = this.selectModeItems.length;
+
+        if (!count) {
+            return;
+        }
+
+        this.showSuggestions();
+        const index = this.selectModeItems.indexOf(this.activeSelectModeItem);
+        this.setActiveSelectModeItem(this.selectModeItems[(index + step + count) % count]);
+        this.activeSelectModeItem.scrollIntoView({ block: 'nearest' });
+    }
+
+    protected chooseActiveSelectModeItem(): void {
+        if (!this.activeSelectModeItem || this.suggestionsContainer.classList.contains('is-hidden')) {
+            return;
+        }
+
+        this.activeSelectModeItem.click();
+        this.hideSuggestions();
+        this.toggleOverlay(false);
+    }
+
+    protected setActiveSelectModeItem(item: HTMLElement | null): void {
+        this.activeSelectModeItem?.classList.remove(this.activeItemClassName);
+        item?.classList.add(this.activeItemClassName);
+        this.activeSelectModeItem = item;
     }
 
     protected onItemClick(event: Event): void {
@@ -157,6 +222,10 @@ export default class AutocompleteForm extends Component {
 
     protected get showCleanButton(): boolean {
         return this.hasAttribute('show-clean-button');
+    }
+
+    protected get isSelectMode(): boolean {
+        return this.hasAttribute('select-mode');
     }
 
     protected get bodyOverlayClassName(): string {

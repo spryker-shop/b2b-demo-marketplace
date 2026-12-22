@@ -2,6 +2,7 @@
 
 {% define data = {
     form: _view.form,
+    isSearchOnServer: _view.isSearchOnServer ?? false,
     title: 'company_user.change_company_user' | trans,
     activePage: 'change-company-user',
 } %}
@@ -28,7 +29,7 @@
         },
     } only %}
 
-    {% include molecule('form') with {
+    {% embed molecule('form') with {
         data: {
             form: data.form,
             options: {
@@ -38,5 +39,41 @@
                 enable: true,
             },
         },
+        embed: {
+            isSearchOnServer: data.isSearchOnServer,
+        },
     } only %}
+        {% block field %}
+            {% if fieldName == 'companyUserAccount' and embed.isSearchOnServer %}
+                {% set selectedChoice = field.vars.choices | filter(choice => choice.value != '' and choice.value == field.vars.value) | first %}
+
+                <div class="{{ config.name }}__field col col--sm-12">
+                    {{ form_label(field) }}
+
+                    {% include molecule('autocomplete-form') with {
+                        modifiers: ['company-user'],
+                        data: {
+                            id: 'company-user',
+                            hiddenValue: field.vars.value,
+                            placeholder: selectedChoice ? selectedChoice.label : 'company_user.no_company',
+                        },
+                        attributes: {
+                            'suggestion-url': path('company/user/select/search'),
+                            'selected-value-key': field.vars.full_name,
+                            'item-class-name': 'js-user-select-search__item',
+                            'query-param-name': 'q',
+                            'min-letters': 0,
+                            'debounce-delay': 300,
+                            'select-mode': true,
+                        },
+                    } only %}
+
+                    {{ form_errors(field) }}
+                    {% do field.setRendered %}
+                </div>
+            {% else %}
+                {{ parent() }}
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
 {% endblock %}
