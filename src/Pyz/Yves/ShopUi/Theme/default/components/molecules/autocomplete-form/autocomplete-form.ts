@@ -5,7 +5,7 @@ import {
     EVENT_SHOW_OVERLAY,
     OverlayEventDetail,
 } from 'ShopUi/components/molecules/main-overlay/main-overlay';
-import debounce from 'lodash-es/debounce';
+import { debounce } from 'ShopUi/utils/timing/debounce';
 
 export default class AutocompleteForm extends Component {
     protected ajaxProvider: AjaxProvider;
@@ -182,7 +182,7 @@ export default class AutocompleteForm extends Component {
             return;
         }
         const data = dataTarget.getAttribute(this.valueDataAttribute);
-        const text = dataTarget.textContent.trim();
+        const text = dataTarget.getAttribute('data-label') ?? dataTarget.textContent.trim();
 
         this.setInputs(data, text);
     }

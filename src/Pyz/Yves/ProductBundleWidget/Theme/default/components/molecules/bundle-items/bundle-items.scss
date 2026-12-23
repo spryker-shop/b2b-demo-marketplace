@@ -20,4 +20,12 @@
         display: flex;
         gap: var(--scale-8);
     }
+
+    &__info {
+        @include typography(body-sm);
+
+        small {
+            font-size: rem(10);
+        }
+    }
 }

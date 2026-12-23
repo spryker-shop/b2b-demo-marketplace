@@ -6,6 +6,7 @@
             priceMode: data.quote.priceMode,
             cartItem: cartItem,
             currency: data.quote.currency,
+            customerItemNumber: customerItemNumberWidget ? (customerItemNumberWidget.customerItemNumbers[cartItem.id] | default(null)) : null,
         },
     } only %}
 {% endblock %}

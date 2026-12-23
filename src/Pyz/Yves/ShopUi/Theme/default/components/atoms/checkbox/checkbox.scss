@@ -15,6 +15,7 @@
         &__box {
             @include helper-effect-transition(border-color background-color);
             display: block;
+            flex-shrink: 0;
             width: rem(18);
             height: rem(18);
             border-radius: var(--radius-xs);

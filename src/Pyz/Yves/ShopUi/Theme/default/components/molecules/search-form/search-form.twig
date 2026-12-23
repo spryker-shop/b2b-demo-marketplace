@@ -26,6 +26,7 @@
             name="q"
             type="text"
             placeholder="{{ 'search.form.placeholder' | trans }}"
+            aria-label="{{ 'global.search' | trans }}"
             value="{{ data.searchValue }}"
             autocomplete="off"
             {{ data.isDisabled is defined and data.isDisabled ? 'disabled' : '' }}

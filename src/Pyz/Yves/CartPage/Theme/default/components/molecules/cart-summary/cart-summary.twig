@@ -91,6 +91,8 @@
             {% block body %}
                 <div class="spacing-top spacing-top--big">
                     {{ parent() }}
+
+                    {% widget 'ExpressCheckoutPaymentWidget' %}{% endwidget %}
                 </div>
             {% endblock %}
         {% endwidget %}

@@ -145,6 +145,7 @@
                         shipmentGroup: shipmentGroup,
                         cart: data.cart,
                         shipmentExpenses: data.shipmentExpenses,
+                        canEdit: not data.isExpressCheckoutPayment,
                     },
                 } only %}
             </div>
@@ -160,7 +161,7 @@
                     method: data.paymentMethod,
                     iconName: data.paymentMethod | lower,
                     editUrl: 'checkout-payment',
-                    canEdit: true,
+                    canEdit: not data.isExpressCheckoutPayment,
                 },
             } only %}
         </div>
@@ -170,7 +171,7 @@
                     title: 'checkout.step.summary.billing_address' | trans,
                     address: data.billingAddress,
                     editUrl: 'checkout-address',
-                    canEdit: true,
+                    canEdit: not data.isExpressCheckoutPayment,
                 },
             } only %}
         </div>
