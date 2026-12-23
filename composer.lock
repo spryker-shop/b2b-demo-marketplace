@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1cbe2415be46e9cf65bdc45ca85a994",
+    "content-hash": "d9f9843e095544e904b99154892f86bb",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -14293,16 +14293,16 @@
         },
         {
             "name": "spryker-feature/self-service-portal",
-            "version": "202612.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-feature/self-service-portal.git",
-                "reference": "fd03d4e8409c19099415c0caf3560fe979c115fc"
+                "reference": "17dbd0c07e3890400920c5e5ea70ae9bcda7a42c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-feature/self-service-portal/zipball/fd03d4e8409c19099415c0caf3560fe979c115fc",
-                "reference": "fd03d4e8409c19099415c0caf3560fe979c115fc",
+                "url": "https://api.github.com/repos/spryker-feature/self-service-portal/zipball/17dbd0c07e3890400920c5e5ea70ae9bcda7a42c",
+                "reference": "17dbd0c07e3890400920c5e5ea70ae9bcda7a42c",
                 "shasum": ""
             },
             "require": {
@@ -14395,6 +14395,7 @@
                 "spryker/util-csv": "^1.1.0",
                 "spryker/util-date-time": "^1.6.0",
                 "spryker/util-encoding": "^2.1.1",
+                "spryker/util-sanitize-xss": "^1.1.0",
                 "spryker/util-text": "^1.0.0",
                 "spryker/uuid-behavior": "^1.0.0",
                 "spryker/validator": "^1.5.0",
@@ -14437,6 +14438,7 @@
                 "spryker/api-platform": "Required to expose SSP assets, inquiries, and booked services via the API Platform (storefront and backend REST endpoints).",
                 "spryker/container": "Add this module when you want to use the Container."
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -14456,10 +14458,10 @@
             ],
             "description": "SelfServicePortal module",
             "support": {
-                "source": "https://github.com/spryker-feature/self-service-portal/tree/202612.0"
+                "source": "https://github.com/spryker-feature/self-service-portal/tree/master"
             },
-            "time": "2026-12-08T11:52:24+00:00",
-            "published-time": "2026-12-14T16:02:03+00:00"
+            "time": "2026-12-16T14:48:45+00:00",
+            "published-time": "2026-12-16T15:12:21+00:00"
         },
         {
             "name": "spryker-feature/service-points",
@@ -15513,16 +15515,16 @@
         },
         {
             "name": "spryker-shop/business-on-behalf-widget",
-            "version": "1.3.1",
+            "version": "1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/business-on-behalf-widget.git",
-                "reference": "e82ae09bfc1796ba3a41bdfd7233836ab4a765bd"
+                "reference": "b6fb24e5fe72b779ec788fbfff74d4fe40af0012"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/business-on-behalf-widget/zipball/e82ae09bfc1796ba3a41bdfd7233836ab4a765bd",
-                "reference": "e82ae09bfc1796ba3a41bdfd7233836ab4a765bd",
+                "url": "https://api.github.com/repos/spryker-shop/business-on-behalf-widget/zipball/b6fb24e5fe72b779ec788fbfff74d4fe40af0012",
+                "reference": "b6fb24e5fe72b779ec788fbfff74d4fe40af0012",
                 "shasum": ""
             },
             "require": {
@@ -15552,10 +15554,10 @@
             ],
             "description": "BusinessOnBehalfWidget module",
             "support": {
-                "source": "https://github.com/spryker-shop/business-on-behalf-widget/tree/1.3.1"
+                "source": "https://github.com/spryker-shop/business-on-behalf-widget/tree/1.3.0"
             },
-            "time": "2026-12-22T09:45:21+00:00",
-            "published-time": "2026-12-22T09:48:50+00:00"
+            "time": "2026-08-04T08:22:01+00:00",
+            "published-time": "2026-08-04T12:43:38+00:00"
         },
         {
             "name": "spryker-shop/calculation-page",
@@ -16950,16 +16952,16 @@
         },
         {
             "name": "spryker-shop/company-page",
-            "version": "2.43.0",
+            "version": "2.42.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/company-page.git",
-                "reference": "f26d976f513e82cc262c3063454c890394916af4"
+                "reference": "acadd411716e7f3a94ffcf8d37bdbd1ecd5916ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/company-page/zipball/f26d976f513e82cc262c3063454c890394916af4",
-                "reference": "f26d976f513e82cc262c3063454c890394916af4",
+                "url": "https://api.github.com/repos/spryker-shop/company-page/zipball/acadd411716e7f3a94ffcf8d37bdbd1ecd5916ce",
+                "reference": "acadd411716e7f3a94ffcf8d37bdbd1ecd5916ce",
                 "shasum": ""
             },
             "require": {
@@ -16968,9 +16970,9 @@
                 "spryker-shop/customer-page-extension": "^1.5.0",
                 "spryker-shop/shop-application": "^1.0.0",
                 "spryker-shop/shop-application-extension": "^1.0.0",
-                "spryker-shop/shop-ui": "^1.84.0 || ^2.14.0",
+                "spryker-shop/shop-ui": "^1.84.0 || ^2.0.0",
                 "spryker/application": "^3.8.0",
-                "spryker/business-on-behalf": "^1.5.0",
+                "spryker/business-on-behalf": "^1.1.0",
                 "spryker/company": "^1.0.0",
                 "spryker/company-business-unit": "^2.11.0",
                 "spryker/company-role": "^1.9.0",
@@ -16987,18 +16989,16 @@
                 "spryker/router": "^1.6.0",
                 "spryker/store": "^1.4.0",
                 "spryker/symfony": "^3.21.0",
-                "spryker/transfer": "^3.27.0",
+                "spryker/transfer": "^3.25.0",
                 "spryker/validator": "^1.6.0"
             },
             "require-dev": {
                 "spryker-shop/company-user-invitation-page": "*",
                 "spryker-shop/customer-page": "*",
                 "spryker/code-sniffer": "*",
-                "spryker/propel": "*",
                 "spryker/silex": "*",
                 "spryker/testify": "*",
-                "spryker/util-sanitize-xss": "*",
-                "spryker/zed-request": "*"
+                "spryker/util-sanitize-xss": "*"
             },
             "suggest": {
                 "spryker-shop/company-user-invitation-page": "If you want to import new invitations from file: ^2.1.0",
@@ -17026,10 +17026,10 @@
             ],
             "description": "CompanyPage module",
             "support": {
-                "source": "https://github.com/spryker-shop/company-page/tree/2.43.0"
+                "source": "https://github.com/spryker-shop/company-page/tree/2.42.1"
             },
-            "time": "2026-12-22T09:45:21+00:00",
-            "published-time": "2026-12-22T09:48:54+00:00"
+            "time": "2026-12-16T14:48:45+00:00",
+            "published-time": "2026-12-16T15:12:50+00:00"
         },
         {
             "name": "spryker-shop/company-user-agent-widget",
@@ -24042,16 +24042,16 @@
         },
         {
             "name": "spryker-shop/shop-ui",
-            "version": "2.14.0",
+            "version": "2.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-shop/shop-ui.git",
-                "reference": "56805e60854d8848eda56de1031d1a0b49462040"
+                "reference": "e9dc2db4f12d06eae60b319d4ebea64c90d6c847"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-shop/shop-ui/zipball/56805e60854d8848eda56de1031d1a0b49462040",
-                "reference": "56805e60854d8848eda56de1031d1a0b49462040",
+                "url": "https://api.github.com/repos/spryker-shop/shop-ui/zipball/e9dc2db4f12d06eae60b319d4ebea64c90d6c847",
+                "reference": "e9dc2db4f12d06eae60b319d4ebea64c90d6c847",
                 "shasum": ""
             },
             "require": {
@@ -24106,10 +24106,10 @@
             ],
             "description": "ShopUi module",
             "support": {
-                "source": "https://github.com/spryker-shop/shop-ui/tree/2.14.0"
+                "source": "https://github.com/spryker-shop/shop-ui/tree/2.13.0"
             },
-            "time": "2026-12-22T09:45:21+00:00",
-            "published-time": "2026-12-22T09:49:01+00:00"
+            "time": "2026-12-11T12:02:48+00:00",
+            "published-time": "2026-12-11T12:08:48+00:00"
         },
         {
             "name": "spryker-shop/shopping-list-note-widget",
@@ -27704,27 +27704,24 @@
         },
         {
             "name": "spryker/business-on-behalf",
-            "version": "1.5.0",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/business-on-behalf.git",
-                "reference": "aa4e8fdd679f5dc09ef5c5376d16ace88ce377df"
+                "reference": "5360238952e5733e4a8d0a7c511fbed9ce5afb13"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/business-on-behalf/zipball/aa4e8fdd679f5dc09ef5c5376d16ace88ce377df",
-                "reference": "aa4e8fdd679f5dc09ef5c5376d16ace88ce377df",
+                "url": "https://api.github.com/repos/spryker/business-on-behalf/zipball/5360238952e5733e4a8d0a7c511fbed9ce5afb13",
+                "reference": "5360238952e5733e4a8d0a7c511fbed9ce5afb13",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.3",
+                "php": ">=8.2",
                 "spryker/business-on-behalf-extension": "^1.0.0",
                 "spryker/company": "^1.0.0",
-                "spryker/company-business-unit": "^2.0.0",
-                "spryker/company-user": "^2.17.0",
+                "spryker/company-user": "^1.2.0 || ^2.0.0",
                 "spryker/kernel": "^3.30.0",
-                "spryker/propel-orm": "^1.0.0",
-                "spryker/transfer": "^3.27.0",
                 "spryker/zed-request": "^3.0.0"
             },
             "require-dev": {
@@ -27756,10 +27753,10 @@
             ],
             "description": "BusinessOnBehalf module",
             "support": {
-                "source": "https://github.com/spryker/business-on-behalf/tree/1.5.0"
+                "source": "https://github.com/spryker/business-on-behalf/tree/1.4.0"
             },
-            "time": "2026-12-22T09:45:21+00:00",
-            "published-time": "2026-12-22T09:48:49+00:00"
+            "time": "2025-08-04T08:52:14+00:00",
+            "published-time": "2025-08-04T09:14:45+00:00"
         },
         {
             "name": "spryker/business-on-behalf-data-import",
@@ -34366,16 +34363,16 @@
         },
         {
             "name": "spryker/company-business-unit-gui",
-            "version": "2.17.0",
+            "version": "2.17.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/company-business-unit-gui.git",
-                "reference": "168d5d3cf1985a5d20d8643556e2f98ddc34d6e7"
+                "reference": "df267fa4766885454b13b50e880023b33b6a6fb0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/company-business-unit-gui/zipball/168d5d3cf1985a5d20d8643556e2f98ddc34d6e7",
-                "reference": "168d5d3cf1985a5d20d8643556e2f98ddc34d6e7",
+                "url": "https://api.github.com/repos/spryker/company-business-unit-gui/zipball/df267fa4766885454b13b50e880023b33b6a6fb0",
+                "reference": "df267fa4766885454b13b50e880023b33b6a6fb0",
                 "shasum": ""
             },
             "require": {
@@ -34397,7 +34394,8 @@
                 "spryker/customer": "*",
                 "spryker/propel": "*",
                 "spryker/store": "*",
-                "spryker/testify": "*"
+                "spryker/testify": "*",
+                "spryker/util-sanitize-xss": "*"
             },
             "type": "library",
             "extra": {
@@ -34416,10 +34414,10 @@
             ],
             "description": "CompanyBusinessUnitGui module",
             "support": {
-                "source": "https://github.com/spryker/company-business-unit-gui/tree/2.17.0"
+                "source": "https://github.com/spryker/company-business-unit-gui/tree/2.17.1"
             },
-            "time": "2026-11-20T14:22:57+00:00",
-            "published-time": "2026-11-20T14:29:01+00:00"
+            "time": "2026-12-16T14:48:45+00:00",
+            "published-time": "2026-12-16T15:12:42+00:00"
         },
         {
             "name": "spryker/company-business-unit-gui-extension",
@@ -38839,16 +38837,16 @@
         },
         {
             "name": "spryker/customer",
-            "version": "7.93.0",
+            "version": "7.93.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/customer.git",
-                "reference": "f393612b1cb1a53f93fb8ab66dc0f3a148cdcc4d"
+                "reference": "709777fc2137d33e56fad3ee261ea2c08197e22f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/customer/zipball/f393612b1cb1a53f93fb8ab66dc0f3a148cdcc4d",
-                "reference": "f393612b1cb1a53f93fb8ab66dc0f3a148cdcc4d",
+                "url": "https://api.github.com/repos/spryker/customer/zipball/709777fc2137d33e56fad3ee261ea2c08197e22f",
+                "reference": "709777fc2137d33e56fad3ee261ea2c08197e22f",
                 "shasum": ""
             },
             "require": {
@@ -38930,10 +38928,10 @@
             ],
             "description": "Customer module",
             "support": {
-                "source": "https://github.com/spryker/customer/tree/7.93.0"
+                "source": "https://github.com/spryker/customer/tree/7.93.1"
             },
-            "time": "2026-12-10T12:47:27+00:00",
-            "published-time": "2026-12-10T13:45:02+00:00"
+            "time": "2026-12-16T15:23:30+00:00",
+            "published-time": "2026-12-16T15:28:31+00:00"
         },
         {
             "name": "spryker/customer-access",
@@ -39840,16 +39838,16 @@
         },
         {
             "name": "spryker/customers-rest-api",
-            "version": "1.38.0",
+            "version": "1.38.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/customers-rest-api.git",
-                "reference": "55aa4ca72797a1917f2054f26d58fe19b9037bfa"
+                "reference": "13e8c3a8b8abbafcf4104d06ad7421b6a130228d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/customers-rest-api/zipball/55aa4ca72797a1917f2054f26d58fe19b9037bfa",
-                "reference": "55aa4ca72797a1917f2054f26d58fe19b9037bfa",
+                "url": "https://api.github.com/repos/spryker/customers-rest-api/zipball/13e8c3a8b8abbafcf4104d06ad7421b6a130228d",
+                "reference": "13e8c3a8b8abbafcf4104d06ad7421b6a130228d",
                 "shasum": ""
             },
             "require": {
@@ -39899,10 +39897,10 @@
             ],
             "description": "CustomersRestApi module",
             "support": {
-                "source": "https://github.com/spryker/customers-rest-api/tree/1.38.0"
+                "source": "https://github.com/spryker/customers-rest-api/tree/1.38.1"
             },
-            "time": "2026-12-07T09:06:23+00:00",
-            "published-time": "2026-12-07T09:11:10+00:00"
+            "time": "2026-12-16T15:23:30+00:00",
+            "published-time": "2026-12-16T15:28:30+00:00"
         },
         {
             "name": "spryker/customers-rest-api-extension",
@@ -41841,16 +41839,16 @@
         },
         {
             "name": "spryker/error-handler",
-            "version": "2.17.1",
+            "version": "2.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/error-handler.git",
-                "reference": "e1752214aa0e71ca78ba161fd2821c630420e475"
+                "reference": "461d6a3968bec8cddfd38a0ece29cb68457f0963"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/error-handler/zipball/e1752214aa0e71ca78ba161fd2821c630420e475",
-                "reference": "e1752214aa0e71ca78ba161fd2821c630420e475",
+                "url": "https://api.github.com/repos/spryker/error-handler/zipball/461d6a3968bec8cddfd38a0ece29cb68457f0963",
+                "reference": "461d6a3968bec8cddfd38a0ece29cb68457f0963",
                 "shasum": ""
             },
             "require": {
@@ -41897,10 +41895,10 @@
             ],
             "description": "ErrorHandler module",
             "support": {
-                "source": "https://github.com/spryker/error-handler/tree/2.17.1"
+                "source": "https://github.com/spryker/error-handler/tree/2.18.0"
             },
-            "time": "2026-11-17T18:01:48+00:00",
-            "published-time": "2026-11-17T19:31:12+00:00"
+            "time": "2026-12-16T15:54:32+00:00",
+            "published-time": "2026-12-16T16:00:52+00:00"
         },
         {
             "name": "spryker/error-handler-extension",
@@ -43303,16 +43301,16 @@
         },
         {
             "name": "spryker/glue-backend-api-application-authorization-connector",
-            "version": "1.7.1",
+            "version": "1.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/glue-backend-api-application-authorization-connector.git",
-                "reference": "ce65e97dbb6a874551601c442796b96dec057add"
+                "reference": "e2d035d37eea11a4181d22221dbbff3ee08f7588"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/glue-backend-api-application-authorization-connector/zipball/ce65e97dbb6a874551601c442796b96dec057add",
-                "reference": "ce65e97dbb6a874551601c442796b96dec057add",
+                "url": "https://api.github.com/repos/spryker/glue-backend-api-application-authorization-connector/zipball/e2d035d37eea11a4181d22221dbbff3ee08f7588",
+                "reference": "e2d035d37eea11a4181d22221dbbff3ee08f7588",
                 "shasum": ""
             },
             "require": {
@@ -43329,6 +43327,7 @@
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
+                "spryker/glue-application": "*",
                 "spryker/testify": "*"
             },
             "type": "library",
@@ -43348,10 +43347,10 @@
             ],
             "description": "GlueBackendApiApplicationAuthorizationConnector module",
             "support": {
-                "source": "https://github.com/spryker/glue-backend-api-application-authorization-connector/tree/1.7.1"
+                "source": "https://github.com/spryker/glue-backend-api-application-authorization-connector/tree/1.7.2"
             },
-            "time": "2026-04-22T14:13:05+00:00",
-            "published-time": "2026-04-22T15:28:25+00:00"
+            "time": "2026-12-17T12:28:03+00:00",
+            "published-time": "2026-12-17T12:34:38+00:00"
         },
         {
             "name": "spryker/glue-backend-api-application-authorization-connector-extension",
@@ -43601,16 +43600,16 @@
         },
         {
             "name": "spryker/glue-storefront-api-application-authorization-connector",
-            "version": "1.1.2",
+            "version": "1.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/glue-storefront-api-application-authorization-connector.git",
-                "reference": "9a075a475a63a0bdf305b5abe47f689f529ee56f"
+                "reference": "fc76639ca71207681f69ce2f04a51d24ec75e857"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/glue-storefront-api-application-authorization-connector/zipball/9a075a475a63a0bdf305b5abe47f689f529ee56f",
-                "reference": "9a075a475a63a0bdf305b5abe47f689f529ee56f",
+                "url": "https://api.github.com/repos/spryker/glue-storefront-api-application-authorization-connector/zipball/fc76639ca71207681f69ce2f04a51d24ec75e857",
+                "reference": "fc76639ca71207681f69ce2f04a51d24ec75e857",
                 "shasum": ""
             },
             "require": {
@@ -43626,6 +43625,7 @@
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
+                "spryker/glue-application": "*",
                 "spryker/testify": "*"
             },
             "type": "library",
@@ -43645,10 +43645,10 @@
             ],
             "description": "GlueStorefrontApiApplicationAuthorizationConnector module",
             "support": {
-                "source": "https://github.com/spryker/glue-storefront-api-application-authorization-connector/tree/1.1.2"
+                "source": "https://github.com/spryker/glue-storefront-api-application-authorization-connector/tree/1.1.3"
             },
-            "time": "2026-11-10T06:59:10+00:00",
-            "published-time": "2026-11-10T11:11:32+00:00"
+            "time": "2026-12-17T12:28:03+00:00",
+            "published-time": "2026-12-17T12:34:41+00:00"
         },
         {
             "name": "spryker/glue-storefront-api-application-glue-json-api-convention-connector",
@@ -47429,16 +47429,16 @@
         },
         {
             "name": "spryker/merchant-product-offer-gui",
-            "version": "2.1.1",
+            "version": "2.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/merchant-product-offer-gui.git",
-                "reference": "ee09ca1a997c8bdafed4c7e6da5ec91d6040759f"
+                "reference": "70675c2069579aa413bdc14ecd8975022252bdef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/merchant-product-offer-gui/zipball/ee09ca1a997c8bdafed4c7e6da5ec91d6040759f",
-                "reference": "ee09ca1a997c8bdafed4c7e6da5ec91d6040759f",
+                "url": "https://api.github.com/repos/spryker/merchant-product-offer-gui/zipball/70675c2069579aa413bdc14ecd8975022252bdef",
+                "reference": "70675c2069579aa413bdc14ecd8975022252bdef",
                 "shasum": ""
             },
             "require": {
@@ -47453,7 +47453,12 @@
                 "spryker/symfony": "^3.0.0"
             },
             "require-dev": {
-                "spryker/code-sniffer": "*"
+                "spryker/code-sniffer": "*",
+                "spryker/container": "*",
+                "spryker/product": "*",
+                "spryker/propel": "*",
+                "spryker/store": "*",
+                "spryker/testify": "*"
             },
             "type": "library",
             "extra": {
@@ -47472,10 +47477,10 @@
             ],
             "description": "MerchantProductOfferGui module",
             "support": {
-                "source": "https://github.com/spryker/merchant-product-offer-gui/tree/2.1.1"
+                "source": "https://github.com/spryker/merchant-product-offer-gui/tree/2.1.2"
             },
-            "time": "2026-09-29T16:09:01+00:00",
-            "published-time": "2026-09-30T11:34:03+00:00"
+            "time": "2026-12-16T13:19:19+00:00",
+            "published-time": "2026-12-16T13:24:42+00:00"
         },
         {
             "name": "spryker/merchant-product-offer-search",
@@ -93336,7 +93341,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/cypress-tests.git",
-                "reference": "1657d5fe0490710fbc5d72ad476a179aa716d577"
+                "reference": "562a7a7faed3067ee6ae019eff75f61ee0526cef"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -93344,7 +93349,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-12-22T09:37:32+00:00"
+            "time": "2026-12-18T14:02:46+00:00"
         },
         {
             "name": "spryker/development",
@@ -94240,12 +94245,19 @@
             "version": "9999999-dev",
             "alias": "202612.0",
             "alias_normalized": "202612.0"
+        },
+        {
+            "package": "spryker-feature/self-service-portal",
+            "version": "9999999-dev",
+            "alias": "202612.0",
+            "alias_normalized": "202612.0"
         }
     ],
     "minimum-stability": "dev",
     "stability-flags": {
         "spryker-feature/agentic-commerce": 20,
         "spryker-feature/ai-commerce": 20,
+        "spryker-feature/self-service-portal": 20,
         "spryker/cypress-tests": 20
     },
     "prefer-stable": true,
