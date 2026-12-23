@@ -146,7 +146,7 @@
                                 >
                                     {% include atom('font-icon') with { class: config.name ~ '__context-glyph', data: { name: 'link' } } only %}
                                     <span class="{{ config.name }}__context-text">
-                                        {{ hasAssetLabel ? assetLabel : ('Add asset' | trans) }}
+                                        {{ hasAssetLabel ? assetLabel : ('cart_page.item.add_asset' | trans) }}
                                     </span>
                                 </button>
 
@@ -157,7 +157,7 @@
                                 >
                                     {% include atom('font-icon') with { class: config.name ~ '__context-glyph', data: { name: 'mode_comment' } } only %}
                                     <span class="{{ config.name }}__context-text">
-                                        {{ hasNote ? ('1 ' ~ ('Comment' | trans)) : ('Add comment' | trans) }}
+                                        {{ hasNote ? ('1 ' ~ ('cart_note.form.comment' | trans)) : ('cart_note.form.add_comment' | trans) }}
                                     </span>
                                 </button>
                             </div>
@@ -171,8 +171,8 @@
                             aria-expanded="false"
                             data-qa="cart-item-details-toggle"
                         >
-                            <span class="{{ config.name }}__toggle-label {{ config.name }}__toggle-label--show">{{ 'Show details' | trans }}</span>
-                            <span class="{{ config.name }}__toggle-label {{ config.name }}__toggle-label--hide">{{ 'Hide details' | trans }}</span>
+                            <span class="{{ config.name }}__toggle-label {{ config.name }}__toggle-label--show">{{ 'cart_page.item.show_details' | trans }}</span>
+                            <span class="{{ config.name }}__toggle-label {{ config.name }}__toggle-label--hide">{{ 'cart_page.item.hide_details' | trans }}</span>
                             {% include atom('icon') with {
                                 class: config.name ~ '__toggle-chevron',
                                 data: { name: 'caret-down' },
@@ -228,7 +228,7 @@
                                         {{ data.ajaxTriggerAttribute }}
                                         type="submit"
                                         class="{{ embed.configName }}__remove"
-                                        aria-label="{{ 'Remove item from cart' | trans }}"
+                                        aria-label="{{ 'cart_page.item.remove' | trans }}"
                                         data-init-single-click
                                         data-qa="cart-item-remove"
                                     >
@@ -236,7 +236,7 @@
                                             modifiers: ['size-inherit'],
                                             data: { name: 'delete_outline' },
                                         } only %}
-                                        <span class="{{ embed.configName }}__remove-tooltip" role="tooltip" aria-hidden="true">{{ 'Remove item from cart' | trans }}</span>
+                                        <span class="{{ embed.configName }}__remove-tooltip" role="tooltip" aria-hidden="true">{{ 'cart_page.item.remove' | trans }}</span>
                                     </button>
                                 {% endblock %}
                             {% endwidget %}
