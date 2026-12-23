@@ -35,20 +35,8 @@ class GlueBackendApiApplicationAuthorizationConnectorConfig extends SprykerGlueB
     public function getProtectedPaths(): array
     {
         return [
-            '/multi-factor-auth-types' => [
-                'isRegularExpression' => false,
-            ],
-            '/multi-factor-auth-trigger' => [
-                'isRegularExpression' => false,
-            ],
-            '/multi-factor-auth-type-activate' => [
-                'isRegularExpression' => false,
-            ],
-            '/multi-factor-auth-type-verify' => [
-                'isRegularExpression' => false,
-            ],
-            '/multi-factor-auth-type-deactivate' => [
-                'isRegularExpression' => false,
+            '/\/ssp-assets.*/' => [
+                'isRegularExpression' => true,
             ],
         ];
     }

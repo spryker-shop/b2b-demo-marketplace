@@ -135,6 +135,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $this->productRepository->flush();
         static::$productConcreteSkus = [];
         static::$availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore = [];
+        static::$storeToWarehouseMapping = null;
     }
 
     protected function createOrUpdateStock(DataSetInterface $dataSet): SpyStock
@@ -269,7 +270,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $reservedItems = $this->getReservationQuantityForStore($concreteSku, $storeTransfer);
         $stockProductQuantity = $physicalItems->subtract($reservedItems);
 
-        return $stockProductQuantity->greatherThanOrEquals(0) ? $stockProductQuantity : new Decimal(0);
+        return $stockProductQuantity->greaterThanOrEquals(0) ? $stockProductQuantity : new Decimal(0);
     }
 
     protected function calculateProductStockForSkuAndStore(string $concreteSku, StoreTransfer $storeTransfer): Decimal
@@ -285,7 +286,12 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
      */
     protected function getStoreWarehouses(string $storeName): array
     {
-        return $this->stockFacade->getStoreToWarehouseMapping()[$storeName] ?? [];
+        // Read once per flush, not for every row and store: the mapping grows with the number of warehouses.
+        if (static::$storeToWarehouseMapping === null) {
+            static::$storeToWarehouseMapping = $this->stockFacade->getStoreToWarehouseMapping();
+        }
+
+        return static::$storeToWarehouseMapping[$storeName] ?? [];
     }
 
     /**

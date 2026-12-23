@@ -1,0 +1,36 @@
+namespace: PyzTest\Glue\OauthBackendApi
+
+paths:
+    tests: .
+    data: _data
+    support: _support
+    output: _output
+
+coverage:
+    enabled: true
+    remote: false
+    whitelist: { include: ['../../../../src/*'] }
+
+suites:
+    BackendApiIntegration:
+        path: BackendApi/Integration
+        actor: OauthBackendApiBackendApiIntegrationTester
+        modules:
+            enabled:
+                - \SprykerTest\ApiPlatform\Helper\BackendApiIntegrationHelper:
+                      environmentModule: '\PyzTest\Shared\Testify\Helper\Environment'
+                      projectNamespaces: ['Pyz']
+                - \SprykerTest\Shared\User\Helper\UserDataHelper
+                - \SprykerTest\Client\SecurityBlocker\Helper\SecurityBlockerRedisHelper
+                - \SprykerTest\Shared\Store\Helper\StoreDataHelper
+                - \SprykerTest\Zed\Merchant\Helper\MerchantHelper
+                - \SprykerTest\Zed\MerchantUser\Helper\MerchantUserHelper
+                - \SprykerTest\ApiPlatform\Helper\BackendApiLoginHelper
+                - \PyzTest\Glue\OauthBackendApi\Helper\KnpuClientRegistryHelper
+                - \PyzTest\Glue\OauthBackendApi\Helper\IdentityProviderBackendApiHelper
+                - \SprykerTest\ApiPlatform\Helper\ApiRequestHelper
+                - \SprykerTest\ApiPlatform\Helper\ApiPlatformHelper:
+                      mode: 'project'
+                      apiType: 'Backend'
+                      bootOnce: true
+                      reuseApplicationContainer: true

@@ -23,6 +23,7 @@ use Spryker\Yves\Messenger\Plugin\Application\FlashMessengerApplicationPlugin;
 use Spryker\Yves\MultiFactorAuth\Widget\MultiFactorAuthHandlerWidget;
 use Spryker\Yves\MultiFactorAuth\Widget\SetMultiFactorAuthMenuItemWidget;
 use Spryker\Yves\Router\Plugin\Application\RouterApplicationPlugin;
+use Spryker\Yves\SalesInvoice\Widget\OrderInvoicesWidget;
 use Spryker\Yves\Security\Plugin\Application\YvesSecurityApplicationPlugin;
 use Spryker\Yves\SecurityOauthKnpu\Plugin\Application\OauthKnpuApplicationPlugin;
 use Spryker\Yves\Session\Plugin\Application\SessionApplicationPlugin;
@@ -31,9 +32,13 @@ use Spryker\Yves\Translator\Plugin\Application\TranslatorApplicationPlugin;
 use Spryker\Yves\Twig\Plugin\Application\TwigApplicationPlugin;
 use Spryker\Yves\Validator\Plugin\Application\ValidatorApplicationPlugin;
 use SprykerEco\Yves\PunchoutGateway\Widget\PunchoutCartWidget;
+use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceCompanyMenuItemWidget;
+use SprykerFeature\Yves\AgenticCommerce\Widget\AgenticCommerceMenuItemWidget;
 use SprykerFeature\Yves\BuyBox\Widget\BuyBoxWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderMenuItemWidget;
 use SprykerFeature\Yves\OrderExperienceManagement\Widget\RecurringOrderSelectorWidget;
+use SprykerFeature\Yves\ProductExperienceManagement\Widget\CustomerItemNumberBatchWidget;
+use SprykerFeature\Yves\ProductExperienceManagement\Widget\CustomerItemNumberProductWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityCartWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityPdpWidget;
 use SprykerFeature\Yves\ProductExperienceManagement\Widget\ProductAttributeVisibilityPlpWidget;
@@ -83,7 +88,6 @@ use SprykerShop\Yves\AgentWidget\Widget\AgentControlBarWidget;
 use SprykerShop\Yves\AssetWidget\Widget\AssetWidget;
 use SprykerShop\Yves\AvailabilityNotificationWidget\Widget\AvailabilityNotificationSubscriptionWidget;
 use SprykerShop\Yves\AvailabilityWidget\Widget\ProductAvailabilityWidget;
-use SprykerShop\Yves\BarcodeWidget\Widget\BarcodeWidget;
 use SprykerShop\Yves\BusinessOnBehalfWidget\Widget\BusinessOnBehalfStatusWidget;
 use SprykerShop\Yves\CartCodeWidget\Widget\CartCodeFormWidget;
 use SprykerShop\Yves\CartNoteWidget\Plugin\ShopApplication\CartItemNoteFormWidgetCacheKeyGeneratorStrategyPlugin;
@@ -245,6 +249,7 @@ use SprykerShop\Yves\ShoppingListWidget\Widget\ShoppingListSubtotalWidget;
 use SprykerShop\Yves\StoreWidget\Plugin\ShopApplication\StoreApplicationPlugin;
 use SprykerShop\Yves\StoreWidget\Widget\StoreSwitcherWidget;
 use SprykerShop\Yves\TabsWidget\Widget\FullTextSearchTabsWidget;
+use SprykerShop\Yves\TraceableEventWidget\Widget\ProductTrackingDetailsWidget;
 use SprykerShop\Yves\TraceableEventWidget\Widget\TraceableEventWidget;
 use SprykerShop\Yves\WebProfilerWidget\Plugin\Application\WebProfilerApplicationPlugin;
 
@@ -288,6 +293,8 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             MultiCartListWidget::class,
             MultiCartMenuItemWidget::class,
             QuoteRequestMenuItemWidget::class,
+            AgenticCommerceMenuItemWidget::class,
+            AgenticCommerceCompanyMenuItemWidget::class,
             NewsletterSubscriptionWidget::class,
             NewsletterSubscriptionSummaryWidget::class,
             PdpProductRelationWidget::class,
@@ -354,7 +361,6 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             QuoteRequestActionsWidget::class,
             OrderCustomReferenceWidget::class,
             OrderItemsConfiguredBundleWidget::class,
-            BarcodeWidget::class,
             BuyBoxWidget::class,
             AddToCartFormWidget::class,
             AddItemsFormWidget::class,
@@ -397,6 +403,7 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             MerchantRelationshipMenuItemWidget::class,
             MerchantRelationshipLinkListWidget::class,
             TraceableEventWidget::class,
+            ProductTrackingDetailsWidget::class,
             ExpressCheckoutPaymentWidget::class,
             CustomerEmailChangeRequestWidget::class,
             SetMultiFactorAuthMenuItemWidget::class,
@@ -449,6 +456,8 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             ProductAttributeVisibilityPdpWidget::class,
             ProductAttributeVisibilityPlpWidget::class,
             ProductAttributeVisibilityCartWidget::class,
+            CustomerItemNumberProductWidget::class,
+            CustomerItemNumberBatchWidget::class,
             CostCenterSelectorWidget::class, #CostCenterFeature
             PurchasingControlSummaryWidget::class, #PurchasingControlFeature
             CostCenterDetailWidget::class, #RecurringOrdersFeature
@@ -457,6 +466,7 @@ class ShopApplicationDependencyProvider extends SprykerShopApplicationDependency
             CostCenterMenuItemWidget::class, #PurchasingControlFeature
             CostCenterBudgetFilterWidget::class, #PurchasingControlFeature
             CostCenterOrderDetailWidget::class, #PurchasingControlFeature
+            OrderInvoicesWidget::class,
             PunchoutCartWidget::class,
             OauthAuthenticationLinksWidget::class,
             QuoteRequestCostCenterSelectorWidget::class,

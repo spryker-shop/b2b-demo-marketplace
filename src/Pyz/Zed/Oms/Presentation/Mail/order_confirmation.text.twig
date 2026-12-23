@@ -1,6 +1,1 @@
-{{ renderCmsBlockAsTwig(
-    'order-confirmation--text',
-    mail.storeName,
-    mail.locale.localeName,
-    {mail: mail}
-) }}
+{{ 'mail.trans.common.hello_for_first_name' | trans }} {{ mail.order.firstName }} {{ mail.order.lastName }},  {{ 'mail.trans.order_confirmation.title' | trans }}  {{ 'mail.trans.order_confirmation.subtitle' | trans }}  -----  {% include '@Oms/Mail/order-details.text.twig' %}

@@ -1,0 +1,15 @@
+{% extends view('company-connected-apps-menu-item', '@SprykerFeature:AgenticCommerce') %}
+
+{% block body %}
+    {% if data.isVisible %}
+        {% include molecule('navigation-sidebar-item') with {
+            data: {
+                url: path('company/connected-apps'),
+                fontIcon: 'apps',
+                label: 'agentic_commerce.company_apps.title' | trans,
+                name: 'connected-apps',
+            },
+            modifiers: data.isActivePage ? ['active'] : [],
+        } only %}
+    {% endif %}
+{% endblock %}

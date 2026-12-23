@@ -8,6 +8,7 @@
     listItem: required,
     list: null,
     canEdit: false,
+    isReadOnly: false,
     ajaxTriggerAttribute: null,
 } %}
 
@@ -24,7 +25,15 @@
                             isTitleVisible: false,
                             ajaxTriggerAttribute: data.ajaxTriggerAttribute,
                         },
+                        embed: {
+                            isReadOnly: data.isReadOnly,
+                        },
                     } only %}
+                        {% block body %}
+                            {% set canWrite = canWrite and not embed.isReadOnly %}
+
+                            {{ parent() }}
+                        {% endblock %}
                     {% endwidget %}
                 </div>
             </section>

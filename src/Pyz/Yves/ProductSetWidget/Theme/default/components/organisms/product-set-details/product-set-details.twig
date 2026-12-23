@@ -31,6 +31,7 @@
             class: config.name ~ '__banner',
             data: {
                 imageUrl: data.images.0.externalUrlLarge | default,
+                imageAlt: data.images.0.altTextLarge | default,
                 title: data.title,
             },
         } only %}

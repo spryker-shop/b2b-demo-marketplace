@@ -9,6 +9,7 @@
     priceMode: required,
     cartItem: required,
     currency: required,
+    customerItemNumber: null,
 } %}
 
 {% block body %}
@@ -31,6 +32,12 @@
                     {{ 'cart.item.sku' | trans }}
                     {{ data.cartItem.sku }}
                 </small>
+
+                {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                    data: {
+                        customerItemNumber: data.customerItemNumber,
+                    },
+                } only %}
 
                 {% widget 'ProductAttributeVisibilityCartWidget' args [null, data.cartItem.idProductAbstract, data.cartItem.id] only %}
                     {% block body %}

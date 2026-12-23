@@ -31,6 +31,7 @@ use Spryker\Zed\Discount\Communication\Plugin\Sales\SalesDiscountSalesExpensePre
 use Spryker\Zed\MerchantOms\Communication\Plugin\Sales\MerchantStateOrderItemExpanderPlugin;
 use Spryker\Zed\MerchantOmsGui\Communication\Plugin\Sales\MerchantOmsStateOrderItemsTableExpanderPlugin;
 use Spryker\Zed\MerchantProfile\Communication\Plugin\Sales\MerchantDataOrderHydratePlugin;
+use Spryker\Zed\MerchantSalesInvoice\Communication\Plugin\Sales\MerchantOrderInvoiceSalesListBlockRendererPlugin;
 use Spryker\Zed\MerchantSalesOrder\Communication\Plugin\Sales\MerchantOrderDataOrderExpanderPlugin;
 use Spryker\Zed\MerchantSalesOrder\Communication\Plugin\Sales\MerchantReferenceOrderItemExpanderPreSavePlugin;
 use Spryker\Zed\MerchantSalesOrder\Communication\Plugin\Sales\MerchantReferencesOrderExpanderPlugin;
@@ -77,6 +78,7 @@ use Spryker\Zed\SalesConfigurableBundle\Communication\Plugin\Sales\ConfiguredBun
 use Spryker\Zed\SalesConfigurableBundle\Communication\Plugin\Sales\ConfiguredBundlesOrderItemsPostSavePlugin;
 use Spryker\Zed\SalesConfigurableBundle\Communication\Plugin\Sales\SalesConfigurableBundleSalesOrderItemCollectionPreDeletePlugin;
 use Spryker\Zed\SalesConfigurableBundle\Communication\Plugin\Sales\SalesConfiguredBundlesSalesOrderItemCollectionPostUpdatePlugin;
+use Spryker\Zed\SalesInvoice\Communication\Plugin\Sales\OrderInvoiceOrderExpanderPlugin;
 use Spryker\Zed\SalesMerchantCommission\Communication\Plugin\Sales\MerchantCommissionOrderPostCancelPlugin;
 use Spryker\Zed\SalesOms\Communication\Plugin\OrderItemReferenceExpanderPreSavePlugin;
 use Spryker\Zed\SalesOrderAmendment\Communication\Plugin\Sales\CreateSalesOrderAmendmentOrderPostSavePlugin;
@@ -98,6 +100,7 @@ use Spryker\Zed\SalesProductConnector\Communication\Plugin\Sales\ItemMetadataSal
 use Spryker\Zed\SalesProductConnector\Communication\Plugin\Sales\ItemMetadataSearchOrderExpanderPlugin;
 use Spryker\Zed\SalesProductConnector\Communication\Plugin\Sales\MetadataOrderItemExpanderPlugin;
 use Spryker\Zed\SalesProductConnector\Communication\Plugin\Sales\ProductIdOrderItemExpanderPlugin;
+use Spryker\Zed\SalesProductConnector\Communication\Plugin\Sales\SelectedVariantAttributesOrderItemExpanderPlugin;
 use Spryker\Zed\SalesQuantity\Communication\Plugin\SalesExtension\IsQuantitySplittableOrderItemExpanderPreSavePlugin;
 use Spryker\Zed\SalesQuantity\Communication\Plugin\SalesExtension\NonSplittableItemTransformerStrategyPlugin;
 use Spryker\Zed\SalesQuoteRequestConnector\Communication\Plugin\Sales\QuoteRequestVersionReferenceOrderPostSavePlugin;
@@ -115,6 +118,8 @@ use Spryker\Zed\Shipment\Communication\Plugin\Sales\ShipmentOrderItemExpanderPlu
 use Spryker\Zed\Shipment\Communication\Plugin\ShipmentOrderHydratePlugin;
 use Spryker\Zed\ShipmentGui\Communication\Plugin\Sales\ShipmentExpensesSalesOrderDetailDataExpanderPlugin;
 use Spryker\Zed\ShipmentGui\Communication\Plugin\Sales\ShipmentSalesOrderDetailDataExpanderPlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Sales\CustomerItemNumberOrderExpanderPreSavePlugin;
+use SprykerFeature\Zed\ProductExperienceManagement\Communication\Plugin\Sales\CustomerItemNumberOrderSearchQueryExpanderPlugin;
 use SprykerFeature\Zed\PurchasingControl\Communication\Plugin\Sales\CostCenterOrderExpanderPlugin; #PurchasingControlFeature
 use SprykerFeature\Zed\PurchasingControl\Communication\Plugin\Sales\CostCenterOrderSearchQueryExpanderPlugin; #PurchasingControlFeature
 use SprykerFeature\Zed\PurchasingControl\Communication\Plugin\Sales\CostCenterOrdersTableCriteriaFilterExpanderPlugin; #PurchasingControlFeature
@@ -147,6 +152,7 @@ class SalesDependencyProvider extends SprykerSalesDependencyProvider
         return [
             new OmsMultiThreadProcessorIdentifierOrderExpanderPreSavePlugin(),
             new AgentOrderExpanderPreSavePlugin(),
+            new CustomerItemNumberOrderExpanderPreSavePlugin(), #ProductExperienceManagement
         ];
     }
 
@@ -178,6 +184,7 @@ class SalesDependencyProvider extends SprykerSalesDependencyProvider
             new ProductClassOrderExpanderPlugin(),
             new SspServiceReschedulableOrderExpanderPlugin(),
             new CostCenterOrderExpanderPlugin(), #PurchasingControlFeature
+            new OrderInvoiceOrderExpanderPlugin(),
         ];
     }
 
@@ -276,6 +283,7 @@ class SalesDependencyProvider extends SprykerSalesDependencyProvider
         return [
             new StateHistoryOrderItemExpanderPlugin(),
             new ProductIdOrderItemExpanderPlugin(),
+            new SelectedVariantAttributesOrderItemExpanderPlugin(),
             new ProductOptionsOrderItemExpanderPlugin(),
             new MetadataOrderItemExpanderPlugin(),
             new UpdateOrderItemIsReturnableByItemStatePlugin(),
@@ -325,6 +333,7 @@ class SalesDependencyProvider extends SprykerSalesDependencyProvider
             new CompanyCustomerFilterOrderSearchQueryExpanderPlugin(),
             new CompanyCustomerSortingOrderSearchQueryExpanderPlugin(),
             new CostCenterOrderSearchQueryExpanderPlugin(), #PurchasingControlFeature
+            new CustomerItemNumberOrderSearchQueryExpanderPlugin(), #ProductExperienceManagement
         ];
     }
 
@@ -458,6 +467,7 @@ class SalesDependencyProvider extends SprykerSalesDependencyProvider
     protected function getSalesDetailBlockRendererPlugins(): array
     {
         return [
+            new MerchantOrderInvoiceSalesListBlockRendererPlugin(),
             new OrderTransferBlockRendererPlugin(),
             new SalesCommentBlockRendererPlugin(),
             new SalesReturnListBlockRendererPlugin(),

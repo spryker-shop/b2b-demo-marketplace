@@ -43,6 +43,7 @@
 
     {% include molecule('form') with {
         class: 'spacing-bottom spacing-bottom--biggest',
+        qa: 'invitation-import-form',
         data: {
             form: data.form,
             options: {
@@ -79,7 +80,8 @@
                     {
                         title: 'company.user.invitation.send.all.button' | trans,
                         url: path('company/user-invitation/send-all'),
-                        primary: false
+                        primary: false,
+                        qa: 'invitation-send-all-button'
                     }
                 ]
             }

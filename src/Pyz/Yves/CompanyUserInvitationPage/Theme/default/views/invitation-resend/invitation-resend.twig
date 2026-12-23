@@ -16,6 +16,6 @@
 
     <div>
         <a href="{{url('company/user-invitation')}}" class="button button--info">{{ "general.back.button" | trans }}</a>
-        <a href="{{url('company/user-invitation/resend/confirm', {'idCompanyUserInvitation': data.idCompanyUserInvitation})}}" class="button button--alert">{{ "company.user.invitation.resend.button" | trans }}</a>
+        <a href="{{url('company/user-invitation/resend/confirm', {'idCompanyUserInvitation': data.idCompanyUserInvitation})}}" class="button button--alert" {{ qa('invitation-resend-confirm-button') }}>{{ "company.user.invitation.resend.button" | trans }}</a>
     </div>
 {% endblock %}

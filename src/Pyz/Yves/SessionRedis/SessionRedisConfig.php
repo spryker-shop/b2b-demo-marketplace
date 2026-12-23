@@ -36,6 +36,7 @@ class SessionRedisConfig extends SprykerSessionRedisConfig
             '/^.*\/shared-cart\/(share|dismiss)/',
             // Checkout — entire funnel is session-stateful (address, shipment, payment, place-order)
             '/^.*\/checkout/',
+            '/^.*\/express-checkout\//',
             // Customer authentication — creates or destroys the session; the alternation also matches
             // the /login?redirect=... form the storefront uses when bouncing off a protected page
             '/^.*\/(login|logout|register)($|\/|\?)/',

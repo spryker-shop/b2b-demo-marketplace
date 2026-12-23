@@ -141,6 +141,13 @@
                 <controller>list-service</controller>
                 <action>index</action>
             </self-service-portal-services>
+            <service-points>
+                <label>Service Points</label>
+                <title>Service Points</title>
+                <bundle>service-point</bundle>
+                <controller>list</controller>
+                <action>index</action>
+            </service-points>
         </pages>
     </ssp>
     <customer>
@@ -280,6 +287,14 @@
                 <action>index</action>
                 <visible>1</visible>
             </product-barcode>
+            <customer-item-number>
+                <label>Customer Item Numbers</label>
+                <title>Customer Item Numbers</title>
+                <bundle>product-experience-management</bundle>
+                <controller>customer-item-number</controller>
+                <action>index</action>
+                <visible>1</visible>
+            </customer-item-number>
             <price-product-schedule>
                 <label>Scheduled Prices</label>
                 <title>Scheduled Prices</title>
@@ -478,7 +493,7 @@
             <import>
                 <label>Import</label>
                 <title>Import</title>
-                <bundle>product-experience-management</bundle>
+                <bundle>data-exchange</bundle>
                 <controller>job</controller>
                 <action>index</action>
                 <visible>1</visible>
@@ -486,7 +501,7 @@
             <export>
                 <label>Export</label>
                 <title>Export</title>
-                <bundle>product-experience-management</bundle>
+                <bundle>data-exchange</bundle>
                 <controller>export</controller>
                 <action>index</action>
                 <visible>1</visible>
@@ -555,6 +570,28 @@
             </dynamic-entity-edit>
         </pages>
     </dynamic-entities-gui>
+    <emails>
+        <label>Emails</label>
+        <title>Emails</title>
+        <icon>mail</icon>
+        <uri>#</uri>
+        <pages>
+            <mail-templates>
+                <label>Automated emails</label>
+                <title>Automated emails</title>
+                <bundle>mail-management</bundle>
+                <controller>index</controller>
+                <action>index</action>
+            </mail-templates>
+            <mail-recipient-groups>
+                <label>Recipient groups</label>
+                <title>Recipient groups</title>
+                <bundle>mail-management</bundle>
+                <controller>mail-recipient-group</controller>
+                <action>index</action>
+            </mail-recipient-groups>
+        </pages>
+    </emails>
     <administration>
         <label>Administration</label>
         <title>Administration</title>
