@@ -8,6 +8,8 @@
 {% define data = {
     value: '',
     id: '',
+    hiddenValue: '',
+    placeholder: 'autocomplete.placeholder',
 } %}
 
 {% define attributes = {
@@ -20,6 +22,7 @@
     'item-class-name': '',
     'show-clean-button': false,
     'body-overlay-class-name': 'body-has-overlay',
+    'select-mode': false,
 } %}
 
 {% block body %}
@@ -44,11 +47,11 @@
             <input name="query"
                    type="text"
                    class="input input--expand {{ config.name }}__input {{ config.jsName }}__input"
-                   placeholder="{{ 'autocomplete.placeholder' | trans }}"
+                   placeholder="{{ data.placeholder | trans }}"
                    value="{{ data.value }}"
                    autocomplete="off">
 
-            <input type="hidden" name="{{ attributes['selected-value-key'] }}" class="{{ config.jsName }}__input-hidden"/>
+            <input type="hidden" name="{{ attributes['selected-value-key'] }}" class="{{ config.jsName }}__input-hidden" value="{{ data.hiddenValue }}"/>
             {% if attributes['show-clean-button'] %}
                 {% block cleanButton %}
                     <button type="button" class="button button--tertiary button--icon-only {{ config.name }}__clean-button {{ config.jsName }}__clean-button">

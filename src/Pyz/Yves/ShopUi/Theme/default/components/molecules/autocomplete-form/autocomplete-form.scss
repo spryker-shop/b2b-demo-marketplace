@@ -93,6 +93,18 @@
             }
         }
 
+        &--company-user {
+            #{$name}__suggestion li {
+                padding: 0 rem(8);
+                cursor: pointer;
+
+                &:hover,
+                &.is-active {
+                    background-color: $setting-color-gray-7;
+                }
+            }
+        }
+
         @content;
     }
 }
