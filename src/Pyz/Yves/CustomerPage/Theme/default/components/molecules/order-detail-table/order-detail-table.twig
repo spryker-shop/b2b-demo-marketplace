@@ -188,7 +188,11 @@
                     {% endif %}
                 {% endfor %}
 
-                {% widget 'OrderItemsConfiguredBundleWidget' args [shipmentGroup.items] only %}
+                {% widget 'OrderItemsConfiguredBundleWidget' args [shipmentGroup.items] with {
+                    data: {
+                        checkboxClasses: data.reorderSelectionClassName,
+                    },
+                } only %}
                 {% endwidget %}
             </div>
 

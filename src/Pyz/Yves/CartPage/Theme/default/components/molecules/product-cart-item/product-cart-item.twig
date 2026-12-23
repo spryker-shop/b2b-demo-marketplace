@@ -9,6 +9,7 @@
     priceModifiers: ['cart', 'block'],
     imageModifiers: ['cart'],
     customerItemNumber: null,
+    isReadOnly: false,
 } %}
 
 {% set listItem = data.listItem %}
@@ -127,38 +128,40 @@
                     {% endwidget %}
 
                     {% block contextStrip %}
-                        {% set sspAssetWidget = findWidget('SspCartItemAssetSelectorWidget', [listItem]) %}
-                        {% set fullAsset = sspAssetWidget ? sspAssetWidget.asset : null %}
-                        {% set assetLabel = (fullAsset.name is defined and fullAsset.name is not empty)
-                            ? fullAsset.name
-                            : ((assignedAsset.name is defined and assignedAsset.name is not empty)
-                                ? assignedAsset.name
-                                : '') %}
-                        {% set hasAssetLabel = assetLabel is not empty %}
+                        {% if not data.isReadOnly %}
+                            {% set sspAssetWidget = findWidget('SspCartItemAssetSelectorWidget', [listItem]) %}
+                            {% set fullAsset = sspAssetWidget ? (sspAssetWidget.asset | default(null)) : null %}
+                            {% set assetLabel = (fullAsset.name is defined and fullAsset.name is not empty)
+                                ? fullAsset.name
+                                : ((assignedAsset.name is defined and assignedAsset.name is not empty)
+                                    ? assignedAsset.name
+                                    : '') %}
+                            {% set hasAssetLabel = assetLabel is not empty %}
 
-                        <div class="{{ config.name }}__context" data-qa="cart-item-context">
-                            <button
-                                type="button"
-                                class="{{ config.name }}__context-item {{ config.jsName }}__context-item{% if hasAssetLabel %} {{ config.name }}__context-item--filled{% endif %}"
-                                data-trigger-target='asset-selector [class*="js-asset-selector__trigger"]'
-                            >
-                                {% include atom('font-icon') with { class: config.name ~ '__context-glyph', data: { name: 'link' } } only %}
-                                <span class="{{ config.name }}__context-text">
-                                    {{ hasAssetLabel ? assetLabel : ('Add asset' | trans) }}
-                                </span>
-                            </button>
+                            <div class="{{ config.name }}__context" data-qa="cart-item-context">
+                                <button
+                                    type="button"
+                                    class="{{ config.name }}__context-item {{ config.jsName }}__context-item{% if hasAssetLabel %} {{ config.name }}__context-item--filled{% endif %}"
+                                    data-trigger-target='asset-selector [class*="js-asset-selector__trigger"]'
+                                >
+                                    {% include atom('font-icon') with { class: config.name ~ '__context-glyph', data: { name: 'link' } } only %}
+                                    <span class="{{ config.name }}__context-text">
+                                        {{ hasAssetLabel ? assetLabel : ('Add asset' | trans) }}
+                                    </span>
+                                </button>
 
-                            <button
-                                type="button"
-                                class="{{ config.name }}__context-item {{ config.jsName }}__context-item{% if hasNote %} {{ config.name }}__context-item--filled{% endif %}"
-                                data-trigger-target=".js-cart-item-note__edit, .js-cart-item-note__trigger"
-                            >
-                                {% include atom('font-icon') with { class: config.name ~ '__context-glyph', data: { name: 'mode_comment' } } only %}
-                                <span class="{{ config.name }}__context-text">
-                                    {{ hasNote ? ('1 ' ~ ('Comment' | trans)) : ('Add comment' | trans) }}
-                                </span>
-                            </button>
-                        </div>
+                                <button
+                                    type="button"
+                                    class="{{ config.name }}__context-item {{ config.jsName }}__context-item{% if hasNote %} {{ config.name }}__context-item--filled{% endif %}"
+                                    data-trigger-target=".js-cart-item-note__edit, .js-cart-item-note__trigger"
+                                >
+                                    {% include atom('font-icon') with { class: config.name ~ '__context-glyph', data: { name: 'mode_comment' } } only %}
+                                    <span class="{{ config.name }}__context-text">
+                                        {{ hasNote ? ('1 ' ~ ('Comment' | trans)) : ('Add comment' | trans) }}
+                                    </span>
+                                </button>
+                            </div>
+                        {% endif %}
                     {% endblock %}
 
                     {% block detailsToggle %}
@@ -270,6 +273,7 @@
                             listItem: listItem,
                             list: data.list,
                             canEdit: data.canEdit,
+                            isReadOnly: data.isReadOnly,
                             ajaxTriggerAttribute: data.ajaxTriggerAttribute,
                         },
                     } only %}

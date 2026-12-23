@@ -63,6 +63,7 @@ use Spryker\Zed\Development\Communication\Console\RemoveIdeAutoCompletionConsole
 use Spryker\Zed\Development\Communication\Console\RemoveServiceIdeAutoCompletionConsole;
 use Spryker\Zed\Development\Communication\Console\RemoveYvesIdeAutoCompletionConsole;
 use Spryker\Zed\Development\Communication\Console\RemoveZedIdeAutoCompletionConsole;
+use Spryker\Zed\Development\Communication\Console\TwigStructureConsole;
 use Spryker\Zed\DocumentationGeneratorRestApi\Communication\Console\GenerateRestApiDocumentationConsole;
 use Spryker\Zed\Event\Communication\Plugin\Console\EventListenerDumpConsole;
 use Spryker\Zed\EventBehavior\Communication\Console\EventBehaviorTriggerTimeoutConsole;
@@ -529,6 +530,7 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
             $commands[] = new RemoveGlueIdeAutoCompletionConsole();
             $commands[] = new RemoveGlueBackendIdeAutoCompletionConsole();
             $commands[] = new PluginUsageFinderConsole();
+            $commands[] = new TwigStructureConsole();
             $commands[] = new PostgresIndexGeneratorConsole();
             $commands[] = new PostgresIndexRemoverConsole();
             $commands[] = new QueueDumpConsole();

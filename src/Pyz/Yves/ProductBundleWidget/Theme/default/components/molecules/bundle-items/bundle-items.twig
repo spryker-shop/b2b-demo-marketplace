@@ -8,3 +8,14 @@
 
     {{ parent() }}
 {% endblock %}
+
+{% block info %}
+    {{ parent() }}
+
+    {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+        class: config.name ~ '__details',
+        data: {
+            customerItemNumber: item.customerItemNumber | default(null),
+        },
+    } only %}
+{% endblock %}

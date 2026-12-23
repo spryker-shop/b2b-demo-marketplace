@@ -200,15 +200,17 @@
                 } only %}
                 {% endwidget %}
 
-                {% include molecule('cart-items-list', 'CartPage') with {
-                    data: {
-                        cart: data.cart,
-                        cartItems: transformedCartItems,
-                        isQuoteEditable: data.isQuoteEditable,
-                        attributes: data.attributes,
-                        isCartItemsViaAjaxLoadEnabled: data.isCartItemsViaAjaxLoadEnabled,
-                    },
-                } only %}
+                {% block cartItems %}
+                    {% include molecule('cart-items-list', 'CartPage') with {
+                        data: {
+                            cart: data.cart,
+                            cartItems: transformedCartItems,
+                            isQuoteEditable: data.isQuoteEditable,
+                            attributes: data.attributes,
+                            isCartItemsViaAjaxLoadEnabled: data.isCartItemsViaAjaxLoadEnabled,
+                        },
+                    } only %}
+                {% endblock %}
 
                 {% if isQuoteEnadled and can('RemoveCartItemPermissionPlugin') %}
                     <div class="grid grid--right cart-bottom">

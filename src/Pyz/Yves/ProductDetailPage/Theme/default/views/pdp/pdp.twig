@@ -13,7 +13,7 @@
 {% block content %}
     <section itemscope itemtype="https://schema.org/Product">
         <meta itemprop="name" content="{{ data.product.name }}">
-        <meta itemprop="url" content="{{ data.hostName }}{{ data.productUrl }}">
+        <meta itemprop="url" content="{{ data.hostName }}{{ functionExists('generatePath') ? generatePath(data.productUrl) : data.productUrl }}">
         <meta itemprop="sku" content="{{ data.product.sku }}">
         <meta itemprop="abstractSku" content="{{ data.product.abstractSku }}">
         <meta itemprop="productId" content="{{ data.product.sku }}">
@@ -34,8 +34,6 @@
         {% if data.product.attributes.upcs is defined %}
             <meta itemprop="gtin12" content="{{ data.product.attributes.upcs }}">
         {% endif %}
-
-        <meta itemprop="inProductGroupWithID" content="{{ data.product.idProductAbstract }}">
 
         <div class="grid grid--justify">
             <div class="page-layout-main__pdp-gallery">

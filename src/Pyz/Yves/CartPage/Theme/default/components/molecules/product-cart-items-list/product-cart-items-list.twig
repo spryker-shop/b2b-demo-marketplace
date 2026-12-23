@@ -60,6 +60,7 @@
             cartItems: data.cartItems,
             isQuoteEditable: data.isQuoteEditable and not data.isReadOnly,
             attributes: data.attributes,
+            isReadOnly: data.isReadOnly,
             ajaxTriggerAttribute: ajaxTriggerAttribute,
             customerItemNumbers: customerItemNumbers,
             rowMemoSubjects: rowMemoSubjects,
@@ -77,6 +78,7 @@
                         hasAdditionalTitle: cartItem.cartNote | default(false),
                         currencyIsoCode: embed.cart.currency.code | default(null),
                         ajaxTriggerAttribute: embed.ajaxTriggerAttribute,
+                        isReadOnly: embed.isReadOnly,
                         customerItemNumber: embed.customerItemNumbers[cartItem.id] | default(null),
                     },
                     fragment: {
@@ -101,6 +103,7 @@
                             hasAdditionalTitle: cartItem.cartNote | default(false),
                             currencyIsoCode: data.cart.currency.code | default(null),
                             ajaxTriggerAttribute: ajaxTriggerAttribute,
+                            isReadOnly: data.isReadOnly,
                             customerItemNumber: customerItemNumbers[cartItem.id] | default(null),
                         },
                         fragment: {

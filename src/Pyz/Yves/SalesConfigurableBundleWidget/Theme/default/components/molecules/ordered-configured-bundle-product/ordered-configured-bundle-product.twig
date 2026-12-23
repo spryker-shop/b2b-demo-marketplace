@@ -4,7 +4,7 @@
     <div class="{{ config.name }}__checkbox">
         {% widget 'CartReorderItemCheckboxWidget' args [data.product] with {
             data: {
-                checkboxClasses: 'js-customer-reorder-form__selection',
+                checkboxClasses: data.checkboxClasses,
             },
         } only %}{% endwidget %}
     </div>
