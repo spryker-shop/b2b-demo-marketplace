@@ -10,12 +10,13 @@
 {% endblock %}
 
 {% block info %}
-    {{ parent() }}
+    <div class="{{ config.name }}__info">
+        {{ parent() }}
 
-    {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
-        class: config.name ~ '__details',
-        data: {
-            customerItemNumber: item.customerItemNumber | default(null),
-        },
-    } only %}
+        {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+            data: {
+                customerItemNumber: item.customerItemNumber | default(null),
+            },
+        } only %}
+    </div>
 {% endblock %}

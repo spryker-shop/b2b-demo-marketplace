@@ -19,9 +19,13 @@
         @include typography(body-sm);
         display: flex;
         gap: var(--scale-8);
+    }
+
+    &__info {
+        @include typography(body-sm);
 
         small {
-            font-size: inherit;
+            font-size: rem(10);
         }
     }
 }
