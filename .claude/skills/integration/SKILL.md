@@ -336,7 +336,7 @@ Go through the diff and identify all changed files. Categorise them:
 
 | Path | Why |
 |------|-----|
-| `src/Spryker/*/tests/**`, `**/codeception.yml` | Suite-internal test wiring, not shipped |
+| `src/Spryker/*/tests/**`, suite's `**/codeception.yml` | Suite-internal test wiring, not shipped. A demoshop test you add in a directory without a `codeception.yml` still needs its own, otherwise it never runs — see [Tests](#tests-only-where-the-demoshop-differs-from-suite) |
 | `.github/workflows/**` | Suite CI. Suite PRs routinely carry along CI fixes belonging to a *different* ticket — read the hunk before assuming it is yours |
 | root `composer.lock` | Third-party drift (aws-sdk, guzzle, doctrine-bundle). Never port |
 
