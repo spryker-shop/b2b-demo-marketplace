@@ -28,13 +28,6 @@ use Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig;
  */
 class ProductConcreteCartReorderRestApiCest
 {
- /**
-  * @uses \Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig::ERROR_CODE_QUOTE_NOT_PROVIDED
-  *
-  * @var string
-  */
-    protected const ERROR_CODE_QUOTE_NOT_PROVIDED = '5802';
-
     /**
      * @uses \Spryker\Zed\PersistentCart\Communication\Plugin\CartReorder\ReplacePersistentCartReorderQuoteProviderStrategyPlugin::REORDER_STRATEGY_REPLACE
      *

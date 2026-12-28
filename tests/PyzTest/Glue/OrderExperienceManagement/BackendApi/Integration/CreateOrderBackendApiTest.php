@@ -585,17 +585,6 @@ class CreateOrderBackendApiTest extends AbstractOrderExperienceManagementBackend
         $this->assertNoOrderExistsFor($customerTransfer->getCustomerReferenceOrFail());
     }
 
-    /**
-     * @return array<string, array{array<string, mixed>, string}>
-     */
-    public function provideWrongTypePayloads(): array
-    {
-        return [
-            'string where items belong' => [['items' => 'abc'], '"items"'],
-            'string quantity' => [['items' => [['sku' => 'oem-api-sku', 'quantity' => 'abc']]], '"items[0].quantity"'],
-        ];
-    }
-
     protected function assertNoOrderExistsFor(string $customerReference): void
     {
         $response = $this->handleApiRequest('GET', $this->tester->getOrderCollectionUrl([
