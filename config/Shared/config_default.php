@@ -811,7 +811,7 @@ $backofficePort = (int)(getenv('SPRYKER_BE_PORT')) ?: 443;
 $config[ApplicationConstants::BASE_URL_ZED] = sprintf(
     'https://%s%s',
     $sprykerBackendHost,
-    $backofficePort !== 443 ? $backofficePort : '',
+    $backofficePort !== 443 ? ':' . $backofficePort : '',
 );
 
 // ----------------------------------------------------------------------------
@@ -1084,10 +1084,12 @@ $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_HOST] = $spry
 $gluePort = (int)(getenv('SPRYKER_API_PORT')) ?: 443;
 $protocol = $gluePort === 443 ? 'https' : 'http';
 
+$glueStorefrontPort = (int)(getenv('SPRYKER_GLUE_STOREFRONT_PORT')) ?: 443;
 $config[GlueJsonApiConventionConstants::GLUE_DOMAIN] = sprintf(
-    '%s://%s',
+    '%s://%s%s',
     $protocol,
     $sprykerGlueStorefrontHost ?: $sprykerGlueBackendHost ?: 'localhost',
+    in_array($glueStorefrontPort, [80, 443], true) ? '' : sprintf(':%d', $glueStorefrontPort),
 );
 $config[GlueStorefrontApiApplicationConstants::GLUE_STOREFRONT_API_BASE_URL] = $config[GlueJsonApiConventionConstants::GLUE_DOMAIN];
 
