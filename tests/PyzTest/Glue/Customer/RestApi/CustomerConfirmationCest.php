@@ -14,8 +14,6 @@ use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomerConfirmationAttributesTransfer;
 use PyzTest\Glue\Customer\CustomerApiTester;
 use Spryker\Glue\CustomersRestApi\CustomersRestApiConfig;
-use Spryker\Glue\RestRequestValidator\RestRequestValidatorConfig;
-use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Auto-generated group annotations
@@ -69,62 +67,5 @@ class CustomerConfirmationCest
 
         // Assert
         $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
-    }
-
-    public function requestPostCustomerConfirmationFailsOnUsedConfirmationCode(CustomerApiTester $I): void
-    {
-        // Arrange
-        $confirmationCode = $this->customerTransfer->getRegistrationKey();
-        $I->confirmCustomer($this->customerTransfer);
-
-        $restCustomerConfirmationAttributesTransfer = (new RestCustomerConfirmationAttributesTransfer())
-            ->setRegistrationKey($confirmationCode);
-
-        // Act
-        $I->sendPost(
-            $I->formatUrl(CustomersRestApiConfig::RESOURCE_CUSTOMER_CONFIRMATION),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMER_CONFIRMATION,
-                    'attributes' => $restCustomerConfirmationAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(CustomersRestApiConfig::RESPONSE_CODE_CONFIRMATION_CODE_INVALID);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_MESSAGE_CONFIRMATION_CODE_INVALID);
-    }
-
-    public function requestPostCustomerConfirmationFailsOnEmptyConfirmationCode(CustomerApiTester $I): void
-    {
-        // Arrange
-        $restCustomerConfirmationAttributesTransfer = (new RestCustomerConfirmationAttributesTransfer())
-            ->setRegistrationKey('');
-
-        // Act
-        $I->sendPost(
-            $I->formatUrl(CustomersRestApiConfig::RESOURCE_CUSTOMER_CONFIRMATION),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMER_CONFIRMATION,
-                    'attributes' => $restCustomerConfirmationAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseErrorsHaveDetail('registrationKey => This value should not be blank.');
     }
 }

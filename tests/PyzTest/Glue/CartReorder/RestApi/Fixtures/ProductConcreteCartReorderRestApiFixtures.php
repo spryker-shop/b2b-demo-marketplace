@@ -55,8 +55,6 @@ class ProductConcreteCartReorderRestApiFixtures implements FixturesBuilderInterf
 
     protected SaveOrderTransfer $orderWithNotAvailableConcreteProduct;
 
-    protected SaveOrderTransfer $orderFromAnotherCustomer;
-
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
@@ -87,11 +85,6 @@ class ProductConcreteCartReorderRestApiFixtures implements FixturesBuilderInterf
         return $this->orderWithNotAvailableConcreteProduct;
     }
 
-    public function getOrderFromAnotherCustomer(): SaveOrderTransfer
-    {
-        return $this->orderFromAnotherCustomer;
-    }
-
     public function buildFixtures(CartReorderApiTester $I): FixturesContainerInterface
     {
         $I->configureStateMachine();
@@ -104,7 +97,6 @@ class ProductConcreteCartReorderRestApiFixtures implements FixturesBuilderInterf
 
         $this->orderWithConcreteProducts = $this->createOrderWithConcreteProducts($I);
         $this->orderWithNotAvailableConcreteProduct = $this->createOrderWithNotAvailableConcreteProduct($I);
-        $this->orderFromAnotherCustomer = $this->createOrderFromAnotherCustomer($I);
 
         return $this;
     }
@@ -161,21 +153,5 @@ class ProductConcreteCartReorderRestApiFixtures implements FixturesBuilderInterf
         ];
 
         return $I->createOrder($this->customerTransfer, [QuoteTransfer::ITEMS => $itemsData]);
-    }
-
-    protected function createOrderFromAnotherCustomer(CartReorderApiTester $I): SaveOrderTransfer
-    {
-        $itemsData = [
-            (new ItemBuilder([
-                ItemTransfer::SKU => $this->productConcreteTransfer1->getSkuOrFail(),
-                ItemTransfer::QUANTITY => 2,
-            ]))->build()->toArray(),
-            (new ItemBuilder([
-                ItemTransfer::SKU => $this->notAvailableProductConcreteTransfer->getSkuOrFail(),
-                ItemTransfer::QUANTITY => 1,
-            ]))->build()->toArray(),
-        ];
-
-        return $I->createOrder($I->haveCustomer(), [QuoteTransfer::ITEMS => $itemsData]);
     }
 }

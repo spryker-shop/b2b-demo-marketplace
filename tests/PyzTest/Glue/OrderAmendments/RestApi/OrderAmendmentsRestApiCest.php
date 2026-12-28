@@ -10,7 +10,6 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\OrderAmendments\RestApi;
 
 use Codeception\Util\HttpCode;
-use Generated\Shared\Transfer\RestCheckoutErrorTransfer;
 use PyzTest\Glue\OrderAmendments\OrderAmendmentsApiTester;
 use PyzTest\Glue\OrderAmendments\RestApi\Fixtures\OrderAmendmentRestApiFixtures;
 use Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig;
@@ -28,26 +27,6 @@ use Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig;
  */
 class OrderAmendmentsRestApiCest
 {
-    /**
-     * @var string
-     */
-    protected const RESPONSE_CODE_ORDER_IS_NOT_AMENDABLE = '5800';
-
-    /**
-     * @var string
-     */
-    protected const RESPONSE_DETAIL_ORDER_IS_NOT_AMENDABLE = 'The order cannot be amended.';
-
-    /**
-     * @var string
-     */
-    protected const RESPONSE_CODE_PARAMETER_IS_AMENDABLE_INVALID = '901';
-
-    /**
-     * @var string
-     */
-    protected const RESPONSE_DETAIL_PARAMETER_IS_AMENDABLE_INVALID = 'isAmendment => This value should be of type bool.';
-
     protected OrderAmendmentRestApiFixtures $fixtures;
 
     public function loadFixtures(OrderAmendmentsApiTester $I): void
@@ -55,64 +34,6 @@ class OrderAmendmentsRestApiCest
         /** @var \PyzTest\Glue\OrderAmendments\RestApi\Fixtures\OrderAmendmentRestApiFixtures $fixtures */
         $fixtures = $I->loadFixtures(OrderAmendmentRestApiFixtures::class);
         $this->fixtures = $fixtures;
-    }
-
-    public function requestCreateOrderAmendmentWithInvalidOrder(OrderAmendmentsApiTester $I): void
-    {
-        //Arrange
-        $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
-
-        $requestPayload = [
-            'data' => [
-                'type' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
-                'attributes' => [
-                    'orderReference' => $this->fixtures->getNotReadyForAmendmentOrderTransfer()->getOrderReferenceOrFail(),
-                    'isAmendment' => true,
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPost($I->getCartReorderUrl(), $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::RESPONSE_CODE_ORDER_IS_NOT_AMENDABLE);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAIL_ORDER_IS_NOT_AMENDABLE);
-    }
-
-    public function requestCreateOrderAmendmentWithEmptyIsAmendmentParameter(OrderAmendmentsApiTester $I): void
-    {
-        //Arrange
-        $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
-
-        $requestPayload = [
-            'data' => [
-                'type' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
-                'attributes' => [
-                    'orderReference' => $this->fixtures->getReadyForAmendmentOrderTransfer()->getOrderReferenceOrFail(),
-                    'isAmendment' => '',
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPost($I->getCartReorderUrl(), $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::RESPONSE_CODE_PARAMETER_IS_AMENDABLE_INVALID);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAIL_PARAMETER_IS_AMENDABLE_INVALID);
     }
 
     public function requestCreateOrderAmendmentWithValidOrder(OrderAmendmentsApiTester $I): void

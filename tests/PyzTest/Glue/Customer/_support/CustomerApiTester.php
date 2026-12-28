@@ -9,8 +9,8 @@ declare(strict_types = 1);
 
 namespace PyzTest\Glue\Customer;
 
-use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomersAttributesTransfer;
+use Pyz\Zed\Customer\CustomerConfig;
 use SprykerTest\Glue\Testify\Tester\ApiEndToEndTester;
 
 /**
@@ -33,53 +33,26 @@ class CustomerApiTester extends ApiEndToEndTester
 {
     use _generated\CustomerApiTesterActions;
 
-    /**
-     * @param array<string> $restCustomersAttributesTransferData
-     */
-    public function assertCustomersAttributes(
-        CustomerTransfer $customerTransfer,
-        array $restCustomersAttributesTransferData,
-    ): void {
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
-            ->fromArray($restCustomersAttributesTransferData, true);
+    public static function getTooLongPassword(): string
+    {
+        return str_pad('Change!23456', (new CustomerConfig())->getCustomerPasswordMaxLength() + 1, 'pqwertyuio');
+    }
 
-        $this->assertSame(
-            $customerTransfer->getEmail(),
-            $restCustomersAttributesTransfer->getEmail(),
+    public static function getPasswordTooLongMessage(string $field): string
+    {
+        return sprintf(
+            '%s => This value is too long. It should have %d characters or less.',
+            $field,
+            (new CustomerConfig())->getCustomerPasswordMaxLength(),
         );
-        $this->assertSame(
-            $customerTransfer->getFirstName(),
-            $restCustomersAttributesTransfer->getFirstName(),
-        );
-        $this->assertSame(
-            $customerTransfer->getLastName(),
-            $restCustomersAttributesTransfer->getLastName(),
-        );
-        // Compare only the date and time up to seconds, allowing for minor timing differences
-        // createdAt should be close to the original creation time
-        $this->assertEqualsWithDelta(
-            strtotime(substr($customerTransfer->getCreatedAt(), 0, 19)),
-            strtotime(substr($restCustomersAttributesTransfer->getCreatedAt(), 0, 19)),
-            5, // Allow up to 5 seconds difference for test execution time
-            'createdAt timestamp should be within acceptable range',
-        );
-        // updatedAt should be equal to or after createdAt
-        $this->assertGreaterThanOrEqual(
-            strtotime(substr($restCustomersAttributesTransfer->getCreatedAt(), 0, 19)),
-            strtotime(substr($restCustomersAttributesTransfer->getUpdatedAt(), 0, 19)),
-            'updatedAt should be equal to or after createdAt',
-        );
-        $this->assertSame(
-            $customerTransfer->getDateOfBirth(),
-            $restCustomersAttributesTransfer->getDateOfBirth(),
-        );
-        $this->assertSame(
-            $customerTransfer->getGender(),
-            $restCustomersAttributesTransfer->getGender(),
-        );
-        $this->assertSame(
-            $customerTransfer->getSalutation(),
-            $restCustomersAttributesTransfer->getSalutation(),
+    }
+
+    public static function getPasswordTooShortMessage(string $field): string
+    {
+        return sprintf(
+            '%s => This value is too short. It should have %d characters or more.',
+            $field,
+            (new CustomerConfig())->getCustomerPasswordMinLength(),
         );
     }
 

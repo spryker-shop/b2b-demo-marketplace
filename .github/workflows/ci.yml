@@ -59,7 +59,6 @@ jobs:
             SPRYKER_DYNAMIC_STORE_MODE: true
             PROJECT: suite
             SPRYKER_CURRENT_REGION: EU
-            COMPOSER_IGNORE_CHROMEDRIVER: 1
 
         steps:
             -   uses: actions/checkout@v7

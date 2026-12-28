@@ -32,10 +32,6 @@ class CompanyUserOrderAmendmentCheckoutRestApiFixtures implements FixturesBuilde
 
     protected const TEST_PASSWORD = 'change123';
 
-    protected const STATE_MACHINE_NAME = 'DummyPayment01';
-
-    protected const PRICE_MODE_GROSS = 'GROSS_MODE';
-
     /**
      * @uses \Spryker\Zed\CompanySalesConnector\Communication\Plugin\Permission\EditCompanyOrdersPermissionPlugin::KEY
      */

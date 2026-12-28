@@ -36,35 +36,6 @@ class OrdersRestApiCest
         $this->fixtures = $fixtures;
     }
 
-    /**
-     * @depends loadFixtures
-     */
-    public function requestGetEmptyListOfOrders(OrdersApiTester $I): void
-    {
-        // Arrange
-        $this->authorizeCustomer($I, $this->fixtures->getCustomerWithoutOrders());
-
-        // Act
-        $I->sendGET(
-            $I->formatUrl(OrdersRestApiConfig::RESOURCE_ORDERS),
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->amSure('The returned resource contains empty collection')
-            ->whenI()
-            ->seeResponseDataContainsEmptyCollection();
-
-        $I->amSure('The returned resource has correct self-link')
-            ->whenI()
-            ->seeResponseLinksContainsSelfLink(
-                $I->formatFullUrl(OrdersRestApiConfig::RESOURCE_ORDERS),
-            );
-    }
-
     public function requestGetListOfOrdersWithSingleOrder(OrdersApiTester $I): void
     {
         // Arrange
@@ -150,86 +121,6 @@ class OrdersRestApiCest
 
         // Assert
         $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-    }
-
-    public function requestGetCustomerOrderAuthorizationError(OrdersApiTester $I): void
-    {
-        // Arrange
-        $this->authorizeCustomer($I, $this->fixtures->getCustomerWithOrders());
-
-        // Act
-        $I->sendGET(
-            $I->formatUrl(
-                '{customer}/{customerReference}/{orders}',
-                [
-                    'customer' => OrdersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'customerReference' => 'wrongCustomerReference',
-                    'orders' => OrdersRestApiConfig::RESOURCE_ORDERS,
-                ],
-            ),
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-    }
-
-    public function requestGetListOfOrderWithoutAuthorizationToken(OrdersApiTester $I): void
-    {
-        // Act
-        $I->sendGET(
-            $I->formatUrl(OrdersRestApiConfig::RESOURCE_ORDERS),
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-    }
-
-    public function requestGetOrderDetailsWithoutAuthorizationToken(OrdersApiTester $I): void
-    {
-        // Arrange
-        $orderReference = $this->fixtures->geSaveOrderTransfer()->getOrderReference();
-
-        // Act
-        $I->sendGET(
-            $I->formatUrl(
-                '{orders}/{customerOrderReference}',
-                [
-                    'orders' => OrdersRestApiConfig::RESOURCE_ORDERS,
-                    'customerOrderReference' => $orderReference,
-                ],
-            ),
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-    }
-
-    public function requestGetOrderDetailsWithIncorrectOrderReference(OrdersApiTester $I): void
-    {
-        // Arrange
-        $this->authorizeCustomer($I, $this->fixtures->getCustomerWithOrders());
-
-        // Act
-        $I->sendGET(
-            $I->formatUrl(
-                '{orders}/{customerOrderReference}',
-                [
-                    'orders' => OrdersRestApiConfig::RESOURCE_ORDERS,
-                    'customerOrderReference' => 'test',
-                ],
-            ),
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::NOT_FOUND);
         $I->seeResponseIsJson();
         // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
     }

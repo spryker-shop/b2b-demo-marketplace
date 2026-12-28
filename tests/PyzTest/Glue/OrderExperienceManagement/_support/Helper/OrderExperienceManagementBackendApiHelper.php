@@ -14,7 +14,6 @@ use Codeception\Module;
 use Exception;
 use Generated\Shared\DataBuilder\MerchantProfileBuilder;
 use Generated\Shared\DataBuilder\MerchantRelationshipBuilder;
-use Generated\Shared\DataBuilder\QuoteBuilder;
 use Generated\Shared\Transfer\BudgetTransfer;
 use Generated\Shared\Transfer\CompanyBusinessUnitCollectionTransfer;
 use Generated\Shared\Transfer\CompanyBusinessUnitTransfer;
@@ -32,8 +31,6 @@ use Generated\Shared\Transfer\MerchantRelationshipRequestTransfer;
 use Generated\Shared\Transfer\MerchantRelationshipTransfer;
 use Generated\Shared\Transfer\MerchantTransfer;
 use Generated\Shared\Transfer\MoneyValueTransfer;
-use Generated\Shared\Transfer\OrderItemFilterTransfer;
-use Generated\Shared\Transfer\OrderTransfer;
 use Generated\Shared\Transfer\PermissionCollectionTransfer;
 use Generated\Shared\Transfer\PriceProductDimensionTransfer;
 use Generated\Shared\Transfer\PriceProductOfferTransfer;
@@ -45,7 +42,6 @@ use Generated\Shared\Transfer\SalesOrderThresholdLocalizedMessageTransfer;
 use Generated\Shared\Transfer\SalesOrderThresholdTransfer;
 use Generated\Shared\Transfer\SalesOrderThresholdTypeTransfer;
 use Generated\Shared\Transfer\SalesOrderThresholdValueTransfer;
-use Generated\Shared\Transfer\SaveOrderTransfer;
 use Generated\Shared\Transfer\ShipmentMethodTransfer;
 use Generated\Shared\Transfer\StockProductTransfer;
 use Generated\Shared\Transfer\StockTransfer;
@@ -53,8 +49,6 @@ use Generated\Shared\Transfer\StoreRelationTransfer;
 use Generated\Shared\Transfer\StoreTransfer;
 use Orm\Zed\Discount\Persistence\SpyDiscountQuery;
 use Orm\Zed\Discount\Persistence\SpyDiscountVoucher;
-use Orm\Zed\Oms\Persistence\SpyOmsOrderItemStateQuery;
-use Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery;
 use PDO;
 use Propel\Runtime\Propel;
 use Spryker\Shared\Discount\DiscountConstants;
@@ -71,14 +65,12 @@ use SprykerTest\Shared\PriceProduct\Helper\PriceProductDataHelper;
 use SprykerTest\Shared\PriceProductOffer\Helper\PriceProductOfferHelper;
 use SprykerTest\Shared\Product\Helper\ProductDataHelper;
 use SprykerTest\Shared\ProductOfferStock\Helper\ProductOfferStockDataHelper;
-use SprykerTest\Shared\Sales\Helper\SalesDataHelper;
 use SprykerTest\Shared\Shipment\Helper\ShipmentMethodDataHelper;
 use SprykerTest\Shared\Stock\Helper\StockDataHelper;
 use SprykerTest\Shared\Testify\Helper\LocatorHelperTrait;
 use SprykerTest\Zed\Company\Helper\CompanyHelper;
 use SprykerTest\Zed\CompanyBusinessUnit\Helper\CompanyBusinessUnitHelper;
 use SprykerTest\Zed\Merchant\Helper\MerchantHelper;
-use SprykerTest\Zed\Oms\Helper\OmsHelper;
 use SprykerTest\Zed\ProductOffer\Helper\ProductOfferHelper;
 use SprykerTest\Zed\SalesOrderThreshold\Helper\SalesOrderThresholdHelper;
 
@@ -130,11 +122,6 @@ class OrderExperienceManagementBackendApiHelper extends Module
     ];
 
     protected const string CUSTOMER_REFERENCE_PREFIX = 'oem-backend-api';
-
-    /**
-     * @var string
-     */
-    protected const OMS_PROCESS_NAME = 'Test01';
 
     protected const string SHIPMENT_CARRIER_NAME = 'Spryker Dummy Shipment';
 
@@ -221,120 +208,6 @@ class OrderExperienceManagementBackendApiHelper extends Module
         }
 
         return $wrapped;
-    }
-
-    /**
-     * @param array<string, mixed> $override
-     */
-    public function haveOrderForCustomer(CustomerTransfer $customerTransfer, array $override = []): SaveOrderTransfer
-    {
-        $this->getOmsHelper()->configureTestStateMachine([static::OMS_PROCESS_NAME]);
-
-        return $this->getSalesDataHelper()->haveOrder(
-            $override + [
-                OrderTransfer::CUSTOMER_REFERENCE => $customerTransfer->getCustomerReferenceOrFail(),
-                CustomerTransfer::ID_CUSTOMER => $customerTransfer->getIdCustomerOrFail(),
-            ],
-            static::OMS_PROCESS_NAME,
-        );
-    }
-
-    /**
-     * @return array{0: \Generated\Shared\Transfer\CustomerTransfer, 1: \Generated\Shared\Transfer\SaveOrderTransfer}
-     */
-    public function haveCustomerWithOrder(): array
-    {
-        $customerTransfer = $this->haveOrderingCustomer();
-
-        return [$customerTransfer, $this->haveOrderForCustomer($customerTransfer)];
-    }
-
-    /**
-     * @return array{0: \Generated\Shared\Transfer\CustomerTransfer, 1: \Generated\Shared\Transfer\SaveOrderTransfer, 2: \Generated\Shared\Transfer\SaveOrderTransfer}
-     */
-    public function haveCustomerWithTwoOrders(): array
-    {
-        $customerTransfer = $this->haveOrderingCustomer();
-
-        return [
-            $customerTransfer,
-            $this->haveOrderForCustomer($customerTransfer),
-            $this->haveOrderForCustomer($customerTransfer),
-        ];
-    }
-
-    /**
-     * @return array{0: \Generated\Shared\Transfer\CustomerTransfer, 1: \Generated\Shared\Transfer\SaveOrderTransfer}
-     */
-    public function haveCustomerWithTwoItemOrder(): array
-    {
-        $this->getOmsHelper()->configureTestStateMachine([static::OMS_PROCESS_NAME]);
-
-        $customerTransfer = $this->haveOrderingCustomer();
-
-        $override = [
-            OrderTransfer::CUSTOMER_REFERENCE => $customerTransfer->getCustomerReferenceOrFail(),
-            CustomerTransfer::ID_CUSTOMER => $customerTransfer->getIdCustomerOrFail(),
-        ];
-
-        $quoteTransfer = (new QuoteBuilder($override))
-            ->withStore($override)
-            ->withItem($override)
-            ->withAnotherItem($override)
-            ->withCustomer($override)
-            ->withTotals()
-            ->withShippingAddress()
-            ->withBillingAddress()
-            ->withCurrency()
-            ->build();
-
-        return [
-            $customerTransfer,
-            $this->getSalesDataHelper()->haveOrderFromQuote($quoteTransfer, static::OMS_PROCESS_NAME),
-        ];
-    }
-
-    /**
-     * @param array<int, string> $itemUuids
-     */
-    public function setOrderItemStates(string $orderReference, string $stateName, array $itemUuids = []): void
-    {
-        $omsStateEntity = SpyOmsOrderItemStateQuery::create()
-            ->filterByName($stateName)
-            ->findOneOrCreate();
-        $omsStateEntity->save();
-
-        $salesOrderItemQuery = SpySalesOrderItemQuery::create()
-            ->useOrderQuery()
-                ->filterByOrderReference($orderReference)
-            ->endUse();
-
-        if ($itemUuids !== []) {
-            $salesOrderItemQuery->filterByUuid_In($itemUuids);
-        }
-
-        foreach ($salesOrderItemQuery->find() as $salesOrderItemEntity) {
-            $salesOrderItemEntity->setFkOmsOrderItemState($omsStateEntity->getIdOmsOrderItemState());
-            $salesOrderItemEntity->save();
-        }
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    public function getPlatformManualEventsForOrder(string $orderReference): array
-    {
-        $manualEventsByOrderItemId = $this->getLocator()->oms()->facade()->getOrderItemManualEvents(
-            (new OrderItemFilterTransfer())->addOrderReference($orderReference),
-        );
-
-        $eventNames = [];
-
-        foreach ($manualEventsByOrderItemId as $itemEventNames) {
-            $eventNames = array_merge($eventNames, $itemEventNames);
-        }
-
-        return array_values(array_unique($eventNames));
     }
 
     public function haveOrderingCustomer(): CustomerTransfer
@@ -1009,14 +882,6 @@ class OrderExperienceManagementBackendApiHelper extends Module
         return '?' . http_build_query($query);
     }
 
-    protected function getSalesDataHelper(): SalesDataHelper
-    {
-        /** @var \SprykerTest\Shared\Sales\Helper\SalesDataHelper $salesDataHelper */
-        $salesDataHelper = $this->getModule('\\' . SalesDataHelper::class);
-
-        return $salesDataHelper;
-    }
-
     protected function getCustomerDataHelper(): CustomerDataHelper
     {
         /** @var \SprykerTest\Shared\Customer\Helper\CustomerDataHelper $customerDataHelper */
@@ -1076,14 +941,6 @@ class OrderExperienceManagementBackendApiHelper extends Module
         $purchasingControlHelper = $this->getModule('\\' . PurchasingControlHelper::class);
 
         return $purchasingControlHelper;
-    }
-
-    protected function getOmsHelper(): OmsHelper
-    {
-        /** @var \SprykerTest\Zed\Oms\Helper\OmsHelper $omsHelper */
-        $omsHelper = $this->getModule('\\' . OmsHelper::class);
-
-        return $omsHelper;
     }
 
     protected function getCompanyHelper(): CompanyHelper

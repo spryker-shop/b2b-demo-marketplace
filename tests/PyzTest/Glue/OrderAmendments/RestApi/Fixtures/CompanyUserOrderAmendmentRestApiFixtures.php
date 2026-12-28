@@ -34,7 +34,7 @@ class CompanyUserOrderAmendmentRestApiFixtures implements FixturesBuilderInterfa
 
     protected const TEST_PASSWORD = 'change123';
 
-    protected const STATE_MACHINE_NAME = 'DummyPayment01';
+    protected const STATE_MACHINE_NAME = 'MarketplacePayment01';
 
     protected const ORDER_ITEM_STATE_GRACE_PERIOD_STARTED = 'grace period started';
 

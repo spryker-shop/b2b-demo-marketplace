@@ -54,18 +54,11 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
     /**
      * @var string
      */
-    protected const ORDER_ITEM_STATE_PAID = 'paid';
-
-    /**
-     * @var string
-     */
     protected const PRICE_MODE_GROSS = 'GROSS_MODE';
 
     protected CustomerTransfer $customerTransfer;
 
     protected SaveOrderTransfer $readyForAmendmentOrderTransfer;
-
-    protected SaveOrderTransfer $notReadyForAmendmentOrderTransfer;
 
     public function getCustomerTransfer(): CustomerTransfer
     {
@@ -75,11 +68,6 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
     public function getReadyForAmendmentOrderTransfer(): SaveOrderTransfer
     {
         return $this->readyForAmendmentOrderTransfer;
-    }
-
-    public function getNotReadyForAmendmentOrderTransfer(): SaveOrderTransfer
-    {
-        return $this->notReadyForAmendmentOrderTransfer;
     }
 
     public function buildFixtures(OrderAmendmentsApiTester $I): FixturesContainerInterface
@@ -92,13 +80,6 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
             $I,
             $this->readyForAmendmentOrderTransfer->getOrderItems(),
             static::ORDER_ITEM_STATE_GRACE_PERIOD_STARTED,
-        );
-
-        $this->notReadyForAmendmentOrderTransfer = $this->createOrderWithProductConcretes($I);
-        $this->setOrderItemsState(
-            $I,
-            $this->notReadyForAmendmentOrderTransfer->getOrderItems(),
-            static::ORDER_ITEM_STATE_PAID,
         );
 
         return $this;
