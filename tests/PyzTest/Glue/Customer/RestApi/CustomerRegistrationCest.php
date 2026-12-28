@@ -12,9 +12,9 @@ namespace PyzTest\Glue\Customer\RestApi;
 use Codeception\Example;
 use Codeception\Util\HttpCode;
 use Generated\Shared\DataBuilder\RestCustomersAttributesBuilder;
-use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomersAttributesTransfer;
 use Generated\Shared\Transfer\RestErrorMessageTransfer;
+use Orm\Zed\SequenceNumber\Persistence\Map\SpySequenceNumberTableMap;
 use PyzTest\Glue\Customer\CustomerApiTester;
 use Spryker\Glue\CustomersRestApi\CustomersRestApiConfig;
 use Spryker\Glue\RestRequestValidator\RestRequestValidatorConfig;
@@ -41,6 +41,14 @@ class CustomerRegistrationCest
         $fixtures = $i->loadFixtures(CustomerRestApiFixtures::class);
 
         $this->fixtures = $fixtures;
+    }
+
+    /**
+     * The API process increases the customer reference counter, so the copy loaded by the test process is outdated.
+     */
+    public function _after(): void
+    {
+        SpySequenceNumberTableMap::clearInstancePool();
     }
 
     public function requestPostCustomerRegistersANewCustomer(CustomerApiTester $I): void
@@ -88,44 +96,6 @@ class CustomerRegistrationCest
                 $restCustomersAttributesTransfer,
                 $I->getDataFromResponseByJsonPath('$.data.attributes'),
             );
-    }
-
-    public function requestPostCustomerFailsOnExistingEmailUsage(CustomerApiTester $I): void
-    {
-        /** @var \Generated\Shared\Transfer\RestCustomersAttributesTransfer $restCustomersAttributesTransfer */
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesBuilder([
-            RestCustomersAttributesTransfer::PASSWORD => 'Change!23456',
-            RestCustomersAttributesTransfer::CONFIRM_PASSWORD => 'Change!23456',
-            RestCustomersAttributesTransfer::ACCEPTED_TERMS => true,
-        ]))->build();
-        $customerTransfer = $I->haveCustomer(
-            [
-                CustomerTransfer::NEW_PASSWORD => 'Change!23456',
-                CustomerTransfer::PASSWORD => 'Change!23456',
-            ],
-        );
-        $I->confirmCustomer($customerTransfer);
-
-        $restCustomersAttributesTransfer->setEmail($customerTransfer->getEmail());
-
-        $I->sendPOST(
-            CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'attributes' => $restCustomersAttributesTransfer->toArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(CustomersRestApiConfig::RESPONSE_CODE_CUSTOMER_ALREADY_EXISTS);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_MESSAGE_CUSTOMER_ALREADY_EXISTS);
     }
 
     /**
@@ -253,8 +223,8 @@ class CustomerRegistrationCest
             ],
             [
                 'attributes' => (new RestCustomersAttributesBuilder([
-                    RestCustomersAttributesTransfer::PASSWORD => 'Change!23456pqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuioppqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwert',
-                    RestCustomersAttributesTransfer::CONFIRM_PASSWORD => 'Change!23456pqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuioppqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwert',
+                    RestCustomersAttributesTransfer::PASSWORD => CustomerApiTester::getTooLongPassword(),
+                    RestCustomersAttributesTransfer::CONFIRM_PASSWORD => CustomerApiTester::getTooLongPassword(),
                     RestCustomersAttributesTransfer::ACCEPTED_TERMS => true,
                 ]))->build(),
                 RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
@@ -262,12 +232,12 @@ class CustomerRegistrationCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'password => This value is too long. It should have 128 characters or less.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooLongMessage('password'),
                     ],
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'confirmPassword => This value is too long. It should have 128 characters or less.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooLongMessage('confirmPassword'),
                     ],
                 ],
             ],
@@ -282,7 +252,7 @@ class CustomerRegistrationCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'password => This value is too short. It should have 12 characters or more.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooShortMessage('password'),
                     ],
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
@@ -292,7 +262,7 @@ class CustomerRegistrationCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'confirmPassword => This value is too short. It should have 12 characters or more.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooShortMessage('confirmPassword'),
                     ],
                 ],
             ],

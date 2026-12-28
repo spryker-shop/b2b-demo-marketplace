@@ -1478,7 +1478,6 @@
         "src/Pyz/Zed/DataImportMerchant:DataImportMerchant",
         "src/Pyz/Zed/GuiTable:GuiTable",
         "src/Pyz/Zed/ProductApprovalGui:ProductApprovalGui",
-        "tests/PyzTest/Zed/AclEntity:AclEntity",
         "public/MerchantPortal:MerchantPortal",
         "src/Pyz/Zed/MerchantRelationRequestMerchantPortalGui:MerchantRelationRequestMerchantPortalGui",
         "src/Pyz/Zed/ZedUi:ZedUi",
@@ -1612,6 +1611,14 @@
             ],
             "success_messages": ["✓ Switched OrderAmendmentRestApiFixtures.php to DummyPayment01 state machine"]
         },
+        "tests/PyzTest/Glue/OrderAmendments/RestApi/Fixtures/CompanyUserOrderAmendmentRestApiFixtures.php": {
+            "operations": [
+                { "type": "replace_string", "old_value": "'MarketplacePayment01'", "new_value": "'DummyPayment01'" }
+            ],
+            "success_messages": [
+                "✓ Switched CompanyUserOrderAmendmentRestApiFixtures.php to DummyPayment01 state machine"
+            ]
+        },
         "tests/PyzTest/Glue/OrderAmendments/RestApi/Fixtures/PriceProductOrderAmendmentRestApiFixtures.php": {
             "operations": [
                 { "type": "replace_string", "old_value": "'MarketplacePayment01'", "new_value": "'DummyPayment01'" }
@@ -1634,94 +1641,6 @@
             ],
             "success_messages": ["✓ Switched OrdersRestApiFixtures.php to DummyPayment01 state machine"]
         },
-        "tests/PyzTest/Glue/ProductConfigurations/RestApi/Fixtures/ProductConfigurationsRestApiFixtures.php": {
-            "operations": [
-                { "type": "replace_string", "old_value": "'MarketplacePayment01'", "new_value": "'DummyPayment01'" }
-            ],
-            "success_messages": ["✓ Switched ProductConfigurationsRestApiFixtures.php to DummyPayment01 state machine"]
-        },
-        "tests/PyzTest/Glue/SelfServicePortal/RestApi/Fixtures/SspServicesRestApiFixtures.php": {
-            "operations": [
-                { "type": "replace_string", "old_value": "'MarketplacePayment01'", "new_value": "'DummyPayment01'" }
-            ],
-            "success_messages": ["✓ Switched SspServicesRestApiFixtures.php to DummyPayment01 state machine"]
-        },
-        "tests/PyzTest/Glue/SelfServicePortal/RestApi/Fixtures/SspInquiriesRestApiFixtures.php": {
-            "operations": [
-                { "type": "replace_string", "old_value": "'MarketplacePayment01'", "new_value": "'DummyPayment01'" }
-            ],
-            "success_messages": ["✓ Switched SspInquiriesRestApiFixtures.php to DummyPayment01 state machine"]
-        },
-        "tests/PyzTest/Glue/Payments/RestApi/PaymentsRestApiCest.php": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "PAYMENT_PROVIDER_NAME = 'DummyMarketplacePayment';",
-                    "new_value": "PAYMENT_PROVIDER_NAME = 'DummyPayment';"
-                }
-            ],
-            "success_messages": ["✓ Switched PaymentsRestApiCest.php to DummyPayment provider"]
-        },
-        "tests/PyzTest/Glue/Payments/RestApi/PaymentCustomersRestApiCest.php": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "PAYMENT_PROVIDER_NAME = 'DummyMarketplacePayment';",
-                    "new_value": "PAYMENT_PROVIDER_NAME = 'DummyPayment';"
-                }
-            ],
-            "success_messages": ["✓ Switched PaymentCustomersRestApiCest.php to DummyPayment provider"]
-        },
-        "tests/PyzTest/Glue/Payments/RestApi/PaymentCancellationsRestApiCest.php": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "PAYMENT_PROVIDER_NAME = 'DummyMarketplacePayment';",
-                    "new_value": "PAYMENT_PROVIDER_NAME = 'DummyPayment';"
-                }
-            ],
-            "success_messages": ["✓ Switched PaymentCancellationsRestApiCest.php to DummyPayment provider"]
-        },
-        "tests/PyzTest/Yves/Checkout/Controller/CheckoutControllerTest.php": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "use Spryker\\Shared\\DummyMarketplacePayment\\DummyMarketplacePaymentConfig;",
-                    "new_value": "use Spryker\\Shared\\DummyPayment\\DummyPaymentConfig;"
-                },
-                {
-                    "type": "replace_string",
-                    "old_value": "use Spryker\\Yves\\DummyMarketplacePayment\\Form\\InvoiceSubForm;",
-                    "new_value": "use Spryker\\Yves\\DummyPayment\\Form\\AbstractSubForm;"
-                },
-                {
-                    "type": "replace_string",
-                    "old_value": "This test only works with DummyMarketplacePayment",
-                    "new_value": "This test only works with DummyPayment"
-                },
-                {
-                    "type": "replace_string",
-                    "old_value": "DummyMarketplacePaymentConfig::PAYMENT_METHOD_DUMMY_MARKETPLACE_PAYMENT_INVOICE",
-                    "new_value": "DummyPaymentConfig::PAYMENT_METHOD_INVOICE"
-                },
-                {
-                    "type": "replace_string",
-                    "old_value": "InvoiceSubForm::FIELD_DATE_OF_BIRTH",
-                    "new_value": "AbstractSubForm::FIELD_DATE_OF_BIRTH"
-                }
-            ],
-            "success_messages": ["✓ Switched CheckoutControllerTest to DummyPayment"]
-        },
-        "tests/PyzTest/Yves/Checkout/_support/Helper/CheckoutHelper.php": {
-            "operations": [
-                {
-                    "type": "replace_string",
-                    "old_value": "paymentForm_dummyMarketplacePaymentInvoice_dateOfBirth",
-                    "new_value": "paymentForm_dummyPaymentInvoice_date_of_birth"
-                }
-            ],
-            "success_messages": ["✓ Switched CheckoutHelper payment form field to DummyPayment"]
-        },
         "tests/PyzTest/Glue/OrderExperienceManagement/_support/Helper/OrderExperienceManagementBackendApiHelper.php": {
             "operations": [
                 {
@@ -1736,31 +1655,6 @@
                 }
             ],
             "success_messages": ["✓ Switched OrderExperienceManagementBackendApiHelper to DummyPayment"]
-        },
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/CreateTokenBackendApiTest.php": {
-            "operations": [
-                { "type": "remove_use", "class_name": "MerchantProfileBuilder" },
-                { "type": "remove_use", "class_name": "MerchantTransfer" },
-                {
-                    "type": "remove_method",
-                    "method_name": "testGivenMerchantUserCredentialsWhenCreatingTokenThenIssuesTokenWithMerchantUserScope"
-                }
-            ],
-            "success_messages": ["✓ Removed the merchant user token scope test from CreateTokenBackendApiTest"]
-        },
-        "tests/PyzTest/Glue/OauthBackendApi/BackendApi/Integration/IdentityProviderAccessTokensBackendApiTest.php": {
-            "operations": [
-                { "type": "remove_constant", "constant_name": "SCOPE_MERCHANT_USER" },
-                { "type": "remove_constant", "constant_name": "URI_OWN_MERCHANT_PROFILE" },
-                { "type": "remove_constant", "constant_name": "URI_CATEGORIES" },
-                {
-                    "type": "remove_method",
-                    "method_name": "testGivenAMerchantUserWhenPostAccessTokenThenTheTokenScopesReachTheMerchantPathsOnly"
-                }
-            ],
-            "success_messages": [
-                "✓ Removed the merchant user token scope test from IdentityProviderAccessTokensBackendApiTest"
-            ]
         },
         "tests/cypress-boilerplate/cypress/fixtures/storefront/order/static-storefront-order.json": {
             "operations": [

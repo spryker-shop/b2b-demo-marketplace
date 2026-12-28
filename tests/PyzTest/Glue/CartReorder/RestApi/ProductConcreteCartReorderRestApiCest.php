@@ -10,7 +10,6 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\CartReorder\RestApi;
 
 use Codeception\Util\HttpCode;
-use Generated\Shared\Transfer\RestCheckoutErrorTransfer;
 use Generated\Shared\Transfer\SaveOrderTransfer;
 use PyzTest\Glue\CartReorder\CartReorderApiTester;
 use PyzTest\Glue\CartReorder\RestApi\Fixtures\ProductConcreteCartReorderRestApiFixtures;
@@ -29,40 +28,6 @@ use Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig;
  */
 class ProductConcreteCartReorderRestApiCest
 {
-    /**
-     * @var string
-     */
-    protected const RESPONSE_CODE_PARAMETER_ORDER_REFERENCE_INVALID = '901';
-
-    /**
-     * @var string
-     */
-    protected const RESPONSE_DETAIL_PARAMETER_ORDER_REFERENCE_INVALID = 'orderReference => This value should not be blank.';
-
-    /**
-     * @uses \Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig::ERROR_CODE_ORDER_NOT_FOUND
-     *
-     * @var string
-     */
-    protected const RESPONSE_CODE_ORDER_NOT_FOUND = '5801';
-
-    /**
-     * @uses \Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig::ERROR_CODE_QUOTE_NOT_PROVIDED
-     *
-     * @var string
-     */
-    protected const ERROR_CODE_QUOTE_NOT_PROVIDED = '5802';
-
-    /**
-     * @var string
-     */
-    protected const RESPONSE_DETAIL_ORDER_NOT_FOUND = 'Order not found.';
-
-    /**
-     * @var string
-     */
-    protected const RESPONSE_DETAIL_QUOTE_NOT_PROVIDED = 'Quote not provided.';
-
     /**
      * @uses \Spryker\Zed\PersistentCart\Communication\Plugin\CartReorder\ReplacePersistentCartReorderQuoteProviderStrategyPlugin::REORDER_STRATEGY_REPLACE
      *
@@ -189,120 +154,6 @@ class ProductConcreteCartReorderRestApiCest
         $I->amSure('The returned response does not include second item.')
             ->whenI()
             ->assertResponseDoesNotContainItemBySku($this->fixtures->getNotAvailableProductConcreteTransfer()->getSkuOrFail());
-    }
-
-    public function requestCreateReorderWithEmptyOrderReferenceParameter(CartReorderApiTester $I): void
-    {
-        //Arrange
-        $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
-
-        $requestPayload = [
-            'data' => [
-                'type' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
-                'attributes' => [
-                    'orderReference' => '',
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPost($I->getCartReorderUrl(), $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::RESPONSE_CODE_PARAMETER_ORDER_REFERENCE_INVALID);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAIL_PARAMETER_ORDER_REFERENCE_INVALID);
-    }
-
-    public function requestCreateReorderWithNonExistingOrderReference(CartReorderApiTester $I): void
-    {
-        //Arrange
-        $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
-
-        $requestPayload = [
-            'data' => [
-                'type' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
-                'attributes' => [
-                    'orderReference' => 'non-existing-order-reference',
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPost($I->getCartReorderUrl(), $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::RESPONSE_CODE_ORDER_NOT_FOUND);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAIL_ORDER_NOT_FOUND);
-    }
-
-    public function requestCreateReorderWithAnotherCustomersOrderReference(CartReorderApiTester $I): void
-    {
-        //Arrange
-        $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
-
-        $requestPayload = [
-            'data' => [
-                'type' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
-                'attributes' => [
-                    'orderReference' => $this->fixtures->getOrderFromAnotherCustomer()->getOrderReferenceOrFail(),
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPost($I->getCartReorderUrl(), $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::RESPONSE_CODE_ORDER_NOT_FOUND);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAIL_ORDER_NOT_FOUND);
-    }
-
-    public function requestCreateReorderWithNonExistingReorderStrategy(CartReorderApiTester $I): void
-    {
-        //Arrange
-        $I->authorizeCustomerToGlue($this->fixtures->getCustomerTransfer());
-
-        $saveOrderTransfer = $this->fixtures->getOrderWithConcreteProducts();
-        $requestPayload = [
-            'data' => [
-                'type' => CartReorderRestApiConfig::RESOURCE_CART_REORDER,
-                'attributes' => [
-                    'orderReference' => $saveOrderTransfer->getOrderReferenceOrFail(),
-                    'reorderStrategy' => 'non-existing-reorder-strategy',
-                ],
-            ],
-        ];
-
-        // Act
-        $I->sendPost($I->getCartReorderUrl(), $requestPayload);
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $errors = $I->getDataFromResponseByJsonPath('$.errors[0]');
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::CODE], static::ERROR_CODE_QUOTE_NOT_PROVIDED);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::STATUS], HttpCode::UNPROCESSABLE_ENTITY);
-        $I->assertEquals($errors[RestCheckoutErrorTransfer::DETAIL], static::RESPONSE_DETAIL_QUOTE_NOT_PROVIDED);
     }
 
     protected function assertCreateCartReorder(

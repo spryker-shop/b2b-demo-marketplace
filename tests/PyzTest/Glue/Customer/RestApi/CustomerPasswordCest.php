@@ -85,50 +85,6 @@ class CustomerPasswordCest
         $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
     }
 
-    public function requestPatchCustomerPasswordFailsToUseAnotherCustomerReference(CustomerApiTester $I): void
-    {
-        // Arrange
-        $firstCustomerTransfer = $I->haveCustomer(
-            [
-                CustomerTransfer::NEW_PASSWORD => 'change123',
-                CustomerTransfer::PASSWORD => 'change123',
-            ],
-        );
-        $I->confirmCustomer($firstCustomerTransfer);
-
-        $restCustomerPasswordAttributesTransfer = (new RestCustomerPasswordAttributesTransfer())
-            ->setConfirmPassword('Change!23456')
-            ->setNewPassword('Change!23456')
-            ->setPassword('change123');
-
-        // Act
-        $I->sendPatch(
-            $I->formatUrl(
-                '{resourceCustomerPassword}/{customerReference}',
-                [
-                    'resourceCustomerPassword' => CustomersRestApiConfig::RESOURCE_CUSTOMER_PASSWORD,
-                    'customerReference' => $firstCustomerTransfer->getCustomerReference(),
-                ],
-            ),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMER_PASSWORD,
-                    'id' => $firstCustomerTransfer->getCustomerReference(),
-                    'attributes' => $restCustomerPasswordAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_FORBIDDEN);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(CustomersRestApiConfig::RESPONSE_CODE_CUSTOMER_UNAUTHORIZED);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_FORBIDDEN);
-        $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_DETAILS_CUSTOMER_UNAUTHORIZED);
-    }
-
     /**
      * @dataProvider requestPatchCustomerPasswordFailsValidationDataProvider
      */
@@ -170,20 +126,20 @@ class CustomerPasswordCest
             [
                 'attributes' => [
                     RestCustomerPasswordAttributesTransfer::PASSWORD => 'change123',
-                    RestCustomerPasswordAttributesTransfer::NEW_PASSWORD => 'Change!23456pqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuioppqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwert',
-                    RestCustomerPasswordAttributesTransfer::CONFIRM_PASSWORD => 'Change!23456pqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuioppqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwert',
+                    RestCustomerPasswordAttributesTransfer::NEW_PASSWORD => CustomerApiTester::getTooLongPassword(),
+                    RestCustomerPasswordAttributesTransfer::CONFIRM_PASSWORD => CustomerApiTester::getTooLongPassword(),
                 ],
                 RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
                 'errors' => [
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'newPassword => This value is too long. It should have 128 characters or less.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooLongMessage('newPassword'),
                     ],
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'confirmPassword => This value is too long. It should have 128 characters or less.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooLongMessage('confirmPassword'),
                     ],
                 ],
             ],
@@ -198,7 +154,7 @@ class CustomerPasswordCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'newPassword => This value is too short. It should have 12 characters or more.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooShortMessage('newPassword'),
                     ],
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
@@ -208,7 +164,7 @@ class CustomerPasswordCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'confirmPassword => This value is too short. It should have 12 characters or more.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooShortMessage('confirmPassword'),
                     ],
                 ],
             ],

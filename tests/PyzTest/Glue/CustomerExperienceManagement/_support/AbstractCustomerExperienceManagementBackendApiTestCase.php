@@ -9,12 +9,9 @@ declare(strict_types = 1);
 
 namespace PyzTest\Glue\CustomerExperienceManagement;
 
-use Generated\Shared\Transfer\CompanyUserTransfer;
-use ReflectionProperty;
 use Spryker\Zed\CompanyMailConnector\Business\CompanyMailConnectorBusinessFactory;
 use Spryker\Zed\CompanyMailConnector\CompanyMailConnectorDependencyProvider;
 use Spryker\Zed\CompanyMailConnector\Dependency\Facade\CompanyMailConnectorToMailFacadeInterface;
-use Spryker\Zed\CompanyRole\Persistence\CompanyRoleRepository;
 use SprykerTest\ApiPlatform\Test\BackendApiTestCase;
 use SprykerTest\ApiPlatform\Test\JsonApiResponseAssertionsTrait;
 use Symfony\Component\HttpFoundation\Response;
@@ -130,28 +127,6 @@ abstract class AbstractCustomerExperienceManagementBackendApiTestCase extends Ba
         );
     }
 
-    protected function resetCompanyRoleCollectionCache(): void
-    {
-        $reflectionProperty = new ReflectionProperty(CompanyRoleRepository::class, 'companyRoleCollectionCache');
-        $reflectionProperty->setValue(null, []);
-    }
-
-    /**
-     * One company user in its own company. Use this whenever the test acts on a single company user;
-     * {@see static::haveTwoListedCompanyUsers()} additionally provisions a second business unit,
-     * customer and company user, which only collection and default-switching tests need.
-     */
-    protected function haveListedCompanyUser(): CompanyUserTransfer
-    {
-        $companyContext = $this->tester->haveCompanyContext();
-
-        return $this->tester->haveCompanyUserFor(
-            $companyContext['company'],
-            $companyContext['businessUnit'],
-            $companyContext['role'],
-        );
-    }
-
     /**
      * @return array{0: \Generated\Shared\Transfer\CompanyUserTransfer, 1: \Generated\Shared\Transfer\CompanyUserTransfer, 2: string}
      */
@@ -168,94 +143,6 @@ abstract class AbstractCustomerExperienceManagementBackendApiTestCase extends Ba
         );
 
         return [$firstCompanyUserTransfer, $secondCompanyUserTransfer, $listedLastName];
-    }
-
-    protected function anonymizeCustomerOfCompanyUser(CompanyUserTransfer $companyUserTransfer): void
-    {
-        $response = $this->handleApiRequest(
-            'DELETE',
-            $this->tester->getCustomerUrl($companyUserTransfer->getCustomerOrFail()->getCustomerReferenceOrFail()),
-        );
-
-        $this->assertSame(
-            Response::HTTP_NO_CONTENT,
-            $response->getStatusCode(),
-            sprintf('Could not anonymize the customer under test: %s', (string)$response->getContent()),
-        );
-    }
-
-    /**
-     * @return array<string>
-     */
-    protected function getCompanyRoleUuids(CompanyUserTransfer $companyUserTransfer): array
-    {
-        $companyRoleUuids = [];
-
-        foreach ($companyUserTransfer->getCompanyRoleCollection()?->getRoles() ?? [] as $companyRoleTransfer) {
-            $companyRoleUuids[] = $companyRoleTransfer->getUuidOrFail();
-        }
-
-        return $companyRoleUuids;
-    }
-
-    /**
-     * @param array<string, mixed> $attributes
-     *
-     * @return non-empty-string
-     */
-    protected function haveCompanyBusinessUnitViaApi(array $attributes = []): string
-    {
-        $attributes += [static::ATTRIBUTE_COMPANY_UUID => $this->haveCompanyViaApi()];
-
-        $response = $this->handleApiRequest(
-            'POST',
-            $this->tester->getCompanyBusinessUnitCollectionUrl(),
-            $this->tester->buildCompanyBusinessUnitRequestBody(
-                $this->tester->buildValidCompanyBusinessUnitAttributes($attributes),
-            ),
-        );
-
-        $this->assertSame(
-            Response::HTTP_CREATED,
-            $response->getStatusCode(),
-            sprintf('Could not provision the business unit under test: %s', (string)$response->getContent()),
-        );
-
-        $uuid = (string)($this->decodeJsonApi($response)[static::JSON_API_KEY_DATA][static::JSON_API_KEY_ID] ?? '');
-        $this->assertNotSame('', $uuid, 'The created business unit must be addressable by uuid.');
-
-        /** @var non-empty-string $uuid */
-        return $uuid;
-    }
-
-    /**
-     * @param array<string, mixed> $attributes
-     *
-     * @return non-empty-string
-     */
-    protected function haveCompanyBusinessUnitAddressViaApi(array $attributes = []): string
-    {
-        $attributes += [static::ATTRIBUTE_COMPANY_UUID => $this->haveCompanyViaApi()];
-
-        $response = $this->handleApiRequest(
-            'POST',
-            $this->tester->getCompanyBusinessUnitAddressCollectionUrl(),
-            $this->tester->buildCompanyBusinessUnitAddressRequestBody(
-                $this->tester->buildValidCompanyBusinessUnitAddressAttributes($attributes),
-            ),
-        );
-
-        $this->assertSame(
-            Response::HTTP_CREATED,
-            $response->getStatusCode(),
-            sprintf('Could not provision the business unit address under test: %s', (string)$response->getContent()),
-        );
-
-        $uuid = (string)($this->decodeJsonApi($response)[static::JSON_API_KEY_DATA][static::JSON_API_KEY_ID] ?? '');
-        $this->assertNotSame('', $uuid, 'The created business unit address must be addressable by uuid.');
-
-        /** @var non-empty-string $uuid */
-        return $uuid;
     }
 
     /**
@@ -298,49 +185,5 @@ abstract class AbstractCustomerExperienceManagementBackendApiTestCase extends Ba
 
         /** @var non-empty-string $uuid */
         return $uuid;
-    }
-
-    /**
-     * @param array<string, mixed> $attributes
-     */
-    protected function haveAddressViaApi(string $customerReference, array $attributes = []): string
-    {
-        $response = $this->handleApiRequest(
-            'POST',
-            $this->tester->getCustomerAddressCollectionUrl($customerReference),
-            $this->tester->buildCustomerAddressRequestBody(
-                $this->tester->buildValidCustomerAddressAttributes($attributes),
-            ),
-        );
-
-        $this->assertSame(
-            Response::HTTP_CREATED,
-            $response->getStatusCode(),
-            sprintf('Could not provision the address under test: %s', (string)$response->getContent()),
-        );
-
-        return (string)($this->decodeJsonApi($response)[static::JSON_API_KEY_DATA][static::JSON_API_KEY_ID] ?? '');
-    }
-
-    /**
-     * @param array<string, mixed> $attributes
-     */
-    protected function haveNoteViaApi(string $customerReference, array $attributes = []): string
-    {
-        $response = $this->handleApiRequest(
-            'POST',
-            $this->tester->getCustomerNoteCollectionUrl($customerReference),
-            $this->tester->buildCustomerNoteRequestBody(
-                $this->tester->buildValidCustomerNoteAttributes($attributes),
-            ),
-        );
-
-        $this->assertSame(
-            Response::HTTP_CREATED,
-            $response->getStatusCode(),
-            sprintf('Could not provision the note under test: %s', (string)$response->getContent()),
-        );
-
-        return (string)($this->decodeJsonApi($response)[static::JSON_API_KEY_DATA][static::JSON_API_KEY_ID] ?? '');
     }
 }

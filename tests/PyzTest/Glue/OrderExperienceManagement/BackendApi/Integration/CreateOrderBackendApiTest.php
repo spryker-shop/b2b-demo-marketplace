@@ -25,16 +25,6 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class CreateOrderBackendApiTest extends AbstractOrderExperienceManagementBackendApiTestCase
 {
-    /**
-     * @var array<string>
-     */
-    protected const REQUIRED_ATTRIBUTES = [
-        'customerReference',
-        'store',
-        'currency',
-        'paymentMethod',
-    ];
-
     protected const int UNIT_CUSTOM_PRICE = 175000;
 
     protected const int CONTRACT_GROSS_PRICE = 120000;
@@ -550,28 +540,6 @@ class CreateOrderBackendApiTest extends AbstractOrderExperienceManagementBackend
         $this->assertRespondsWithStatus($response, Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
-    public function testGivenAnEmptyPayloadWithGermanAcceptLanguageWhenCreateOrderThenSymfonyValidationMessagesAreTranslated(): void
-    {
-        // Arrange
-        $this->tester->actingAsUser();
-
-        // Act
-        $response = $this->handleApiRequest(
-            'POST',
-            $this->tester->getOrderCollectionUrl(),
-            $this->tester->buildOrderRequestBody([]),
-            ['Accept-Language' => 'de'],
-        );
-
-        // Assert
-        $this->assertRespondsWithStatus($response, Response::HTTP_UNPROCESSABLE_ENTITY);
-        $this->assertStringContainsString(
-            'Dieses Feld fehlt.',
-            implode(' | ', $this->getErrorDetails($response)),
-            'Accept-Language: de must translate the Symfony "This field is missing." constraint message.',
-        );
-    }
-
     public function testGivenAnUnknownSkuWithGermanAcceptLanguageWhenCreateOrderThenTheBusinessLayerMessageIsTranslatedViaZedTranslator(): void
     {
         // Arrange
@@ -615,125 +583,6 @@ class CreateOrderBackendApiTest extends AbstractOrderExperienceManagementBackend
         // Assert
         $this->assertRespondsWithStatus($response, Response::HTTP_UNPROCESSABLE_ENTITY);
         $this->assertNoOrderExistsFor($customerTransfer->getCustomerReferenceOrFail());
-    }
-
-    public function testGivenAnEmptyPayloadWhenCreateOrderThenEveryRequiredAttributeIsReported(): void
-    {
-        // Arrange
-        $this->tester->actingAsUser();
-
-        // Act
-        $response = $this->createOrderViaApi([]);
-
-        // Assert — one round trip has to name every missing attribute, or a caller fixing the
-        // payload one 422 at a time never converges.
-        foreach (static::REQUIRED_ATTRIBUTES as $attribute) {
-            $this->assertValidationFailedForAttribute($response, $attribute);
-        }
-    }
-
-    public function testGivenAnInvalidCurrencyWhenCreateOrderThenItIsRejected(): void
-    {
-        // Arrange
-        [, $attributes] = $this->tester->haveValidOrderPayload(['currency' => 'XXX']);
-        $this->tester->actingAsUser();
-
-        // Act
-        $response = $this->createOrderViaApi($attributes);
-
-        // Assert
-        $this->assertValidationFailedForAttribute($response, 'currency');
-    }
-
-    public function testGivenAnInvalidPriceModeWhenCreateOrderThenItIsRejected(): void
-    {
-        // Arrange
-        [, $attributes] = $this->tester->haveValidOrderPayload(['priceMode' => 'NOT_A_PRICE_MODE']);
-        $this->tester->actingAsUser();
-
-        // Act
-        $response = $this->createOrderViaApi($attributes);
-
-        // Assert
-        $this->assertValidationFailedForAttribute($response, 'priceMode');
-    }
-
-    public function testGivenAnEmptyItemsArrayWhenCreateOrderThenItIsRejected(): void
-    {
-        // Arrange
-        [, $attributes] = $this->tester->haveValidOrderPayload(['items' => []]);
-        $this->tester->actingAsUser();
-
-        // Act
-        $response = $this->createOrderViaApi($attributes);
-
-        // Assert
-        $this->assertValidationFailedForAttribute($response, 'items');
-    }
-
-    // ------------------------------------------------------------------ authorization
-
-    /**
-     * @dataProvider provideWrongTypePayloads
-     *
-     * @param array<string, mixed> $attributes
-     */
-    public function testGivenAWrongTypeValueWhenCreateOrderThenTheOffendingFieldIsNamed(array $attributes, string $expectedField): void
-    {
-        // Arrange
-        $this->tester->actingAsUser();
-
-        // Act
-        $response = $this->createOrderViaApi($attributes);
-
-        // Assert — the API Platform deserializer runs before the processor's own shape check.
-        $this->assertRespondsWithStatus($response, Response::HTTP_UNPROCESSABLE_ENTITY);
-        $this->assertStringContainsString($expectedField, implode(' | ', $this->getErrorDetails($response)));
-    }
-
-    /**
-     * @return array<string, array{array<string, mixed>, string}>
-     */
-    public function provideWrongTypePayloads(): array
-    {
-        return [
-            'string where items belong' => [['items' => 'abc'], '"items"'],
-            'string quantity' => [['items' => [['sku' => 'oem-api-sku', 'quantity' => 'abc']]], '"items[0].quantity"'],
-        ];
-    }
-
-    public function testGivenNoAuthenticationWhenCreateOrderThenItRespondsUnauthorized(): void
-    {
-        // Act — intentionally unauthenticated, and with a payload that would fail validation too,
-        // so a 401 here proves authorization runs first.
-        $response = $this->createOrderViaApi([]);
-
-        // Assert
-        $this->assertRespondsWithStatus($response, Response::HTTP_UNAUTHORIZED);
-    }
-
-    public function testGivenAnInvalidTokenWhenCreateOrderThenItRespondsUnauthorized(): void
-    {
-        // Arrange
-        $this->tester->actingWithInvalidToken();
-
-        // Act
-        $response = $this->createOrderViaApi([]);
-
-        // Assert
-        $this->assertRespondsWithStatus($response, Response::HTTP_UNAUTHORIZED);
-    }
-
-    public function testGivenAnOperatorTheAclRefusesWhenCreateOrderThenItRespondsForbidden(): void
-    {
-        // Arrange
-        $this->tester->actingAsUserWithoutAclAccess();
-
-        // Act
-        $response = $this->createOrderViaApi([]);
-
-        // Assert
-        $this->assertRespondsWithStatus($response, Response::HTTP_FORBIDDEN);
     }
 
     protected function assertNoOrderExistsFor(string $customerReference): void

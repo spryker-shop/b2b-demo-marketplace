@@ -9,6 +9,7 @@ declare(strict_types = 1);
 
 namespace PyzTest\Glue\CustomerAccess;
 
+use Generated\Shared\Transfer\CustomerTransfer;
 use SprykerTest\Glue\Testify\Tester\ApiEndToEndTester;
 
 /**
@@ -30,4 +31,9 @@ use SprykerTest\Glue\Testify\Tester\ApiEndToEndTester;
 class CustomerAccessApiTester extends ApiEndToEndTester
 {
     use _generated\CustomerAccessApiTesterActions;
+
+    public function authorizeCustomerToGlue(CustomerTransfer $customerTransfer): void
+    {
+        $this->amBearerAuthenticated($this->haveAuthorizationToGlue($customerTransfer)->getAccessToken());
+    }
 }

@@ -14,18 +14,12 @@ use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\MoneyValueTransfer;
 use Generated\Shared\Transfer\PriceProductTransfer;
 use Generated\Shared\Transfer\ProductConcreteTransfer;
-use Generated\Shared\Transfer\ProductMeasurementBaseUnitTransfer;
-use Generated\Shared\Transfer\ProductMeasurementSalesUnitTransfer;
-use Generated\Shared\Transfer\ProductMeasurementUnitTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
-use Generated\Shared\Transfer\RestCartItemsSalesUnitAttributesTransfer;
 use Generated\Shared\Transfer\RestCartsAttributesTransfer;
-use Generated\Shared\Transfer\RestItemProductOptionsTransfer;
 use Generated\Shared\Transfer\RestItemsAttributesTransfer;
 use Generated\Shared\Transfer\SaveOrderTransfer;
 use Generated\Shared\Transfer\StockProductTransfer;
 use Generated\Shared\Transfer\StoreTransfer;
-use Spryker\DecimalObject\Decimal;
 use Spryker\Glue\CartReorderRestApi\CartReorderRestApiConfig;
 use Spryker\Glue\CartsRestApi\CartsRestApiConfig;
 use SprykerTest\Glue\Testify\Tester\ApiEndToEndTester;
@@ -137,35 +131,6 @@ class CartReorderApiTester extends ApiEndToEndTester
         return $productConcreteTransfer;
     }
 
-    public function createProductMeasurementSalesUnit(ProductConcreteTransfer $productConcreteTransfer): ProductMeasurementSalesUnitTransfer
-    {
-        $productMeasurementUnitEntityTransfer = $this->haveProductMeasurementUnit();
-        $productMeasurementUnitTransfer = (new ProductMeasurementUnitTransfer())->fromArray(
-            $productMeasurementUnitEntityTransfer->toArray(),
-            true,
-        );
-
-        $productMeasurementBaseUnitEntityTransfer = $this->haveProductMeasurementBaseUnit(
-            $productConcreteTransfer->getFkProductAbstractOrFail(),
-            $productMeasurementUnitEntityTransfer->getIdProductMeasurementUnitOrFail(),
-        );
-        $productMeasurementBaseUnitTransfer = (new ProductMeasurementBaseUnitTransfer())->fromArray(
-            $productMeasurementBaseUnitEntityTransfer->toArray(),
-            true,
-        )->setProductMeasurementUnit($productMeasurementUnitTransfer);
-
-        $productMeasurementSalesUnitEntityTransfer = $this->haveProductMeasurementSalesUnit(
-            $productConcreteTransfer->getIdProductConcreteOrFail(),
-            $productMeasurementUnitEntityTransfer->getIdProductMeasurementUnitOrFail(),
-            $productMeasurementBaseUnitEntityTransfer->getIdProductMeasurementBaseUnitOrFail(),
-        );
-
-        return (new ProductMeasurementSalesUnitTransfer())
-            ->fromArray($productMeasurementSalesUnitEntityTransfer->toArray(), true)
-            ->setProductMeasurementUnit($productMeasurementUnitTransfer)
-            ->setProductMeasurementBaseUnit($productMeasurementBaseUnitTransfer);
-    }
-
     /**
      * @param array<string, mixed> $seedData
      * @param list<\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutDoSaveOrderInterface> $checkoutDoSaveOrderPlugins
@@ -253,39 +218,6 @@ class CartReorderApiTester extends ApiEndToEndTester
 
         $this->assertArrayHasKey(RestItemsAttributesTransfer::PRODUCT_OFFER_REFERENCE, $itemsResourceAttributes);
         $this->assertSame($productOfferReference, $itemsResourceAttributes[RestItemsAttributesTransfer::PRODUCT_OFFER_REFERENCE]);
-    }
-
-    public function assertItemHasIdSalesUnit(string $sku, int $idSalesUnit): void
-    {
-        $itemsResourceAttributes = $this->findIncludedItemsResourceBySku($sku)['attributes'];
-
-        $this->assertArrayHasKey(RestItemsAttributesTransfer::SALES_UNIT, $itemsResourceAttributes);
-        $itemSalesUnitData = $itemsResourceAttributes[RestItemsAttributesTransfer::SALES_UNIT];
-        $this->assertArrayHasKey(RestCartItemsSalesUnitAttributesTransfer::ID, $itemSalesUnitData);
-        $this->assertSame($idSalesUnit, $itemSalesUnitData[RestCartItemsSalesUnitAttributesTransfer::ID]);
-    }
-
-    public function assertItemHasSalesUnitAmount(string $sku, Decimal $amount): void
-    {
-        $itemsResourceAttributes = $this->findIncludedItemsResourceBySku($sku)['attributes'];
-
-        $this->assertArrayHasKey(RestItemsAttributesTransfer::SALES_UNIT, $itemsResourceAttributes);
-        $itemSalesUnitData = $itemsResourceAttributes[RestItemsAttributesTransfer::SALES_UNIT];
-        $this->assertArrayHasKey(RestCartItemsSalesUnitAttributesTransfer::AMOUNT, $itemSalesUnitData);
-        $this->assertTrue($amount->equals($itemSalesUnitData[RestCartItemsSalesUnitAttributesTransfer::AMOUNT]));
-    }
-
-    public function assertItemHasProductOption(string $productConcreteSku, string $productOptionSku): void
-    {
-        $itemsResourceAttributes = $this->findIncludedItemsResourceBySku($productConcreteSku)['attributes'];
-
-        $this->assertArrayHasKey(RestItemsAttributesTransfer::SELECTED_PRODUCT_OPTIONS, $itemsResourceAttributes);
-        $this->assertCount(1, $itemsResourceAttributes[RestItemsAttributesTransfer::SELECTED_PRODUCT_OPTIONS]);
-
-        $productOption = $itemsResourceAttributes[RestItemsAttributesTransfer::SELECTED_PRODUCT_OPTIONS][0];
-
-        $this->assertArrayHasKey(RestItemProductOptionsTransfer::SKU, $productOption);
-        $this->assertSame($productOptionSku, $productOption[RestItemProductOptionsTransfer::SKU]);
     }
 
     public function buildCartsUrl(string $cartUuid): string

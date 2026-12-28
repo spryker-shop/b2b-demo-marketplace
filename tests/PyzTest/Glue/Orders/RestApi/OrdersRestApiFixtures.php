@@ -48,14 +48,7 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
 
     protected SaveOrderTransfer $saveOrderTransfer;
 
-    protected CustomerTransfer $customerWithoutOrders;
-
     protected CustomerTransfer $customerWithOrders;
-
-    public function getCustomerWithoutOrders(): CustomerTransfer
-    {
-        return $this->customerWithoutOrders;
-    }
 
     public function getCustomerWithOrders(): CustomerTransfer
     {
@@ -69,8 +62,6 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
 
     public function buildFixtures(OrdersApiTester $I): FixturesContainerInterface
     {
-        $this->customerWithoutOrders = $this->createCustomerTransfer($I, static::TEST_USERNAME, static::TEST_PASSWORD);
-
         $this->saveOrderTransfer = $this->createOrderTransfer($I);
 
         return $this;

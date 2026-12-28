@@ -328,6 +328,7 @@ Go through the diff and identify all changed files. Categorise them:
 | Config files | `config/**/*.php`, `config/**/*.xml` |
 | Data import / schema | `data/import/**`, `*.schema.xml`, `*.schema.yaml` |
 | Frontend | `src/**/*.js`, `src/**/*.twig`, `assets/**` |
+| Project tests | `tests/PyzTest/**` — not applied like other files, see [Tests](#tests-only-where-the-demoshop-differs-from-suite) |
 
 **IMPORTANT** Changes in src/Spryker, src/SprykerFeature, and src/SprykerShop have to be ignored. These changes are released into the respective repositories which will be updated as explained.
 
@@ -335,13 +336,42 @@ Go through the diff and identify all changed files. Categorise them:
 
 | Path | Why |
 |------|-----|
-| `src/Spryker/*/tests/**`, `**/codeception.yml` | Suite-internal test wiring, not shipped |
+| `src/Spryker/*/tests/**`, suite's `**/codeception.yml` | Suite-internal test wiring, not shipped. A demoshop test you add in a directory without a `codeception.yml` still needs its own, otherwise it never runs — see [Tests](#tests-only-where-the-demoshop-differs-from-suite) |
 | `.github/workflows/**` | Suite CI. Suite PRs routinely carry along CI fixes belonging to a *different* ticket — read the hunk before assuming it is yours |
 | root `composer.lock` | Third-party drift (aws-sdk, guzzle, doctrine-bundle). Never port |
 
 Conversely, **never dismiss a one-line config flag.** Fixes are often released behind an opt-in
 default of `false`, so the package update alone changes nothing. That single method *is* the
 integration.
+
+### Tests: only where the demoshop differs from suite
+
+Suite already runs the tests of its PR. A copy in the demoshop checks the same module code again, costs
+CI time and has to be maintained in two places. **Add or change a demoshop test only if the demoshop
+configuration differs from suite for the behaviour the test checks. Never copy a suite test that has no
+project difference behind it.**
+
+For each test in the suite PR:
+
+1. List the modules whose behaviour the test asserts.
+2. Compare the demoshop with suite for those modules: plugin wiring (`*DependencyProvider`), module
+   `*Config` classes and `config/**`, payment methods and OMS processes, imported data, roles and permissions.
+3. Decide:
+
+| Result | Action |
+|--------|--------|
+| No difference | Do not add the test. Suite covers it |
+| Difference, and no demoshop test covers it | Add a test that asserts the demoshop behaviour, not the suite one |
+| Difference, and an existing demoshop test covers it | Change that test only if the integration changes the demoshop behaviour |
+| The demoshop switches the feature off | Do not add the suite test. If nothing checks that the feature stays off, add one test for that |
+| The feature is not wired in the demoshop | Wire the feature or leave the test out. Never add a skipped test |
+
+Further rules:
+
+- Read limits and names from the project config (for example `Pyz\Zed\Customer\CustomerConfig`) instead of
+  copying suite values.
+- Check the API specs in `tests/cypress-tests` first. Do not check the same behaviour in two places.
+- Name the project difference behind every added or changed test in the summary (Step 7).
 
 ### Path translation: suite monorepo → demoshop
 
@@ -377,6 +407,9 @@ For each changed file in the diff:
      ```
      Add the file to a **conflicts list** to report at the end.
    - **File does not exist in demoshop:** create it with the content from the suite PR.
+   - **Test file (`tests/PyzTest/**`):** follow
+     [Tests: only where the demoshop differs from suite](#tests-only-where-the-demoshop-differs-from-suite)
+     instead. A missing test file is not a reason to create it.
 
 Keep a running list of:
 - ✅ Files applied cleanly
@@ -508,6 +541,10 @@ Project changes:
   ➕ New files:       {count} files
   ⚠️  Conflicts:      {count} files — manual review needed:
      - {file path}: {brief description of conflict}
+
+Tests:
+  Added or changed: {test} — {project difference it checks}   (one line each, or "none")
+  Not taken over:   {suite test} — no project difference      (one line each, or "none")
 ```
 
 Ask: **"Does everything look correct? Should I commit and push?"**
@@ -660,6 +697,7 @@ directly to `require` rather than being resolved through a feature package.
 - [ ] `plugin-api-version` in `composer.lock` not downgraded (reverted if composer lowered it)
 - [ ] Resulting versions printed from the lock, not assumed
 - [ ] Suite PR diff fetched; non-package files judged individually, paths translated
+- [ ] Tests added or changed only where the demoshop configuration differs from suite, each with its reason
 - [ ] Required build steps run (cache / propel / transfer / `api:generate`), container restarted if generated code changed
 - [ ] Verification named and run; no test expectation was changed to match new output
 - [ ] Security fix? → all four demoshops handled, one explicit outcome each

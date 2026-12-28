@@ -10,7 +10,6 @@ declare(strict_types = 1);
 namespace PyzTest\Glue\Customer\RestApi;
 
 use Codeception\Example;
-use Codeception\Util\HttpCode;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\RestCustomersAttributesTransfer;
 use Generated\Shared\Transfer\RestErrorMessageTransfer;
@@ -55,228 +54,6 @@ class CustomerUpdateCest
         $I->amBearerAuthenticated($oauthResponseTransfer->getAccessToken());
     }
 
-    public function requestPatchCustomerUpdatesCustomerProfile(CustomerApiTester $I): void
-    {
-        // Arrange
-        $firstName = uniqid('name');
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
-            ->setFirstName($firstName)
-            ->setGender($this->customerTransfer->getGender())
-            ->setSalutation($this->customerTransfer->getSalutation());
-
-        // Act
-        $I->sendPatch(
-            $I->formatUrl(
-                '{resourceCustomers}/{customerReference}',
-                [
-                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'customerReference' => $this->customerTransfer->getCustomerReference(),
-                ],
-            ),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'id' => $this->customerTransfer->getCustomerReference(),
-                    'attributes' => $restCustomersAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeSingleResourceHasSelfLink(
-            $I->formatFullUrl(
-                '{resourceCustomers}/{customerReference}',
-                [
-                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'customerReference' => $this->customerTransfer->getCustomerReference(),
-                ],
-            ),
-        );
-
-        $I->amSure(sprintf('Returned resource is of type %s', CustomersRestApiConfig::RESOURCE_CUSTOMERS))
-            ->whenI()
-            ->seeResponseDataContainsSingleResourceOfType(CustomersRestApiConfig::RESOURCE_CUSTOMERS);
-
-        $actualResponseAttributes = $I->getDataFromResponseByJsonPath('$.data.attributes');
-        $I->amSure(sprintf('Attribute %s has been updated', 'firstName'))
-            ->whenI()
-            ->assertSame($firstName, $actualResponseAttributes['firstName']);
-
-        $I->amSure('Returned resource correct attributes')
-            ->whenI()
-            ->assertCustomersAttributes(
-                $this->customerTransfer->setFirstName($firstName),
-                $I->getDataFromResponseByJsonPath('$.data.attributes'),
-            );
-    }
-
-    public function requestPatchCustomerFailsToUseAnotherCustomersEmail(CustomerApiTester $I): void
-    {
-        // Arrange
-        $firstCustomerTransfer = $I->haveCustomer(
-            [
-                CustomerTransfer::NEW_PASSWORD => 'Change!23456',
-                CustomerTransfer::PASSWORD => 'Change!23456',
-            ],
-        );
-
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
-            ->setEmail($firstCustomerTransfer->getEmail())
-            ->setGender($this->customerTransfer->getGender())
-            ->setSalutation($this->customerTransfer->getSalutation());
-
-        // Act
-        $I->sendPatch(
-            $I->formatUrl(
-                '{resourceCustomers}/{customerReference}',
-                [
-                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'customerReference' => $this->customerTransfer->getCustomerReference(),
-                ],
-            ),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'id' => $this->customerTransfer->getCustomerReference(),
-                    'attributes' => $restCustomersAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(CustomersRestApiConfig::RESPONSE_CODE_CUSTOMER_ALREADY_EXISTS);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_MESSAGE_CUSTOMER_ALREADY_EXISTS);
-    }
-
-    public function requestPatchCustomerFailsToUseAnotherCustomersCustomerReference(CustomerApiTester $I): void
-    {
-        // Arrange
-        $firstCustomerTransfer = $I->haveCustomer(
-            [
-                CustomerTransfer::NEW_PASSWORD => 'Change!23456',
-                CustomerTransfer::PASSWORD => 'Change!23456',
-            ],
-        );
-
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
-            ->setFirstName(uniqid())
-            ->setGender($this->customerTransfer->getGender())
-            ->setSalutation($this->customerTransfer->getSalutation());
-
-        // Act
-        $I->sendPatch(
-            $I->formatUrl(
-                '{resourceCustomers}/{customerReference}',
-                [
-                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'customerReference' => $firstCustomerTransfer->getCustomerReference(),
-                ],
-            ),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'id' => $firstCustomerTransfer->getCustomerReference(),
-                    'attributes' => $restCustomersAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_FORBIDDEN);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(CustomersRestApiConfig::RESPONSE_CODE_CUSTOMER_UNAUTHORIZED);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_FORBIDDEN);
-        $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_DETAILS_CUSTOMER_UNAUTHORIZED);
-    }
-
-    public function requestPatchCustomerFailsWithoutCustomerReference(CustomerApiTester $I): void
-    {
-        // Arrange
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
-            ->setFirstName(uniqid())
-            ->setGender($this->customerTransfer->getGender())
-            ->setSalutation($this->customerTransfer->getSalutation());
-
-        // Act
-        $I->sendPatch(
-            $I->formatUrl(
-                '{resourceCustomers}/',
-                [
-                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                ],
-            ),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'id' => $this->customerTransfer->getCustomerReference(),
-                    'attributes' => $restCustomersAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_BAD_REQUEST);
-        $I->seeResponseIsJson();
-
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_BAD_REQUEST);
-        /**
-         * @uses \Spryker\Glue\GlueApplication\Rest\Request\RestRequestValidator::EXCEPTION_MESSAGE_RESOURCE_ID_IS_NOT_SPECIFIED
-         */
-        $I->seeResponseErrorsHaveDetail('Resource id is not specified.');
-    }
-
-    public function requestPatchCustomerFailsWhenPasswordsDoNotMatch(CustomerApiTester $I): void
-    {
-        // Arrange
-        $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
-            ->setPassword('Change!23456')
-            ->setConfirmPassword('Change!234564')
-            ->setGender($this->customerTransfer->getGender())
-            ->setSalutation($this->customerTransfer->getSalutation());
-
-        // Act
-        $I->sendPatch(
-            $I->formatUrl(
-                '{resourceCustomers}/{customerReference}',
-                [
-                    'resourceCustomers' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'customerReference' => $this->customerTransfer->getCustomerReference(),
-                ],
-            ),
-            [
-                'data' => [
-                    'type' => CustomersRestApiConfig::RESOURCE_CUSTOMERS,
-                    'id' => $this->customerTransfer->getCustomerReference(),
-                    'attributes' => $restCustomersAttributesTransfer->modifiedToArray(true, true),
-                ],
-            ],
-        );
-
-        // Assert
-        $I->seeResponseCodeIs(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseIsJson();
-        // TODO: Add OpenAPI schema validation once endpoint is migrated to API Platform and added to schema);
-
-        $I->seeResponseErrorsHaveCode(CustomersRestApiConfig::RESPONSE_CODE_PASSWORDS_DONT_MATCH);
-        $I->seeResponseErrorsHaveStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $I->seeResponseErrorsHaveDetail(sprintf(
-            CustomersRestApiConfig::RESPONSE_DETAILS_PASSWORDS_DONT_MATCH,
-            RestCustomersAttributesTransfer::PASSWORD,
-            RestCustomersAttributesTransfer::CONFIRM_PASSWORD,
-        ));
-    }
-
     /**
      * @dataProvider requestPatchCustomerFailsValidationDataProvider
      */
@@ -317,8 +94,8 @@ class CustomerUpdateCest
         return [
             [
                 'attributes' => [
-                    RestCustomersAttributesTransfer::PASSWORD => 'Change!23456pqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuioppqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwert',
-                    RestCustomersAttributesTransfer::CONFIRM_PASSWORD => 'Change!23456pqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuioppqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwertyuiopqwert',
+                    RestCustomersAttributesTransfer::PASSWORD => CustomerApiTester::getTooLongPassword(),
+                    RestCustomersAttributesTransfer::CONFIRM_PASSWORD => CustomerApiTester::getTooLongPassword(),
                     RestCustomersAttributesTransfer::GENDER => 'Male',
                     RestCustomersAttributesTransfer::SALUTATION => 'Mr',
                 ],
@@ -327,12 +104,12 @@ class CustomerUpdateCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'password => This value is too long. It should have 128 characters or less.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooLongMessage('password'),
                     ],
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'confirmPassword => This value is too long. It should have 128 characters or less.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooLongMessage('confirmPassword'),
                     ],
                 ],
             ],
@@ -348,7 +125,7 @@ class CustomerUpdateCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'password => This value is too short. It should have 12 characters or more.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooShortMessage('password'),
                     ],
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
@@ -358,7 +135,7 @@ class CustomerUpdateCest
                     [
                         RestErrorMessageTransfer::CODE => RestRequestValidatorConfig::RESPONSE_CODE_REQUEST_INVALID,
                         RestErrorMessageTransfer::STATUS => Response::HTTP_UNPROCESSABLE_ENTITY,
-                        RestErrorMessageTransfer::DETAIL => 'confirmPassword => This value is too short. It should have 12 characters or more.',
+                        RestErrorMessageTransfer::DETAIL => CustomerApiTester::getPasswordTooShortMessage('confirmPassword'),
                     ],
                 ],
             ],

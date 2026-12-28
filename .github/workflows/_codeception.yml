@@ -131,7 +131,7 @@ jobs:
                     docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_api_app.log 2>&1
                     echo "PHP logs saved. After upload, they will be available in GitHub Actions Artifacts as 'codeception-failed-artifacts'"
 
-            -   name: Upload logs, failed screenshots and HTML
+            -   name: Upload logs and test output
                 if: always() && (steps.backend-api-tests.outcome == 'failure' || steps.storefront-api-tests.outcome == 'failure')
                 uses: actions/upload-artifact@v7
                 with:
@@ -156,7 +156,6 @@ jobs:
             TRAVIS: 1
             SPRYKER_CURRENT_REGION: EU
             DYNAMIC_STORE_MODE: true
-            COMPOSER_IGNORE_CHROMEDRIVER: 1
             DEPLOY_FILE: ${{ inputs.functional-deploy-file }}
             RESTORE_DB: ${{ inputs.restore-db }}
 
